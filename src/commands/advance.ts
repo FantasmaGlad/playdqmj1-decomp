@@ -1,0 +1,28 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { checkCode } from "../code/check.ts";
+import { readLibrary } from "../code/library.ts";
+import { buildAtlas } from "../map/atlas.ts";
+import { readCheckout } from "../map/checkout.ts";
+import { digestOf, writeLock } from "../map/lock.ts";
+import { refuse } from "../map/refusal.ts";
+import { PATHS } from "../project.ts";
+import { refreshDates, writeDates } from "../record/dates.ts";
+import { addPoint, writeHistory } from "../record/history.ts";
+import { recordedDates, recordedPoints } from "../record/recorded.ts";
+import { pagesOf } from "../site.ts";
+
+const [folder, day] = process.argv.slice(2);
+if (folder === undefined || day === undefined) refuse('usage: pnpm run advance <copy of playdqmj1-reverse> "$(date +%F)"');
+const { revision, files } = readCheckout(folder as string);
+const library = readLibrary(PATHS.code);
+const atlas = buildAtlas(revision, files, library);
+checkCode(PATHS.code, atlas, library);
+const points = addPoint(recordedPoints(), atlas, day as string);
+const dates = refreshDates(pagesOf({ atlas, files, points }), recordedDates(), day as string);
+mkdirSync(PATHS.cache, { recursive: true });
+for (const text of files.values()) writeFileSync(join(PATHS.cache, `${digestOf(text)}.json`), text);
+writeFileSync(PATHS.lock, writeLock(revision, files));
+writeFileSync(PATHS.history, writeHistory(points));
+writeFileSync(PATHS.dates, writeDates(dates));
+console.log(`map.lock pins ${revision}: ${files.size} files, ${atlas.entries.length} functions, ${points.length} points`);

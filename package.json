@@ -10,10 +10,13 @@
   },
   "scripts": {
     "map": "node src/commands/fetch.ts",
-    "typecheck": "tsc --noEmit",
+    "advance": "node src/commands/advance.ts",
+    "dates": "node src/commands/dates.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit --project src/islands",
     "test": "node --test tests/*.test.ts",
     "check": "pnpm run map && node src/commands/check.ts",
-    "build": "pnpm run check"
+    "build": "pnpm run check && node src/build.ts",
+    "preview": "node tests/preview.ts"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

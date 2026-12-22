@@ -1,0 +1,57 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { bytesByKind } from "../src/data/plan.ts";
+import { digestOf } from "../src/map/lock.ts";
+import { totalOf } from "../src/record/tally.ts";
+import { filesOf, sampleAtlas, written } from "./fixture.ts";
+import { captures, page, SAMPLE } from "./served.ts";
+
+const json = <T>(path: string): T => JSON.parse(SAMPLE.get(path) ?? assert.fail(path)) as T;
+const source = (island: string): string => captures(page("/"), new RegExp(`src="/assets/${island}[^"]+" data-source="([^"]+)"`, "g"))[0] ?? "";
+
+test("the plan holds every byte of each module once, in order", () => {
+  const { kinds, modules } = json<{ kinds: string[]; modules: { id: string; start: number; parts: [number, number, string?][] }[] }>(source("plan"));
+  assert.deepEqual(kinds, ["located", "read", "traced", "written", "proven", "data", "unattributed"]);
+  for (const { module, facts } of sampleAtlas().modules) {
+    const drawn = modules.find(({ id }) => id === module) ?? assert.fail(module);
+    assert.equal(drawn.start, Number(facts.image.address));
+    assert.equal(drawn.parts.reduce((total, [size]) => total + size, 0), facts.image.size);
+  }
+  const overlay = modules.find(({ id }) => id === "overlay1");
+  assert.deepEqual(overlay?.parts, [[0x40, 1, "restart_wheel"], [0x80, 4, "pick_weighted_slot"], [0x40, 2], [0x100, 5]]);
+  for (const module of sampleAtlas().modules) assert.equal(totalOf(bytesByKind(module)), module.facts.image.size);
+});
+
+test("the search index finds a function by its address and by each word", () => {
+  const index = source("search");
+  const keys = json<string[]>(index);
+  const bucket = (key: string): string[] => (keys.includes(key) ? json<[string][]>(index.replace("index.json", `${key}.json`)).map(([path]) => path) : []);
+  assert.deepEqual(bucket("x021f0"), ["/overlay1/0x021f0000/", "/overlay1/0x021f0040/", "/overlay1/0x021f00c0/", "/overlay2/0x021f0040/"]);
+  for (const key of ["pi", "we", "sl", "ra"]) assert.ok(bucket(key).includes("/overlay1/0x021f0040/"), key);
+  assert.deepEqual([...SAMPLE.keys()].filter((path) => path.startsWith("/search/")).length, keys.length + 1);
+});
+
+test("the downloads are the files of the map, unchanged", () => {
+  for (const [path, text] of filesOf(written())) assert.equal(SAMPLE.get(path.replace("map/", "/data/")), text);
+  for (const kind of ["facts", "notes", "status"]) {
+    const name = `${kind}.schema.json`;
+    assert.equal(SAMPLE.get(`/data/schema/${name}`), readFileSync(new URL(`../schema/${name}`, import.meta.url), "utf8"));
+  }
+  assert.equal(
+    SAMPLE.get("/data/arm9/symbols.txt"),
+    [
+      "start_up kind:function(arm,size=0x40) addr:0x02000000",
+      "draw_below kind:function(arm,size=0x30) addr:0x02000040",
+      "arm9_02000070 kind:function(arm,size=0x10) addr:0x02000070",
+      "arm9_02000080 kind:function(thumb,size=0x40) addr:0x02000080",
+      "",
+    ].join("\n"),
+  );
+});
+
+test("an asset is named after its content", () => {
+  const assets = [...SAMPLE].filter(([path]) => path.startsWith("/assets/"));
+  assert.equal(assets.length, 5);
+  for (const [path, text] of assets) assert.equal(path.split(".")[1], digestOf(text).slice(0, 16));
+});

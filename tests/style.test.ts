@@ -1,0 +1,65 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { PART_KINDS } from "../src/data/plan.ts";
+import { captures, page, PAGES, SAMPLE } from "./served.ts";
+
+const css = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
+const themes = captures(css, /:root \{([^}]+)\}/g).map((body) =>
+  Object.fromEntries([...body.matchAll(/--(\w+): (#[0-9a-f]+);/g)].map(([, name = "", color = ""]) => [name, color])),
+);
+
+const luminance = (color: string): number => {
+  const wide = color.length === 4 ? [...color.slice(1)].map((digit) => digit + digit) : (color.slice(1).match(/../g) ?? []);
+  const [red = 0, green = 0, blue = 0] = wide
+    .map((pair) => Number.parseInt(pair, 16) / 255)
+    .map((part) => (part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+};
+const contrast = (one: string, other: string): number => {
+  const [high = 0, low = 0] = [luminance(one), luminance(other)].sort((left, right) => right - left);
+  return (high + 0.05) / (low + 0.05);
+};
+
+test("texts and drawings stand out in both themes", () => {
+  assert.equal(themes.length, 2);
+  for (const theme of themes) {
+    const { ink = "", muted = "", ground = "", panel = "" } = theme;
+    for (const surface of [ground, panel]) assert.ok(contrast(ink, surface) >= 7, `ink ${surface}`);
+    assert.ok(contrast(muted, ground) >= 7);
+    for (const mark of ["located", "read", "traced", "written", "proven", "data", "raw", "reviewed"]) {
+      assert.ok(contrast(theme[mark] ?? ground, ground) >= 3, `${mark} ${contrast(theme[mark] ?? ground, ground)}`);
+    }
+  }
+  assert.match(css, /:focus-visible \{ outline: 2px solid var\(--ink\); outline-offset: 3px; \}/);
+});
+
+test("the statuses go from light to dark, or from dark to light, one step at a time", () => {
+  for (const theme of themes) {
+    const ladder = ["located", "read", "traced", "written", "proven"].map((status) => contrast(theme[status] ?? "#000", theme["ground"] ?? "#000"));
+    ladder.slice(1).forEach((value, rank) => assert.ok(value > (ladder[rank] ?? 0) * 1.2, String(ladder)));
+  }
+});
+
+test("a status has a name and a texture of its own beside its color", () => {
+  const legend = [...page("/").matchAll(/<li data-kind="(\w+)">.*?<path class="grain" d="([^"]*)".*?<b>([^<]+)<\/b>/g)];
+  assert.deepEqual(legend.map(([, kind]) => kind), PART_KINDS);
+  assert.equal(new Set(legend.map(([, , grain]) => grain)).size, PART_KINDS.length);
+  assert.equal(new Set(legend.map(([, , , name]) => name)).size, PART_KINDS.length);
+  for (const kind of PART_KINDS) assert.ok(css.includes(`.fill-${kind} {`), kind);
+});
+
+test("each page has one title, titles in order, a way past the menu and named tables", () => {
+  for (const { path, html } of PAGES) {
+    assert.match(html, /^<!doctype html>\n<html lang="(en|fr|ja)">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n/);
+    assert.equal(html.match(/<h1>/g)?.length, 1, path);
+    assert.ok(!html.includes("<h3") && html.indexOf("<h1>") < html.indexOf("<h2>"), path);
+    assert.match(html, /<body>\n<a class="skip" href="#content">/);
+    assert.equal(html.split('<main id="content">').length, 2);
+    assert.equal(html.match(/<table>/g)?.length, html.match(/<caption>[^<]+<\/caption>/g)?.length, path);
+    const ids = captures(html, /\sid="([^"]+)"/g);
+    assert.equal(new Set(ids).size, ids.length, path);
+    for (const tag of html.match(/<svg [^>]*>/g) ?? []) assert.match(tag, /aria-hidden="true"|role="img" aria-label="[^"]+"/);
+  }
+  assert.ok(SAMPLE.has("/404.html"));
+});

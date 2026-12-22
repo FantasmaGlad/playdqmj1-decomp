@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { after, test } from "node:test";
+import { readCheckout } from "../src/map/checkout.ts";
 import { admitFile, digestOf, EMPTY_LOCK, readLock, writeLock } from "../src/map/lock.ts";
 import { fetchPinned, readPinned } from "../src/map/source.ts";
 import { filesOf, REVISION, written } from "./fixture.ts";
@@ -81,4 +83,22 @@ test("a file larger than the bound stops the download", async () => {
   await serve(files, async (origin) => {
     await assert.rejects(fetchPinned(lock, join(folder, "large"), origin, 64), /map\/arm9\/facts\.json: larger than 64 bytes/);
   });
+});
+
+test("the map is read from the last commit of a copy, not from its open files", () => {
+  const copy = join(folder, "copy");
+  for (const [path, text] of files) {
+    mkdirSync(dirname(join(copy, path)), { recursive: true });
+    writeFileSync(join(copy, path), text);
+  }
+  writeFileSync(join(copy, "map/README.md"), "not a file of the map\n");
+  const git = (...command: string[]): string =>
+    execFileSync("git", ["-c", "user.name=test", "-c", "user.email=test@example.org", "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", "-C", copy, ...command], { encoding: "utf8" });
+  git("init", "--quiet");
+  git("add", ".");
+  git("commit", "--quiet", "--message", "map");
+  writeFileSync(join(copy, "map/status.json"), "changed");
+  const read = readCheckout(copy);
+  assert.equal(read.revision, git("rev-parse", "HEAD").trim());
+  assert.deepEqual(new Map([...read.files].sort()), new Map([...files].sort()));
 });

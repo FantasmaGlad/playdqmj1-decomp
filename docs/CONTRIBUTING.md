@@ -25,3 +25,30 @@ No byte of the ROM, text, name, image or sound of the game enters this repositor
 ## Map
 
 The map belongs to [playdqmj1-reverse](https://github.com/FantasmaGlad/playdqmj1-reverse). `map.lock` holds the revision this repository reads and the SHA-256 digest of each file. A file with another digest is refused.
+
+This command reads the last commit of a local copy, moves the lock to it and adds a point to the progress curve:
+
+```bash
+pnpm run advance ../playdqmj1-reverse "$(date +%F)"
+```
+
+## Dates
+
+The sitemap gives the day each page last changed. After a change to a page, this command records it:
+
+```bash
+pnpm run dates "$(date +%F)"
+```
+
+A page in English, French and Japanese says the same thing in each: a change of one carries the others.
+
+## Site
+
+`pnpm run preview` builds the site from an invented map of seven thousand functions, in `dist-preview/`. The build refuses a site beyond these weights, set in `src/budget.ts`:
+
+| Limit | Value |
+| :--- | :--- |
+| The whole site | 400 MiB, under the 1 GB of GitHub Pages |
+| A file | 100 MiB, the most GitHub accepts |
+| A page | 1 MiB, and 100 KiB once compressed |
+| A script, a style or the data of the plan | 200 KiB once compressed |

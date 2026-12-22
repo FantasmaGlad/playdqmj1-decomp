@@ -10,6 +10,11 @@ export const PATHS = {
   lock: join(ROOT, "map.lock"),
   cache: join(ROOT, ".map"),
   code: join(ROOT, "code"),
+  history: join(ROOT, "src/record/history.json"),
+  dates: join(ROOT, "src/record/dates.json"),
+  public: join(ROOT, "public"),
+  output: join(ROOT, "dist"),
+  preview: join(ROOT, "dist-preview"),
 } as const;
 
 export type Project = { readonly atlas: Atlas; readonly files: Files; readonly library: Library };

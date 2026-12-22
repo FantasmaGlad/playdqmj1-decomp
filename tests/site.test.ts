@@ -1,0 +1,163 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { BUDGET, weigh } from "../src/budget.ts";
+import { LOCALES } from "../src/locales/index.ts";
+import { fill } from "../src/locales/words.ts";
+import { digestOf } from "../src/map/lock.ts";
+import { dated, sample } from "./content.ts";
+import { filesOf, sampleAtlas, sampleLibrary, type Written, written } from "./fixture.ts";
+import { large } from "./large.ts";
+import { captures, EMPTY, page, PAGES, pagesIn, render, SAMPLE } from "./served.ts";
+
+const EVERY = [...PAGES.map(({ html }) => html), ...pagesIn(EMPTY).map(({ html }) => html), SAMPLE.get("/404.html") ?? ""];
+const rendered = (change: (map: Written) => void): Map<string, string> => {
+  const map = written();
+  change(map);
+  return render(dated(sampleAtlas(change), filesOf(map)));
+};
+
+test("each function, each module and each translated page has its address", () => {
+  assert.deepEqual(PAGES.map(({ path }) => path).sort(), [
+    ...["/", "/progress/", "/guide/"].flatMap((path) => LOCALES.map(({ lang }) => (lang === "en" ? path : `/${lang}${path}`))),
+    ...["/arm9/", "/arm9/0x02000000/", "/arm9/0x02000040/", "/arm9/0x02000070/", "/arm9/0x02000080/"],
+    ...["/overlay1/", "/overlay1/0x021f0000/", "/overlay1/0x021f0040/", "/overlay1/0x021f00c0/", "/overlay2/", "/overlay2/0x021f0040/"],
+  ].sort());
+});
+
+test("a total equals the sum of its parts in every table, by row and by column", () => {
+  const counted = (row: string): number[] => captures(row, /<td class="number">([^<]*)<\/td>/g).map((text) => Number(text.replaceAll(/[^\d]/g, "")));
+  const sum = (values: readonly number[]): number => values.reduce((total, value) => total + value, 0);
+  let tables = 0;
+  for (const site of [SAMPLE, render(large())]) {
+    for (const { path, html } of pagesIn(site).filter((each) => /^\/(?:(?:fr|ja)\/)?(?:progress\/)?$/.test(each.path))) {
+      for (const [, body = "", foot] of html.matchAll(/<tbody>([^]*?)<\/tbody>(?:\s*<tfoot>([^]*?)<\/tfoot>)?/g)) {
+        if (foot === undefined) continue;
+        tables += 1;
+        const rows = captures(body, /<tr>(.*)<\/tr>/g).map(counted);
+        const total = counted(foot);
+        total.forEach((value, column) => assert.equal(value, sum(rows.map((row) => row[column] ?? 0)), `${path} column ${column}`));
+        const totalFirst = !path.includes("progress") && total.length === 4;
+        for (const row of [...rows, total]) {
+          const [whole, parts] = totalFirst ? [row[0], row.slice(1)] : [row.at(-1), row.slice(0, -1)];
+          assert.equal(whole, sum(parts), path);
+        }
+      }
+    }
+  }
+  assert.equal(tables, 2 * 3 * 5);
+});
+
+test("a function page says what the map says", () => {
+  const html = page("/overlay1/0x021f0040/");
+  for (const text of [
+    "<h1>pick_weighted_slot</h1>",
+    "<b>Proven</b>. The bench finds no difference between the Rust function and the original.",
+    '<a href="https://github.com/FantasmaGlad/playdqmj1-core/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/crates/sample/src/wheel.rs#L12">crates/sample/src/wheel.rs:12</a>',
+    "<b>Reviewed</b>.",
+    'u32 drawn = <a href="/arm9/0x02000040/">draw_below</a>(total);',
+    "Called by (1)",
+    '<a href="/overlay1/0x021f0000/">restart_wheel</a>',
+    "<code>0x021f00a4</code>",
+    "https://github.com/FantasmaGlad/playdqmj1-decomp/blob/main/code/overlay1/0x021f0040.c",
+  ]) assert.ok(html.includes(text), text);
+  assert.ok(!html.includes("#pragma") && !html.includes("#include"));
+  const raw = page("/overlay1/0x021f0000/");
+  assert.ok(raw.includes('<p class="state raw"><b>Raw</b>. Output of a decompiler, to be reviewed.'));
+  assert.ok(raw.includes('<a href="/overlay1/#note-wheel_labels">wheel_labels</a>'));
+  assert.ok(page("/overlay1/").includes('id="note-wheel_labels"'));
+  assert.ok(page("/arm9/0x02000000/").includes("<p>Part of the development kit of the console. Named, without its code.</p>"));
+  assert.ok(page("/arm9/0x02000070/").includes("<p>Its origin is not established. No code is published.</p>"));
+  assert.match(page("/arm9/0x02000080/"), /0x021f0040<\/code>, overlay not established: .*pick_weighted_slot.* or .*overlay2_021f0040/);
+  assert.match(page("/arm9/0x02000040/"), /Japanese address<\/dt>\n<dd><code>0x02000048/);
+});
+
+test("what the map says never becomes markup", () => {
+  const hostile = `<img src=x onerror=alert(1)>"'&`;
+  const site = rendered((map) => {
+    for (const note of [...map.arm9Notes.entries, ...map.overlay1Notes.entries]) {
+      Object.assign(note, { summary: hostile, inputs: [hostile], outputs: [hostile], draws: [hostile], bench: hostile });
+      note.origin.evidence = hostile;
+      if (note.id === "start_up") note.core = hostile;
+    }
+  });
+  let shown = 0;
+  for (const { path, html } of pagesIn(site)) {
+    assert.ok(!html.includes("<img") && !/<[^>]*\sonerror=/.test(html.replaceAll(/"[^"]*"/g, '""')), path);
+    shown += html.split("&lt;img src=x onerror=alert(1)&gt;&quot;'&amp;").length - 1;
+  }
+  assert.ok(shown > 20, String(shown));
+  const code = new Map(sampleLibrary()).set("overlay1/0x021f0000", { state: "raw", text: "a < b && c > d; <script>\n" });
+  const html = render(dated(sampleAtlas(undefined, code), filesOf(written()))).get("/overlay1/0x021f0000/index.html") ?? "";
+  assert.ok(html.includes("a &lt; b &amp;&amp; c &gt; d; &lt;script&gt;"));
+});
+
+test("a page holds no inline style or script, and asks no other host for anything", () => {
+  for (const html of EVERY) {
+    assert.doesNotMatch(html, /\sstyle=|<style|<iframe|<img|\son\w+=/);
+    for (const [tag] of html.matchAll(/<script[^>]*>/g)) assert.match(tag, /^<script (?:type="application\/ld\+json"|src="\/assets\/(?:search|plan|curve)\.[0-9a-f]{16}\.js"(?: data-source="\/[^"]+")? defer)>$/);
+    assert.deepEqual(captures(html, /<link rel="stylesheet" href="([^"]+)">/g).map((href) => /^\/assets\/site\.[0-9a-f]{16}\.css$/.test(href)), [true]);
+    for (const path of captures(html, /(?:src|data-source|rel="stylesheet" href)="([^"]+)"/g)) assert.ok(SAMPLE.has(path) || EMPTY.has(path), path);
+  }
+  for (const [path, script] of SAMPLE) {
+    if (path.endsWith(".js")) assert.doesNotMatch(script, /HTML(?:Unsafe)?\b|\bwrite(?:ln)?\(|https?:\/\/(?!www\.w3\.org\/2000\/svg)/, path);
+  }
+});
+
+test("every link inside the site leads somewhere", () => {
+  for (const { path, html } of [...PAGES, { path: "/404.html", html: SAMPLE.get("/404.html") ?? "" }]) {
+    for (const href of captures(html, /<a [^>]*?href="([^"]+)"/g)) {
+      if (href.startsWith("https://")) continue;
+      const [address = "", anchor] = href.split("#");
+      const target = address === "" ? html : (SAMPLE.get(address.endsWith("/") ? `${address}index.html` : address) ?? assert.fail(`${path} leads to ${href}`));
+      if (anchor !== undefined) assert.ok(target.includes(`id="${anchor}"`), `${path} leads to ${href}`);
+    }
+  }
+});
+
+test("every page names the holders of the rights and links the rest of the project in its language", () => {
+  for (const { path, html } of PAGES) {
+    const lang = /^\/(fr|ja)\//.exec(path)?.[1];
+    const home = lang === undefined ? "/" : `/${lang}/`;
+    const footer = html.slice(html.indexOf("<footer>"));
+    for (const holder of ["ARMOR PROJECT", "BIRD STUDIO", "SQUARE ENIX", "SUGIYAMA KOBO"]) assert.ok(footer.includes(holder), `${path} ${holder}`);
+    assert.deepEqual(captures(footer, /href="(https:[^"]+)"/g), [
+      `https://dqmj1.wiki${home}`,
+      `https://play.dqmj1.wiki${home}`,
+      `https://security.dqmj1.wiki${home}`,
+      "https://github.com/FantasmaGlad/playdqmj1-decomp",
+      "https://codeberg.org/FantasmaGlad/playdqmj1-decomp",
+      "https://github.com/FantasmaGlad/playdqmj1-decomp/blob/main/docs/CONTRIBUTING.md",
+    ]);
+  }
+});
+
+test("without a map, the site says so and shows no figure", () => {
+  assert.equal(pagesIn(EMPTY).length, 9);
+  assert.ok((EMPTY.get("/index.html") ?? "").includes("This repository pins no map: there is no function to show."));
+  for (const { html } of pagesIn(EMPTY)) assert.ok(!html.includes("<table") && !html.includes("<script src"));
+});
+
+test("a page, a file and a site that weigh too much are refused", () => {
+  const dense = Array.from({ length: 4000 }, (_, rank) => digestOf(String(rank))).join("");
+  assert.throws(() => weigh(new Map([["/a.html", "a".repeat(BUDGET.page + 1)]])), /\/a\.html: 1048577 bytes, 1048576 at most/);
+  assert.throws(() => weigh(new Map([["/a.html", dense]])), /\/a\.html: \d+ bytes once compressed, 102400 at most/);
+  assert.throws(() => weigh(new Map([["/assets/a.json", dense + [...dense].reverse().join("")]])), /\/assets\/a\.json: \d+ bytes once compressed, 204800 at most/);
+  assert.throws(() => weigh(new Map([["/a.json", "a".repeat(BUDGET.file + 1)]])), /\/a\.json: 104857601 bytes, 104857600 at most/);
+  const big = "a".repeat(BUDGET.file);
+  assert.throws(() => weigh(new Map(["a", "b", "c", "d", "e"].map((name) => [`/${name}.json`, big]))), /the site weighs 524288000 bytes, 419430400 at most/);
+  const { files, page: heaviest } = weigh(SAMPLE);
+  assert.equal(files, SAMPLE.size);
+  assert.equal(heaviest, Math.max(...EVERY.slice(0, PAGES.length).map((html) => Buffer.byteLength(html))));
+});
+
+test("seven thousand functions stay within the budgets", () => {
+  const content = large();
+  const { site, sent } = weigh(render(content));
+  assert.ok(content.atlas.entries.length > 7000);
+  assert.ok(site < BUDGET.site && sent < BUDGET.sentPage);
+});
+
+test("a text keeps the names it has no value for", () => {
+  assert.equal(fill("{count} of {total}", { count: "3" }), "3 of {total}");
+  assert.equal(sample().points.length, 1);
+});
