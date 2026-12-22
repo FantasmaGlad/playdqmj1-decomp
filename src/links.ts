@@ -1,0 +1,11 @@
+export const SITE = "https://reverse.dqmj1.wiki";
+export const HOME = "https://dqmj1.wiki";
+export const GAME = "https://play.dqmj1.wiki";
+export const SECURITY = "https://security.dqmj1.wiki";
+export const SOURCE = "https://github.com/FantasmaGlad/playdqmj1-decomp";
+export const COPY = "https://codeberg.org/FantasmaGlad/playdqmj1-decomp";
+export const CONTRIBUTING = `${SOURCE}/blob/main/docs/CONTRIBUTING.md`;
+export const STYLE_GUIDE = `${SOURCE}/blob/main/docs/STYLE.md`;
+export const MAP = "https://github.com/FantasmaGlad/playdqmj1-reverse";
+export const MAP_FILES = "https://raw.githubusercontent.com/FantasmaGlad/playdqmj1-reverse";
+export const CORE = "https://github.com/FantasmaGlad/playdqmj1-core";

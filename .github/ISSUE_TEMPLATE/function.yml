@@ -1,0 +1,32 @@
+name: Function problem
+description: The pseudocode, the name or the notes of a function are wrong. Never a vulnerability.
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the function, for example https://reverse.dqmj1.wiki/overlay1/0x02190000/.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is wrong, and what the page should say.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: The instructions read, by address, or the input and the result that differ. No byte, text, image or sound of the game.
+    validations:
+      required: true
+  - type: textarea
+    id: origin
+    attributes:
+      label: Origin
+      description: Where the finding comes from. Nothing from another project on the series, a leak or the development kit.
+    validations:
+      required: true
