@@ -12,39 +12,52 @@ One file describes one function of the game. It says what the function does, in 
 | The second line of a reviewed file is `#include "types.h"` | Yes |
 | A reviewed file defines one function, under the name the map gives it | Yes |
 | A line holds 80 characters at most, indented by four spaces | Width only |
+| `code/pseudocode.h` is the same for every file | Yes |
 
-A raw file is the output of the decompiler. Its names say nothing certain, and it can be wrong. Strings and data of the game are replaced by their address. Its only character constants are `'\0'` and `'\x..'`.
+A raw file is the output of the decompiler. Its names say nothing certain, and it can be wrong. The decompiler names a string after its text and writes some numbers as characters: the export removes both, and the check admits known forms only.
+
+| In a raw file | Admitted |
+| :--- | :--- |
+| Name | A type, a local or an address as the decompiler writes it: `undefined4`, `iVar1`, `param_1`, `local_1c`, `DAT_021f0180`. A name of the map |
+| String | Its address alone: `s_021f0180`, `u_021f0180`, `PTR_s_021f0180` |
+| Character | One that no text shows: `'\0'`, `'\n'`, `'\x01'`. Any other is written as a number: `0x53` |
+| Comment, table of values | None |
+| Function defined | The one at the address of the file, or `thunk_FUN_` and the address of a function the map says it calls |
 
 A reviewed file was rewritten under this guide, then compared with the instructions of the function in a separate review.
 
 ## Names
 
 1. Functions, variables and fields use `lower_snake_case`, constants use `UPPER_SNAKE_CASE`.
-2. A function has the name of its note in the map. Without a note, its name is its module and its address: `arm9_02000070`. A function that several overlays may hold is `overlay_` and its address.
+2. A function or a variable has the name of its note in the map. Without a note, a function is its module and its address, `arm9_02000070`, and a variable adds `data`: `arm9_data_02000400`. A function whose module the map does not establish is `unresolved_` and its address.
 3. A name says the role, not the type: `remaining_turns`, not `counter2` or `u16_turns`.
 4. An unknown field is named by its offset: `unknown_1c`. A guess is never written as a fact.
 5. A monster, a skill or an item is known by its number.
 
 ## Types
 
-`code/pseudocode.h` defines the integers, by size and sign: `u8`, `u16`, `u32`, `u64`, `s8`, `s16`, `s32`, `s64`, and `bool`. `char`, `short`, `int` and `long` do not appear.
+`code/pseudocode.h` defines the integers, by size and sign: `u8`, `u16`, `u32`, `u64`, `s8`, `s16`, `s32`, `s64`, and `bool`. `char`, `short`, `int`, `long`, `signed` and `unsigned` do not appear: this is checked.
 
 1. The size and the sign come from the instruction: `ldrb` reads a `u8`, `ldrsh` an `s16`. An `asr` shifts a signed value, an `lsr` an unsigned one.
 2. A narrowing that the function performs is a cast: `(u16)(value + 1)`.
-3. `code/<module>/types.h` holds the structures, the enumerations, the variables and the prototypes of the module. It is the only place that names them.
+3. `code/<module>/types.h` holds the structures, the enumerations, the variables and the prototypes of the functions of that module, and nothing of another module. A file that calls a function of another module includes the header of that module in its own: `#include "../arm9/types.h"`. This is checked. The prototype of an `unresolved_` function lives in the header of the module that calls it.
 4. A structure states its size with `SIZE`, and a field reached at a known offset states it with `FIELD`. The compiler checks both for the ARM layout.
+5. A variable is declared with its address, `VARIABLE(0x02000400, u32 draw_state);`, under the name the map gives it. This is checked. A reviewed file declares no variable outside its function.
 
 ## Control flow
 
-1. A loop with a counter is a `for`. A loop that runs at least once is a `do`. There is no `goto`.
+1. A loop driven by a counter is a `for`, even when it always runs once. Another loop that tests at its end is a `do`, and one that tests at its start is a `while`. There is no `goto`.
 2. An early `return` handles a special case. The main path is not nested.
-3. A chain of comparisons on one value is a `switch`.
+3. Three or more comparisons of one value with constants are a `switch`. Fewer are an `if`.
 4. A division by a constant is written as a division, once its multiplication is proven equal to it for every input.
-5. The order of reads, writes and calls is the order of the original wherever a reader could observe it.
+5. A function that runs on into the next one ends with a call to it, which the map counts: `return next_function(value);`.
+6. The order of reads, writes and calls is the order of the original wherever a reader could observe it.
 
 ## Calls
 
-A direct call names the function. The set of functions a reviewed file calls equals the set of the map. This is checked.
+A direct call names the function. The set of functions a reviewed file calls equals the set of the map. This is checked. The check reads the text and does not run it: a call placed where it never runs would satisfy it, so the review refuses dead code.
+
+A result that the original ignores is ignored in writing: `(void)draw_below(100);`.
 
 An indirect call goes through a pointer. It gives the address of the call instruction, so that the map and the code name the same place:
 
@@ -58,9 +71,9 @@ A type of function pointer is a `typedef` in `types.h`. A call through a member,
 
 A draw decides the outcome of a battle, and its rank decides every draw after it.
 
-1. Each draw is a statement of its own, stored in a variable that says what it decides.
+1. Each draw is a statement of its own. Its result goes to a variable that says what it decides.
 2. A draw never sits in a condition, in an argument or behind `&&` and `||`.
-3. A draw whose result the original ignores is written too.
+3. A draw whose result the original ignores is written too: `(void)draw_below(100);`.
 4. The note of the function lists the draws in order.
 
 ## Never written
@@ -74,7 +87,7 @@ A draw decides the outcome of a battle, and its rank decides every draw after it
 | A macro, a conditional block, inline assembly | The reader sees the whole function |
 | A bug silently corrected | The original is described as it is |
 
-The first five are checked. A bug of the original is kept in the code and named in the note.
+The first five are checked. So are `typedef`, `static` and `extern` in a function file. A bug of the original is kept in the code and named in the note.
 
 ## Example
 
@@ -121,11 +134,23 @@ int FUN_021f0040(undefined4 *param_1,uint param_2)
 }
 ```
 
+The header of the module that draws, `code/arm9/types.h`:
+
+```c
+#pragma once
+#include "../pseudocode.h"
+
+VARIABLE(0x02000400, u32 draw_state);
+
+u32 draw_below(u32 bound);
+```
+
 The structures, in `code/overlay1/types.h`:
 
 ```c
 #pragma once
 #include "../pseudocode.h"
+#include "../arm9/types.h"
 
 #define NO_SLOT -1
 
@@ -147,7 +172,7 @@ struct wheel {
 SIZE(struct wheel, 0x28);
 FIELD(struct wheel, slots, 0x08);
 
-u32 draw_below(u32 bound);
+s32 pick_weighted_slot(struct wheel *wheel, u32 count);
 ```
 
 After, in the same file:

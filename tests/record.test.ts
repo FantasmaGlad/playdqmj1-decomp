@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { admitDates, readDates, refreshDates, writeDates } from "../src/record/dates.ts";
-import { addPoint, admitHistory, type Point, readHistory, writeHistory } from "../src/record/history.ts";
+import { dateOf, readDates, writeDates } from "../src/record/dates.ts";
+import { addPoint, admitContinuation, admitHistory, type Point, readHistory, writeHistory } from "../src/record/history.ts";
 import { tallyOf, totalOf } from "../src/record/tally.ts";
 import { pagesOf } from "../src/site.ts";
 import { DAY, sample } from "./content.ts";
@@ -39,17 +39,33 @@ test("a curve that contradicts itself or the map is refused", () => {
   assert.throws(() => admitHistory([point(DAY, { status: { ...status, located: 3, proven: 2 } })], atlas), /do not count the same statuses/);
 });
 
-test("a page keeps its day until its content changes, and a change without its day is refused", () => {
+test("a page keeps its published day while its content stays, and takes the day of the commit when it changes", () => {
   const content = sample();
   const pages = pagesOf(content);
-  const later = refreshDates(pages, content.dates, "2026-03-04");
-  assert.deepEqual(later, content.dates);
+  assert.deepEqual(dateOf(pages, content.dates, "2026-03-04"), content.dates);
   const changed = pages.map((page) => (page.path === "/overlay1/" ? { ...page, main: `${page.main} ` } : page));
-  assert.throws(() => admitDates(changed, content.dates), /1 pages changed without their day, \/overlay1\/ first/);
-  const dates = refreshDates(changed, content.dates, "2026-03-04");
+  const dates = dateOf(changed, content.dates, "2026-03-04");
   assert.deepEqual(Object.entries(dates).filter(([, { changed: day }]) => day !== DAY).map(([path]) => path), ["/overlay1/"]);
-  admitDates(changed, dates);
-  assert.throws(() => refreshDates(changed, content.dates, "2025-01-01"), /already changed on 2026-01-02/);
-  assert.throws(() => admitDates(pages.filter(({ path }) => path !== "/guide/"), content.dates), /\/guide\/ first/);
+  assert.equal(dates["/overlay1/"]?.changed, "2026-03-04");
+  assert.equal(dateOf(changed, content.dates, "2025-01-01")["/overlay1/"]?.changed, DAY);
   assert.deepEqual(readDates(writeDates(dates)), dates);
+  assert.deepEqual(Object.keys(dateOf(pages.filter(({ path }) => path !== "/guide/"), content.dates, DAY)).includes("/guide/"), false);
+  assert.throws(() => dateOf(pages, {}, "today"), /is not a day/);
+  assert.throws(() => readDates('{"/": {"changed": "2026-13-01", "digest": "0123456789abcdef"}}'), /is not a day/);
+  assert.throws(() => readDates('{"/": {"changed": "2026-01-01"}}'), /has no day or no digest/);
+});
+
+test("a curve keeps its past, and its new point counts the map and the code of the day", () => {
+  const old = point("2026-01-01", { status: { ...status, located: 5, proven: 0 }, pseudocode: { reviewed: 0, raw: 0, none: 8 } });
+  const kept = (after: readonly Point[], before: readonly Point[] = [old], today = "2026-01-05"): void => admitContinuation(before, after, atlas, today);
+  const next = point(DAY);
+  kept([old, next]);
+  kept([old, next], [old, next]);
+  kept([old, next], [old, point(DAY, { pseudocode: { reviewed: 0, raw: 1, none: 7 } })]);
+  assert.throws(() => kept([point("2026-01-01", { status: old.status, pseudocode: { reviewed: 8, raw: 0, none: 0 } }), next]), /a point of the past was changed/);
+  assert.throws(() => kept([next]), /a point of the past was changed, removed or added/);
+  assert.throws(() => kept([point("2025-12-31"), old, next]), /a point of the past was changed, removed or added/);
+  assert.throws(() => kept([old, point(DAY, { pseudocode: { reviewed: 8, raw: 0, none: 0 } })]), /do not count the same pseudocode/);
+  assert.throws(() => kept([old, point("2026-01-06")]), /2026-01-06 is after 2026-01-05/);
+  assert.throws(() => kept([old, next], [old, next], "2026-01-01"), /2026-01-02 is after 2026-01-01/);
 });

@@ -63,7 +63,7 @@ function moduleFiles(shape: Shape, random: Random, arm9: readonly string[]): { f
     if (origin === "game") code.push([`${module}/${address}`, { state: random(4) === 0 ? "reviewed" : "raw", text: `void FUN_${address.slice(2)}(int param_1)\n\n{\n${lines.join("\n")}\n}\n` }]);
     if (!noted) return [];
     const id = `${pick(WORDS)}_${pick(WORDS)}_${module.replace("-", "_")}_${rank}`;
-    return [{ address, id, kind: "function", origin: { value: origin, evidence: "Invented" }, summary: `Moves the ${pick(WORDS)} to the ${pick(WORDS)}, then counts each ${pick(WORDS)}.`, core: `crates/sample/src/${pick(WORDS)}.rs:${1 + random(300)}` }];
+    return [{ address, id, kind: "function", origin: { value: origin, evidence: "Invented" }, summary: `Moves the ${pick(WORDS)} to the ${pick(WORDS)}, then counts each ${pick(WORDS)}.`, core: `crates/sample/src/${pick(WORDS)}.rs::rule_${random(300)}` }];
   });
   const image = { region: "eur", sha256: digestOf(module), address: hex(start), size: end - start + 0x3000, zeroed: 0x1000 };
   const facts = { schema: 1, module, image, functions, data: [{ address: hex(end), size: 0x2c00 }], unattributed: [{ address: hex(end + 0x2c00), size: 0x400 }] };

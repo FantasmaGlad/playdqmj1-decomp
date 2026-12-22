@@ -79,7 +79,7 @@ function notes(): Pick<Written, "arm9Notes" | "overlay1Notes"> {
       module: "arm9",
       entries: [
         { address: "0x02000000", id: "start_up", kind: "function", origin: { value: "sdk", evidence: "Entry point of the image" }, summary: "Prepares the memory and enters the main loop." },
-        { address: "0x02000040", id: "draw_below", kind: "function", origin: game, summary: "Draws a number below a bound.", inputs: ["Bound"], outputs: ["Number, from 0 to the bound excluded"], draws: ["The number"], core: "crates/sample/src/draw.rs:7" },
+        { address: "0x02000040", id: "draw_below", kind: "function", origin: game, summary: "Draws a number below a bound.", inputs: ["Bound"], outputs: ["Number, from 0 to the bound excluded"], draws: ["The number"], core: "crates/sample/src/draw.rs::draw_below" },
         { address: "0x02000400", id: "draw_state", kind: "variable", origin: game, summary: "State of the generator." },
       ],
     },
@@ -97,7 +97,7 @@ function notes(): Pick<Written, "arm9Notes" | "overlay1Notes"> {
           inputs: ["Wheel", "Number of slots"],
           outputs: ["Slot, or -1 when every weight is zero"],
           draws: ["The point of the wheel, below the total weight"],
-          core: "crates/sample/src/wheel.rs:12",
+          core: "crates/sample/src/wheel.rs::Wheel::pick",
           bench: "wheel:pick",
         },
         { address: "0x021f0180", id: "wheel_labels", kind: "table", origin: game, summary: "One pointer per slot." },

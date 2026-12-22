@@ -4,8 +4,8 @@ import type { Point } from "../record/history.ts";
 type Series = { readonly key: "reviewed" | "raw" | "proven"; readonly name: string; readonly values: readonly number[] };
 export type Labels = { readonly title: string; readonly reviewed: string; readonly raw: string; readonly proven: string };
 
-const [WIDTH, HEIGHT] = [720, 300];
-const [LEFT, RIGHT, TOP, BOTTOM] = [64, 24, 16, 36];
+const [WIDTH, HEIGHT] = [720, 320];
+const [LEFT, RIGHT, TOP, BOTTOM] = [104, 24, 24, 48];
 const NICE = [1, 2, 4, 6, 8, 10];
 const LEAST_TOP = 4;
 
@@ -47,7 +47,7 @@ export function curve(points: readonly Point[], labels: Labels, format: (value: 
   const ends = points.length < 2 ? points.slice(0, 1) : [points[0], points.at(-1)];
   const dates = ends.map((point, rank) => {
     const [x, anchor] = rank === 0 ? [LEFT, "start"] : [WIDTH - RIGHT, "end"];
-    return `<text x="${x}" y="${HEIGHT - 10}" text-anchor="${anchor}">${point?.day ?? ""}</text>`;
+    return `<text x="${x}" y="${HEIGHT - 12}" text-anchor="${anchor}">${point?.day ?? ""}</text>`;
   });
   const legend = series.map(
     ({ key, name }) => `<li><svg class="key" viewBox="0 0 32 12" aria-hidden="true"><g class="series ${key}"><path d="M0 6H32"/></g></svg>${escape(name)}</li>`,

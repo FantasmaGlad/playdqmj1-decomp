@@ -78,7 +78,7 @@
     readonly #cells: readonly Cell[];
     readonly #functions: readonly number[];
     readonly #kinds: ReadonlyMap<string, HTMLElement>;
-    readonly #canvas = make("canvas");
+    readonly #canvas = make("canvas", { ariaHidden: "true" });
     readonly #slider = make("input", { type: "range", min: "0" });
     readonly #readout = make("p", { className: "readout" });
     #chosen: number;

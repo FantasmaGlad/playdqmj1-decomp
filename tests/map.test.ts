@@ -40,6 +40,8 @@ test("a map that breaks its schema is refused with the place and the cause", () 
     ["an unknown status", /"done" is not one of/, (map) => (at(map.status.entries, 0).value = "done" as never)],
     ["a long summary", /summary: longer than 280 characters/, (map) => (at(map.arm9Notes.entries, 0).summary = "a".repeat(281))],
     ["a name in capitals", /id: "Start" does not match/, (map) => (at(map.arm9Notes.entries, 0).id = "Start")],
+    ["a script for a function of the core", /core: "javascript:alert\(1\)" does not match/, (map) => (at(map.arm9Notes.entries, 1).core = "javascript:alert(1)")],
+    ["a line of the core", /core: "crates\/sample\/src\/draw\.rs:7" does not match/, (map) => (at(map.arm9Notes.entries, 1).core = "crates/sample/src/draw.rs:7")],
     ["another version", /schema: 2 read, 1 expected/, (map) => (map.arm9.schema = 2)],
     ["a line break in a text", /control or invisible character/, (map) => (at(map.arm9Notes.entries, 0).summary = "one\ntwo")],
     ["a reversed text", /control or invisible character/, (map) => (at(map.arm9Notes.entries, 0).summary = "a\u202eb")],
@@ -77,8 +79,12 @@ test("a map whose parts do not fit together is refused", () => {
     ["a function without a status", /arm9\/0x02000000 has no status/, (map) => map.status.entries.shift()],
     ["a status without a function", /overlay2\/0x021f0000 is not a function/, (map) => map.status.entries.push({ module: "overlay2", address: "0x021f0000", value: "located" })],
     ["two statuses", /has two statuses/, (map) => map.status.entries.push({ ...at(map.status.entries, 0), value: "proven" })],
-    ["proven without a line of the core", /proven without a line of the core/, (map) => Reflect.deleteProperty(at(map.overlay1Notes.entries, 1), "core")],
-    ["written with a script for a line", /written without a line of the core/, (map) => (at(map.arm9Notes.entries, 1).core = "javascript:alert(1)")],
+    ["proven without a line of the core", /proven without a function of the core/, (map) => Reflect.deleteProperty(at(map.overlay1Notes.entries, 1), "core")],
+    ["a write outside the module", /reaches arm9\/0x02300000, outside the module/, (map) => (at(at(map.arm9.functions, 1).writes, 0).address = "0x02300000")],
+    ["a Thumb function on an odd address", /0x02000081 is not aligned for thumb/, (map) => {
+      at(map.arm9.functions, 2).size += 1;
+      Object.assign(at(map.arm9.functions, 3), { address: "0x02000081", size: 0x3f });
+    }],
   ];
   for (const [name, cause, change] of cases) refused(name, cause, change);
 });

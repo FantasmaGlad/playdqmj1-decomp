@@ -52,19 +52,32 @@ class Element {
 const settle = (): Promise<void> => new Promise((done) => setImmediate(done));
 const element = (tag: string, more: object = {}): Element => Object.assign(new Element(tag), more);
 
-function run(island: "search" | "plan", root: Element): { went: string[]; asked: string[] } {
-  const [, script = "", source = ""] = new RegExp(`src="(/assets/${island}[^"]+)" data-source="([^"]+)"`).exec(page("/")) ?? [];
+type Response = { ok: boolean; status: number; json: () => Promise<unknown> };
+type Read = (path: string) => Promise<Response>;
+
+const served: Read = async (path) => {
+  const text = SAMPLE.get(path);
+  return { ok: text !== undefined, status: 404, json: async () => JSON.parse(text ?? "") as unknown };
+};
+const answering = (content: Readonly<Record<string, unknown>>): Read => async (path) => {
+  const value = content[path.split("/").at(-1) ?? ""];
+  return { ok: value !== undefined, status: 503, json: async () => value };
+};
+
+function run(island: "search" | "plan" | "curve", root: Element, read: Read = served): { went: string[]; asked: string[]; errors: unknown[] } {
+  const [, script = "", source = ""] = new RegExp(`src="(/assets/${island}[^"]+)"(?: data-source="([^"]+)")?`).exec(page(island === "curve" ? "/progress/" : "/")) ?? [];
+  const errors: unknown[] = [];
   const [went, asked]: string[][] = [[], []];
   const document = {
     getElementById: (id: string) => (id === island ? root : null),
     currentScript: { dataset: { source } },
     createElement: (tag: string) => element(tag),
+    createElementNS: (_: string, tag: string) => element(tag),
     documentElement: { lang: "en" },
   };
-  const fetch = async (path: string): Promise<object> => {
+  const fetch: Read = (path) => {
     asked?.push(path);
-    const text = SAMPLE.get(path);
-    return { ok: text !== undefined, status: 404, json: async () => JSON.parse(text ?? "") as unknown };
+    return read(path);
   };
   class ResizeObserver {
     readonly #draw: () => void;
@@ -76,16 +89,23 @@ function run(island: "search" | "plan", root: Element): { went: string[]; asked:
     }
   }
   const window = { devicePixelRatio: 1 };
-  const globals = { document, fetch, window, console, ResizeObserver, location: { assign: (path: string) => went?.push(path) } };
+  const globals = { document, fetch, window, console: { error: (error: unknown) => errors.push(error) }, ResizeObserver, location: { assign: (path: string) => went?.push(path) } };
   runInNewContext(SAMPLE.get(script) ?? assert.fail(script), { ...globals, getComputedStyle: () => ({}), matchMedia: () => ({ addEventListener: () => undefined }) });
-  return { went: went ?? [], asked: asked ?? [] };
+  return { went: went ?? [], asked: asked ?? [], errors };
+}
+
+type Field = Record<"root" | "field" | "input" | "outcome" | "results", Element>;
+
+function searchField(): Field {
+  const parts = { field: element("div", { hidden: true }), input: element("input", { value: "" }), outcome: element("p"), results: element("ul") };
+  const root = element("search");
+  Object.assign(root.dataset, { none: "none", found: "{count} found", more: "{shown} shown", failed: "failed" });
+  for (const [selector, part] of [[".field", parts.field], ["input", parts.input], [".outcome", parts.outcome], [".results", parts.results]] as const) root.found.set(selector, part);
+  return { root, ...parts };
 }
 
 test("the search answers by name, by word and by address, and reads only what it needs", async () => {
-  const [field, input, outcome, results] = [element("div", { hidden: true }), element("input", { value: "" }), element("p"), element("ul")];
-  const root = element("search");
-  Object.assign(root.dataset, { none: "none", found: "{count} found", more: "{shown} shown", failed: "failed" });
-  for (const [selector, part] of [[".field", field], ["input", input], [".outcome", outcome], [".results", results]] as const) root.found.set(selector, part);
+  const { root, field, input, outcome, results } = searchField();
   const { asked } = run("search", root);
   assert.equal(field["hidden"], false);
   assert.deepEqual(asked, []);
@@ -96,7 +116,7 @@ test("the search answers by name, by word and by address, and reads only what it
     return results.children.map((line) => ((line as Element).children[0] as Element)["href"]);
   };
   const pick = "/overlay1/0x021f0040/";
-  for (const text of ["pick_weighted_slot", "weighted_slot", "WEIGHT", "slot random", "0x021f0040 wheel", "overlay1_021f0040 pick"]) assert.deepEqual(await ask(text), [pick], text);
+  for (const text of ["pick_weighted_slot", "weighted_slot", "WEIGHT", "slot random", "the slot and its wheel", "0x021f0040 wheel", "overlay1_021f0040 pick"]) assert.deepEqual(await ask(text), [pick], text);
   assert.deepEqual(await ask("0x021f0040"), [pick, "/overlay2/0x021f0040/"]);
   assert.equal(outcome["textContent"], "2 found");
   assert.deepEqual(await ask("pick start_up"), []);
@@ -106,7 +126,61 @@ test("the search answers by name, by word and by address, and reads only what it
     assert.equal(outcome["textContent"], "", text);
   }
   assert.equal(new Set(asked).size, asked.length);
-  assert.ok(asked.length <= 8, String(asked));
+  assert.ok(asked.length <= 9, String(asked));
+});
+
+test("the search shows the first fifty results and says how many there are", async () => {
+  const rows = Array.from({ length: 51 }, (_, rank) => [`/arm9/0x${rank}/`, `amber_${rank}`, "located", "", "amber"]);
+  const { root, input, outcome, results } = searchField();
+  run("search", root, answering({ "index.json": { keys: ["amb"], common: [] }, "amb.json": rows }));
+  const ask = async (text: string): Promise<void> => {
+    input["value"] = text;
+    input.listeners.get("input")?.({});
+    await settle();
+  };
+  await ask("amber");
+  assert.equal(outcome["textContent"], "51 found. 50 shown");
+  assert.equal(results.children.length, 50);
+  await ask("amber_7");
+  assert.equal(((results.children[0] as Element).children[0] as Element)["textContent"], "amber_7");
+});
+
+test("a search that fails says so, and is asked again the next time", async () => {
+  const { root, input, outcome, results } = searchField();
+  let working = false;
+  const { errors } = run("search", root, (path) => (working ? served(path) : answering({})(path)));
+  const ask = async (): Promise<void> => {
+    input["value"] = "pick";
+    input.listeners.get("input")?.({});
+    await settle();
+  };
+  await ask();
+  assert.equal(outcome["textContent"], "failed");
+  assert.equal(results.children.length, 0);
+  assert.match(String(errors[0]), /index\.json: 503/);
+  working = true;
+  await ask();
+  assert.equal(results.children.length, 1);
+});
+
+test("a late answer never replaces the answer to a newer question", async () => {
+  const { root, input, outcome } = searchField();
+  const row = (name: string): unknown[] => [[`/arm9/${name}/`, name, "located", "", name]];
+  const waiting = new Map<string, () => void>();
+  const content: Record<string, unknown> = { "index.json": { keys: ["slo", "fas"], common: [] }, "slo.json": row("slow"), "fas.json": [...row("fast"), ...row("faster")] };
+  run("search", root, async (path) => {
+    if (path.endsWith("/slo.json")) await new Promise<void>((done) => waiting.set("slow", done));
+    return answering(content)(path);
+  });
+  for (const text of ["slow", "fast"]) {
+    input["value"] = text;
+    input.listeners.get("input")?.({});
+    await settle();
+  }
+  assert.equal(outcome["textContent"], "2 found");
+  waiting.get("slow")?.();
+  await settle();
+  assert.equal(outcome["textContent"], "2 found");
 });
 
 test("the plan opens the function under the pointer and moves from one to the next by keyboard", async () => {
@@ -144,4 +218,47 @@ test("the plan opens the function under the pointer and moves from one to the ne
   open(28);
   assert.equal(went.length, before);
   assert.equal((readout.children[0] as Element).tag, "span");
+});
+
+test("the plan finds a function on the second line of a strip, and leaves the drawing out of the accessible page", async () => {
+  const holder = element("div", { clientWidth: 640 });
+  const root = element("section");
+  Object.assign(root.dataset, { choose: "{module}", scale: "{bytes}", size: "{bytes}" });
+  root.found.set(".strips", holder);
+  const parts = [[640 * 16, 0], [64, 1, "below"], [64, 5]];
+  const { went } = run("plan", root, async () => ({ ok: true, status: 200, json: async () => ({ kinds: ["located", "read", "traced", "written", "proven", "data"], modules: [{ id: "arm9", title: "ARM9", start: 0x02000000, parts }] }) }));
+  await settle();
+  const canvas = ((holder.children[1] as Element).children[1] ?? assert.fail()) as Element;
+  assert.equal(canvas["ariaHidden"], "true");
+  canvas.listeners.get("click")?.({ clientX: 2, clientY: 5 });
+  canvas.listeners.get("click")?.({ clientX: 2, clientY: 15 });
+  assert.deepEqual(went, ["/arm9/0x02000000/", "/arm9/0x02002800/"]);
+});
+
+test("a plan that cannot be read says so", async () => {
+  const holder = element("div", { clientWidth: 640 });
+  const root = element("section");
+  root.dataset["failed"] = "failed";
+  root.found.set(".strips", holder);
+  const { errors } = run("plan", root, answering({}));
+  await settle();
+  assert.deepEqual(holder.children.map((child) => (child as Element)["textContent"]), ["failed"]);
+  assert.equal(errors.length, 1);
+});
+
+test("the curve reads out the day under the pointer, the last one first", () => {
+  const cells = (...texts: string[]): object[] => texts.map((textContent) => ({ textContent }));
+  const section = element("section");
+  section.found.set("tbody tr", [element("tr", { cells: cells("2026-01-03", "7") }), element("tr", { cells: cells("2026-01-01", "5") })]);
+  section.found.set("thead th", [element("th", { textContent: "Day" }), element("th", { textContent: "Raw" })]);
+  const drawing = element("svg", { viewBox: { baseVal: { width: 640 } } });
+  drawing.found.set(".series.raw circle", [104, 600].map((value) => element("circle", { cx: { baseVal: { value } } })));
+  const figure = element("figure", { parentElement: section });
+  figure.found.set('svg[role="img"]', drawing);
+  run("curve", figure);
+  const [readout] = figure.children as Element[];
+  assert.equal(readout?.["textContent"], "2026-01-03, Raw 7");
+  drawing.listeners.get("mousemove")?.({ clientX: 120 });
+  assert.equal(readout?.["textContent"], "2026-01-01, Raw 5");
+  assert.match((drawing.children[0] as Element).getAttribute("d") ?? "", /^M104 /);
 });

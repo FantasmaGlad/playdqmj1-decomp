@@ -1,8 +1,8 @@
 import { escape } from "../escape.ts";
-import { CORE, SOURCE } from "../links.ts";
+import { CORE, MAP, SOURCE } from "../links.ts";
 import { DEFAULT_LOCALE } from "../locales/index.ts";
 import { amount } from "../locales/words.ts";
-import { type Atlas, CORE_LINE, type Entry, holders, pathTo } from "../map/atlas.ts";
+import { type Atlas, type Entry, holders, pathTo } from "../map/atlas.ts";
 import type { Place } from "../map/contract.ts";
 import { titleOf } from "../map/modules.ts";
 import { code, link, shorten, terms } from "./html.ts";
@@ -22,7 +22,7 @@ function called(atlas: Atlas, place: Place): string {
   if (entry !== undefined) return reference(entry);
   const candidates = holders(atlas, place.address);
   const names = candidates.length === 0 ? "no located function" : candidates.map(reference).join(" or ");
-  return `${code(place.address)}, overlay not established: ${names}`;
+  return `${code(place.address)} <span class="where">module not established</span>, ${names}`;
 }
 
 function reached(atlas: Atlas, place: Place): string {
@@ -38,9 +38,8 @@ function reached(atlas: Atlas, place: Place): string {
 function rust({ coreRevision }: Atlas, { note, status }: Entry): string {
   const written = note?.core;
   if (written === undefined) return "None.";
-  const line = CORE_LINE.exec(written);
-  if (line === null || (status !== "written" && status !== "proven")) return code(written);
-  return link(`${CORE}/blob/${coreRevision}/${line[1]}#L${line[2]}`, written);
+  if (status !== "written" && status !== "proven") return code(written);
+  return link(`${CORE}/blob/${coreRevision}/${written.replace(/::.*$/, "")}`, written);
 }
 
 function identity(atlas: Atlas, entry: Entry): string {
@@ -54,7 +53,7 @@ function identity(atlas: Atlas, entry: Entry): string {
     ["Origin", `<b>${locale.origin[origin].name}</b>. ${escape(note?.origin.evidence ?? locale.origin[origin].meaning)}`],
     ["Rust equivalent", rust(atlas, entry)],
   ];
-  if (note?.bench !== undefined) pairs.push(["Test bench", code(note.bench)]);
+  if (note?.bench !== undefined) pairs.push(["Evidence", `Case ${code(note.bench)} of the ${link(`${MAP}/tree/${atlas.revision}/diff-harness`, "test bench")}`]);
   if (jpn !== undefined) pairs.push(["Japanese address", `${code(jpn.address)}, ${amount(locale, jpn.size)} bytes`]);
   return terms(pairs);
 }

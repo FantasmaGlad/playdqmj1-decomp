@@ -59,7 +59,7 @@ export const FR: Locale = {
   search: {
     heading: "Recherche",
     label: "Nom, mot anglais de la description, ou adresse",
-    hint: "Deux caractères au moins, cinq pour une adresse. La recherche se fait sur cet appareil.",
+    hint: "Trois lettres au moins, deux pour un mot entier, cinq chiffres pour une adresse. La recherche se fait sur cet appareil.",
     absent: "La recherche demande JavaScript. La page de chaque module liste toutes ses fonctions.",
     none: "Aucune fonction ne correspond.",
     found: "Fonctions trouvées : {count}",

@@ -1,0 +1,172 @@
+import assert from "node:assert/strict";
+import { cpSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import { join } from "node:path";
+import { test } from "node:test";
+import { digestOf, writeLock } from "../src/map/lock.ts";
+import { addPoint, writeHistory } from "../src/record/history.ts";
+import { CODE, filesOf, sampleAtlas, written } from "./fixture.ts";
+import { commitAll, copyOfRepository, gitIn, run, serve, temporary, write } from "./workspace.ts";
+
+const HISTORY = "src/record/history.json";
+const files = filesOf(written());
+const HEADERS = {
+  "strict-transport-security": "max-age=31536000",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "no-referrer",
+  "content-security-policy":
+    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'",
+};
+
+function mapped(name: string): { folder: string; map: string; revision: string } {
+  const map = temporary("reverse");
+  write(map, files);
+  const revision = commitAll(map, "2026-01-02");
+  const folder = copyOfRepository(name);
+  cpSync(CODE, join(folder, "code"), { recursive: true });
+  return { folder, map, revision };
+}
+
+function pinned(name: string): ReturnType<typeof mapped> {
+  const made = mapped(name);
+  write(made.folder, [...files.values()].map((text) => [`.map/${digestOf(text)}.json`, text] as const));
+  write(made.folder, [["map.lock", writeLock(made.revision, files)], [HISTORY, writeHistory(addPoint([], sampleAtlas(), "2026-01-02")).replaceAll("a".repeat(40), made.revision)]]);
+  return made;
+}
+
+const folderServer = (folder: string, headers: Readonly<Record<string, string>> = HEADERS) => (request: IncomingMessage, response: ServerResponse): void => {
+  let path = join(folder, (request.url ?? "/").replace(/\?.*/, ""));
+  if (existsSync(path) && statSync(path).isDirectory()) path = join(path, "index.html");
+  const found = existsSync(path);
+  response.writeHead(found ? 200 : 404, headers).end(found ? readFileSync(path) : "");
+};
+
+test("the lock moves to the last commit of the map, with a dated point, and the curve keeps its past", async () => {
+  const { folder, map, revision } = mapped("advance");
+  const base = commitAll(folder, "2026-01-01");
+  const moved = await run(folder, "node", "src/commands/advance.ts", map, "2026-01-02");
+  assert.equal(moved.code, 0, moved.output);
+  assert.equal(readFileSync(join(folder, "map.lock"), "utf8"), writeLock(revision, files));
+  assert.match(readFileSync(join(folder, HISTORY), "utf8"), /"day":"2026-01-02"/);
+  const kept = await run(folder, "node", "src/commands/past.ts", base, "2026-01-02");
+  assert.match(kept.output, /the curve keeps the 0 points of [0-9a-f]{40} and has 1/);
+  const next = commitAll(folder, "2026-01-02");
+  writeFileSync(join(folder, HISTORY), readFileSync(join(folder, HISTORY), "utf8").replace("2026-01-02", "2026-01-01"));
+  const altered = await run(folder, "node", "src/commands/past.ts", next, "2026-01-02");
+  assert.equal(altered.code, 1);
+  assert.match(altered.output, /a point of the past was changed, removed or added/);
+});
+
+test("a map must be a commit of main in its repository", async () => {
+  const { folder, map, revision } = pinned("origin");
+  const same = await run(folder, "scripts/check-map-origin.sh", `file://${map}`);
+  assert.equal(same.code, 0, same.output);
+  gitIn(map, ["checkout", "--quiet", "-b", "stranger"]);
+  writeFileSync(join(map, "map/status.json"), "{}");
+  const stranger = commitAll(map, "2026-01-03");
+  gitIn(map, ["checkout", "--quiet", "main"]);
+  writeFileSync(join(folder, "map.lock"), writeLock(stranger, files));
+  const other = await run(folder, "scripts/check-map-origin.sh", `file://${map}`);
+  assert.equal(other.code, 1);
+  assert.match(other.output, new RegExp(`${stranger} is not a commit of main`));
+  assert.notEqual(stranger, revision);
+  assert.match((await run(copyOfRepository("bare"), "scripts/check-map-origin.sh", "file:///absent")).output, /map\.lock pins no map/);
+});
+
+test("the published dates are read, absent ones start again, and a failure stops the publication", async () => {
+  const output = join(temporary("dates"), "dates.json");
+  const script = join(copyOfRepository("dates"), "scripts/published-dates.sh");
+  let status = 200;
+  await serve(
+    (_, response) => void response.writeHead(status).end('{"/": 1}'),
+    async (origin) => {
+      const read = async (): Promise<[number | null, string]> => {
+        const { code } = await run("/", script, output, origin, "localhost");
+        return [code, readFileSync(output, "utf8").trim()];
+      };
+      assert.deepEqual(await read(), [0, '{"/": 1}']);
+      status = 404;
+      assert.deepEqual(await read(), [0, "{}"]);
+      status = 403;
+      assert.equal((await read())[0], 1);
+    },
+  );
+  const first = await run("/", script, output, "https://absent.invalid", "localhost");
+  assert.deepEqual([first.code, readFileSync(output, "utf8")], [0, "{}\n"]);
+  assert.match(first.output, /has no address yet/);
+  const down = await run("/", script, output, "https://absent.invalid", "also-absent.invalid");
+  assert.equal(down.code, 1);
+  assert.match(down.output, /the network is down/);
+});
+
+test("a page keeps its day from one publication to the next, and the published site is compared whole", async () => {
+  const { folder } = pinned("published");
+  commitAll(folder, "2026-01-02");
+  const site = temporary("site");
+  const build = await run(folder, "node", "src/build.ts", "--output", site);
+  assert.equal(build.code, 0, build.output);
+  const sitemap = readFileSync(join(site, "sitemap.xml"), "utf8");
+  assert.equal(sitemap.split("<lastmod>2026-01-02</lastmod>").length, 14);
+  commitAll(folder, "2026-02-03");
+  const compare = async (headers = HEADERS): Promise<[number | null, string]> => {
+    let outcome: [number | null, string] = [null, ""];
+    await serve(folderServer(site, headers), async (origin) => {
+      const { code, output } = await run(folder, "scripts/check-published.sh", origin);
+      outcome = [code, output];
+    });
+    return outcome;
+  };
+  const [code, output] = await compare();
+  assert.equal(code, 0, output);
+  assert.match(output, /published files are those of the repository[^]*has its headers[^]*answers 404[^]*http leads to/);
+  const [weak, cause] = await compare({ ...HEADERS, "content-security-policy": "default-src *" });
+  assert.equal(weak, 1);
+  assert.match(cause, /has no header content-security-policy/);
+  for (const path of ["overlay1/index.html", "data/status.json", "robots.txt"]) {
+    const text = readFileSync(join(site, path), "utf8");
+    writeFileSync(join(site, path), `${text} `);
+    assert.equal((await compare())[0], 1, path);
+    writeFileSync(join(site, path), text);
+  }
+});
+
+test("only the addresses whose day changed are announced, with the key of the site", async () => {
+  const folder = copyOfRepository("announce");
+  const line = (path: string, day: string): string => `  <url><loc>https://reverse.dqmj1.wiki${path}</loc><lastmod>${day}</lastmod></url>\n`;
+  write(folder, [["old.xml", line("/", "2026-01-01") + line("/guide/", "2026-01-01") + line("/gone/", "2026-01-01")], ["new.xml", line("/", "2026-01-02") + line("/guide/", "2026-01-01") + line("/arm9/", "2026-01-02")]]);
+  const bodies: string[] = [];
+  await serve(
+    (request, response) => {
+      if (request.method === "GET") return folderServer(folder)(request, response);
+      let body = "";
+      request.on("data", (part: Buffer) => (body += part.toString())).on("end", () => void (bodies.push(body), response.writeHead(202).end()));
+    },
+    async (origin) => {
+      const changed = await run(folder, "scripts/changed-addresses.sh", "new.xml", `${origin}/old.xml`);
+      assert.equal(changed.output, "https://reverse.dqmj1.wiki/\nhttps://reverse.dqmj1.wiki/arm9/\n");
+      assert.notEqual((await run(folder, "scripts/changed-addresses.sh", "new.xml", `${origin}/absent.xml`)).code, 0);
+      const told = await run(folder, "bash", "-c", `printf '%s' "$1" | scripts/announce.sh "$2"`, "announce", changed.output, `${origin}/indexnow`);
+      assert.match(told.output, /IndexNow answered 202/);
+      assert.match((await run(folder, "bash", "-c", 'scripts/announce.sh "$1" < /dev/null', "announce", `${origin}/indexnow`)).output, /no address changed/);
+    },
+  );
+  assert.equal(bodies.length, 1);
+  const published = readdirSync(join(folder, "public")).find((name) => /^[0-9a-f]{32}\.txt$/.test(name));
+  assert.deepEqual(JSON.parse(bodies[0] ?? ""), { host: "reverse.dqmj1.wiki", key: published?.slice(0, -4), urlList: ["https://reverse.dqmj1.wiki/", "https://reverse.dqmj1.wiki/arm9/"] });
+});
+
+test("a link that leaves the site must answer", async () => {
+  const folder = copyOfRepository("links");
+  await serve(
+    (request, response) => void response.writeHead(request.url === "/broken" ? 410 : 200).end(),
+    async (origin) => {
+      const site = (link: string): void => write(folder, ["", "fr/", "ja/"].flatMap((lang) => ["", "progress/", "guide/"].map((path) => [`site/${lang}${path}index.html`, `<a href="/inside/">x</a><a class="y" href="${origin}/${link}">z</a>\n`] as const)));
+      site("fine");
+      assert.equal((await run(folder, "scripts/check-links.sh", "site")).code, 0);
+      site("broken");
+      const { code, output } = await run(folder, "scripts/check-links.sh", "site");
+      assert.equal(code, 1);
+      assert.match(output, /\/broken answers 410/);
+    },
+  );
+});

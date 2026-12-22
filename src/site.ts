@@ -15,7 +15,7 @@ import { renderMissing } from "./pages/missing.ts";
 import { modulePage } from "./pages/module.ts";
 import type { Page } from "./pages/page.ts";
 import { progressPage } from "./pages/progress.ts";
-import { admitDates, type Dates } from "./record/dates.ts";
+import { type Dates, writeDates } from "./record/dates.ts";
 import { admitHistory, type Point } from "./record/history.ts";
 
 export type Content = { readonly atlas: Atlas; readonly files: Files; readonly points: readonly Point[] };
@@ -32,7 +32,6 @@ export function renderSite(content: Content, dates: Dates): Map<string, string> 
   const { atlas, files, points } = content;
   admitHistory(points, atlas);
   const pages = pagesOf(content);
-  admitDates(pages, dates);
   const index = searchIndex(atlas);
   const assets: Assets = buildAssets(planData(atlas), index.path);
   const site = new Map<string, string>();
@@ -42,6 +41,7 @@ export function renderSite(content: Content, dates: Dates): Map<string, string> 
   };
   for (const page of pages) add(`${page.path}index.html`, renderPage(page, assets, dates[page.path]?.changed));
   for (const [path, text] of [...assets.files, ...index.files, ...downloads(atlas, files)]) add(path, text);
+  add("/data/dates.json", writeDates(dates));
   add("/404.html", renderMissing(assets));
   add("/robots.txt", robots);
   add("/sitemap.xml", sitemap(dates));

@@ -15,6 +15,7 @@ typedef _Bool bool;
 #define NULL ((void *)0)
 
 #define INDIRECT(site, pointer) (pointer)
+#define VARIABLE(address, declaration) extern declaration
 #define SIZE(type, bytes) _Static_assert(sizeof(type) == (bytes), #type)
 #define FIELD(type, name, offset) \
     _Static_assert(__builtin_offsetof(type, name) == (offset), #name)

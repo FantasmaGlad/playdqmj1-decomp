@@ -1,7 +1,8 @@
 {
   type Row = readonly [path: string, name: string, status: string, summary: string, words: string];
   type View = { readonly field: HTMLElement; readonly input: HTMLInputElement; readonly outcome: HTMLElement; readonly results: HTMLElement };
-  const WORD_KEY = 2;
+  const WORD_KEY = 3;
+  const LEAST = 2;
   const ADDRESS_KEY = 5;
   const MOST_SHOWN = 50;
   const MODULE_PREFIX = /\b(?:0x|(?:arm9_itcm|arm9_dtcm|arm7_wram|arm9|arm7|overlay\d?)_(?=0))/g;
@@ -9,7 +10,7 @@
   const wordsOf = (text: string): string[] => text.toLowerCase().replaceAll(MODULE_PREFIX, "").match(/[a-z0-9]\w*/g) ?? [];
   const keyOf = (word: string): string | undefined => {
     if (/^0[0-9a-f]+$/.test(word)) return word.length < ADDRESS_KEY ? undefined : `x${word.slice(0, ADDRESS_KEY)}`;
-    return word.length < WORD_KEY ? undefined : word.slice(0, WORD_KEY);
+    return word.length < LEAST ? undefined : word.slice(0, WORD_KEY);
   };
   const matches = ([, name, , , text]: Row, words: readonly string[]): boolean => {
     const held = text.split(" ");
@@ -38,9 +39,11 @@
       return request;
     }
 
-    async find(words: readonly string[]): Promise<Row[]> {
+    async find(asked: readonly string[]): Promise<Row[]> {
+      const manifest = await this.#load<{ keys: string[]; common: string[] }>(this.#path);
+      const words = asked.filter((word) => !manifest.common.includes(word));
       const keys = words.flatMap((word) => keyOf(word) ?? []);
-      const known = new Set(await this.#load<string[]>(this.#path));
+      const known = new Set(manifest.keys);
       const first = keys[0];
       if (first === undefined || keys.some((key) => !known.has(key))) return [];
       const rows = await this.#load<Row[]>(this.#path.replace(/[^/]+$/, `${first}.json`));

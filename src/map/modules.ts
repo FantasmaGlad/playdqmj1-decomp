@@ -12,11 +12,13 @@ const TITLES: Record<ModuleId, string> = {
   "arm7-wram": "ARM7 WRAM",
 };
 
-const RESERVED = new RegExp(`^(?:overlay|${MODULES.map((id) => id.replace("-", "_")).join("|")})_[0-9a-f]{8}$`);
+const PLACES = MODULES.map((id) => id.replace("-", "_")).join("|");
+const RESERVED = new RegExp(`^(?:unresolved|${PLACES})_(?:data_)?[0-9a-f]{8}$`);
 
 export const titleOf = (module: ModuleId): string => TITLES[module];
 export const numberOf = (address: string): number => Number.parseInt(address, 16);
 export const hex = (address: number): string => `0x${address.toString(16).padStart(8, "0")}`;
 export const defaultName = (module: ModuleId | null, address: string): string =>
-  `${module === null ? "overlay" : module.replace("-", "_")}_${address.slice(2)}`;
+  `${module === null ? "unresolved" : module.replace("-", "_")}_${address.slice(2)}`;
 export const isDefaultName = (name: string): boolean => RESERVED.test(name);
+export const dataName = (module: ModuleId, address: string): string => `${module.replace("-", "_")}_data_${address.slice(2)}`;
