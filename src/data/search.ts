@@ -5,7 +5,7 @@ export const WORD_KEY = 3;
 export const ADDRESS_KEY = 5;
 type Row = readonly [path: string, name: string, status: string, summary: string, words: string];
 
-export const COMMON = ["and", "are", "each", "for", "from", "has", "into", "its", "not", "one", "that", "the", "then", "this", "when", "with"];
+export const COMMON = ["an", "and", "are", "as", "at", "be", "by", "each", "for", "from", "has", "if", "in", "into", "is", "it", "its", "no", "not", "of", "on", "one", "or", "that", "the", "then", "this", "to", "when", "with"];
 
 const wordsOf = (text: string): string[] => (text.toLowerCase().match(/[a-z0-9]{2,}/g) ?? []).filter((word) => !COMMON.includes(word));
 

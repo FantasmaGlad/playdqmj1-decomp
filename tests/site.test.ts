@@ -73,7 +73,7 @@ test("a function page says what the map says", () => {
 });
 
 test("each list, each count and each address of a page is its own", () => {
-  const list = (html: string, heading: string): string[] => captures(html.split(`<h2>${heading}`)[1]?.split("</section>")[0] ?? "", /<li>(.*)<\/li>/g).map((item) => item.replaceAll(/<[^>]+>/g, ""));
+  const list = (html: string, heading: string): string[] => captures(html.split(`<h2>${heading}`)[1]?.split("</section>")[0] ?? "", /<li>(.*)<\/li>/g).map((item) => item.split(/<[^>]*>/).join(""));
   const site = rendered((map) => {
     const [, draw] = map.arm9.functions;
     if (draw !== undefined) draw.writes = [{ module: null, address: "0x04000208" }];

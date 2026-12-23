@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { cpSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -35,10 +35,10 @@ function pinned(name: string): ReturnType<typeof mapped> {
 }
 
 const folderServer = (folder: string, headers: Readonly<Record<string, string>> = HEADERS) => (request: IncomingMessage, response: ServerResponse): void => {
-  let path = join(folder, (request.url ?? "/").replace(/\?.*/, ""));
-  if (existsSync(path) && statSync(path).isDirectory()) path = join(path, "index.html");
-  const found = existsSync(path);
-  response.writeHead(found ? 200 : 404, headers).end(found ? readFileSync(path) : "");
+  const asked = (request.url ?? "/").replace(/\?.*/, "");
+  const path = readdirSync(folder, { recursive: true, encoding: "utf8" })
+    .find((name) => [`/${name}`, `/${name}`.replace(/index\.html$/, "")].includes(asked) && statSync(join(folder, name)).isFile());
+  response.writeHead(path === undefined ? 404 : 200, headers).end(path === undefined ? "" : readFileSync(join(folder, path)));
 };
 
 test("the lock moves to the last commit of the map, with a dated point, and the curve keeps its past", async () => {

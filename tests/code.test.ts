@@ -3,6 +3,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writ
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, test } from "node:test";
+import { isRawName } from "../src/code/names.ts";
 import { callsOf } from "../src/code/calls.ts";
 import { checkCode, CLANG } from "../src/code/check.ts";
 import { readLibrary } from "../src/code/library.ts";
@@ -250,4 +251,20 @@ test("a header admits what the style asks for", () => {
   ];
   for (const line of admitted) check({ [TYPES]: replace(PROTOTYPE, `${line}\n\n${PROTOTYPE}`) });
   check({ [TYPES]: replace(PROTOTYPE, `${PROTOTYPE}\nvoid unresolved_021f0040(void);`) }, (map) => map.overlay1.functions[0]?.calls.push({ module: null, address: "0x021f0040" }));
+});
+
+test("no family of names of the decompiler admits a word of the game", () => {
+  const families = [
+    "iVar1", "param_1", "local_1c", "_local_1c", "auStack_1c", "puRam021f0180", "in_stack_00000004",
+    "in_r3", "unaff_r4", "extraout_r1", "register0x00000020",
+    "DAT_021f0180", "PTR_DAT_021f0180", "thunk_FUN_021f0180", "s_021f0180", "u_021f0180", "code_r0x021f0180", "func_0x021f0180",
+    "switchD_021f0180_default", "switchD_021f0180_caseD_1", "UNRECOVERED_JUMPTABLE_00",
+    "CONCAT44", "coprocessor_load2", "coproc_moveto_Control",
+  ];
+  for (const name of families) {
+    assert.ok(isRawName(name), name);
+    for (const altered of [`${name}_Slime`, `Slime_${name}`, name.replace(/\d+[a-z]?$/, "Slime"), name.replace("_", "_Slime_")]) {
+      if (altered !== name) assert.ok(!isRawName(altered), altered);
+    }
+  }
 });

@@ -28,8 +28,8 @@ test("the search index finds a function by its address and by each word", () => 
   const { keys, common } = json<{ keys: string[]; common: string[] }>(index);
   const bucket = (key: string): string[] => (keys.includes(key) ? json<[string][]>(index.replace("index.json", `${key}.json`)).map(([path]) => path) : []);
   assert.deepEqual(bucket("x021f0"), ["/overlay1/0x021f0000/", "/overlay1/0x021f0040/", "/overlay1/0x021f00c0/", "/overlay2/0x021f0040/"]);
-  for (const key of ["pic", "wei", "slo", "ran", "of"]) assert.ok(bucket(key).includes("/overlay1/0x021f0040/"), key);
-  assert.ok(common.includes("and") && !keys.includes("and"));
+  for (const key of ["pic", "wei", "slo", "ran"]) assert.ok(bucket(key).includes("/overlay1/0x021f0040/"), key);
+  for (const word of ["and", "of"]) assert.ok(common.includes(word) && !keys.includes(word), word);
   assert.ok(keys.every((key) => key.length === 2 || key.length === 3 || /^x[0-9a-f]{5}$/.test(key)));
   assert.deepEqual([...SAMPLE.keys()].filter((path) => path.startsWith("/search/")).length, keys.length + 1);
 });
