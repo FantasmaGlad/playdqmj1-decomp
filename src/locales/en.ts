@@ -35,6 +35,7 @@ export const EN: Locale = {
     overlay2: "Nintendo Wi-Fi Connection",
     arm7: "Sound, clock, touch screen",
     "arm7-wram": "Code that the ARM7 copies to its own memory",
+    "arm7-main": "Program of the ARM7, copied to main memory",
   },
   home: {
     title: "Dragon Quest Monsters: Joker decompilation | PlayDQMJ1",

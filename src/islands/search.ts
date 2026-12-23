@@ -5,12 +5,15 @@
   const LEAST = 2;
   const ADDRESS_KEY = 5;
   const MOST_SHOWN = 50;
-  const MODULE_PREFIX = /\b(?:0x|(?:arm9_itcm|arm9_dtcm|arm7_wram|arm9|arm7|overlay\d?)_(?=0))/g;
+  const MODULE_PREFIX = /\b(?:0x|(?:arm9_itcm|arm9_dtcm|arm7_wram|arm7_main|arm9|arm7|overlay\d?)_(?=0))/g;
 
   const wordsOf = (text: string): string[] => text.toLowerCase().replaceAll(MODULE_PREFIX, "").match(/[a-z0-9]\w*/g) ?? [];
-  const keyOf = (word: string): string | undefined => {
+  const keyOf = (word: string, common: readonly string[] = []): string | undefined => {
     if (/^0[0-9a-f]+$/.test(word)) return word.length < ADDRESS_KEY ? undefined : `x${word.slice(0, ADDRESS_KEY)}`;
-    return word.length < LEAST ? undefined : word.slice(0, WORD_KEY);
+    const parts = word.split("_");
+    const telling = parts.filter((part) => !common.includes(part));
+    const [longest = ""] = (telling.some((part) => part !== "") ? telling : parts).toSorted((one, other) => other.length - one.length);
+    return longest.length < LEAST ? undefined : longest.slice(0, WORD_KEY);
   };
   const matches = ([, name, , , text]: Row, words: readonly string[]): boolean => {
     const held = text.split(" ");
@@ -42,7 +45,7 @@
     async find(asked: readonly string[]): Promise<Row[]> {
       const manifest = await this.#load<{ keys: string[]; common: string[] }>(this.#path);
       const words = asked.filter((word) => !manifest.common.includes(word));
-      const keys = words.flatMap((word) => keyOf(word) ?? []);
+      const keys = words.flatMap((word) => keyOf(word, manifest.common) ?? []);
       const known = new Set(manifest.keys);
       const first = keys[0];
       if (first === undefined || keys.some((key) => !known.has(key))) return [];

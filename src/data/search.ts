@@ -7,10 +7,17 @@ type Row = readonly [path: string, name: string, status: string, summary: string
 
 export const COMMON = ["an", "and", "are", "as", "at", "be", "by", "each", "for", "from", "has", "if", "in", "into", "is", "it", "its", "no", "not", "of", "on", "one", "or", "that", "the", "then", "this", "to", "when", "with"];
 
-const wordsOf = (text: string): string[] => (text.toLowerCase().match(/[a-z0-9]{2,}/g) ?? []).filter((word) => !COMMON.includes(word));
+const wordsOf = (text: string): string[] => text.toLowerCase().match(/[a-z0-9]{2,}/g) ?? [];
+const telling = (words: readonly string[]): string[] => words.filter((word) => !COMMON.includes(word));
+
+function wordsOfName(name: string): string[] {
+  const words = wordsOf(name.replaceAll("_", " "));
+  const kept = telling(words);
+  return kept.length > 0 ? kept : words;
+}
 
 function tokensOf({ name, note, facts }: Entry): { words: string[]; address: string } {
-  const words = note === undefined ? [] : [...wordsOf(name.replaceAll("_", " ")), ...wordsOf(note.summary)];
+  const words = note === undefined ? [] : [...wordsOfName(name), ...telling(wordsOf(note.summary))];
   return { words: [...new Set(words)], address: facts.address.slice(2) };
 }
 

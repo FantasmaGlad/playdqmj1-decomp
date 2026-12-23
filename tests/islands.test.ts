@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
+import { searchIndex } from "../src/data/search.ts";
+import { sampleAtlas } from "./fixture.ts";
 import { captures, page, SAMPLE } from "./served.ts";
 
 type Listener = (event: object) => void;
@@ -161,6 +163,33 @@ test("a search that fails says so, and is asked again the next time", async () =
   working = true;
   await ask();
   assert.equal(results.children.length, 1);
+});
+
+test("the exact name of a function finds it, whatever its words", async () => {
+  const names = ["is_alive", "has_item", "on_pick", "to_fixed", "for_each_slot", "no_op", "hp_below", "is_on"];
+  const atlas = sampleAtlas((map) => {
+    const [note] = map.arm9Notes.entries.splice(0);
+    const [routine] = map.arm9.functions.splice(0);
+    if (note === undefined || routine === undefined) assert.fail("sample");
+    map.arm9.data = [];
+    map.arm9.unattributed = [{ address: "0x02000080", size: map.arm9.image.size - 0x80 }];
+    map.status.entries = map.status.entries.filter(({ module }) => module !== "arm9");
+    names.forEach((id, rank) => {
+      const address = `0x020000${(rank * 0x10).toString(16).padStart(2, "0")}`;
+      map.arm9.functions.push({ ...routine, address, size: 0x10, calls: [], indirect_calls: [], reads: [], writes: [], regions: {} });
+      map.arm9Notes.entries.push({ ...note, address, id, summary: "Described." });
+      map.status.entries.splice(rank, 0, { module: "arm9", address, value: "located" });
+    });
+  });
+  const content = Object.fromEntries([...searchIndex(atlas).files].map(([path, text]) => [path.split("/").at(-1) ?? "", JSON.parse(text) as unknown]));
+  const { root, input, results } = searchField();
+  run("search", root, answering(content));
+  for (const name of names) {
+    input["value"] = name;
+    input.listeners.get("input")?.({});
+    await settle();
+    assert.equal(((results.children[0] as Element | undefined)?.children[0] as Element | undefined)?.["textContent"], name, name);
+  }
 });
 
 test("a late answer never replaces the answer to a newer question", async () => {
