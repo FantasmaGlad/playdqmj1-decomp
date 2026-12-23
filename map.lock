@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "85cbba6a5a4299caa7e0c5829c66c3b161bdfd30",
+  "revision": "460deecd60b78f1b5ac95775bbfd4e3663d9bac8",
   "files": {
     "map/arm7-main/facts.json": "7f9999a47f51b5fa5b17c216409af058b75bbc2828f94e6d8299f11e9938f5c1",
     "map/arm7-main/notes.json": "b3d8a97740b6958fd9d07b416108a6b0bb254d34c161de49e5809213edaf8d77",
