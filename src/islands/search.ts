@@ -1,5 +1,8 @@
 {
-  type Row = readonly [path: string, name: string, status: string, summary: string, words: string];
+  type Row = readonly [path: string, name: string, summary: string];
+  type Bucket = readonly (readonly [word: string, steps: readonly number[]])[];
+  type Manifest = { readonly keys: readonly string[]; readonly common: readonly string[]; readonly rows: number };
+  type Found = { readonly count: number; readonly rows: readonly Row[] };
   type View = { readonly field: HTMLElement; readonly input: HTMLInputElement; readonly outcome: HTMLElement; readonly results: HTMLElement };
   const WORD_KEY = 3;
   const LEAST = 2;
@@ -8,18 +11,23 @@
   const MODULE_PREFIX = /\b(?:0x|(?:arm9_itcm|arm9_dtcm|arm7_wram|arm7_main|arm9|arm7|overlay\d?)_(?=0))/g;
 
   const wordsOf = (text: string): string[] => text.toLowerCase().replaceAll(MODULE_PREFIX, "").match(/[a-z0-9]\w*/g) ?? [];
-  const keyOf = (word: string, common: readonly string[] = []): string | undefined => {
-    if (/^0[0-9a-f]+$/.test(word)) return word.length < ADDRESS_KEY ? undefined : `x${word.slice(0, ADDRESS_KEY)}`;
-    const parts = word.split("_");
+  const partsOf = (word: string, common: readonly string[] = []): string[] => {
+    const parts = word.split("_").filter((part) => part.length >= LEAST);
     const telling = parts.filter((part) => !common.includes(part));
-    const [longest = ""] = (telling.some((part) => part !== "") ? telling : parts).toSorted((one, other) => other.length - one.length);
-    return longest.length < LEAST ? undefined : longest.slice(0, WORD_KEY);
+    return telling.length > 0 ? telling : parts;
   };
-  const matches = ([, name, , , text]: Row, words: readonly string[]): boolean => {
-    const held = text.split(" ");
-    return words.every((word) =>
-      word.includes("_") ? `_${name}`.includes(`_${word}`) : held.some((candidate) => candidate.startsWith(word)),
-    );
+  const isAddress = (word: string): boolean => /^0[0-9a-f]+$/.test(word);
+  const keyOf = (part: string): string => (isAddress(part) ? `x${part.slice(0, ADDRESS_KEY)}` : part.slice(0, WORD_KEY));
+  const isAsked = (word: string): boolean => (isAddress(word) ? word.length >= ADDRESS_KEY : partsOf(word).length > 0);
+
+  const holdersOf = (bucket: Bucket, part: string): Set<number> => {
+    const ranks = new Set<number>();
+    for (const [word, steps] of bucket) {
+      if (!word.startsWith(part)) continue;
+      let rank = 0;
+      for (const step of steps) ranks.add((rank += step));
+    }
+    return ranks;
   };
 
   class Index {
@@ -42,23 +50,38 @@
       return request;
     }
 
-    async find(asked: readonly string[]): Promise<Row[]> {
-      const manifest = await this.#load<{ keys: string[]; common: string[] }>(this.#path);
-      const words = asked.filter((word) => !manifest.common.includes(word));
-      const keys = words.flatMap((word) => keyOf(word, manifest.common) ?? []);
-      const known = new Set(manifest.keys);
-      const first = keys[0];
-      if (first === undefined || keys.some((key) => !known.has(key))) return [];
-      const rows = await this.#load<Row[]>(this.#path.replace(/[^/]+$/, `${first}.json`));
-      const exact = (row: Row): number => Number(words.includes(row[1]));
-      return rows.filter((row) => matches(row, words)).toSorted((one, other) => exact(other) - exact(one));
+    #file<T>(name: string): Promise<T> {
+      return this.#load<T>(this.#path.replace(/[^/]+$/, `${name}.json`));
+    }
+
+    async #rows(ranks: readonly number[], size: number): Promise<Row[]> {
+      const parts = [...new Set(ranks.map((rank) => Math.floor(rank / size)))];
+      const read = new Map(await Promise.all(parts.map(async (part) => [part, await this.#file<Row[]>(`rows-${part}`)] as const)));
+      return ranks.flatMap((rank) => {
+        const row = read.get(Math.floor(rank / size))?.[rank % size];
+        return row === undefined ? [] : [row];
+      });
+    }
+
+    async find(asked: readonly string[]): Promise<Found> {
+      const { keys, common, rows: size } = await this.#load<Manifest>(this.#path);
+      const words = asked.filter((word) => !common.includes(word));
+      const parts = [...new Set(words.flatMap((word) => partsOf(word, common)))];
+      if (parts.length === 0 || parts.some((part) => !keys.includes(keyOf(part)))) return { count: 0, rows: [] };
+      const [first = new Set<number>(), ...others] = await Promise.all(parts.map(async (part) => holdersOf(await this.#file<Bucket>(keyOf(part)), part)));
+      const ranks = [...first].filter((rank) => others.every((other) => other.has(rank))).toSorted((one, other) => one - other);
+      const named = words.filter((word) => word.includes("_"));
+      const exact = ([, name]: Row): number => Number(words.includes(name));
+      if (named.length === 0) return { count: ranks.length, rows: (await this.#rows(ranks.slice(0, MOST_SHOWN), size)).toSorted((one, other) => exact(other) - exact(one)) };
+      const rows = (await this.#rows(ranks, size)).filter(([, name]) => named.every((word) => `_${name}`.includes(`_${word}`)));
+      return { count: rows.length, rows: rows.toSorted((one, other) => exact(other) - exact(one)).slice(0, MOST_SHOWN) };
     }
   }
 
   const say = (text = "", values: Readonly<Record<string, number>> = {}): string =>
     text.replaceAll(/\{(\w+)\}/g, (whole, name: string) => values[name]?.toLocaleString(document.documentElement.lang) ?? whole);
 
-  const item = ([path, name, , summary]: Row): HTMLElement => {
+  const item = ([path, name, summary]: Row): HTMLElement => {
     const line = document.createElement("li");
     const link = document.createElement("a");
     link.href = path;
@@ -86,10 +109,10 @@
     const answer = async (): Promise<void> => {
       const mine = ++turn;
       const words = wordsOf(view.input.value);
-      if (words.length === 0 || words.some((word) => keyOf(word) === undefined)) return show(view, "");
+      if (words.length === 0 || !words.every(isAsked)) return show(view, "");
       try {
-        const rows = await index.find(words);
-        if (mine === turn) show(view, summary(labels, rows.length), rows.slice(0, MOST_SHOWN));
+        const { count, rows } = await index.find(words);
+        if (mine === turn) show(view, summary(labels, count), rows);
       } catch (error) {
         console.error(error);
         if (mine === turn) show(view, say(labels["failed"]));

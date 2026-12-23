@@ -40,7 +40,7 @@ The sitemap gives the day each page last changed. The publication computes it: a
 
 A page in English, French and Japanese says the same thing in each: a change of one carries the others.
 
-`pnpm run preview` builds the site from an invented map of seven thousand functions, in `dist-preview/`. The build refuses a site beyond these weights, set in `src/budget.ts`:
+`pnpm run preview` builds the site from an invented map of ten thousand functions, in `dist-preview/`. The build refuses a site beyond these weights, set in `src/budget.ts`:
 
 | Limit | Value |
 | :--- | :--- |
