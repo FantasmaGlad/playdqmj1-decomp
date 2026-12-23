@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
+import { STYLE_GUIDE } from "../src/links.ts";
 import { writeSite } from "../src/output.ts";
 import { PATHS } from "../src/project.ts";
 import { SAMPLE } from "./served.ts";
@@ -33,4 +35,21 @@ test("the unchanged files answer for the domain and for the search engines", () 
   const keys = filesIn(PATHS.public).filter((name) => /^\/[0-9a-f]{32}\.txt$/.test(name));
   assert.deepEqual(keys.map((name) => `/${read(name)}.txt`), keys);
   assert.equal(keys.length, 1);
+});
+
+test("the contact file names this site, and keeps the signature of the one that every site serves", () => {
+  const contact = readFileSync(join(PATHS.public, ".well-known/security.txt"), "utf8");
+  assert.ok(contact.includes("Canonical: https://reverse.dqmj1.wiki/.well-known/security.txt\n"));
+  const digest = createHash("sha256").update(contact).digest("hex");
+  assert.equal(digest, "e720b7cfa4e4118cfbd2719d4b8b6d5b9d6d9237eac2da6fb8c2bcc1bd5f1195", "a change needs another signature");
+});
+
+test("the contributing guide holds the section that the site names, and its links lead to files", () => {
+  const folder = join(PATHS.root, "docs");
+  const guide = readFileSync(join(folder, "CONTRIBUTING.md"), "utf8");
+  const sections = [...guide.matchAll(/^## (.+)$/gm)].map(([, title = ""]) => title.toLowerCase().replaceAll(" ", "-"));
+  assert.ok(sections.includes(new URL(STYLE_GUIDE).hash.slice(1)), STYLE_GUIDE);
+  const links = [...guide.matchAll(/\]\((?!https:)([^)#]+)\)/g)].map(([, path = ""]) => path);
+  assert.ok(links.length > 4);
+  for (const path of links) assert.ok(existsSync(join(folder, path)), path);
 });

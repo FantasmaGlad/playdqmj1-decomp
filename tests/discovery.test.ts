@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { robots } from "../src/crawlers.ts";
 import { LOCALES, pathOf } from "../src/locales/index.ts";
+import { MODULES } from "../src/map/modules.ts";
+import { modulePage } from "../src/pages/module.ts";
 import { DAY, dated } from "./content.ts";
 import { filesOf, sampleAtlas, written } from "./fixture.ts";
 import { captures, page, PAGES, render, SAMPLE, SITE } from "./served.ts";
@@ -35,7 +37,6 @@ test("a page names its address, its title and its description once, each its own
     assert.ok(length(description) >= 50 && length(description) <= 160, `${length(description)} ${description}`);
     const property = (name: string): string => one(html, new RegExp(`<meta property="${name}" content="([^"]+)">`));
     assert.deepEqual([property("og:url"), property("og:title"), property("og:description"), property("og:site_name")], [`${SITE}${path}`, title, description, "PlayDQMJ1"]);
-    assert.ok(!html.includes("og:image"));
   }
   for (const pattern of [/<title>([^<]+)<\/title>/, /<meta name="description" content="([^"]+)">/]) {
     assert.equal(new Set(PAGES.map(({ html }) => one(html, pattern))).size, PAGES.length);
@@ -66,7 +67,16 @@ test("the home page names the site, and a reviewed function is an article", () =
 });
 
 test("a page never says when the work was done", () => {
-  for (const { path, html } of PAGES) assert.doesNotMatch(html, /\b20\d{2}-\d{2}-\d{2}\b|datetime=|dateModified|datePublished/, path);
+  for (const { path, html } of PAGES) assert.doesNotMatch(html, /\b20\d{2}-\d{2}-\d{2}\b|\b(?:January|February|March|April|May|June|July|August|September|October|November|December|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) 20\d{2}\b|20\d{2} ?年|datetime=|dateModified|datePublished/, path);
+});
+
+test("the title of each module fits", () => {
+  const [module] = sampleAtlas().modules;
+  assert.ok(module !== undefined);
+  for (const id of MODULES) {
+    const { title } = modulePage({ ...module, module: id });
+    assert.ok(title.length <= 60, `${title.length} ${title}`);
+  }
 });
 
 test("the longest name still gives a page a title and a description", () => {

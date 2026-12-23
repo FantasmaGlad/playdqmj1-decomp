@@ -9,6 +9,7 @@ export type Locale = {
   territory: string;
   name: string;
   missing: string;
+  share: { title: string; lines: readonly string[] };
   skip: string;
   unpinned: string;
   nav: { label: string; home: string; progress: string; guide: string };
@@ -62,7 +63,7 @@ export type Locale = {
   footer: {
     label: string;
     rights: string;
-    project: { title: string; home: string; play: string; copy: string; contribute: string; report: string };
+    project: { title: string; home: string; play: string; music: string; copy: string; contribute: string; report: string };
     source: string;
     languages: string;
   };
