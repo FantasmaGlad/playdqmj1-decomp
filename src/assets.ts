@@ -5,7 +5,7 @@ import type { Island } from "./pages/page.ts";
 
 export type Assets = {
   readonly style: string;
-  readonly islands: Readonly<Record<Island, { readonly script: string; readonly source?: string }>>;
+  readonly islands: Readonly<Record<Island, { readonly script: string; readonly source: string }>>;
   readonly files: ReadonlyMap<string, string>;
 };
 
@@ -27,7 +27,6 @@ export function buildAssets(plan: string, searchIndex: string): Assets {
     islands: {
       search: { script: island("search"), source: searchIndex },
       plan: { script: island("plan"), source: add("plan", "json", plan) },
-      curve: { script: island("curve") },
     },
     files,
   };

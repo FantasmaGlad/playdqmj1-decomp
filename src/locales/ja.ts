@@ -55,7 +55,6 @@ export const JA: Locale = {
     pseudocode: "疑似コード",
     origin: "出どころ",
     total: "合計",
-    day: "日付",
   },
   search: {
     heading: "検索",
@@ -81,16 +80,12 @@ export const JA: Locale = {
   progress: {
     title: "逆コンパイルの進捗 | PlayDQMJ1",
     description:
-      "『ドラゴンクエストモンスターズ ジョーカー』の関数のうち、特定、解読、Rust での実装、検証が済んだ数を、ROM の構成ごとと日付ごとに示します。",
+      "『ドラゴンクエストモンスターズ ジョーカー』の関数のうち、特定、解読、Rust での実装、検証が済んだ数を、ROM の構成ごとに示します。",
     heading: "進捗",
     lead: "数値はすべて、このサイトに登録された構成図から読み取ったものです。推定値は含まれていません。",
     byStatus: "状態別",
     byPseudocode: "疑似コード別",
     byOrigin: "出どころ別",
-    curve: "推移",
-    curveNote: "サイトが新しい構成図を取り込むたびに、点が一つ増えます。すべての点を表に示しています。",
-    curveLabel: "確認済みの疑似コードがある関数、未確認の疑似コードがある関数、検証済みの関数の日付ごとの数",
-    proven: "検証済み",
   },
   guide: {
     title: "ROM の構成図の読み方 | PlayDQMJ1",

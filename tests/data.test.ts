@@ -66,6 +66,6 @@ test("the downloads are the files of the map, unchanged", () => {
 
 test("an asset is named after its content", () => {
   const assets = [...SAMPLE].filter(([path]) => path.startsWith("/assets/"));
-  assert.equal(assets.length, 5);
+  assert.equal(assets.length, 4);
   for (const [path, text] of assets) assert.equal(path.split(".")[1], digestOf(text).slice(0, 16));
 });

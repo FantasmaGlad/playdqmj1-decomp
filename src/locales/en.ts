@@ -55,7 +55,6 @@ export const EN: Locale = {
     pseudocode: "Pseudocode",
     origin: "Origin",
     total: "Total",
-    day: "Day",
   },
   search: {
     heading: "Search",
@@ -80,16 +79,12 @@ export const EN: Locale = {
   },
   progress: {
     title: "Progress of the decompilation | PlayDQMJ1",
-    description: "How many functions of Dragon Quest Monsters: Joker are located, read, written in Rust and proven, by part of the ROM and over time.",
+    description: "How many functions of Dragon Quest Monsters: Joker are located, read, written in Rust and proven, by part of the ROM.",
     heading: "Progress",
     lead: "These counts are read from the map that this site pins. None is an estimate.",
     byStatus: "By status",
     byPseudocode: "By pseudocode",
     byOrigin: "By origin",
-    curve: "Over time",
-    curveNote: "One point each time the site takes a newer map. The table holds every point.",
-    curveLabel: "Number of functions with reviewed pseudocode, with raw pseudocode, and proven, by day",
-    proven: "Proven",
   },
   guide: {
     title: "How to read the map of the ROM | PlayDQMJ1",

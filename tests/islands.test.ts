@@ -66,8 +66,8 @@ const answering = (content: Readonly<Record<string, unknown>>): Read => async (p
   return { ok: value !== undefined, status: 503, json: async () => value };
 };
 
-function run(island: "search" | "plan" | "curve", root: Element, read: Read = served): { went: string[]; asked: string[]; errors: unknown[] } {
-  const [, script = "", source = ""] = new RegExp(`src="(/assets/${island}[^"]+)"(?: data-source="([^"]+)")?`).exec(page(island === "curve" ? "/progress/" : "/")) ?? [];
+function run(island: "search" | "plan", root: Element, read: Read = served): { went: string[]; asked: string[]; errors: unknown[] } {
+  const [, script = "", source = ""] = new RegExp(`src="(/assets/${island}[^"]+)" data-source="([^"]+)"`).exec(page("/")) ?? [];
   const errors: unknown[] = [];
   const [went, asked]: string[][] = [[], []];
   const document = {
@@ -278,21 +278,4 @@ test("a plan that cannot be read says so", async () => {
   await settle();
   assert.deepEqual(holder.children.map((child) => (child as Element)["textContent"]), ["failed"]);
   assert.equal(errors.length, 1);
-});
-
-test("the curve reads out the day under the pointer, the last one first", () => {
-  const cells = (...texts: string[]): object[] => texts.map((textContent) => ({ textContent }));
-  const section = element("section");
-  section.found.set("tbody tr", [element("tr", { cells: cells("2026-01-03", "7") }), element("tr", { cells: cells("2026-01-01", "5") })]);
-  section.found.set("thead th", [element("th", { textContent: "Day" }), element("th", { textContent: "Raw" })]);
-  const drawing = element("svg", { viewBox: { baseVal: { width: 640 } } });
-  drawing.found.set(".series.raw circle", [104, 600].map((value) => element("circle", { cx: { baseVal: { value } } })));
-  const figure = element("figure", { parentElement: section });
-  figure.found.set('svg[role="img"]', drawing);
-  run("curve", figure);
-  const [readout] = figure.children as Element[];
-  assert.equal(readout?.["textContent"], "2026-01-03, Raw 7");
-  drawing.listeners.get("mousemove")?.({ clientX: 120 });
-  assert.equal(readout?.["textContent"], "2026-01-01, Raw 5");
-  assert.match((drawing.children[0] as Element).getAttribute("d") ?? "", /^M104 /);
 });

@@ -2,7 +2,6 @@ import { buildAtlas } from "../src/map/atlas.ts";
 import type { Origin, Status } from "../src/map/contract.ts";
 import { digestOf, type Files } from "../src/map/lock.ts";
 import { hex, type ModuleId } from "../src/map/modules.ts";
-import type { Point } from "../src/record/history.ts";
 import type { Written } from "../src/code/rules.ts";
 import { type Dated, dated } from "./content.ts";
 import { REVISION } from "./fixture.ts";
@@ -85,15 +84,5 @@ export function large(): Dated {
   }
   files.set("map/status.json", JSON.stringify({ schema: 1, core_revision: "b".repeat(40), entries: statuses }));
   const atlas = buildAtlas(REVISION, files as Files, code);
-  const total = atlas.entries.length;
-  const earlier = [0, 1, 2, 3].map((week): Point => {
-    const [reviewed, raw, proven] = [week * 90, week * 700, week * 60];
-    return {
-      day: `2025-12-${String(4 + week * 7).padStart(2, "0")}`,
-      revision: REVISION,
-      status: { located: total - proven, read: 0, traced: 0, written: 0, proven },
-      pseudocode: { reviewed, raw, none: total - reviewed - raw },
-    };
-  });
-  return dated(atlas, files, earlier);
+  return dated(atlas, files);
 }

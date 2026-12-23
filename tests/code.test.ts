@@ -39,15 +39,11 @@ test("the sample is admitted, with the common header of the repository, which ne
   }
 });
 
-test("the example of the style guide is the sample, before and after", () => {
-  const guide = readFileSync(new URL("../docs/STYLE.md", import.meta.url), "utf8");
-  const blocks = [...guide.slice(guide.indexOf("## Example")).matchAll(/```c\n([^]*?)```/g)].map(([, text = ""]) => text);
-  const [before = "", other, types, written] = blocks;
-  assert.equal(blocks.length, 4);
-  assert.equal(other, read("arm9/types.h"));
-  check({ [FUNCTION]: () => before });
-  assert.equal(types, read(TYPES));
-  assert.equal(written, read(FUNCTION));
+test("the sample is admitted as the decompiler writes it, then once it is reviewed", () => {
+  const raw = readFileSync(new URL("fixture/raw/0x021f0040.c", import.meta.url), "utf8");
+  assert.match(raw, /^#pragma pseudocode raw\n/);
+  assert.match(read(FUNCTION), /^#pragma pseudocode reviewed\n/);
+  check({ [FUNCTION]: () => raw });
 });
 
 test("a reviewed file that breaks the style is refused with its cause", () => {

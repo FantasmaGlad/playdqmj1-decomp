@@ -16,21 +16,19 @@ import { modulePage } from "./pages/module.ts";
 import type { Page } from "./pages/page.ts";
 import { progressPage } from "./pages/progress.ts";
 import { type Dates, writeDates } from "./record/dates.ts";
-import { admitHistory, type Point } from "./record/history.ts";
 
-export type Content = { readonly atlas: Atlas; readonly files: Files; readonly points: readonly Point[] };
+export type Content = { readonly atlas: Atlas; readonly files: Files };
 
-export function pagesOf({ atlas, points }: Content): Page[] {
+export function pagesOf({ atlas }: Content): Page[] {
   return [
-    ...LOCALES.flatMap((locale) => [homePage(locale, atlas), progressPage(locale, atlas, points), guidePage(locale, atlas)]),
+    ...LOCALES.flatMap((locale) => [homePage(locale, atlas), progressPage(locale, atlas), guidePage(locale, atlas)]),
     ...atlas.modules.map(modulePage),
     ...atlas.entries.map((entry) => functionPage(atlas, entry)),
   ];
 }
 
 export function renderSite(content: Content, dates: Dates): Map<string, string> {
-  const { atlas, files, points } = content;
-  admitHistory(points, atlas);
+  const { atlas, files } = content;
   const pages = pagesOf(content);
   const index = searchIndex(atlas);
   const assets: Assets = buildAssets(planData(atlas), index.path);
@@ -39,7 +37,7 @@ export function renderSite(content: Content, dates: Dates): Map<string, string> 
     admit(!site.has(path), () => `${path} is written twice`);
     site.set(path, text);
   };
-  for (const page of pages) add(`${page.path}index.html`, renderPage(page, assets, dates[page.path]?.changed));
+  for (const page of pages) add(`${page.path}index.html`, renderPage(page, assets));
   for (const [path, text] of [...assets.files, ...index.files, ...downloads(atlas, files)]) add(path, text);
   add("/data/dates.json", writeDates(dates));
   add("/404.html", renderMissing(assets));

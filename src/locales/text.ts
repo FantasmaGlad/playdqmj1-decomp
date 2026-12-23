@@ -25,7 +25,7 @@ export type Locale = {
     parts: string;
     partsNote: string;
   };
-  table: { module: string; content: string; functions: string; status: string; pseudocode: string; origin: string; total: string; day: string };
+  table: { module: string; content: string; functions: string; status: string; pseudocode: string; origin: string; total: string };
   search: { heading: string; label: string; hint: string; absent: string; none: string; found: string; more: string; failed: string };
   plan: {
     heading: string;
@@ -46,10 +46,6 @@ export type Locale = {
     byStatus: string;
     byPseudocode: string;
     byOrigin: string;
-    curve: string;
-    curveNote: string;
-    curveLabel: string;
-    proven: string;
   };
   guide: {
     title: string;
