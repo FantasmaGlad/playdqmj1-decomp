@@ -1,6 +1,6 @@
 import type { Locale } from "../locales/text.ts";
 
-export type Island = "search" | "plan" | "curve";
+export type Island = "search" | "plan";
 export type Crumb = { readonly name: string; readonly path: string };
 export type Page = {
   readonly path: string;

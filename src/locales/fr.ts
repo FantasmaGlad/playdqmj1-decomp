@@ -55,7 +55,6 @@ export const FR: Locale = {
     pseudocode: "Pseudo-code",
     origin: "Origine",
     total: "Total",
-    day: "Jour",
   },
   search: {
     heading: "Recherche",
@@ -81,16 +80,12 @@ export const FR: Locale = {
   progress: {
     title: "Avancement de la décompilation | PlayDQMJ1",
     description:
-      "Combien de fonctions de Dragon Quest Monsters: Joker sont repérées, lues, écrites en Rust et prouvées, par partie de la ROM et dans le temps.",
+      "Combien de fonctions de Dragon Quest Monsters: Joker sont repérées, lues, écrites en Rust et prouvées, par partie de la ROM.",
     heading: "Avancement",
     lead: "Ces nombres sont lus dans la carte que ce site épingle. Aucun n’est une estimation.",
     byStatus: "Par statut",
     byPseudocode: "Par pseudo-code",
     byOrigin: "Par origine",
-    curve: "Dans le temps",
-    curveNote: "Un point chaque fois que le site prend une carte plus récente. Le tableau contient tous les points.",
-    curveLabel: "Nombre de fonctions au pseudo-code relu, au pseudo-code brut, et prouvées, par jour",
-    proven: "Prouvées",
   },
   guide: {
     title: "Lire la carte de la ROM, mode d’emploi | PlayDQMJ1",

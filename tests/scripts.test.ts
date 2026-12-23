@@ -4,12 +4,9 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { join } from "node:path";
 import { test } from "node:test";
 import { digestOf, writeLock } from "../src/map/lock.ts";
-import { addPoint, writeHistory } from "../src/record/history.ts";
-import { readLibrary } from "../src/code/library.ts";
-import { CODE, filesOf, sampleAtlas, written } from "./fixture.ts";
+import { CODE, filesOf, written } from "./fixture.ts";
 import { commitAll, copyOfRepository, gitIn, run, serve, temporary, write } from "./workspace.ts";
 
-const HISTORY = "src/record/history.json";
 const DRAW = "code/arm9/0x02000040.c";
 const files = filesOf(written());
 const HEADERS = {
@@ -33,8 +30,7 @@ function mapped(name: string): { folder: string; map: string; revision: string }
 function pinned(name: string): ReturnType<typeof mapped> {
   const made = mapped(name);
   write(made.folder, [...files.values()].map((text) => [`.map/${digestOf(text)}.json`, text] as const));
-  const atlas = sampleAtlas(undefined, readLibrary(join(made.folder, "code")));
-  write(made.folder, [["map.lock", writeLock(made.revision, files)], [HISTORY, writeHistory(addPoint([], atlas, "2026-01-02")).replaceAll("a".repeat(40), made.revision)]]);
+  write(made.folder, [["map.lock", writeLock(made.revision, files)]]);
   return made;
 }
 
@@ -45,25 +41,20 @@ const folderServer = (folder: string, headers: Readonly<Record<string, string>> 
   response.writeHead(path === undefined ? absent : 200, headers).end(path === undefined ? "" : readFileSync(join(folder, path)));
 };
 
-test("the lock moves to the last commit of the map, with a dated point, and the curve keeps its past", async () => {
+test("the lock moves to the last commit of the map", async () => {
   const { folder, map, revision } = mapped("advance");
-  const base = commitAll(folder, "2026-01-01");
-  const moved = await run(folder, "node", "src/commands/advance.ts", map, "2026-01-02");
+  const moved = await run(folder, "node", "src/commands/advance.ts", map);
   assert.equal(moved.code, 0, moved.output);
   assert.equal(readFileSync(join(folder, "map.lock"), "utf8"), writeLock(revision, files));
-  assert.match(readFileSync(join(folder, HISTORY), "utf8"), /"day":"2026-01-02"/);
-  const kept = await run(folder, "node", "src/commands/past.ts", base, "2026-01-02");
-  assert.match(kept.output, /the curve keeps the 0 points of [0-9a-f]{40} and has 1/);
-  const next = commitAll(folder, "2026-01-02");
-  writeFileSync(join(folder, HISTORY), readFileSync(join(folder, HISTORY), "utf8").replace("2026-01-02", "2026-01-01"));
-  const altered = await run(folder, "node", "src/commands/past.ts", next, "2026-01-02");
-  assert.equal(altered.code, 1);
-  assert.match(altered.output, /a point of the past was changed, removed or added/);
+  assert.match((await run(folder, "node", "src/commands/check.ts")).output, /^pseudocode admitted: /);
+  const bare = await run(folder, "node", "src/commands/advance.ts");
+  assert.equal(bare.code, 1);
+  assert.match(bare.output, /usage: pnpm run advance <copy of playdqmj1-reverse>/);
 });
 
 test("the pseudocode is that of the functions of the game in the pinned map, no more and no less", async () => {
   const { folder, map } = pinned("coverage");
-  const commands = [["src/commands/check.ts"], ["src/commands/advance.ts", map, "2026-01-02"]];
+  const commands = [["src/commands/check.ts"], ["src/commands/advance.ts", map]];
   const outcomes = async (): Promise<string[]> => {
     const found = [];
     for (const command of commands) {

@@ -7,7 +7,6 @@ import { dirname, join } from "node:path";
 import { after } from "node:test";
 import { EMPTY_LOCK } from "../src/map/lock.ts";
 import { PATHS } from "../src/project.ts";
-import { writeHistory } from "../src/record/history.ts";
 
 export type Outcome = { readonly code: number | null; readonly output: string };
 
@@ -41,7 +40,7 @@ export function commitAll(folder: string, day: string): string {
 export function copyOfRepository(name: string): string {
   const folder = temporary(name);
   for (const part of ["src", "schema", "scripts", "public", "code/pseudocode.h", "package.json"]) cpSync(join(PATHS.root, part), join(folder, part), { recursive: true });
-  write(folder, [["map.lock", `${JSON.stringify({ schema: 1, ...EMPTY_LOCK }, null, 2)}\n`], ["src/record/history.json", writeHistory([])]]);
+  write(folder, [["map.lock", `${JSON.stringify({ schema: 1, ...EMPTY_LOCK }, null, 2)}\n`]]);
   return folder;
 }
 

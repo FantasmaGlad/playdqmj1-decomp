@@ -4,7 +4,7 @@ import { BUDGET, weigh } from "../src/budget.ts";
 import { LOCALES } from "../src/locales/index.ts";
 import { fill } from "../src/locales/words.ts";
 import { digestOf } from "../src/map/lock.ts";
-import { dated, sample } from "./content.ts";
+import { dated } from "./content.ts";
 import { filesOf, sampleAtlas, sampleLibrary, type Written, written } from "./fixture.ts";
 import { large } from "./large.ts";
 import { captures, EMPTY, page, PAGES, pagesIn, render, SAMPLE } from "./served.ts";
@@ -125,7 +125,7 @@ test("what the map says never becomes markup", () => {
 test("a page holds no inline style or script, and asks no other host for anything", () => {
   for (const html of EVERY) {
     assert.doesNotMatch(html, /\sstyle=|<style|<iframe|<img|\son\w+=/i);
-    for (const [tag] of html.matchAll(/<script[^>]*>/gi)) assert.match(tag, /^<script (?:type="application\/ld\+json"|src="\/assets\/(?:search|plan|curve)\.[0-9a-f]{16}\.js"(?: data-source="\/[^"]+")? defer)>$/);
+    for (const [tag] of html.matchAll(/<script[^>]*>/gi)) assert.match(tag, /^<script (?:type="application\/ld\+json"|src="\/assets\/(?:search|plan)\.[0-9a-f]{16}\.js" data-source="\/[^"]+" defer)>$/);
     assert.deepEqual(captures(html, /<link rel="stylesheet" href="([^"]+)">/g).map((href) => /^\/assets\/site\.[0-9a-f]{16}\.css$/.test(href)), [true]);
     for (const path of captures(html, /(?:src|data-source|rel="stylesheet" href)="([^"]+)"/g)) assert.ok(SAMPLE.has(path) || EMPTY.has(path), path);
   }
@@ -191,5 +191,4 @@ test("ten thousand described functions stay within the budgets", () => {
 
 test("a text keeps the names it has no value for", () => {
   assert.equal(fill("{count} of {total}", { count: "3" }), "3 of {total}");
-  assert.equal(sample().points.length, 1);
 });

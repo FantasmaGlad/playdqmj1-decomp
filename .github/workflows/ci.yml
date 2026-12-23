@@ -25,7 +25,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 2
           persist-credentials: false
       - name: Require a map from main of its repository
         run: scripts/check-map-origin.sh
@@ -39,8 +38,6 @@ jobs:
       - run: pnpm run typecheck
       - run: pnpm run test
       - run: pnpm run build
-      - name: Keep the past of the progress curve
-        run: pnpm run past HEAD^ "$(date -u +%F)"
 
   workflow-lint:
     name: workflow-lint

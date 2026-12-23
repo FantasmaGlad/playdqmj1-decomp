@@ -52,11 +52,10 @@ test("a translated page links each language, and a page in English alone claims 
   }
 });
 
-test("the home page names the site, and a reviewed function is an article with its day", () => {
+test("the home page names the site, and a reviewed function is an article", () => {
   assert.deepEqual(structured(page("/")).map((fact) => [fact["@type"], fact["name"], fact["url"]]), [["WebSite", "Dragon Quest Monsters: Joker decompilation", `${SITE}/`]]);
   const [article, trail] = structured(page("/overlay1/0x021f0040/"));
   assert.equal(article?.["@type"], "TechArticle");
-  assert.equal(article?.["dateModified"], DAY);
   assert.equal(article?.["url"], `${SITE}/overlay1/0x021f0040/`);
   assert.deepEqual((trail?.["itemListElement"] as { name: string; item: string }[]).map(({ name, item }) => [name, item]), [
     ["Map", `${SITE}/`],
@@ -64,6 +63,10 @@ test("the home page names the site, and a reviewed function is an article with i
     ["pick_weighted_slot", `${SITE}/overlay1/0x021f0040/`],
   ]);
   assert.deepEqual(structured(page("/overlay1/0x021f0000/")), []);
+});
+
+test("a page never says when the work was done", () => {
+  for (const { path, html } of PAGES) assert.doesNotMatch(html, /\b20\d{2}-\d{2}-\d{2}\b|datetime=|dateModified|datePublished/, path);
 });
 
 test("the longest name still gives a page a title and a description", () => {

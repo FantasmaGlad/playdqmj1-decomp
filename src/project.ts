@@ -11,7 +11,6 @@ export const PATHS = {
   lock: join(ROOT, "map.lock"),
   cache: join(ROOT, ".map"),
   code: join(ROOT, "code"),
-  history: join(ROOT, "src/record/history.json"),
   public: join(ROOT, "public"),
   output: join(ROOT, "dist"),
   preview: join(ROOT, "dist-preview"),

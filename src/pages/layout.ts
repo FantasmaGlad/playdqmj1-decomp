@@ -32,11 +32,11 @@ function sharing({ path, locale, title, description, translated, kind }: Page): 
 function scripts({ islands }: Page, assets: Assets): string[] {
   return islands.map((island) => {
     const { script, source } = assets.islands[island];
-    return `<script src="${script}"${source === undefined ? "" : ` data-source="${source}"`} defer></script>`;
+    return `<script src="${script}" data-source="${source}" defer></script>`;
   });
 }
 
-function head(page: Page, assets: Assets, changed: string | undefined): string {
+function head(page: Page, assets: Assets): string {
   return [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -46,7 +46,7 @@ function head(page: Page, assets: Assets, changed: string | undefined): string {
     `<link rel="canonical" href="${SITE}${page.path}">`,
     ...alternates(page),
     ...sharing(page),
-    ...structured(page, changed),
+    ...structured(page),
     `<link rel="stylesheet" href="${assets.style}">`,
     ...scripts(page, assets),
   ].join("\n");
@@ -78,11 +78,11 @@ function trail({ crumbs }: Page): string {
   return `<nav class="trail" aria-label="Breadcrumb">\n<ol>\n${items.join("\n")}\n</ol>\n</nav>\n`;
 }
 
-export function renderPage(page: Page, assets: Assets, changed?: string): string {
+export function renderPage(page: Page, assets: Assets): string {
   return `<!doctype html>
 <html lang="${page.locale.lang}">
 <head>
-${head(page, assets, changed)}
+${head(page, assets)}
 </head>
 <body>
 ${renderHeader(page.locale, page.path)}
