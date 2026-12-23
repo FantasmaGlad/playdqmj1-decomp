@@ -34,11 +34,11 @@ function pinned(name: string): ReturnType<typeof mapped> {
   return made;
 }
 
-const folderServer = (folder: string, headers: Readonly<Record<string, string>> = HEADERS) => (request: IncomingMessage, response: ServerResponse): void => {
+const folderServer = (folder: string, headers: Readonly<Record<string, string>> = HEADERS, absent = 404) => (request: IncomingMessage, response: ServerResponse): void => {
   const asked = (request.url ?? "/").replace(/\?.*/, "");
   const path = readdirSync(folder, { recursive: true, encoding: "utf8" })
     .find((name) => [`/${name}`, `/${name}`.replace(/index\.html$/, "")].includes(asked) && statSync(join(folder, name)).isFile());
-  response.writeHead(path === undefined ? 404 : 200, headers).end(path === undefined ? "" : readFileSync(join(folder, path)));
+  response.writeHead(path === undefined ? absent : 200, headers).end(path === undefined ? "" : readFileSync(join(folder, path)));
 };
 
 test("the lock moves to the last commit of the map, with a dated point, and the curve keeps its past", async () => {
@@ -73,30 +73,27 @@ test("a map must be a commit of main in its repository", async () => {
   assert.match((await run(copyOfRepository("bare"), "scripts/check-map-origin.sh", "file:///absent")).output, /map\.lock pins no map/);
 });
 
-test("the published dates are read, absent ones start again, and a failure stops the publication", async () => {
+test("the published dates are read, a failure stops the publication, and a fresh one leaves them aside", async () => {
   const output = join(temporary("dates"), "dates.json");
   const script = join(copyOfRepository("dates"), "scripts/published-dates.sh");
-  let status = 200;
+  let [status, body] = [200, '{"/": 1}'];
+  const read = async (origin: string, ...before: string[]): Promise<{ code: number | null; output: string }> => run("/", "env", ...before, script, output, origin);
   await serve(
-    (_, response) => void response.writeHead(status).end('{"/": 1}'),
+    (_, response) => void response.writeHead(status).end(body),
     async (origin) => {
-      const read = async (): Promise<[number | null, string]> => {
-        const { code } = await run("/", script, output, origin, "localhost");
-        return [code, readFileSync(output, "utf8").trim()];
-      };
-      assert.deepEqual(await read(), [0, '{"/": 1}']);
+      assert.equal((await read(origin)).code, 0);
+      assert.equal(readFileSync(output, "utf8"), '{"/": 1}');
+      for (const [code, text] of [[404, ""], [403, ""], [200, "{}"], [200, "[]"], [200, "<html>"]] as const) {
+        [status, body] = [code, text];
+        assert.notEqual((await read(origin)).code, 0, `${code} ${text}`);
+      }
       status = 404;
-      assert.deepEqual(await read(), [0, "{}"]);
-      status = 403;
-      assert.equal((await read())[0], 1);
+      assert.match((await read(origin)).output, /answers 404: run the workflow by hand with fresh/);
+      assert.equal((await read(origin, "FRESH=true")).code, 0);
+      assert.equal(readFileSync(output, "utf8"), "{}\n");
     },
   );
-  const first = await run("/", script, output, "https://absent.invalid", "localhost");
-  assert.deepEqual([first.code, readFileSync(output, "utf8")], [0, "{}\n"]);
-  assert.match(first.output, /has no address yet/);
-  const down = await run("/", script, output, "https://absent.invalid", "also-absent.invalid");
-  assert.equal(down.code, 1);
-  assert.match(down.output, /the network is down/);
+  assert.match((await read("https://absent.invalid")).output, /answers nothing/);
 });
 
 test("a page keeps its day from one publication to the next, and the published site is compared whole", async () => {
@@ -108,9 +105,9 @@ test("a page keeps its day from one publication to the next, and the published s
   const sitemap = readFileSync(join(site, "sitemap.xml"), "utf8");
   assert.equal(sitemap.split("<lastmod>2026-01-02</lastmod>").length, 14);
   commitAll(folder, "2026-02-03");
-  const compare = async (headers = HEADERS): Promise<[number | null, string]> => {
+  const compare = async (headers: Readonly<Record<string, string>> = HEADERS, absent = 404): Promise<[number | null, string]> => {
     let outcome: [number | null, string] = [null, ""];
-    await serve(folderServer(site, headers), async (origin) => {
+    await serve(folderServer(site, headers, absent), async (origin) => {
       const { code, output } = await run(folder, "scripts/check-published.sh", origin);
       outcome = [code, output];
     });
@@ -122,6 +119,9 @@ test("a page keeps its day from one publication to the next, and the published s
   const [weak, cause] = await compare({ ...HEADERS, "content-security-policy": "default-src *" });
   assert.equal(weak, 1);
   assert.match(cause, /has no header content-security-policy/);
+  const { "strict-transport-security": _, ...others } = HEADERS;
+  assert.match((await compare(others))[1], /has no header strict-transport-security/);
+  assert.match((await compare(HEADERS, 200))[1], /an absent address answers 200/);
   for (const path of ["overlay1/index.html", "data/status.json", "robots.txt"]) {
     const text = readFileSync(join(site, path), "utf8");
     writeFileSync(join(site, path), `${text} `);

@@ -21,7 +21,9 @@ test("the published folder holds the site, the unchanged files and nothing else"
   for (const [path, text] of SAMPLE) assert.equal(readFileSync(join(folder, path), "utf8"), text);
   writeSite(new Map(), folder, PATHS.public);
   assert.deepEqual(filesIn(folder), filesIn(PATHS.public));
-  assert.throws(() => writeSite(new Map([["/CNAME", "example.org"]]), folder, PATHS.public), /EEXIST/);
+  assert.throws(() => writeSite(SAMPLE, folder, PATHS.public), /holds something other than the site/);
+  assert.deepEqual(filesIn(folder), filesIn(PATHS.public));
+  assert.throws(() => writeSite(new Map([["/CNAME", "example.org"]]), join(folder, "new"), PATHS.public), /EEXIST/);
 });
 
 test("the unchanged files answer for the domain and for the search engines", () => {

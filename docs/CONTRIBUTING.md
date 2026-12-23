@@ -36,7 +36,7 @@ A new point counts the pseudocode of its day. `pnpm run past HEAD^ "$(date -u +%
 
 ## Site
 
-The sitemap gives the day each page last changed. The publication computes it: a page whose content equals the published one keeps its day, another takes the day of the commit.
+The sitemap gives the day each page last changed. The publication computes it: a page whose content equals the published one keeps its day, another takes the day of the commit. When the published days cannot be read, nothing is published; the workflow `pages`, run by hand with `fresh`, publishes without them, as the first publication does.
 
 A page in English, French and Japanese says the same thing in each: a change of one carries the others.
 
