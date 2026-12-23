@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Pseudo-code lisible de Dragon Quest Monsters: Joker, et carte de sa ROM.
+  Pseudo-code de Dragon Quest Monsters: Joker, et carte de sa ROM.
 </p>
 
 <p align="center">

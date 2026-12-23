@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Readable pseudocode of Dragon Quest Monsters: Joker, and the map of its ROM.
+  Pseudocode of Dragon Quest Monsters: Joker, and the map of its ROM.
 </p>
 
 <p align="center">

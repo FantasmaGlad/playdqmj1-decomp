@@ -6,7 +6,7 @@ body:
     id: page
     attributes:
       label: Page
-      description: The address of the function, for example https://reverse.dqmj1.wiki/overlay1/0x02190000/.
+      description: The address of the function, for example https://reverse.dqmj1.wiki/overlay1/0x02184b40/.
     validations:
       required: true
   - type: textarea
