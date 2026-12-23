@@ -1,0 +1,20 @@
+#pragma pseudocode raw
+
+void FUN_02064a88(void)
+
+{
+  FUN_0203f954(0xf);
+  FUN_0203f820(&DAT_02181ed8,0);
+  FUN_0203f820(&DAT_02181eec,1);
+  FUN_0203f820(&DAT_02181f00,2);
+  FUN_0203f820(&DAT_02181f14,3);
+  FUN_0203f858(&DAT_02181ed8,0xa58,0xfffff5e0,0xfffff940);
+  FUN_0203f858(&DAT_02181eec,0xba8,0x328,0xfffff588);
+  FUN_0203f858(&DAT_02181f00,0xfffff6d8,0xfffff548,0xfffff880);
+  FUN_0203f858(&DAT_02181f14,0xfffff940,600,0xe50);
+  FUN_0203f8e8(&DAT_02181ed8,0x1f,0x1f,0x1f);
+  FUN_0203f8e8(&DAT_02181eec,10,0xf,0x14);
+  FUN_0203f8e8(&DAT_02181f00,10,9,7);
+  FUN_0203f8e8(&DAT_02181f14,0x15,0x15,0x18);
+  return;
+}

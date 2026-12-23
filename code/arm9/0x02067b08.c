@@ -1,0 +1,377 @@
+#pragma pseudocode raw
+
+undefined4 FUN_02067b08(undefined4 param_1)
+
+{
+  switch(param_1) {
+  case 8:
+    return 8;
+  case 9:
+    break;
+  case 10:
+    break;
+  case 0xb:
+    break;
+  case 0xc:
+    break;
+  case 0xd:
+    break;
+  case 0xe:
+    break;
+  case 0xf:
+    break;
+  case 0x10:
+    return 0x20;
+  case 0x11:
+    return 0x20;
+  case 0x12:
+    return 0x20;
+  case 0x13:
+    return 0x20;
+  case 0x14:
+    return 0x20;
+  case 0x15:
+    return 0x20;
+  case 0x16:
+    return 0x20;
+  case 0x17:
+    return 0x20;
+  case 0x18:
+    return 0x20;
+  case 0x19:
+    return 0x20;
+  case 0x1a:
+    break;
+  case 0x1b:
+    break;
+  case 0x1c:
+    break;
+  case 0x1d:
+    break;
+  case 0x1e:
+    break;
+  case 0x1f:
+    break;
+  case 0x20:
+    return 0x20;
+  case 0x21:
+    return 0x20;
+  case 0x22:
+    return 0x20;
+  case 0x23:
+    return 0x20;
+  case 0x24:
+    return 0x20;
+  case 0x25:
+    return 0x20;
+  case 0x26:
+    break;
+  case 0x27:
+    break;
+  case 0x28:
+    break;
+  case 0x29:
+    break;
+  case 0x2a:
+    break;
+  case 0x2b:
+    break;
+  case 0x2c:
+    break;
+  case 0x2d:
+    break;
+  case 0x2e:
+    break;
+  case 0x2f:
+    break;
+  case 0x30:
+    return 0x20;
+  case 0x31:
+    return 0x20;
+  case 0x32:
+    return 0x20;
+  case 0x33:
+    break;
+  case 0x34:
+    break;
+  case 0x35:
+    break;
+  case 0x36:
+    break;
+  case 0x37:
+    break;
+  case 0x38:
+    break;
+  case 0x39:
+    break;
+  case 0x3a:
+    break;
+  case 0x3b:
+    break;
+  case 0x3c:
+    break;
+  case 0x3d:
+    break;
+  case 0x3e:
+    break;
+  case 0x3f:
+    break;
+  case 0x40:
+    return 0x20;
+  case 0x41:
+    return 0x20;
+  case 0x42:
+    return 0x20;
+  case 0x43:
+    break;
+  case 0x44:
+    break;
+  case 0x45:
+    break;
+  case 0x46:
+    break;
+  case 0x47:
+    break;
+  case 0x48:
+    break;
+  case 0x49:
+    break;
+  case 0x4a:
+    break;
+  case 0x4b:
+    break;
+  case 0x4c:
+    break;
+  case 0x4d:
+    break;
+  case 0x4e:
+    break;
+  case 0x4f:
+    break;
+  case 0x50:
+    return 0x20;
+  case 0x51:
+    return 0x20;
+  case 0x52:
+    return 0x20;
+  case 0x53:
+    break;
+  case 0x54:
+    break;
+  case 0x55:
+    break;
+  case 0x56:
+    break;
+  case 0x57:
+    break;
+  case 0x58:
+    break;
+  case 0x59:
+    break;
+  case 0x5a:
+    break;
+  case 0x5b:
+    break;
+  case 0x5c:
+    break;
+  case 0x5d:
+    break;
+  case 0x5e:
+    break;
+  case 0x5f:
+    break;
+  case 0x60:
+    return 0x20;
+  case 0x61:
+    return 0x20;
+  case 0x62:
+    break;
+  case 99:
+    break;
+  case 100:
+    return 0x10;
+  case 0x65:
+    break;
+  case 0x66:
+    break;
+  case 0x67:
+    break;
+  case 0x68:
+    break;
+  case 0x69:
+    break;
+  case 0x6a:
+    break;
+  case 0x6b:
+    break;
+  case 0x6c:
+    break;
+  case 0x6d:
+    break;
+  case 0x6e:
+    break;
+  case 0x6f:
+    break;
+  case 0x70:
+    break;
+  case 0x71:
+    break;
+  case 0x72:
+    break;
+  case 0x73:
+    break;
+  case 0x74:
+    break;
+  case 0x75:
+    break;
+  case 0x76:
+    break;
+  case 0x77:
+    break;
+  case 0x78:
+    break;
+  case 0x79:
+    break;
+  case 0x7a:
+    break;
+  case 0x7b:
+    break;
+  case 0x7c:
+    break;
+  case 0x7d:
+    break;
+  case 0x7e:
+    break;
+  case 0x7f:
+    break;
+  case 0x80:
+    return 0x20;
+  case 0x81:
+    return 0x20;
+  case 0x82:
+    return 0x20;
+  case 0x83:
+    return 0x20;
+  case 0x84:
+    return 0x20;
+  case 0x85:
+    return 0x20;
+  case 0x86:
+    return 0x20;
+  case 0x87:
+    return 0x20;
+  case 0x88:
+    return 0x20;
+  case 0x89:
+    return 0x20;
+  case 0x8a:
+    return 0x20;
+  case 0x8b:
+    return 0x20;
+  case 0x8c:
+    return 0x20;
+  case 0x8d:
+    return 0x20;
+  case 0x8e:
+    return 0x20;
+  case 0x8f:
+    return 0x20;
+  case 0x90:
+    return 0x20;
+  case 0x91:
+    return 0x20;
+  case 0x92:
+    return 0x20;
+  case 0x93:
+    return 0x20;
+  case 0x94:
+    return 0x20;
+  case 0x95:
+    return 0x20;
+  case 0x96:
+    return 0x20;
+  case 0x97:
+    return 0x20;
+  case 0x98:
+    return 0x20;
+  case 0x99:
+    return 0x20;
+  case 0x9a:
+    return 0x20;
+  case 0x9b:
+    return 0x20;
+  case 0x9c:
+    return 0x20;
+  case 0x9d:
+    return 0x20;
+  case 0x9e:
+    return 0x20;
+  case 0x9f:
+    return 0x20;
+  case 0xa0:
+    return 0x20;
+  case 0xa1:
+    return 0x20;
+  case 0xa2:
+    return 0x20;
+  case 0xa3:
+    return 0x20;
+  case 0xa4:
+    return 0x20;
+  case 0xa5:
+    return 0x20;
+  case 0xa6:
+    return 0x20;
+  case 0xa7:
+    return 0x20;
+  case 0xa8:
+    return 0x20;
+  case 0xa9:
+    return 0x20;
+  case 0xaa:
+    return 0x20;
+  case 0xab:
+    return 0x20;
+  case 0xac:
+    return 0x20;
+  case 0xad:
+    return 0x20;
+  case 0xae:
+    return 0x20;
+  case 0xaf:
+    return 0x20;
+  case 0xb0:
+    return 0x20;
+  case 0xb1:
+    return 0x20;
+  case 0xb2:
+    return 0x20;
+  case 0xb3:
+    return 0x20;
+  case 0xb4:
+    return 0x20;
+  case 0xb5:
+    return 0x20;
+  case 0xb6:
+    return 0x20;
+  case 0xb7:
+    return 0x20;
+  case 0xb8:
+    return 0x20;
+  case 0xb9:
+    return 0x20;
+  case 0xba:
+    return 0x20;
+  case 0xbb:
+    return 0x20;
+  case 0xbc:
+    return 0x20;
+  case 0xbd:
+    return 0x20;
+  case 0xbe:
+    return 0x20;
+  case 0xbf:
+    return 0x20;
+  }
+  return 0;
+}

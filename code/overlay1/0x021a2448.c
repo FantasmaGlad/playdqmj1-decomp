@@ -1,0 +1,45 @@
+#pragma pseudocode raw
+
+void FUN_021a2448(void)
+
+{
+  byte bVar1;
+  int iVar2;
+  uint uVar3;
+  
+  uVar3 = (uint)DAT_0221e408;
+  bVar1 = (&DAT_0221d616)[(uint)DAT_0221e409 * 0x1f8];
+  (&DAT_0221d2c0)[uVar3 * 8] = (&DAT_0221d2c0)[uVar3 * 8] & 0xc0;
+  (&DAT_0221d2bc)[uVar3 * 2] = (&DAT_0221d2bc)[uVar3 * 2] & 0xfffffffe;
+  if ((bVar1 & 0x1f) >> 4 == 0) {
+    iVar2 = FUN_02186cd0(DAT_0221e409);
+    uVar3 = (uint)DAT_0221e408;
+    if (iVar2 == 0) {
+      (&DAT_0221d2c0)[uVar3 * 8] = (&DAT_0221d2c0)[uVar3 * 8] & 0xc0;
+      (&DAT_0221d2bc)[uVar3 * 2] = (&DAT_0221d2bc)[uVar3 * 2] & 0xfffffffe;
+    }
+    else {
+      (&DAT_0221d2bc)[uVar3 * 2] = (&DAT_0221d2bc)[uVar3 * 2] & 0xfffffffe | 1;
+    }
+  }
+  else {
+    uVar3 = (uint)DAT_0221e408;
+    (&DAT_0221d2c0)[uVar3 * 8] = (&DAT_0221d2c0)[uVar3 * 8] & 0xc0;
+    (&DAT_0221d2bc)[uVar3 * 2] = (&DAT_0221d2bc)[uVar3 * 2] & 0xfffffffe;
+  }
+  DAT_0221e42a = 1;
+  DAT_0221e424 = 1;
+  DAT_0221e42c = 2;
+  DAT_0221e426 = 2;
+  if (((byte)(&DAT_0221d616)[(uint)DAT_0221e409 * 0x1f8] & 0x1f) >> 4 == 0) {
+    DAT_0221e428 = 0x81;
+    DAT_0221e42e = 0x13;
+    FUN_020361e4(0);
+    return;
+  }
+  DAT_0221e428 = 0x82;
+  DAT_0221e42e = 0x83;
+  FUN_020361e4(0);
+  FUN_02036304(DAT_0221e409);
+  return;
+}
