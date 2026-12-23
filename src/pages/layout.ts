@@ -3,6 +3,7 @@ import { escape } from "../escape.ts";
 import { SITE } from "../links.ts";
 import { DEFAULT_LOCALE, LOCALES, pathOf } from "../locales/index.ts";
 import type { Locale } from "../locales/text.ts";
+import { shareImage } from "../share.ts";
 import { renderFooter } from "./footer.ts";
 import type { Page } from "./page.ts";
 import { structured } from "./structured.ts";
@@ -46,6 +47,7 @@ function head(page: Page, assets: Assets): string {
     `<link rel="canonical" href="${SITE}${page.path}">`,
     ...alternates(page),
     ...sharing(page),
+    ...shareImage(page.locale),
     ...structured(page),
     `<link rel="stylesheet" href="${assets.style}">`,
     ...scripts(page, assets),

@@ -68,7 +68,7 @@ export function modulePage(module: ModuleMap): Page {
     path: `/${module.module}/`,
     locale,
     translated: undefined,
-    title: `${title} of Dragon Quest Monsters: Joker | PlayDQMJ1`,
+    title: `${title}, Dragon Quest Monsters: Joker | PlayDQMJ1`,
     description: `The ${number(entries.length)} located functions of the module ${title}, with their address, size, origin, status and pseudocode.`,
     main: main.filter((part) => part !== "").join("\n"),
     indexed: true,
