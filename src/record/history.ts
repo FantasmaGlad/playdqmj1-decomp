@@ -40,7 +40,7 @@ export function admitContinuation(before: readonly Point[], after: readonly Poin
   const last = after.at(-1);
   admit((last?.day ?? "") <= today, () => `history: ${last?.day} is after ${today}`);
   if (writeHistory(before) === writeHistory(after)) return;
-  const kept = before.filter(({ day }) => day !== last?.day);
+  const kept = last?.day === today ? before.filter(({ day }) => day !== today) : before;
   admit(writeHistory(kept) === writeHistory(after.slice(0, -1)), () => "history: a point of the past was changed, removed or added");
   const { pseudocode } = tallyOf(atlas.entries);
   admit(JSON.stringify(last?.pseudocode) === JSON.stringify(pseudocode), () => "history: the new point and the code do not count the same pseudocode");

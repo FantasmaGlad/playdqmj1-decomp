@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { checkCode } from "../code/check.ts";
+import { checkCode, checkCoverage } from "../code/check.ts";
 import { readLibrary } from "../code/library.ts";
 import { buildAtlas } from "../map/atlas.ts";
 import { readCheckout } from "../map/checkout.ts";
@@ -16,6 +16,7 @@ const { revision, files } = readCheckout(folder as string);
 const library = readLibrary(PATHS.code);
 const atlas = buildAtlas(revision, files, library);
 checkCode(PATHS.code, atlas, library);
+checkCoverage(atlas);
 const points = addPoint(recordedPoints(), atlas, day as string);
 mkdirSync(PATHS.cache, { recursive: true });
 for (const text of files.values()) writeFileSync(join(PATHS.cache, `${digestOf(text)}.json`), text);

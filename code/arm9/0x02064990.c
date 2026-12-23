@@ -1,0 +1,18 @@
+#pragma pseudocode raw
+
+void FUN_02064990(void)
+
+{
+  FUN_0203f390(&DAT_02181f28);
+  DAT_021818b4 = FUN_0203f3ac(&DAT_02181f28);
+  FUN_0203f3c4(0,0x1e000);
+  FUN_0203f468(0,0x1555);
+  FUN_0203f490(0,0x333);
+  FUN_0203f4b8(0,0xc8000);
+  FUN_0203f520(0,0);
+  FUN_0203f500(0,0,0x4000,0);
+  FUN_0203f4e0(0,0,0x4000,0x14000);
+  FUN_0203f7d0(0,1);
+  FUN_0206487c();
+  return;
+}

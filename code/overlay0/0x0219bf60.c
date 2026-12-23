@@ -1,0 +1,11 @@
+#pragma pseudocode raw
+
+void FUN_0219bf60(void)
+
+{
+  undefined4 in_r3;
+  
+  FUN_02067714(&DAT_021ef334,DAT_021ef340,DAT_021ef344 & 0xff,in_r3,in_r3);
+  FUN_02052b24(0x13,0x97,0x3a,0);
+  return;
+}

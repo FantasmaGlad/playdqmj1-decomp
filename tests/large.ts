@@ -11,16 +11,17 @@ type Shape = { readonly module: ModuleId; readonly start: number; readonly count
 type Random = (below: number) => number;
 
 const SHAPES: readonly Shape[] = [
-  { module: "arm9", start: 0x02000000, count: 2600 },
+  { module: "arm9", start: 0x02000000, count: 2900 },
   { module: "arm9-itcm", start: 0x01ff8000, count: 60 },
   { module: "arm9-dtcm", start: 0x027e0000, count: 1 },
-  { module: "overlay0", start: 0x021f0000, count: 1500 },
-  { module: "overlay1", start: 0x021f0000, count: 540 },
-  { module: "overlay2", start: 0x021f0000, count: 1900 },
+  { module: "overlay0", start: 0x021f0000, count: 1900 },
+  { module: "overlay1", start: 0x021f0000, count: 1700 },
+  { module: "overlay2", start: 0x021f0000, count: 2800 },
   { module: "arm7", start: 0x02380000, count: 330 },
-  { module: "arm7-wram", start: 0x037f8000, count: 180 },
+  { module: "arm7-wram", start: 0x037f8000, count: 500 },
 ];
 const WORDS = ["amber", "bridge", "copper", "delta", "ember", "forest", "granite", "harbor", "island", "jasper", "kettle", "lantern"];
+const VERBS = ["Clears", "Draws", "Keeps", "Reads", "Sorts", "Writes"];
 const STATUSES: readonly Status[] = ["located", "located", "read", "traced", "written", "proven"];
 
 function generator(seed: number): Random {
@@ -55,15 +56,13 @@ function moduleFiles(shape: Shape, random: Random, arm9: readonly string[]): { f
   const statuses: object[] = [];
   const code: [string, Written][] = [];
   const entries = own.flatMap((address, rank) => {
-    const noted = random(3) !== 0;
-    const value: Status = noted ? (STATUSES[random(STATUSES.length)] ?? "located") : "located";
-    const origin: Origin = noted ? (["game", "game", "game", "sdk", "library"] as const)[random(5)] ?? "game" : "unknown";
+    const value: Status = STATUSES[random(STATUSES.length)] ?? "located";
+    const origin: Origin = (["game", "game", "game", "sdk", "library"] as const)[random(5)] ?? "game";
     statuses.push({ module, address, value });
     const lines = Array.from({ length: 8 + random(60) }, (_, line) => `  iVar${line} = *(int *)(param_1 + 0x${line.toString(16)});`);
     if (origin === "game") code.push([`${module}/${address}`, { state: random(4) === 0 ? "reviewed" : "raw", text: `void FUN_${address.slice(2)}(int param_1)\n\n{\n${lines.join("\n")}\n}\n` }]);
-    if (!noted) return [];
     const id = `${pick(WORDS)}_${pick(WORDS)}_${module.replace("-", "_")}_${rank}`;
-    return [{ address, id, kind: "function", origin: { value: origin, evidence: "Invented" }, summary: `Moves the ${pick(WORDS)} to the ${pick(WORDS)}, then counts each ${pick(WORDS)}.`, core: `crates/sample/src/${pick(WORDS)}.rs::rule_${random(300)}` }];
+    return [{ address, id, kind: "function", origin: { value: origin, evidence: `Uses the variable at 0x02099e04, as arm9 ${address} does, a function of the game.` }, summary: `Moves the ${pick(WORDS)} of the ${pick(WORDS)} to the ${pick(WORDS)}, then counts each ${pick(WORDS)} by its rank in the table ${rank}. ${pick(VERBS)} the ${pick(WORDS)} left.`, core: `crates/sample/src/${pick(WORDS)}.rs::rule_${random(300)}` }];
   });
   const image = { region: "eur", sha256: digestOf(module), address: hex(start), size: end - start + 0x3000, zeroed: 0x1000 };
   const facts = { schema: 1, module, image, functions, data: [{ address: hex(end), size: 0x2c00 }], unattributed: [{ address: hex(end + 0x2c00), size: 0x400 }] };

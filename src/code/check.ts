@@ -60,6 +60,12 @@ function checkOrigins(atlas: Atlas, library: Library): void {
   }
 }
 
+export function checkCoverage(atlas: Atlas): void {
+  const missing = atlas.entries.filter(({ origin, pseudocode }) => origin === "game" && pseudocode.state === "none");
+  const [first] = missing;
+  if (first !== undefined) refuse(`${fileOf(first)} is missing: ${missing.length} functions of the game have no pseudocode`);
+}
+
 function headerTypes(folder: string, atlas: Atlas, modules: readonly ModuleId[]): Set<string> {
   const pathOf = (module: ModuleId): string => `code/${module}/types.h`;
   const known = new Set(typeNames(admitCommon(readFileSync(join(folder, "pseudocode.h"), "utf8")), "code/pseudocode.h"));

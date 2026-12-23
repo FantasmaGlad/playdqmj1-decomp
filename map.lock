@@ -1,5 +1,24 @@
 {
   "schema": 1,
-  "revision": null,
-  "files": {}
+  "revision": "460deecd60b78f1b5ac95775bbfd4e3663d9bac8",
+  "files": {
+    "map/arm7-main/facts.json": "7f9999a47f51b5fa5b17c216409af058b75bbc2828f94e6d8299f11e9938f5c1",
+    "map/arm7-main/notes.json": "b3d8a97740b6958fd9d07b416108a6b0bb254d34c161de49e5809213edaf8d77",
+    "map/arm7-wram/facts.json": "d7b008fb0054695c5ef1aa93b17c260d93ceccd361232f08b4ed8f386cca9629",
+    "map/arm7-wram/notes.json": "de9038ef46957f3c61824abdef23e9605daf5771ed1ee666c654f9743a0bf51f",
+    "map/arm7/facts.json": "21b92f4374401a2171827844a7773b01137ba8e8e7bbd1f5f338f04691b7b75b",
+    "map/arm7/notes.json": "e327dc877caa886f8ee5e61ccc77c141c64a69d7bee1a7fec5a7c99c9d0525fa",
+    "map/arm9-dtcm/facts.json": "6db3c08a1e38fe889694b63bc257d084bdb777ee0de0b80cfa0ae6f96dd02806",
+    "map/arm9-itcm/facts.json": "cf6106cdc3c8803ee3e4d6d801b99bbdae1eea08e96797ffdf2700df8a11d1e1",
+    "map/arm9-itcm/notes.json": "1c32876dba696df041eebd371a004a00ea8f6e8ff892886414b8345e41fc1a4f",
+    "map/arm9/facts.json": "22684dfb05f0d60b665e92e02f93818fb798be9ba9edf95dfc29c25803046f2d",
+    "map/arm9/notes.json": "41c388a9bacad5d803f06aba998041df7d5b5639b851910b535ed02bf85d5086",
+    "map/overlay0/facts.json": "585b3555f769888790aeca65e41b5229d85d467210f98d04bf4b27872a21c1cf",
+    "map/overlay0/notes.json": "759f8377ad653ec30c2e0975157ba2b7276517893795c0afe58d68a5df475dcb",
+    "map/overlay1/facts.json": "7c473cf4ba45fcd657167b93e8cd25069f5e1dffa463fa74cca4095b75d0dce5",
+    "map/overlay1/notes.json": "31cbbbdaec7db630e09003bb654a210df14d19d56cfc6c78e624ebeea1640e3f",
+    "map/overlay2/facts.json": "6d15944b34b8abea1fa01e9b28dad58e85e1c9094ec05aab277f2f2535fc8c63",
+    "map/overlay2/notes.json": "7e00a0369232e1e31a41fbdfc56d4bf6defa0588fde1dd5bb4992c6296705001",
+    "map/status.json": "22a5133f9877fce88d40c4faeaad2e58609d0cb5f2d71a765624c492446bc6a9"
+  }
 }

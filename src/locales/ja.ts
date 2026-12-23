@@ -35,6 +35,7 @@ export const JA: Locale = {
     overlay2: "ニンテンドーWi-Fiコネクション",
     arm7: "サウンド、時計、タッチスクリーン",
     "arm7-wram": "ARM7 が専用メモリにコピーするコード",
+    "arm7-main": "ARM7 のプログラム（メインメモリにコピー）",
   },
   home: {
     title: "ドラゴンクエストモンスターズ ジョーカーの逆コンパイル | PlayDQMJ1",

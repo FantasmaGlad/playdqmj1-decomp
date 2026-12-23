@@ -25,13 +25,25 @@ test("the plan holds every byte of each module once, in order", () => {
 
 test("the search index finds a function by its address and by each word", () => {
   const index = source("search");
-  const { keys, common } = json<{ keys: string[]; common: string[] }>(index);
-  const bucket = (key: string): string[] => (keys.includes(key) ? json<[string][]>(index.replace("index.json", `${key}.json`)).map(([path]) => path) : []);
+  const { keys, common, rows } = json<{ keys: string[]; common: string[]; rows: number }>(index);
+  const file = <T>(name: string): T => json<T>(index.replace("index.json", `${name}.json`));
+  const paths = file<[string][]>("rows-0").map(([path]) => path);
+  assert.ok(paths.length <= rows);
+  const bucket = (key: string): string[] => {
+    const ranks = new Set<number>();
+    for (const [, steps] of keys.includes(key) ? file<[string, number[]][]>(key) : []) {
+      steps.reduce((rank, step) => {
+        ranks.add(rank + step);
+        return rank + step;
+      }, 0);
+    }
+    return [...ranks].toSorted((one, other) => one - other).map((rank) => paths[rank] ?? assert.fail(`${key} ${rank}`));
+  };
   assert.deepEqual(bucket("x021f0"), ["/overlay1/0x021f0000/", "/overlay1/0x021f0040/", "/overlay1/0x021f00c0/", "/overlay2/0x021f0040/"]);
   for (const key of ["pic", "wei", "slo", "ran"]) assert.ok(bucket(key).includes("/overlay1/0x021f0040/"), key);
   for (const word of ["and", "of"]) assert.ok(common.includes(word) && !keys.includes(word), word);
   assert.ok(keys.every((key) => key.length === 2 || key.length === 3 || /^x[0-9a-f]{5}$/.test(key)));
-  assert.deepEqual([...SAMPLE.keys()].filter((path) => path.startsWith("/search/")).length, keys.length + 1);
+  assert.equal([...SAMPLE.keys()].filter((path) => path.startsWith("/search/")).length, keys.length + 2);
 });
 
 test("the downloads are the files of the map, unchanged", () => {

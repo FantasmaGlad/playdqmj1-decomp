@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      fresh:
+        description: Publish although the published dates cannot be read
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -34,6 +39,8 @@ jobs:
       - run: pnpm run test
       - run: pnpm run check
       - name: Read the day each published page last changed
+        env:
+          FRESH: ${{ inputs.fresh || false }}
         run: scripts/published-dates.sh "$RUNNER_TEMP/dates.json"
       - run: node src/build.ts --dates "$RUNNER_TEMP/dates.json"
       - name: List the addresses that change

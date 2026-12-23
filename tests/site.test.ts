@@ -182,10 +182,10 @@ test("a page, a file and a site that weigh too much are refused", () => {
   assert.equal(heaviest, Math.max(...EVERY.slice(0, PAGES.length).map((html) => Buffer.byteLength(html))));
 });
 
-test("seven thousand functions stay within the budgets", () => {
+test("ten thousand described functions stay within the budgets", () => {
   const content = large();
   const { site, sent } = weigh(render(content));
-  assert.ok(content.atlas.entries.length > 7000);
+  assert.ok(content.atlas.entries.length > 10_000 && content.atlas.entries.every(({ note }) => note !== undefined));
   assert.ok(site < BUDGET.site && sent < BUDGET.sentPage);
 });
 

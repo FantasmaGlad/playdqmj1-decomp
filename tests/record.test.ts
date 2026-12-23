@@ -61,7 +61,9 @@ test("a curve keeps its past, and its new point counts the map and the code of t
   const next = point(DAY);
   kept([old, next]);
   kept([old, next], [old, next]);
-  kept([old, next], [old, point(DAY, { pseudocode: { reviewed: 0, raw: 1, none: 7 } })]);
+  const earlier = point(DAY, { pseudocode: { reviewed: 0, raw: 1, none: 7 } });
+  kept([old, next], [old, earlier], DAY);
+  assert.throws(() => kept([old, next], [old, earlier]), /a point of the past was changed, removed or added/);
   assert.throws(() => kept([point("2026-01-01", { status: old.status, pseudocode: { reviewed: 8, raw: 0, none: 0 } }), next]), /a point of the past was changed/);
   assert.throws(() => kept([next]), /a point of the past was changed, removed or added/);
   assert.throws(() => kept([point("2025-12-31"), old, next]), /a point of the past was changed, removed or added/);

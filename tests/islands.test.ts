@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
+import { searchIndex } from "../src/data/search.ts";
+import { sampleAtlas } from "./fixture.ts";
 import { captures, page, SAMPLE } from "./served.ts";
 
 type Listener = (event: object) => void;
@@ -126,13 +128,14 @@ test("the search answers by name, by word and by address, and reads only what it
     assert.equal(outcome["textContent"], "", text);
   }
   assert.equal(new Set(asked).size, asked.length);
-  assert.ok(asked.length <= 9, String(asked));
+  assert.ok(asked.length <= 10, String(asked));
 });
 
 test("the search shows the first fifty results and says how many there are", async () => {
-  const rows = Array.from({ length: 51 }, (_, rank) => [`/arm9/0x${rank}/`, `amber_${rank}`, "located", "", "amber"]);
+  const rows = Array.from({ length: 51 }, (_, rank) => [`/arm9/0x${rank}/`, `amber_${rank}`, ""]);
+  const amber = [["amber", rows.map((_, rank) => Math.min(rank, 1))]];
   const { root, input, outcome, results } = searchField();
-  run("search", root, answering({ "index.json": { keys: ["amb"], common: [] }, "amb.json": rows }));
+  run("search", root, answering({ "index.json": { keys: ["50", "amb"], common: [], rows: 40 }, "50.json": [["50", [50]]], "amb.json": amber, "rows-0.json": rows.slice(0, 40), "rows-1.json": rows.slice(40) }));
   const ask = async (text: string): Promise<void> => {
     input["value"] = text;
     input.listeners.get("input")?.({});
@@ -141,8 +144,12 @@ test("the search shows the first fifty results and says how many there are", asy
   await ask("amber");
   assert.equal(outcome["textContent"], "51 found. 50 shown");
   assert.equal(results.children.length, 50);
-  await ask("amber_7");
-  assert.equal(((results.children[0] as Element).children[0] as Element)["textContent"], "amber_7");
+  for (const name of ["amber_7", "amber_50"]) {
+    await ask(name);
+    assert.equal(((results.children[0] as Element).children[0] as Element)["textContent"], name);
+  }
+  await ask("amber_5");
+  assert.equal(outcome["textContent"], "2 found");
 });
 
 test("a search that fails says so, and is asked again the next time", async () => {
@@ -163,11 +170,38 @@ test("a search that fails says so, and is asked again the next time", async () =
   assert.equal(results.children.length, 1);
 });
 
+test("the exact name of a function finds it, whatever its words", async () => {
+  const names = ["is_alive", "has_item", "on_pick", "to_fixed", "for_each_slot", "no_op", "hp_below", "is_on"];
+  const atlas = sampleAtlas((map) => {
+    const [note] = map.arm9Notes.entries.splice(0);
+    const [routine] = map.arm9.functions.splice(0);
+    if (note === undefined || routine === undefined) assert.fail("sample");
+    map.arm9.data = [];
+    map.arm9.unattributed = [{ address: "0x02000080", size: map.arm9.image.size - 0x80 }];
+    map.status.entries = map.status.entries.filter(({ module }) => module !== "arm9");
+    names.forEach((id, rank) => {
+      const address = `0x020000${(rank * 0x10).toString(16).padStart(2, "0")}`;
+      map.arm9.functions.push({ ...routine, address, size: 0x10, calls: [], indirect_calls: [], reads: [], writes: [], regions: {} });
+      map.arm9Notes.entries.push({ ...note, address, id, summary: "Described." });
+      map.status.entries.splice(rank, 0, { module: "arm9", address, value: "located" });
+    });
+  });
+  const content = Object.fromEntries([...searchIndex(atlas).files].map(([path, text]) => [path.split("/").at(-1) ?? "", JSON.parse(text) as unknown]));
+  const { root, input, results } = searchField();
+  run("search", root, answering(content));
+  for (const name of names) {
+    input["value"] = name;
+    input.listeners.get("input")?.({});
+    await settle();
+    assert.equal(((results.children[0] as Element | undefined)?.children[0] as Element | undefined)?.["textContent"], name, name);
+  }
+});
+
 test("a late answer never replaces the answer to a newer question", async () => {
   const { root, input, outcome } = searchField();
-  const row = (name: string): unknown[] => [[`/arm9/${name}/`, name, "located", "", name]];
+  const rows = ["slow", "fast", "faster"].map((name) => [`/arm9/${name}/`, name, ""]);
   const waiting = new Map<string, () => void>();
-  const content: Record<string, unknown> = { "index.json": { keys: ["slo", "fas"], common: [] }, "slo.json": row("slow"), "fas.json": [...row("fast"), ...row("faster")] };
+  const content: Record<string, unknown> = { "index.json": { keys: ["slo", "fas"], common: [], rows: 3 }, "slo.json": [["slow", [0]]], "fas.json": [["fast", [1]], ["faster", [2]]], "rows-0.json": rows };
   run("search", root, async (path) => {
     if (path.endsWith("/slo.json")) await new Promise<void>((done) => waiting.set("slow", done));
     return answering(content)(path);

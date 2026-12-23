@@ -1,4 +1,4 @@
-export const MODULES = ["arm9", "arm9-itcm", "arm9-dtcm", "overlay0", "overlay1", "overlay2", "arm7", "arm7-wram"] as const;
+export const MODULES = ["arm9", "arm9-itcm", "arm9-dtcm", "overlay0", "overlay1", "overlay2", "arm7", "arm7-wram", "arm7-main"] as const;
 export type ModuleId = (typeof MODULES)[number];
 
 const TITLES: Record<ModuleId, string> = {
@@ -10,6 +10,7 @@ const TITLES: Record<ModuleId, string> = {
   overlay2: "Overlay 2",
   arm7: "ARM7",
   "arm7-wram": "ARM7 WRAM",
+  "arm7-main": "ARM7 main program",
 };
 
 const PLACES = MODULES.map((id) => id.replace("-", "_")).join("|");

@@ -1,0 +1,44 @@
+#pragma pseudocode raw
+
+void FUN_021df00c(int param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = (int)*(short *)(param_1 + 0x10e);
+  iVar1 = 0;
+  if (iVar2 == 0) {
+    iVar1 = 0xccc;
+  }
+  else if (iVar2 - 1U < 0x25) {
+    iVar1 = 0xccc;
+  }
+  else if (iVar2 - 0x25U < 0x161) {
+    iVar1 = FUN_02047dd8();
+    switch((*(ushort *)(iVar1 + 4) & 0xfff) >> 8) {
+    case 0:
+      iVar1 = 0x666;
+      break;
+    case 1:
+      iVar1 = 0x99a;
+      break;
+    case 2:
+      iVar1 = 0xccd;
+      break;
+    case 3:
+      iVar1 = 0x1000;
+      break;
+    case 4:
+      iVar1 = 0x14cd;
+      break;
+    default:
+      iVar1 = 0x1000;
+    }
+  }
+  if (iVar1 == 0) {
+    return;
+  }
+  FUN_020381f0(param_2);
+  return;
+}

@@ -22,6 +22,7 @@ A raw file is the output of the decompiler. Its names say nothing certain, and i
 | String | Its address alone: `s_021f0180`, `u_021f0180`, `PTR_s_021f0180` |
 | Character | One that no text shows: `'\0'`, `'\n'`, `'\x01'`. Any other is written as a number: `0x53` |
 | Comment, table of values | None |
+| Number | As the code holds it. The signature of a file format reads as letters, and stays a number |
 | Function defined | The one at the address of the file, or `thunk_FUN_` and the address of a function the map says it calls |
 
 A reviewed file was rewritten under this guide, then compared with the instructions of the function in a separate review.
@@ -42,13 +43,14 @@ A reviewed file was rewritten under this guide, then compared with the instructi
 2. A narrowing that the function performs is a cast: `(u16)(value + 1)`.
 3. `code/<module>/types.h` holds the structures, the enumerations, the variables and the prototypes of the functions of that module, and nothing of another module. A file that calls a function of another module includes the header of that module in its own: `#include "../arm9/types.h"`. This is checked. The prototype of an `unresolved_` function lives in the header of the module that calls it.
 4. A structure states its size with `SIZE`, and a field reached at a known offset states it with `FIELD`. The compiler checks both for the ARM layout.
-5. A variable is declared with its address, `VARIABLE(0x02000400, u32 draw_state);`, under the name the map gives it. This is checked. A reviewed file declares no variable outside its function.
+5. A hardware register is reached through its address, which a constant of `types.h` names: `#define INTERRUPT_MASTER 0x04000208`, then `*(volatile u16 *)INTERRUPT_MASTER`.
+6. A variable is declared with its address, `VARIABLE(0x02000400, u32 draw_state);`, under the name the map gives it. This is checked. A reviewed file declares no variable outside its function.
 
 ## Control flow
 
 1. A loop driven by a counter is a `for`, even when it always runs once. Another loop that tests at its end is a `do`, and one that tests at its start is a `while`. There is no `goto`.
 2. An early `return` handles a special case. The main path is not nested.
-3. Three or more comparisons of one value with constants are a `switch`. Fewer are an `if`.
+3. Three or more comparisons of one value with constants are a `switch`. Fewer are an `if`. A case that runs on into the next one ends with `[[fallthrough]];`: this is checked.
 4. A division by a constant is written as a division, once its multiplication is proven equal to it for every input.
 5. A function that runs on into the next one ends with a call to it, which the map counts: `return next_function(value);`.
 6. The order of reads, writes and calls is the order of the original wherever a reader could observe it.

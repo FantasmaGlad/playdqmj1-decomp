@@ -18,7 +18,7 @@ Every line comes from reading the ROM. Nothing comes from another project that d
 
 ## Pseudocode
 
-One file describes one function: `code/<module>/<address>.c`, at its European address, as the map writes it. [STYLE.md](STYLE.md) gives the style, and `pnpm run check` applies it. A function of the development kit, of a library or of unknown origin has no file.
+One file describes one function: `code/<module>/<address>.c`, at its European address, as the map writes it. [STYLE.md](STYLE.md) gives the style, and `pnpm run check` applies it. Each function of the game in the pinned map has a file. A function of the development kit, of a library or of unknown origin has none.
 
 No byte of the ROM, text, name, image or sound of the game enters this repository, apart from the cover art of the readme. A monster, a skill or an item is known by its number.
 
@@ -26,7 +26,7 @@ No byte of the ROM, text, name, image or sound of the game enters this repositor
 
 The map belongs to [playdqmj1-reverse](https://github.com/FantasmaGlad/playdqmj1-reverse). `map.lock` holds the revision this repository reads and the SHA-256 digest of each file. A file with another digest is refused.
 
-This command reads the last commit of a local copy, moves the lock to it and adds a point to the progress curve:
+This command reads the last commit of a local copy, moves the lock to it and adds a point to the progress curve. It refuses a map whose functions of the game are not those of `code/`, so the pseudocode exported with that map comes first:
 
 ```bash
 pnpm run advance ../playdqmj1-reverse "$(date -u +%F)"
@@ -36,11 +36,11 @@ A new point counts the pseudocode of its day. `pnpm run past HEAD^ "$(date -u +%
 
 ## Site
 
-The sitemap gives the day each page last changed. The publication computes it: a page whose content equals the published one keeps its day, another takes the day of the commit.
+The sitemap gives the day each page last changed. The publication computes it: a page whose content equals the published one keeps its day, another takes the day of the commit. When the published days cannot be read, nothing is published; the workflow `pages`, run by hand with `fresh`, publishes without them, as the first publication does.
 
 A page in English, French and Japanese says the same thing in each: a change of one carries the others.
 
-`pnpm run preview` builds the site from an invented map of seven thousand functions, in `dist-preview/`. The build refuses a site beyond these weights, set in `src/budget.ts`:
+`pnpm run preview` builds the site from an invented map of ten thousand functions, in `dist-preview/`. The build refuses a site beyond these weights, set in `src/budget.ts`:
 
 | Limit | Value |
 | :--- | :--- |
