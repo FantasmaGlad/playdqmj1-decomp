@@ -52,8 +52,10 @@ export function typeNames(text: string, where: string): string[] {
 function admitVariable(atlas: Atlas, module: ModuleId, { tokens, pairs, where }: Reading, rank: number): void {
   const [address = "", comma] = tokens.slice(rank + 2, rank + 4);
   const end = pairs.get(rank + 1) ?? rank;
-  const bracket = tokens.indexOf("[", rank);
-  const name = tokens[(bracket > 0 && bracket < end ? bracket : end) - 1] ?? "";
+  const declared = tokens.slice(rank + 4, end);
+  const pointer = declared.findIndex((token, place) => token === "(" && declared[place + 1] === "*");
+  const bracket = declared.indexOf("[");
+  const name = (pointer < 0 ? declared.at(bracket < 0 ? -1 : bracket - 1) : declared[pointer + 2]) ?? "";
   admit(/^0x[0-9a-f]{8}$/.test(address) && comma === ",", () => `${where}: write VARIABLE(0x02000000, u32 name)`);
   const facts = atlas.modules.find((each) => each.module === module)?.facts;
   admit(facts !== undefined && extent(facts).holds(address), () => `${where}: ${address} is outside ${module}`);
@@ -90,7 +92,7 @@ export function checkHeader(atlas: Atlas, module: ModuleId, text: string, types:
     if (token === "VARIABLE") admitVariable(atlas, module, reading, rank);
     if (!isName(token) || MACROS.has(token)) return;
     if (types.has(token)) return admit(!functions.has(token), () => `${where}: ${token} is a function of the map, not another name`);
-    if (tokens[rank + 1] === "(") {
+    if (tokens[rank + 1] === "(" && !HOLDERS.has(tokens[rank - 1] ?? "")) {
       admit(own.has(token) && tokens[statement] !== "typedef", () => `${where}: ${token} is not a function of ${module}`);
     } else admit(!functions.has(token), () => `${where}: ${token} is a function of the map, not another name`);
   });

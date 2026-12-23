@@ -97,6 +97,7 @@ test("a raw file admits known forms only, and none of them shows a text of the g
     ["return;", "pcVar1 = (char[]){0x53,0x6c};\n  return;", /a table of values/],
     ["return;", "return; /* Slime */", /a comment/],
     ["return;", "goto Slime;", /Slime is not a name/],
+    ["return;", "_4_4_ = 1;", /_4_4_ is not a name/],
     ["FUN_021f0000", "FUN_021f0040", /defines FUN_021f0040, not the function at 0x021f0000/],
     ["FUN_021f0000", "thunk_FUN_021f0000", /defines thunk_FUN_021f0000, not the function/],
     ["return;\n}\n", "return;\n}\n\nvoid FUN_021f0040(void)\n\n{\n}\n", /something follows the function/],
@@ -111,7 +112,8 @@ test("a raw file admits what the decompiler writes", () => {
     "uVar3 = CONCAT44(uVar3,in_r3) + (uint)CARRY4(1,2) + LZCOUNT(3);", "uVar3 = lVar1._4_4_ + register0x00000054;",
     "coproc_moveto_Invalidate_Entire_Data_cache(0);", "software_interrupt(0x60000);", "cVar4 = '\\n';", "cVar4 = '\\xff';",
     "goto LAB_021f0010;", "LAB_021f0010:", "goto switchD_021f0010_caseD_a1;", "switchD_021f0010_default:", "(*(code *)UNRECOVERED_JUMPTABLE_00)();",
-    "thunk_FUN_021f0040(in_stack_00000004,uRam04000208);", "(*(code *)(&PTR_LAB_021f0180)[uVar1])(func_0x0201d22c);", "pick_weighted_slot(wheel_labels);",
+    "_uStack_4 = 1;", "puVar1 = (undefined4 *)&stack0x00000004;", "uVar3 = param_1_00;",
+    "thunk_FUN_021f0040(in_stack_00000004,in_stack_ffffffd0,uRam04000208);", "(*(code *)(&PTR_LAB_021f0180)[uVar1])(func_0x0201d22c);", "pick_weighted_slot(wheel_labels);",
   ];
   for (const line of lines) check({ [RAW]: replace("  return;", `  ${line.replaceAll("\\\\", "\\")}\n  return;`) });
   check({ [RAW]: replace("FUN_021f0000", "thunk_FUN_021f0040") });
@@ -230,6 +232,7 @@ test("a header holds types, variables and prototypes only", () => {
     [PROTOTYPE, "struct pair { u32 one; } pairs[2];", /is neither a type, a prototype nor a VARIABLE/],
     [PROTOTYPE, "extern u32 seed;", /a word that a header does not use/],
     [PROTOTYPE, "VARIABLE(0x021f0180, u32 labels);", /the variable 0x021f0180 is named labels, the map names it wheel_labels/],
+    [PROTOTYPE, "VARIABLE(0x021f0180, struct slot (*labels)[8]);", /the variable 0x021f0180 is named labels/],
     [PROTOTYPE, "VARIABLE(0x021f0184, u32 labels);", /the map names it overlay1_data_021f0184/],
     [PROTOTYPE, "VARIABLE(0x02000400, u32 draw_state);", /0x02000400 is outside overlay1/],
     [PROTOTYPE, "VARIABLE(seed, u32 seed);", /write VARIABLE/],
@@ -248,15 +251,30 @@ test("a header admits what the style asks for", () => {
     "struct pair { union { u32 whole; u16 half[2]; }; };\nSIZE(struct pair, 0x04);",
     "VARIABLE(0x021f0180, u32 wheel_labels[8]);",
     "VARIABLE(0x021f0184, struct wheel *overlay1_data_021f0184);",
+    "VARIABLE(0x021f0180, struct slot (*wheel_labels)[8]);",
+    "VARIABLE(0x021f0184, pick_handler overlay1_data_021f0184[8]);",
+    "#define INTERRUPT_MASTER 0x04000208",
   ];
   for (const line of admitted) check({ [TYPES]: replace(PROTOTYPE, `${line}\n\n${PROTOTYPE}`) });
   check({ [TYPES]: replace(PROTOTYPE, `${PROTOTYPE}\nvoid unresolved_021f0040(void);`) }, (map) => map.overlay1.functions[0]?.calls.push({ module: null, address: "0x021f0040" }));
 });
 
+test("a case that runs on and a hardware register have one way to be written", () => {
+  const more = (text: string) => ({ [FUNCTION]: replace("u32 total = 0;", `u32 total = 0;\n\n${text}`) });
+  const cases = (end: string): string => `    switch (count) {\n    case 0:\n        total = 1;\n${end}    case 1:\n        total = 2;\n        break;\n    default:\n        break;\n    }`;
+  check(more(cases("        [[fallthrough]];\n")));
+  assert.throws(() => check(more(cases(""))), /-Wimplicit-fallthrough/);
+  check({ ...more("    *(volatile u16 *)INTERRUPT_MASTER = 0;"), [TYPES]: replace("#define NO_SLOT -1", "#define NO_SLOT -1\n#define INTERRUPT_MASTER 0x04000208") });
+});
+
+test("a name of the decompiler carries no text in its numbers", () => {
+  for (const name of ["DAT_536c696d", "FUN_41424344", "iVar83108105109", "local_536c696d", "auStack_536c696d", "param_83108", "uRam536c696d", "stack0x536c696d", "extraout_r1_8310"]) assert.ok(!isRawName(name), name);
+});
+
 test("no family of names of the decompiler admits a word of the game", () => {
   const families = [
     "iVar1", "param_1", "local_1c", "_local_1c", "auStack_1c", "puRam021f0180", "in_stack_00000004",
-    "in_r3", "unaff_r4", "extraout_r1", "register0x00000020",
+    "in_r3", "unaff_r4", "extraout_r1", "register0x00000020", "_uStack_4", "stack0x00000004", "param_1_00",
     "DAT_021f0180", "PTR_DAT_021f0180", "thunk_FUN_021f0180", "s_021f0180", "u_021f0180", "code_r0x021f0180", "func_0x021f0180",
     "switchD_021f0180_default", "switchD_021f0180_caseD_1", "UNRECOVERED_JUMPTABLE_00",
     "CONCAT44", "coprocessor_load2", "coproc_moveto_Control",
