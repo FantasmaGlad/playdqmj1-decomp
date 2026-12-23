@@ -1,14 +1,16 @@
 import assert from "node:assert/strict";
-import { cpSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { join } from "node:path";
 import { test } from "node:test";
 import { digestOf, writeLock } from "../src/map/lock.ts";
 import { addPoint, writeHistory } from "../src/record/history.ts";
+import { readLibrary } from "../src/code/library.ts";
 import { CODE, filesOf, sampleAtlas, written } from "./fixture.ts";
 import { commitAll, copyOfRepository, gitIn, run, serve, temporary, write } from "./workspace.ts";
 
 const HISTORY = "src/record/history.json";
+const DRAW = "code/arm9/0x02000040.c";
 const files = filesOf(written());
 const HEADERS = {
   "strict-transport-security": "max-age=31536000",
@@ -24,13 +26,15 @@ function mapped(name: string): { folder: string; map: string; revision: string }
   const revision = commitAll(map, "2026-01-02");
   const folder = copyOfRepository(name);
   cpSync(CODE, join(folder, "code"), { recursive: true });
+  write(folder, [[DRAW, "#pragma pseudocode raw\nvoid FUN_02000040(void)\n{\n}\n"]]);
   return { folder, map, revision };
 }
 
 function pinned(name: string): ReturnType<typeof mapped> {
   const made = mapped(name);
   write(made.folder, [...files.values()].map((text) => [`.map/${digestOf(text)}.json`, text] as const));
-  write(made.folder, [["map.lock", writeLock(made.revision, files)], [HISTORY, writeHistory(addPoint([], sampleAtlas(), "2026-01-02")).replaceAll("a".repeat(40), made.revision)]]);
+  const atlas = sampleAtlas(undefined, readLibrary(join(made.folder, "code")));
+  write(made.folder, [["map.lock", writeLock(made.revision, files)], [HISTORY, writeHistory(addPoint([], atlas, "2026-01-02")).replaceAll("a".repeat(40), made.revision)]]);
   return made;
 }
 
@@ -55,6 +59,25 @@ test("the lock moves to the last commit of the map, with a dated point, and the 
   const altered = await run(folder, "node", "src/commands/past.ts", next, "2026-01-02");
   assert.equal(altered.code, 1);
   assert.match(altered.output, /a point of the past was changed, removed or added/);
+});
+
+test("the pseudocode is that of the functions of the game in the pinned map, no more and no less", async () => {
+  const { folder, map } = pinned("coverage");
+  const commands = [["src/commands/check.ts"], ["src/commands/advance.ts", map, "2026-01-02"]];
+  const outcomes = async (): Promise<string[]> => {
+    const found = [];
+    for (const command of commands) {
+      const { code, output } = await run(folder, "node", ...command);
+      found.push(`${code} ${output}`);
+    }
+    return found;
+  };
+  for (const outcome of await outcomes()) assert.match(outcome, /^0 /);
+  const text = readFileSync(join(folder, DRAW), "utf8");
+  rmSync(join(folder, DRAW));
+  for (const outcome of await outcomes()) assert.match(outcome, /^1 [^]*code\/arm9\/0x02000040\.c is missing: 1 functions of the game have no pseudocode/);
+  write(folder, [[DRAW, text], ["code/arm9/0x02000000.c", text.replace("02000040", "02000000")]]);
+  for (const outcome of await outcomes()) assert.match(outcome, /^1 [^]*code\/arm9\/0x02000000\.c: the origin in the map is sdk, not game/);
 });
 
 test("a map must be a commit of main in its repository", async () => {

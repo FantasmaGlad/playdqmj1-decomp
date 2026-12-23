@@ -18,7 +18,7 @@ Every line comes from reading the ROM. Nothing comes from another project that d
 
 ## Pseudocode
 
-One file describes one function: `code/<module>/<address>.c`, at its European address, as the map writes it. [STYLE.md](STYLE.md) gives the style, and `pnpm run check` applies it. A function of the development kit, of a library or of unknown origin has no file.
+One file describes one function: `code/<module>/<address>.c`, at its European address, as the map writes it. [STYLE.md](STYLE.md) gives the style, and `pnpm run check` applies it. Each function of the game in the pinned map has a file. A function of the development kit, of a library or of unknown origin has none.
 
 No byte of the ROM, text, name, image or sound of the game enters this repository, apart from the cover art of the readme. A monster, a skill or an item is known by its number.
 
@@ -26,7 +26,7 @@ No byte of the ROM, text, name, image or sound of the game enters this repositor
 
 The map belongs to [playdqmj1-reverse](https://github.com/FantasmaGlad/playdqmj1-reverse). `map.lock` holds the revision this repository reads and the SHA-256 digest of each file. A file with another digest is refused.
 
-This command reads the last commit of a local copy, moves the lock to it and adds a point to the progress curve:
+This command reads the last commit of a local copy, moves the lock to it and adds a point to the progress curve. It refuses a map whose functions of the game are not those of `code/`, so the pseudocode exported with that map comes first:
 
 ```bash
 pnpm run advance ../playdqmj1-reverse "$(date -u +%F)"
