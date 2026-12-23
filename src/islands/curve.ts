@@ -16,7 +16,7 @@
 
     const show = (rank: number): void => {
       const cells = [...(rows[rank]?.cells ?? [])].map((cell) => cell.textContent);
-      line.setAttribute("d", `M${spots[rank]} 16V264`);
+      line.setAttribute("d", `M${spots[rank]} 24V272`);
       readout.textContent = cells.map((cell, place) => (place === 0 ? cell : `${heads[place]} ${cell}`)).join(", ");
     };
     drawing.addEventListener("mousemove", (event) => {

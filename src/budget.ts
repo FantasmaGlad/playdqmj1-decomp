@@ -27,7 +27,7 @@ export function weigh(files: ReadonlyMap<string, string>): Weights {
       admit(travels <= BUDGET.sentPage, () => `${path}: ${travels} bytes once compressed, ${BUDGET.sentPage} at most`);
       if (bytes > page) [page, heaviest, most] = [bytes, path, travels];
     }
-    if (path.startsWith("/assets/") && bytes > BUDGET.sentAsset) {
+    if (/^\/(?:assets|search)\//.test(path) && bytes > BUDGET.sentAsset) {
       const travels = sent(content);
       admit(travels <= BUDGET.sentAsset, () => `${path}: ${travels} bytes once compressed, ${BUDGET.sentAsset} at most`);
     }

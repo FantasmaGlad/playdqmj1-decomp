@@ -31,7 +31,8 @@ test("texts and drawings stand out in both themes", () => {
       assert.ok(contrast(theme[mark] ?? ground, ground) >= 3, `${mark} ${contrast(theme[mark] ?? ground, ground)}`);
     }
   }
-  assert.match(css, /:focus-visible \{ outline: 2px solid var\(--ink\); outline-offset: 3px; \}/);
+  assert.match(css, /^:focus-visible \{ outline: 2px solid var\(--ink\); outline-offset: 3px; \}$/m);
+  assert.equal(css.split("outline").length - 1, 2, "one rule draws the outline and none removes it");
 });
 
 test("the statuses go from light to dark, or from dark to light, one step at a time", () => {

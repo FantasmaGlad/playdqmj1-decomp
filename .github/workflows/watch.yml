@@ -27,3 +27,7 @@ jobs:
           node-version: "24"
       - name: Compare the published site with the repository
         run: scripts/check-published.sh
+      - name: Follow the links that leave the site
+        run: |
+          node src/build.ts --output "$RUNNER_TEMP/site"
+          scripts/check-links.sh "$RUNNER_TEMP/site"

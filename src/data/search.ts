@@ -1,11 +1,13 @@
 import { type Atlas, type Entry, pathTo } from "../map/atlas.ts";
 import { digestOf } from "../map/lock.ts";
 
-export const WORD_KEY = 2;
+export const WORD_KEY = 3;
 export const ADDRESS_KEY = 5;
 type Row = readonly [path: string, name: string, status: string, summary: string, words: string];
 
-const wordsOf = (text: string): string[] => text.toLowerCase().match(/[a-z0-9]{2,}/g) ?? [];
+export const COMMON = ["an", "and", "are", "as", "at", "be", "by", "each", "for", "from", "has", "if", "in", "into", "is", "it", "its", "no", "not", "of", "on", "one", "or", "that", "the", "then", "this", "to", "when", "with"];
+
+const wordsOf = (text: string): string[] => (text.toLowerCase().match(/[a-z0-9]{2,}/g) ?? []).filter((word) => !COMMON.includes(word));
 
 function tokensOf({ name, note, facts }: Entry): { words: string[]; address: string } {
   const words = note === undefined ? [] : [...wordsOf(name.replaceAll("_", " ")), ...wordsOf(note.summary)];
@@ -30,5 +32,5 @@ export function searchIndex(atlas: Atlas): SearchIndex {
   const contents = keys.map((key) => [key, JSON.stringify(buckets.get(key))] as const);
   const folder = `/search/${digestOf(JSON.stringify(contents)).slice(0, 16)}`;
   const path = `${folder}/index.json`;
-  return { path, files: new Map([[path, JSON.stringify(keys)], ...contents.map(([key, rows]) => [`${folder}/${key}.json`, rows] as const)]) };
+  return { path, files: new Map([[path, JSON.stringify({ keys, common: COMMON })], ...contents.map(([key, rows]) => [`${folder}/${key}.json`, rows] as const)]) };
 }

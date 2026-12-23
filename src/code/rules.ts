@@ -1,6 +1,8 @@
+import type { Entry } from "../map/atlas.ts";
 import { admit, refuse } from "../map/refusal.ts";
-import type { ModuleId } from "../map/modules.ts";
-import { isWord, pairsOf, tokensOf } from "./tokens.ts";
+import { isLeftover, isRawName } from "./names.ts";
+import { admitBlocks, bodyOf, readingOf } from "./reading.ts";
+import { isName } from "./tokens.ts";
 
 export type Written = { readonly state: "raw" | "reviewed"; readonly text: string };
 type Rule = readonly [pattern: RegExp, cause: string];
@@ -14,22 +16,19 @@ const EVERYWHERE: readonly Rule[] = [
   [/"/, "a string"],
   [/\/\/|\/\*/, "a comment"],
   [/%:|\?\?|<:|<%/, "an alternative spelling of a C symbol"],
-];
-const CODE: readonly Rule[] = [
   [/#/, "a preprocessor line"],
-  [/=\s*\{(?!\s*0\s*\})/, "a table of values"],
 ];
 const REVIEWED: readonly Rule[] = [
   [/'/, "a character constant"],
   [/\\/, "a backslash"],
   [/\b_\w*/, "a name reserved for the compiler"],
   [/\bgoto\b/, "goto"],
-  [/\b(?:asm|typeof|extern|static|register|inline|auto)\b/, "a word that pseudocode does not use"],
-  [/\b(?:undefined\d?|[a-z]{1,4}Var\d+|param_\d+|[a-z]*local_\w+|[a-z]*Stack_?\w*|(?:FUN|DAT|LAB|PTR|SUB)_\w+|code|byte|word|dword|uint|ushort|uchar|ulong)\b/, "a name left by the decompiler"],
+  [/\b(?:char|short|int|long|signed|unsigned)\b/, "an integer without its size"],
+  [/\b(?:asm|typeof|typedef|extern|static|register|inline|auto|restrict)\b/, "a word that pseudocode does not use"],
   [/[ ]+\n/, "a space at the end of a line"],
   [new RegExp(`[^\\n]{${WIDEST + 1}}`), `a line of more than ${WIDEST} characters`],
 ];
-const RAW_CONSTANT = /'\\(?:0|x[0-9a-f]{1,2})'/g;
+const UNREADABLE = /'\\(?:[0abtnvfr]|x(?:[01][0-9a-f]|7f|[89a-f][0-9a-f]))'/g;
 const RAW: readonly Rule[] = [
   [/'/, "a readable character constant"],
   [/\\/, "a backslash"],
@@ -55,36 +54,25 @@ export function readPseudocode(file: string, where: string): Written {
   }
   text = text.replace(/^\n/, "");
   admit(/[^\n]\n$/.test(text), () => `${where}: the file does not end with one line break`);
-  apply([...EVERYWHERE, ...CODE], text, where);
-  if (state === "reviewed") apply(REVIEWED, text, where);
-  else apply(RAW, text.replaceAll(RAW_CONSTANT, "0"), where);
+  apply(EVERYWHERE, text, where);
+  if (state === "reviewed") {
+    apply(REVIEWED, text, where);
+    const left = text.match(/\b[A-Za-z]\w*/g)?.find(isLeftover);
+    admit(left === undefined, () => `${where}: ${left} is a name left by the decompiler`);
+  } else apply(RAW, text.replaceAll(UNREADABLE, "0"), where);
   return { state, text };
 }
 
-const TYPE_LINE = /^#(?:pragma once|include "\.\.\/(?:pseudocode\.h|[a-z0-9-]+\/types\.h)"|define [A-Z][A-Z0-9_]* -?(?:0x[0-9a-f]+|\d+))$/;
+const PIECE = /^_\d{1,2}_\d_$/;
 
-export function readTypes(file: string, where: string): string {
-  const lines = file.split("\n");
-  for (const line of lines) admit(!line.startsWith("#") || TYPE_LINE.test(line), () => `${where}: ${line} is not admitted`);
-  const text = lines.map((line) => (line.startsWith("#") ? "" : line)).join("\n");
-  apply([...EVERYWHERE, [/#/, "a preprocessor line"], [/=(?!\s*-?\w+\s*[,}\n])/, "a value"], [/'|\\/, "a character constant"], [/\)\s*\{/, "the body of a function"]], text, where);
-  return text;
+export function checkRaw({ name: mapped, facts, pseudocode }: Entry, known: ReadonlySet<string>, where: string): void {
+  const reading = readingOf(pseudocode.text.replaceAll(UNREADABLE, "0"), new Set(), where);
+  const { name, open } = bodyOf(reading);
+  const own = [mapped, `FUN_${facts.address.slice(2)}`, ...facts.calls.map(({ address }) => `thunk_FUN_${address.slice(2)}`)];
+  admit(own.includes(name), () => `${where}: defines ${name}, not the function at ${facts.address}`);
+  admitBlocks(reading, open);
+  reading.tokens.forEach((token, rank) => {
+    const piece = reading.tokens[rank - 1] === "." && PIECE.test(token);
+    admit(!isName(token) || piece || isRawName(token) || known.has(token), () => `${where}: ${token} is not a name the decompiler gives to an address`);
+  });
 }
-
-function defined(tokens: readonly string[], pairs: ReadonlyMap<number, number>, from: number): string[] {
-  let name = "";
-  for (let rank = from; rank < tokens.length && tokens[rank] !== ";"; rank++) {
-    if (tokens[rank] === "(" && tokens[rank + 1] === "*") return [tokens[rank + 2] ?? ""];
-    if (isWord(tokens[rank])) name = tokens[rank] ?? "";
-    rank = tokens[rank] === "{" || tokens[rank] === "[" ? (pairs.get(rank) ?? rank) : rank;
-  }
-  return [name];
-}
-
-export function typeNames(text: string, where: string): string[] {
-  const tokens = tokensOf(text, where);
-  const pairs = pairsOf(tokens, where);
-  return tokens.flatMap((token, rank) => (token === "typedef" ? defined(tokens, pairs, rank + 1) : []));
-}
-
-export const typesPath = (module: ModuleId): string => `code/${module}/types.h`;

@@ -7,31 +7,25 @@ export type Dated = { readonly changed: string; readonly digest: string };
 export type Dates = Readonly<Record<string, Dated>>;
 
 const digest = ({ title, description, main }: Page): string => digestOf(JSON.stringify([title, description, main])).slice(0, 16);
-const indexed = (pages: readonly Page[]): Page[] => pages.filter((page) => page.indexed);
 
 export function readDates(text: string): Dates {
   const dates = JSON.parse(text) as Dates;
-  for (const [path, { changed }] of Object.entries(dates)) admitDay(changed, `dates ${path}`);
+  for (const [path, dated] of Object.entries(dates)) {
+    admit(typeof dated?.changed === "string" && /^[0-9a-f]{16}$/.test(dated.digest), () => `dates: ${path} has no day or no digest`);
+    admitDay(dated.changed, `dates: ${path}`);
+  }
   return dates;
 }
 
-export function admitDates(pages: readonly Page[], dates: Dates): void {
-  const known = new Set(indexed(pages).map(({ path }) => path));
-  const stale = indexed(pages).filter((page) => dates[page.path]?.digest !== digest(page)).map(({ path }) => path);
-  const gone = Object.keys(dates).filter((path) => !known.has(path));
-  const first = [...stale, ...gone][0];
-  admit(first === undefined, () => `${stale.length + gone.length} pages changed without their day, ${first} first: run pnpm run dates "$(date +%F)"`);
-}
-
-export function refreshDates(pages: readonly Page[], dates: Dates, day: string): Dates {
+export function dateOf(pages: readonly Page[], published: Dates, day: string): Dates {
   admitDay(day, "dates");
-  const refreshed = indexed(pages).map((page): [string, Dated] => {
-    const before = dates[page.path];
+  const dated = pages.filter((page) => page.indexed).map((page): [string, Dated] => {
+    const before = published[page.path];
     if (before?.digest === digest(page)) return [page.path, before];
-    admit((before?.changed ?? "") <= day, () => `dates: ${page.path} already changed on ${before?.changed}`);
-    return [page.path, { changed: day, digest: digest(page) }];
+    const changed = before !== undefined && before.changed > day ? before.changed : day;
+    return [page.path, { changed, digest: digest(page) }];
   });
-  return Object.fromEntries(refreshed.sort(([one], [other]) => (one < other ? -1 : 1)));
+  return Object.fromEntries(dated.sort(([one], [other]) => (one < other ? -1 : 1)));
 }
 
 export const writeDates = (dates: Dates): string => {

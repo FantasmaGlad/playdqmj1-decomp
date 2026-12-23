@@ -2,7 +2,7 @@
 
 The rules are those of PlayDQMJ1: [FantasmaGlad/playdqmj1-client, CONTRIBUTING.md](https://github.com/FantasmaGlad/playdqmj1-client/blob/main/docs/CONTRIBUTING.md). Contributions are accepted under the [MIT license](../LICENSE). Vulnerabilities: [SECURITY.md](SECURITY.md).
 
-The checks a pull request must pass here need Node.js 24, pnpm and clang:
+The checks a pull request must pass here need Node.js 24, pnpm, clang, curl and jq:
 
 ```bash
 pnpm install --frozen-lockfile
@@ -29,20 +29,16 @@ The map belongs to [playdqmj1-reverse](https://github.com/FantasmaGlad/playdqmj1
 This command reads the last commit of a local copy, moves the lock to it and adds a point to the progress curve:
 
 ```bash
-pnpm run advance ../playdqmj1-reverse "$(date +%F)"
+pnpm run advance ../playdqmj1-reverse "$(date -u +%F)"
 ```
 
-## Dates
-
-The sitemap gives the day each page last changed. After a change to a page, this command records it:
-
-```bash
-pnpm run dates "$(date +%F)"
-```
-
-A page in English, French and Japanese says the same thing in each: a change of one carries the others.
+A new point counts the pseudocode of its day. `pnpm run past HEAD^ "$(date -u +%F)"` refuses a point of the past that changed. CI also refuses a revision that is not a commit of `main` in the repository of the map.
 
 ## Site
+
+The sitemap gives the day each page last changed. The publication computes it: a page whose content equals the published one keeps its day, another takes the day of the commit.
+
+A page in English, French and Japanese says the same thing in each: a change of one carries the others.
 
 `pnpm run preview` builds the site from an invented map of seven thousand functions, in `dist-preview/`. The build refuses a site beyond these weights, set in `src/budget.ts`:
 
@@ -51,4 +47,4 @@ A page in English, French and Japanese says the same thing in each: a change of 
 | The whole site | 400 MiB, under the 1 GB of GitHub Pages |
 | A file | 100 MiB, the most GitHub accepts |
 | A page | 1 MiB, and 100 KiB once compressed |
-| A script, a style or the data of the plan | 200 KiB once compressed |
+| A script, a style, the data of the plan or a part of the search index | 200 KiB once compressed |

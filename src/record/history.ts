@@ -34,6 +34,18 @@ export function admitHistory(points: readonly Point[], atlas: Atlas): void {
   admit(JSON.stringify(last.status) === JSON.stringify(status), () => "history: the last point and the map do not count the same statuses");
 }
 
+export function admitContinuation(before: readonly Point[], after: readonly Point[], atlas: Atlas, today: string): void {
+  admitHistory(after, atlas);
+  admitDay(today, "history");
+  const last = after.at(-1);
+  admit((last?.day ?? "") <= today, () => `history: ${last?.day} is after ${today}`);
+  if (writeHistory(before) === writeHistory(after)) return;
+  const kept = before.filter(({ day }) => day !== last?.day);
+  admit(writeHistory(kept) === writeHistory(after.slice(0, -1)), () => "history: a point of the past was changed, removed or added");
+  const { pseudocode } = tallyOf(atlas.entries);
+  admit(JSON.stringify(last?.pseudocode) === JSON.stringify(pseudocode), () => "history: the new point and the code do not count the same pseudocode");
+}
+
 export function addPoint(points: readonly Point[], atlas: Atlas, day: string): readonly Point[] {
   const { status, pseudocode } = tallyOf(atlas.entries);
   const before = points.filter((point) => point.day !== day);

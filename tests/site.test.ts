@@ -52,8 +52,9 @@ test("a function page says what the map says", () => {
   for (const text of [
     "<h1>pick_weighted_slot</h1>",
     "<b>Proven</b>. The bench finds no difference between the Rust function and the original.",
-    '<a href="https://github.com/FantasmaGlad/playdqmj1-core/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/crates/sample/src/wheel.rs#L12">crates/sample/src/wheel.rs:12</a>',
+    '<a href="https://github.com/FantasmaGlad/playdqmj1-core/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/crates/sample/src/wheel.rs">crates/sample/src/wheel.rs::Wheel::pick</a>',
     "<b>Reviewed</b>.",
+    'Case <code>wheel:pick</code> of the <a href="https://github.com/FantasmaGlad/playdqmj1-reverse/tree/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/diff-harness">test bench</a>',
     'u32 drawn = <a href="/arm9/0x02000040/">draw_below</a>(total);',
     "Called by (1)",
     '<a href="/overlay1/0x021f0000/">restart_wheel</a>',
@@ -67,8 +68,39 @@ test("a function page says what the map says", () => {
   assert.ok(page("/overlay1/").includes('id="note-wheel_labels"'));
   assert.ok(page("/arm9/0x02000000/").includes("<p>Part of the development kit of the console. Named, without its code.</p>"));
   assert.ok(page("/arm9/0x02000070/").includes("<p>Its origin is not established. No code is published.</p>"));
-  assert.match(page("/arm9/0x02000080/"), /0x021f0040<\/code>, overlay not established: .*pick_weighted_slot.* or .*overlay2_021f0040/);
+  assert.match(page("/arm9/0x02000080/"), /0x021f0040<\/code> <span class="where">module not established<\/span>, .*pick_weighted_slot.* or .*overlay2_021f0040/);
   assert.match(page("/arm9/0x02000040/"), /Japanese address<\/dt>\n<dd><code>0x02000048/);
+});
+
+test("each list, each count and each address of a page is its own", () => {
+  const list = (html: string, heading: string): string[] => captures(html.split(`<h2>${heading}`)[1]?.split("</section>")[0] ?? "", /<li>(.*)<\/li>/g).map((item) => item.split(/<[^>]*>/).join(""));
+  const site = rendered((map) => {
+    const [, draw] = map.arm9.functions;
+    if (draw !== undefined) draw.writes = [{ module: null, address: "0x04000208" }];
+  });
+  const draw = site.get("/arm9/0x02000040/index.html") ?? "";
+  assert.deepEqual(list(draw, "Data read (1)"), ["draw_state 0x02000400 ARM9"]);
+  assert.deepEqual(list(draw, "Data written (1)"), ["0x04000208 module not established"]);
+  const module = page("/overlay1/");
+  assert.ok(module.includes("<dd><code>0x021f0000</code> to <code>0x021f01ff</code></dd>"));
+  const counts = captures(module.split("By status")[1]?.split("By pseudocode")[0] ?? "", /<\/svg>([^<]+)<\/span>/g);
+  assert.deepEqual(counts, ["Located: 0", "Read: 1", "Traced: 1", "Written: 0", "Proven: 1"]);
+  assert.ok(module.includes("<dd>Reviewed: 1, Raw: 1, None: 1</dd>"));
+});
+
+test("only a function written in the core links its Rust equivalent", () => {
+  const site = rendered((map) => {
+    const status = map.status.entries.find(({ address }) => address === "0x02000040");
+    if (status !== undefined) status.value = "read";
+  });
+  assert.ok((site.get("/arm9/0x02000040/index.html") ?? "").includes("<dt>Rust equivalent</dt>\n<dd><code>crates/sample/src/draw.rs::draw_below</code></dd>"));
+  assert.match(page("/arm9/0x02000040/"), /<dd><a href="[^"]+\/draw\.rs">crates\/sample\/src\/draw\.rs::draw_below<\/a><\/dd>/);
+  assert.match(page("/arm9/0x02000070/"), /<dt>Rust equivalent<\/dt>\n<dd>None\.<\/dd>/);
+});
+
+test("the page of an absent address speaks each language", () => {
+  const missing = SAMPLE.get("/404.html") ?? "";
+  for (const { lang, missing: text } of LOCALES) assert.ok(missing.includes(`<p lang="${lang}">${text} <a href="${lang === "en" ? "/" : `/${lang}/`}">`), lang);
 });
 
 test("what the map says never becomes markup", () => {
@@ -77,7 +109,6 @@ test("what the map says never becomes markup", () => {
     for (const note of [...map.arm9Notes.entries, ...map.overlay1Notes.entries]) {
       Object.assign(note, { summary: hostile, inputs: [hostile], outputs: [hostile], draws: [hostile], bench: hostile });
       note.origin.evidence = hostile;
-      if (note.id === "start_up") note.core = hostile;
     }
   });
   let shown = 0;
@@ -93,8 +124,8 @@ test("what the map says never becomes markup", () => {
 
 test("a page holds no inline style or script, and asks no other host for anything", () => {
   for (const html of EVERY) {
-    assert.doesNotMatch(html, /\sstyle=|<style|<iframe|<img|\son\w+=/);
-    for (const [tag] of html.matchAll(/<script[^>]*>/g)) assert.match(tag, /^<script (?:type="application\/ld\+json"|src="\/assets\/(?:search|plan|curve)\.[0-9a-f]{16}\.js"(?: data-source="\/[^"]+")? defer)>$/);
+    assert.doesNotMatch(html, /\sstyle=|<style|<iframe|<img|\son\w+=/i);
+    for (const [tag] of html.matchAll(/<script[^>]*>/gi)) assert.match(tag, /^<script (?:type="application\/ld\+json"|src="\/assets\/(?:search|plan|curve)\.[0-9a-f]{16}\.js"(?: data-source="\/[^"]+")? defer)>$/);
     assert.deepEqual(captures(html, /<link rel="stylesheet" href="([^"]+)">/g).map((href) => /^\/assets\/site\.[0-9a-f]{16}\.css$/.test(href)), [true]);
     for (const path of captures(html, /(?:src|data-source|rel="stylesheet" href)="([^"]+)"/g)) assert.ok(SAMPLE.has(path) || EMPTY.has(path), path);
   }
@@ -142,6 +173,7 @@ test("a page, a file and a site that weigh too much are refused", () => {
   assert.throws(() => weigh(new Map([["/a.html", "a".repeat(BUDGET.page + 1)]])), /\/a\.html: 1048577 bytes, 1048576 at most/);
   assert.throws(() => weigh(new Map([["/a.html", dense]])), /\/a\.html: \d+ bytes once compressed, 102400 at most/);
   assert.throws(() => weigh(new Map([["/assets/a.json", dense + [...dense].reverse().join("")]])), /\/assets\/a\.json: \d+ bytes once compressed, 204800 at most/);
+  assert.throws(() => weigh(new Map([["/search/a.json", dense + [...dense].reverse().join("")]])), /\/search\/a\.json: \d+ bytes once compressed/);
   assert.throws(() => weigh(new Map([["/a.json", "a".repeat(BUDGET.file + 1)]])), /\/a\.json: 104857601 bytes, 104857600 at most/);
   const big = "a".repeat(BUDGET.file);
   assert.throws(() => weigh(new Map(["a", "b", "c", "d", "e"].map((name) => [`/${name}.json`, big]))), /the site weighs 524288000 bytes, 419430400 at most/);

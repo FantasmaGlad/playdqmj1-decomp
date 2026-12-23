@@ -31,7 +31,6 @@ export type Atlas = {
   readonly notesAt: (place: Place) => readonly Note[];
 };
 
-export const CORE_LINE = /^(crates\/[\w/-]+\.rs):([1-9]\d*)$/;
 export const keyOf = (module: string | null, address: string): string => `${module}/${address}`;
 export const pathTo = ({ module, facts }: Entry): string => `/${module}/${facts.address}/`;
 
@@ -51,10 +50,10 @@ function group<T>(items: readonly T[], key: (item: T) => string): Map<string, T[
   return groups;
 }
 
-function admitCoreLine(entry: Entry): void {
+function admitCore(entry: Entry): void {
   const { status, note, module, facts } = entry;
   if (status !== "written" && status !== "proven") return;
-  admit(CORE_LINE.test(note?.core ?? ""), () => `${keyOf(module, facts.address)}: ${status} without a line of the core`);
+  admit(note?.core !== undefined, () => `${keyOf(module, facts.address)}: ${status} without a function of the core`);
 }
 
 function admitNames(modules: readonly ModuleMap[]): void {
@@ -107,7 +106,7 @@ export function buildAtlas(revision: string | null, files: Files, library: Libra
   const byKey = new Map(entries.map((entry) => [keyOf(entry.module, entry.facts.address), entry]));
   for (const key of statuses.keys()) admit(byKey.has(key), () => `map/status.json: ${key} is not a function`);
   admitNames(modules);
-  entries.forEach(admitCoreLine);
+  entries.forEach(admitCore);
   checkPlaces(modules.map(({ facts }) => facts));
   for (const entry of entries) {
     for (const { module, address } of entry.facts.calls) byKey.get(keyOf(module, address))?.callers.push(entry);

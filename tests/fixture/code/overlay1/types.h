@@ -1,5 +1,6 @@
 #pragma once
 #include "../pseudocode.h"
+#include "../arm9/types.h"
 
 #define NO_SLOT -1
 
@@ -21,4 +22,4 @@ struct wheel {
 SIZE(struct wheel, 0x28);
 FIELD(struct wheel, slots, 0x08);
 
-u32 draw_below(u32 bound);
+s32 pick_weighted_slot(struct wheel *wheel, u32 count);
