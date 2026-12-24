@@ -216,14 +216,17 @@ test("only the addresses whose day changed are announced, with the key of the si
       const changed = await run(folder, "site/scripts/changed-addresses.sh", "new.xml", `${origin}/old.xml`);
       assert.equal(changed.output, "https://reverse.dqmj1.wiki/\nhttps://reverse.dqmj1.wiki/arm9/\n");
       assert.notEqual((await run(folder, "site/scripts/changed-addresses.sh", "new.xml", `${origin}/absent.xml`)).code, 0);
-      const told = await run(folder, "bash", "-c", `printf '%s' "$1" | site/scripts/announce.sh "$2"`, "announce", changed.output, `${origin}/indexnow`);
+      const told = await run(folder, "bash", "-c", `printf '%s' "$1" | site/scripts/announce.sh reverse.dqmj1.wiki site/public "$2"`, "announce", changed.output, `${origin}/indexnow`);
       assert.match(told.output, /IndexNow answered 202/);
-      assert.match((await run(folder, "bash", "-c", 'site/scripts/announce.sh "$1" < /dev/null', "announce", `${origin}/indexnow`)).output, /no address changed/);
+      assert.match((await run(folder, "bash", "-c", 'site/scripts/announce.sh reverse.dqmj1.wiki site/public "$1" < /dev/null', "announce", `${origin}/indexnow`)).output, /no address changed/);
     },
   );
   assert.equal(bodies.length, 1);
   const published = readdirSync(join(folder, "site/public")).find((name) => /^[0-9a-f]{32}\.txt$/.test(name));
   assert.deepEqual(JSON.parse(bodies[0] ?? ""), { host: "reverse.dqmj1.wiki", key: published?.slice(0, -4), urlList: ["https://reverse.dqmj1.wiki/", "https://reverse.dqmj1.wiki/arm9/"] });
+  const publication = readFileSync(new URL("../../.github/workflows/pages.yml", import.meta.url), "utf8");
+  assert.ok(publication.includes(" scripts/announce.sh reverse.dqmj1.wiki public <<< "));
+  assert.ok(publication.includes("(scripts/changed-addresses.sh dist/sitemap.xml https://reverse.dqmj1.wiki/sitemap.xml)"));
 });
 
 test("a link that leaves the site must answer", async () => {
