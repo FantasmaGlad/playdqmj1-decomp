@@ -67,13 +67,15 @@ void arm_critical(void)
 {
 	struct fighter *fighter = &fighters[battle.caster];
 	u32 odds = critical_odds(fighter->weapon);
+	u32 chances;
 
 	fighter->critical = false;
 	if (fighter->critical_ward || fighter->attack_stage || !odds)
 		return;
-	if (draw_for_battle() % odds >= critical_chances(fighter))
+	chances = critical_chances(fighter);
+	if (draw_for_battle() % odds >= chances)
 		return;
-	fighter->critical = true;
+	fighters[battle.caster].critical = true;
 	start_message();
 	if (first_slot_of(battle.caster) == battle.first_slot[0])
 		battle.messages[0].number = 2;

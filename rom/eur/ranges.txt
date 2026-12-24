@@ -3,7 +3,7 @@ buffer load_fog_table 0 32 : the copy moves eight words and has no other size
 buffer normalize_vector 0 12 : both vectors hold three words, the next word of the caller is another variable
 buffer normalize_vector 1 12 : both vectors hold three words, the next word of the caller is another variable
 parameter caster 0 7 : a battle holds eight fighters, every caller passes one of their places
-parameter slot 0 7 : a battle holds eight fighters, only formula_158 and returned_formula_158 may pass a register never set
+parameter slot 0 7 : a battle holds eight fighters, and formula_158 and returned_formula_158 may pass a register never set
 parameter target 0 7 : a battle holds eight fighters, every caller passes one of their places
 result arm9_020128d8 0 3 : the two returns give zero or the code of the function that it calls first, zero or three
 result arm9_0204874c 0 4 : every record of the skill table was read, and a number past its end gives zero
