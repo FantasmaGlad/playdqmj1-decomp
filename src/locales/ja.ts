@@ -135,6 +135,7 @@ export const JA: Locale = {
       home: "PlayDQMJ1",
       play: "遊ぶ",
       music: "作曲ツール",
+      packages: "パッケージ",
       copy: "Codeberg のミラー",
       contribute: "開発に参加する",
       report: "脆弱性を報告する",

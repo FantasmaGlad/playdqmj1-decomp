@@ -63,7 +63,7 @@ export type Locale = {
   footer: {
     label: string;
     rights: string;
-    project: { title: string; home: string; play: string; music: string; copy: string; contribute: string; report: string };
+    project: { title: string; home: string; play: string; music: string; packages: string; copy: string; contribute: string; report: string };
     source: string;
     languages: string;
   };

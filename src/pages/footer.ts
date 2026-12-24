@@ -1,5 +1,5 @@
 import { escape } from "../escape.ts";
-import { CONTRIBUTING, COPY, GAME, HOME, MUSIC, SECURITY, SOURCE } from "../links.ts";
+import { CONTRIBUTING, COPY, GAME, HOME, MUSIC, PACKAGES, SECURITY, SOURCE } from "../links.ts";
 import { LOCALES, pathOf } from "../locales/index.ts";
 import type { Locale } from "../locales/text.ts";
 import { link } from "./html.ts";
@@ -25,6 +25,7 @@ export function renderFooter(locale: Locale, translated: string | undefined): st
     link(`${HOME}${home}`, project.home),
     link(`${GAME}${home}`, project.play),
     link(`${MUSIC}${home}`, project.music),
+    link(`${PACKAGES}${home}`, project.packages),
     link(`${SECURITY}${home}`, project.report),
   ];
   const sources = [link(SOURCE, "GitHub"), link(COPY, project.copy), link(CONTRIBUTING, project.contribute)];
