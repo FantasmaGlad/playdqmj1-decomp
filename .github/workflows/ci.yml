@@ -31,12 +31,15 @@ jobs:
           persist-credentials: false
       - name: Require a map from main of its repository
         run: ../scripts/check-map-origin.sh
+      - name: Read the pinned Node.js
+        id: pins
+        run: ../.github/scripts/read-pins.sh >> "$GITHUB_OUTPUT"
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           package_json_file: site/package.json
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "24"
+          node-version: ${{ steps.pins.outputs.node }}
           cache: pnpm
           cache-dependency-path: site/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
