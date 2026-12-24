@@ -155,6 +155,7 @@ test("every page names the holders of the rights and links the rest of the proje
       `https://dqmj1.wiki${home}`,
       `https://play.dqmj1.wiki${home}`,
       `https://music.dqmj1.wiki${home}`,
+      `https://packages.dqmj1.wiki${home}`,
       `https://security.dqmj1.wiki${home}`,
       "https://github.com/FantasmaGlad/playdqmj1-decomp",
       "https://codeberg.org/FantasmaGlad/playdqmj1-decomp",

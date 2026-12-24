@@ -2,6 +2,7 @@ export const SITE = "https://reverse.dqmj1.wiki";
 export const HOME = "https://dqmj1.wiki";
 export const GAME = "https://play.dqmj1.wiki";
 export const MUSIC = "https://music.dqmj1.wiki";
+export const PACKAGES = "https://packages.dqmj1.wiki";
 export const SECURITY = "https://security.dqmj1.wiki";
 export const SOURCE = "https://github.com/FantasmaGlad/playdqmj1-decomp";
 export const COPY = "https://codeberg.org/FantasmaGlad/playdqmj1-decomp";

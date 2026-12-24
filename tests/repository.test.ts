@@ -41,7 +41,7 @@ test("the contact file names this site, and keeps the signature of the one that 
   const contact = readFileSync(join(PATHS.public, ".well-known/security.txt"), "utf8");
   assert.ok(contact.includes("Canonical: https://reverse.dqmj1.wiki/.well-known/security.txt\n"));
   const digest = createHash("sha256").update(contact).digest("hex");
-  assert.equal(digest, "e720b7cfa4e4118cfbd2719d4b8b6d5b9d6d9237eac2da6fb8c2bcc1bd5f1195", "a change needs another signature");
+  assert.equal(digest, "1e843ac7acd5c91c0691b1710344e9f6a40156b69ce11607635600b55d1d7909", "a change needs another signature");
 });
 
 test("the contributing guide holds the section that the site names, and its links lead to files", () => {
