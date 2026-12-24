@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://reverse.dqmj1.wiki/fr/"><b>reverse.dqmj1.wiki</b></a> ·
-  <a href="https://play.dqmj1.wiki/fr/"><b>Jouer</b></a> ·
+  <a href="https://play.dqmj1.wiki/fr/"><b>Ouvrir la visionneuse</b></a> ·
   <a href="https://security.dqmj1.wiki/fr/">Sécurité</a>
 </p>
 
@@ -27,11 +27,13 @@
   <a href="../LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="Licence : MIT"></a>
 </p>
 
-En dehors de la jaquette, ce dépôt ne contient aucun octet de la ROM, ni texte, ni image, ni son du jeu.
+En dehors de la jaquette et de l'icône du jeu, ce dépôt ne contient ni donnée, ni texte, ni image, ni son du jeu.
 
-Marche : la carte de toutes les fonctions, et une première partie des fonctions du jeu en C.<br>
-Pas encore : la plupart des fonctions sont des brouillons d'un décompilateur, et aucun résultat n'est prouvé.<br>
+Marche : la carte de toutes les fonctions, les structures et les prototypes dont le C a besoin, et 30 fonctions du jeu en C.<br>
+Pas encore : les autres fonctions du jeu sont des brouillons d'un décompilateur, et aucun résultat n'est prouvé.<br>
 Prévu : la preuve de chaque fonction face à l'original.
+
+Ce travail est en pause : le moteur qui fait tourner le jeu passe devant.
 
 Le C garde les [erreurs du jeu d'origine](ORIGINAL_BUGS.md) (page en anglais).
 
@@ -55,4 +57,4 @@ Lisez d'abord le [guide de contribution](CONTRIBUTING.md) et le [code de conduit
 
 ## Licence
 
-MIT : [LICENSE](../LICENSE). Elle couvre le C, les textes, les outils et le site de ce dépôt, dans la limite des droits de leur auteur. Elle ne couvre ni la jaquette, ni le jeu Dragon Quest Monsters: Joker, ni le code d'origine que décrivent le C et les brouillons : tous les droits sur eux, et sur la musique, appartiennent à ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX et SUGIYAMA KOBO. PlayDQMJ1 est un projet de fans non officiel, sans lien avec SQUARE ENIX. Les logos appartiennent à leurs propriétaires.
+MIT : [LICENSE](../LICENSE). Elle couvre le C, les textes, les outils et le site de ce dépôt, dans la limite des droits de leur auteur. Elle ne couvre ni la jaquette, ni l'icône du jeu, ni le jeu Dragon Quest Monsters: Joker, ni le code d'origine que décrivent le C et les brouillons : tous les droits sur eux, et sur la musique, appartiennent à ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX et SUGIYAMA KOBO. PlayDQMJ1 est un projet de fans non officiel, sans lien avec SQUARE ENIX. Les logos appartiennent à leurs propriétaires.

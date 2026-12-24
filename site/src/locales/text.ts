@@ -12,6 +12,7 @@ export type Locale = {
   share: { title: string; lines: readonly string[] };
   skip: string;
   unpinned: string;
+  pause: string;
   nav: { label: string; home: string; progress: string; guide: string };
   status: Record<Status, Meaning>;
   code: Record<CodeState, Meaning>;
@@ -63,8 +64,8 @@ export type Locale = {
   footer: {
     label: string;
     rights: string;
-    project: { title: string; home: string; play: string; music: string; packages: string; copy: string; contribute: string; report: string };
-    source: string;
+    game: { title: string; play: string; leaderboards: string; replays: string; status: string };
+    project: { title: string; about: string; source: string; copy: string; decompilation: string; music: string; packages: string; contribute: string; report: string };
     languages: string;
   };
 };

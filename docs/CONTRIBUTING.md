@@ -2,7 +2,7 @@
 
 The rules are those of PlayDQMJ1: [FantasmaGlad/playdqmj1-client, CONTRIBUTING.md](https://github.com/FantasmaGlad/playdqmj1-client/blob/main/docs/CONTRIBUTING.md). Contributions are accepted under the [MIT license](../LICENSE). Vulnerabilities: [SECURITY.md](SECURITY.md).
 
-Every line comes from reading the ROM. Nothing comes from another project that decompiles or modifies a game of the series, from a leak, or from the development kit of the console. A pull request states where its work comes from, and its evidence is replayed against the ROM before the merge. No byte of the ROM, text, name, image or sound of the game enters this repository, apart from the cover art of the readme and of the share images.
+Every line comes from reading the ROM. Nothing comes from another project that decompiles or modifies a game of the series, from a leak, or from the development kit of the console. A pull request states where its work comes from, and its evidence is replayed against the ROM before the merge. No data, text, name, image or sound of the game enters this repository, apart from the cover art of the readme and of the share images, and the icon that a browser shows beside the title of a page.
 
 ## Checks
 

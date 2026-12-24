@@ -8,6 +8,8 @@ export const EN: Locale = {
   share: { title: "Decompilation", lines: ["Dragon Quest Monsters: Joker,", "function by function"] },
   skip: "Skip to the content",
   unpinned: "This repository pins no map: there is no function to show.",
+  pause:
+    "This work is on pause: the engine that runs the game comes first. {written} functions of the game are written in C, the structures and the prototypes they need are declared, and the {drafts} others published here are drafts of a decompiler.",
   nav: { label: "Pages", home: "Map", progress: "Progress", guide: "Guide" },
   status: {
     located: { name: "Located", meaning: "Its module, its address and its size are known." },
@@ -133,17 +135,18 @@ export const EN: Locale = {
     label: "Site map",
     rights:
       "Unofficial fan project, not affiliated with SQUARE ENIX. All rights to Dragon Quest Monsters: Joker, its code and its music belong to ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX and SUGIYAMA KOBO.",
+    game: { title: "Game", play: "Open the viewer", leaderboards: "Leaderboards", replays: "Replays", status: "Server status" },
     project: {
       title: "Project",
-      home: "PlayDQMJ1",
-      play: "Play",
+      about: "About the project",
+      source: "Source code",
+      copy: "Backup copy on Codeberg",
+      decompilation: "Decompilation",
       music: "Music workshop",
       packages: "Packages",
-      copy: "Backup copy on Codeberg",
       contribute: "Contribute",
       report: "Report a vulnerability",
     },
-    source: "Source code",
     languages: "Languages",
   },
 };
