@@ -25,11 +25,12 @@
     "mutants": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["planted", "refused", "equivalent", "sites"],
+      "required": ["planted", "refused", "equivalent", "justified", "sites"],
       "properties": {
         "planted": { "$ref": "#/$defs/count" },
         "refused": { "$ref": "#/$defs/count" },
         "equivalent": { "$ref": "#/$defs/count" },
+        "justified": { "$ref": "#/$defs/count" },
         "sites": { "$ref": "#/$defs/count" }
       }
     },

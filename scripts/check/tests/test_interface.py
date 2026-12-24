@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from tests.changes import DRAWS, HEADER, RANDOM, WHEEL, Files, edit
-from tests.sample import PICK, SampleCase, map_files
+from tests.changes import DRAWS, HEADER, RANDOM, RESET, WHEEL, Files, edit
+from tests.sample import PICK, REPOSITORY, WRITTEN, SampleCase, map_files
 
 RANGES, DOMAINS, IMPOSSIBLE, JUSTIFIED = (f"rom/eur/{name}.txt" for name in ("ranges", "domains", "infeasible", "justified"))
 SYMBOLS = "rom/eur/overlay1.sym"
@@ -27,6 +27,10 @@ CHANGES: list[tuple[str, Files, set[str]]] = [
     ("the width of a parameter", edit(DRAWS, "(u32 bound)", "(u16 bound)") | edit(RANDOM, "(u32 bound)", "(u16 bound)"), DRAWN),
     ("the size of a structure", edit(HEADER, "u8 unknown_0d[3];", "u8 unknown_0d[7];", "0x10)", "0x14)"), BOTH),
     ("the name of a parameter without a bound", edit(HEADER, "restart_wheel(struct wheel *wheel)", "restart_wheel(struct wheel *round)"), set()),
+    ("a mutant said equivalent", {JUSTIFIED: "mutant draw_below aaaaaaaaaaaaaaaa : a\nresult draw_below : b\n"}, {"draw_below"}),
+    ("a pointer that has the name of a bound", edit(HEADER, "restart_wheel(struct wheel *wheel)", "restart_wheel(struct wheel *count)"), set()),
+    ("a constant parameter", edit(HEADER, "restart_wheel(struct wheel *wheel)", "restart_wheel(struct wheel *const wheel)"), set()),
+    ("a pointer to what does not change", edit(HEADER, "s32 pick_slot(struct", "s32 pick_slot(const struct") | edit(WHEEL, "s32 pick_slot(struct", "s32 pick_slot(const struct"), BOTH),
     ("the name of a structure", {path: text.replace("struct wheel", "struct round") for path, text in (edit(HEADER) | edit(WHEEL)).items()}, set()),
 ]
 
@@ -65,3 +69,91 @@ class Interface(SampleCase):
         now = self.interfaces()
         self.assertEqual({address for address in before if now[address] != before[address]}, {"0x021f0000", "0x021f0040"})
         self.sample.pin(map_files())
+
+    def assert_only_the_interface_changes(self, body: str, *parameters: str) -> None:
+        found = []
+        for parameter in parameters:
+            signature = f"restart_wheel(struct wheel *wheel, {parameter})"
+            changed = edit(HEADER, "restart_wheel(struct wheel *wheel)", signature) | edit(WHEEL, "restart_wheel(struct wheel *wheel)", signature, RESET, body)
+            with self.written(changed):
+                found.append(next(each for each in self.sample.session().fingerprints if each.name == "restart_wheel"))
+        self.assertEqual(len({each.object for each in found}), 1)
+        self.assertEqual(len({each.interface for each in found}), len(parameters))
+
+    def test_a_truth_value_is_not_a_byte(self) -> None:
+        self.assert_only_the_interface_changes("\twheel->turns = turns;\n", "u8 turns", "bool turns")
+
+    def test_a_pointer_to_a_function_is_not_an_integer(self) -> None:
+        self.assert_only_the_interface_changes(RESET + "\t(void)turns;\n", "u32 turns", "void (*turns)(void)")
+
+    def test_the_place_inside_a_variable_counts_in_an_excuse(self) -> None:
+        found = set()
+        for past in ("0x4", "0x8"):
+            with self.written({JUSTIFIED: f"strict pick_slot draw_state[]+{past} 0x021f0048 : a\n"}, built=False):
+                found.add(self.interfaces()[f"{PICK:#010x}"])
+        self.assertEqual(len(found), 2)
+
+    def test_a_function_whose_address_is_taken_counts(self) -> None:
+        taken = "\twheel->on_pick = (void (*)(u32))(void (*)(void))draw_below;\n"
+        base = edit(WHEEL, RESET, RESET + taken)
+        narrow = base | edit(DRAWS, "(u32 bound)", "(u16 bound)") | edit(RANDOM, "(u32 bound)", "(u16 bound)")
+        found = set()
+        for files in (base, narrow):
+            with self.written(files):
+                found.add(self.interfaces()["0x021f0000"])
+        self.assertEqual(len(found), 2)
+
+    def test_the_object_falls_with_the_functions_that_gcc_calls(self) -> None:
+        shared = {path: (REPOSITORY / path).read_text(encoding="ascii") for path in ("lib/string.c", "include/lib/string.h")}
+        used = edit(WHEEL, '#include "lib/random.h"\n', '#include "lib/random.h"\n#include "lib/string.h"\n', RESET, "\tmemcpy(wheel->weights, &draw_state, 4);\n")
+        with self.written(shared | used):
+            before = {each.name: each.object for each in self.sample.session().fingerprints}
+            self.sample.prove("restart_wheel", "pick_slot")
+            self.assertEqual(self.sample.refusals("evidence"), [])
+            for path, old, new, fallen in (
+                ("lib/string.c", "*target++ = *source++;", "*target++ = *source;", {"restart_wheel"}),
+                ("lib/string.c", "*target++ = value;", "*target++ = value + 1;", set()),
+            ):
+                self.assertIn(old, shared[path])
+                self.sample.write(path, shared[path].replace(old, new))
+                self.sample.make("all", "analyses")
+                now = {each.name: each.object for each in self.sample.session().fingerprints}
+                self.assertEqual({name for name in before if now[name] != before[name]}, fallen)
+                if fallen:
+                    self.assertRegex("\n".join(self.sample.refusals("evidence")), r"restart_wheel: the evidence is that of another object")
+        self.sample.prove("draw_below", "restart_wheel", "pick_slot")
+
+    def test_the_object_falls_with_what_a_common_function_calls(self) -> None:
+        source = (REPOSITORY / "lib/string.c").read_text(encoding="ascii")
+        header = {"include/lib/string.h": (REPOSITORY / "include/lib/string.h").read_text(encoding="ascii")}
+        used = edit(WHEEL, '#include "lib/random.h"\n', '#include "lib/random.h"\n#include "lib/string.h"\n', RESET, "\tmemcpy(wheel->weights, &draw_state, 4);\n")
+        start = "\tu8 *target = to;\n\tconst u8 *source = from;\n\n"
+        self.assertIn(start, source)
+        nested = source.replace(start, start + "\tmemset(to, 0, size);\n")
+        found = set()
+        for text in (nested, nested.replace("*target++ = value;", "*target++ = value + 1;")):
+            with self.written(header | used | {"lib/string.c": text}):
+                found.add(next(each.object for each in self.sample.session().fingerprints if each.name == "restart_wheel"))
+        self.assertEqual(len(found), 2)
+
+    def test_the_name_of_a_variable_in_an_excuse_changes_nothing(self) -> None:
+        excuse = {JUSTIFIED: "strict pick_slot draw_state[]+0x4 0x021f0048 : a\n"}
+        renamed = {JUSTIFIED: excuse[JUSTIFIED].replace("draw_state", "state_drawn")}
+        for path in ("rom/eur/arm9.sym", DRAWS, RANDOM, "rom/eur/data.txt"):
+            renamed[path] = WRITTEN[path].replace("draw_state", "state_drawn")
+        found = []
+        for files in (excuse, renamed):
+            with self.written(files):
+                found.append(self.interfaces())
+        self.assertEqual(found[0], found[1])
+
+    def test_the_object_falls_with_a_common_function_whose_address_is_taken(self) -> None:
+        source = (REPOSITORY / "lib/string.c").read_text(encoding="ascii")
+        header = {"include/lib/string.h": (REPOSITORY / "include/lib/string.h").read_text(encoding="ascii")}
+        taken = RESET + "\twheel->on_pick = (void (*)(u32))(void (*)(void))memcpy;\n"
+        used = edit(WHEEL, '#include "lib/random.h"\n', '#include "lib/random.h"\n#include "lib/string.h"\n', RESET, taken)
+        found = set()
+        for text in (source, source.replace("*target++ = *source++;", "*target++ = *source;")):
+            with self.written(header | used | {"lib/string.c": text}):
+                found.add(next(each.object for each in self.sample.session().fingerprints if each.name == "restart_wheel"))
+        self.assertEqual(len(found), 2)

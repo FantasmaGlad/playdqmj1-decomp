@@ -9,10 +9,12 @@ from typing import Any
 from report import Refusal, Refused
 from bounds import facts_in
 from interface import Fingerprint
-from symbols import Symbols
+from symbols import FOLDER, Symbols
 from tree import MODULES, Tree
 
 SCHEMA = "schema/proof.schema.json"
+RULES = "proof/rules.txt"
+JUSTIFIED = f"{FOLDER}/justified.txt"
 LARGEST_EVIDENCE = 32 << 20
 LEAST_SIMULATED, LEAST_REAL, LEAST_PLANTED = 40_000, 500, 10
 TYPES = {"object": dict, "array": list, "string": str, "integer": int, "null": type(None)}
@@ -60,8 +62,10 @@ class Schema:
 def check_evidence(tree: Tree, symbols: Symbols, prints: list[Fingerprint]) -> Iterator[Refusal]:
     schema = json.loads(tree.text(SCHEMA))
     known = {each.name: each for each in prints}
-    impossible = Counter((row["function"], row["fact"].endswith(" equal")) for row in facts_in(tree, "infeasible.txt"))
-    for path in (name for name in tree.files if name.startswith("proof/")):
+    listed = Listed(tree)
+    for name in sorted(listed.mutants.keys() - known.keys()):
+        yield Refusal(JUSTIFIED, 0, f"no object holds {name}, whose mutants are justified")
+    for path in (name for name in tree.files if name.startswith("proof/") and name != RULES):
         module = path.removeprefix("proof/").removesuffix(".json")
         if module not in MODULES or not path.endswith(".json"):
             yield Refusal(path, 0, "not the evidence of a module of the game")
@@ -81,11 +85,21 @@ def check_evidence(tree: Tree, symbols: Symbols, prints: list[Fingerprint]) -> I
         if addresses != sorted(set(addresses)):
             yield Refusal(path, 0, "the entries are not sorted by address, or one is given twice")
         for entry in content["entries"]:
-            causes = causes_of(entry, module, symbols, known.get(entry["name"]), impossible)
+            causes = causes_of(entry, module, symbols, known.get(entry["name"]), listed)
             yield from (Refusal(path, 0, f"{entry['name']}: {cause}") for cause in causes)
 
 
-def causes_of(entry: dict[str, Any], module: str, symbols: Symbols, known: Fingerprint | None, impossible: Counter[tuple[str, bool]]) -> Iterator[str]:
+class Listed:
+    def __init__(self, tree: Tree) -> None:
+        text = tree.text(RULES)
+        if re.fullmatch(r"[1-9]\d{0,5}\n", text) is None:
+            raise Refused(RULES, 1, "write the number of the rules of the test bench, alone")
+        self.rules = int(text)
+        self.infeasible = Counter(row["function"] for row in facts_in(tree, "infeasible.txt"))
+        self.mutants = Counter(row["function"] for row in facts_in(tree, "justified.txt") if "mark" in row)
+
+
+def causes_of(entry: dict[str, Any], module: str, symbols: Symbols, known: Fingerprint | None, listed: Listed) -> Iterator[str]:
     name, mutants = entry["name"], entry["mutants"]
     symbol = symbols.by_name.get(name)
     if symbol is None or symbol.place != (module, int(entry["address"], 16)):
@@ -101,17 +115,22 @@ def causes_of(entry: dict[str, Any], module: str, symbols: Symbols, known: Finge
             yield f"more outcomes reached than there are in {mode}"
     if not mutants["refused"] + mutants["equivalent"] <= mutants["planted"] <= mutants["sites"]:
         yield "more mutants judged than planted, or planted than there are sites"
-    listed = impossible[name, False], impossible[name, True]
-    if entry["infeasible"] != sum(listed):
-        yield f"{entry['infeasible']} impossible outcomes, {sum(listed)} in infeasible.txt"
+    if entry["rules"] != listed.rules:
+        yield f"the evidence is that of the rules {entry['rules']}, {RULES} has {listed.rules}: prove it again"
+    if entry["infeasible"] != listed.infeasible[name]:
+        yield f"{entry['infeasible']} impossible outcomes, {listed.infeasible[name]} in infeasible.txt"
+    if mutants["justified"] != listed.mutants[name]:
+        yield f"{mutants['justified']} mutants justified, {listed.mutants[name]} in justified.txt"
+    if mutants["justified"] > mutants["equivalent"]:
+        yield "more mutants justified than equivalent"
     if entry["verdict"] == "equal":
-        yield from weaknesses_of(entry, listed[0])
+        yield from weaknesses_of(entry)
 
 
-def weaknesses_of(entry: dict[str, Any], impossible: int) -> Iterator[str]:
+def weaknesses_of(entry: dict[str, Any]) -> Iterator[str]:
     simulated, mutants = entry["simulated"], entry["mutants"]
-    if simulated["reached"] + impossible < simulated["outcomes"]:
-        yield "equal, with an outcome neither reached nor infeasible"
+    if simulated["reached"] < simulated["outcomes"]:
+        yield "equal, with an outcome that is not reached"
     if mutants["refused"] + mutants["equivalent"] < mutants["planted"]:
         yield "equal, with a mutant that survives"
     if simulated["cases"] < LEAST_SIMULATED or entry["real"]["cases"] < LEAST_REAL:

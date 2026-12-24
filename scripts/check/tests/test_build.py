@@ -153,6 +153,21 @@ class Build(SampleCase):
         self.assertEqual(printed["functions"], [vars(each) for each in self.sample.session().fingerprints])
         self.assertIn("-Iinclude", self.sample.make("flags"))
 
+    def test_the_test_bench_has_the_rules_of_the_repository(self) -> None:
+        reverse = self.sample.root / "reverse"
+        (reverse / "proof/bench").mkdir(parents=True)
+        self.addCleanup(shutil.rmtree, reverse)
+        (reverse / "proof/run.py").write_text("import sys\nprint(*sys.argv[1:])\n")
+        keys = reverse / "proof/bench/keys.py"
+        for rules, code in ((1, 0), (2, 2)):
+            keys.write_text(f"RULES = {rules}\n")
+            done = self.command("ROM=Makefile", f"REVERSE={reverse}", targets=("prove",))
+            self.assertEqual(done.returncode, code, done.stderr)
+            self.assertEqual("prove --rom Makefile --tree ." in done.stdout, code == 0)
+        self.assertIn("error: the test bench has the rules 2, proof/rules.txt has 1", done.stderr)
+        keys.unlink()
+        self.assertNotEqual(self.command("ROM=Makefile", f"REVERSE={reverse}", targets=("prove",)).returncode, 0)
+
     def test_the_work_on_the_rom_names_what_it_lacks(self) -> None:
         for target, tool in (("prove", "proof/run.py"), ("rom", "crates/dqmj1-link/Cargo.toml"), ("scenes", "crates/dqmj1-link/Cargo.toml")):
             self.assertIn("name the ROM", self.command(targets=(target,)).stderr)

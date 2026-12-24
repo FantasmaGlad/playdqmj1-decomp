@@ -5,6 +5,7 @@ CLANG_FORMAT ?= clang-format
 PYTHON ?= python3
 REVERSE ?= ../playdqmj1-reverse
 SCENES ?= '$(REVERSE)'/scenes/library/*.json
+RULES = $(shell cat proof/rules.txt)
 BUILD := build
 DEBUG := debug
 
@@ -113,6 +114,10 @@ types: all $(TYPED)
 
 prove: all
 	$(call require,proof/run.py)
+	@rules=$$(PYTHONPATH='$(REVERSE)/proof' $(PYTHON) -B -c 'from bench.keys import RULES; print(RULES)') && \
+	if [ "$$rules" != '$(RULES)' ]; then \
+		echo "error: the test bench has the rules $$rules, proof/rules.txt has $(RULES)" >&2; exit 1; \
+	fi
 	$(PYTHON) -B '$(REVERSE)/proof/run.py' prove --rom '$(ROM)' --tree .
 
 rom: all
