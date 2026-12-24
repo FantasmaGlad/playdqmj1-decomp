@@ -1,0 +1,11 @@
+may_be_parent 0x0218d5c0
+find_chunk 0x021b4640
+find_wall_hit 0x021b4680
+use_growth_item 0x021cd230
+free_group_place 0x021cd510
+group_refusal 0x021cd53c
+learn_group_from_book 0x021cd594
+item_choice 0x021e1168
+parent_refusal 0x021e2ce8
+collision_map 0x02201734
+item_screen 0x0220f25c

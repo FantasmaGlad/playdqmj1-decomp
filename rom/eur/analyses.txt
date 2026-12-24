@@ -1,0 +1,1 @@
+gcc item/growth.c use_growth_item analyzer-null-dereference 1 : a kind outside 12 to 18 gives the address 0, which the original reads and writes at 0x021cd34c and 0x021cd35c

@@ -1,0 +1,12 @@
+amend_damage 0x021be358 taken : an unsigned half-word never equals minus one
+learn_group_from_book 0x021cd660 equal : the value compared is one of seven codes and none of them is four
+pass_status_gate 0x021bd588 taken : stunned is not zero at 0x021bd54c and 0x0203589c only writes the text buffer
+power_of_skill 0x021876b0 taken : an unsigned half-word never equals minus one
+takes_hold 0x021a7a70 passed : shift only takes 0, 1 or 2
+takes_hold 0x021a7ab0 passed : shift only takes 0, 1 or 2
+takes_hold 0x021a7af0 passed : shift only takes 0, 1 or 2
+takes_hold 0x021a7b30 passed : shift only takes 0, 1 or 2
+takes_hold 0x021a7b90 passed : shift only takes 0, 1 or 2
+takes_hold 0x021a7bd0 passed : shift only takes 0, 1 or 2
+takes_hold 0x021a7c10 passed : shift only takes 0, 1 or 2
+takes_hold 0x021a7c50 passed : shift only takes 0, 1 or 2
