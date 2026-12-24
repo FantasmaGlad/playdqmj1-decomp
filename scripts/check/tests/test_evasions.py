@@ -80,11 +80,19 @@ MORE_HIDDEN: list[tuple[str, str, Files, str]] = [
     ("a pointer in a named structure of a union", "syntax", edit(HEADER, WHEELS, "struct held {\n\tu8 *name;\n};\n\nunion both {\n\tstruct held held;\n\tu32 address;\n};\n\n" + WHEELS), r"union both holds a pointer and another type"),
     ("a constant pointer in a union", "syntax", edit(HEADER, WHEELS, "union both {\n\tu8 *const name;\n\tu32 address;\n};\n\n" + WHEELS), r"union both holds a pointer and another type"),
     ("a pointer to a function in a union", "syntax", edit(HEADER, WHEELS, "union both {\n\tvoid (*run)(void);\n\tu32 address;\n};\n\n" + WHEELS), r"union both holds a pointer and another type"),
-    ("a pointer read as an integer", "syntax", edit(WHEEL, RESET, "\twheel->turns = *(u32 *)&wheel;\n"), r"wheel\.c:\d+: a pointer read again as another type"),
+    ("a pointer read as an integer", "syntax", edit(WHEEL, RESET, "\twheel->turns = *(u32 *)&wheel;\n"), r"wheel\.c:\d+: the address of a pointer given as that of another type"),
+    ("a pointer read as an integer through void", "syntax", edit(WHEEL, RESET, "\twheel->turns = *(u32 *)(void *)&wheel;\n"), r"wheel\.c:\d+: the address of a pointer given as that of another type"),
+    ("the address of a pointer in parentheses", "syntax", edit(WHEEL, RESET, "\tconst void *place = (&wheel);\n\n\twheel->turns = place == wheel;\n"), r"wheel\.c:\d+: the address of a pointer given as that of another type"),
+    ("the address of a pointer in void", "syntax", edit(WHEEL, RESET, "\tvoid *place = &wheel;\n\tu32 *address = place;\n\n\twheel->turns = *address;\n"), r"wheel\.c:\d+: the address of a pointer given as that of another type"),
     ("a structure without a tag behind a pointer", "syntax", edit(HEADER, "\tu8 unknown_0d[3];", "\tu8 unknown_0d[3];\n\tstruct {\n\t\tu8 unknown_0;\n\t} *part;", "0x10)", "0x14)"), r"struct wheel points at a structure without a tag: name it"),
     ("two constants of one value", "syntax", edit(HEADER, WHEELS, "enum side { SIDE_LEFT, SIDE_RIGHT, SIDE_LAST = 1 };\n\n" + WHEELS), r"SIDE_LAST is not above the constant before it"),
 ]
 LISTS: list[tuple[Files, str]] = [
+    ({"rom/eur/justified.txt": "mutant draw_below aaaaaaaaaaaaaaa : short\n"}, r"justified\.txt:1: write result"),
+    ({"rom/eur/justified.txt": "mutant draw_below AAAAAAAAAAAAAAAA : a\n"}, r"justified\.txt:1: write result"),
+    ({"rom/eur/justified.txt": "mutant draw_state aaaaaaaaaaaaaaaa : a\n"}, r"draw_state is not a function"),
+    ({"rom/eur/justified.txt": "mutant draw_below aaaaaaaaaaaaaaaa : a\nmutant draw_below aaaaaaaaaaaaaaaa : b\n"}, r"mutant draw_below aaaaaaaaaaaaaaaa is already at"),
+    ({"rom/eur/justified.txt": "mutant draw_below bbbbbbbbbbbbbbbb : a\nmutant draw_below aaaaaaaaaaaaaaaa : b\n"}, r"the lines are not sorted"),
     (edit(RANGES, "parameter count 0 8", "parameter wheel 0 8"), r"no prototype has an integer parameter named wheel"),
     (edit(RANGES, "pick_slot -1 7", "pick_slot -2147483649 7"), r"the bounds are not a range of 32 bits"),
     (edit(RANGES, "pick_slot -1 7", "pick_slot -1 4294967296"), r"the bounds are not a range of 32 bits"),
@@ -183,7 +191,7 @@ class Evasions(SampleCase):
         held = "union both {\n\tstruct wheel *wheel;\n\tstruct {\n\t\tu8 *name;\n\t} held;\n};\n\nSIZE_IS(union both, 4);\n\n"
         fields = "\tu8 unknown_1 : 4;\n\tu8 unknown_2 : 4;\n\tstruct {\n\t\tu8 unknown_0;\n\t\tu8 unknown_1;\n\t} part;"
         admitted = edit(HEADER, WHEELS, held + WHEELS, "\tu8 unknown_0d[3];", fields)
-        cast = edit(WHEEL, RESET, "\twheel->turns = *(u8 *)wheel;\n\twheel->turns += (void *)&wheel == NULL;\n")
+        cast = edit(WHEEL, RESET, "\twheel->turns = *(u8 *)wheel;\n\twheel->turns += *&wheel == NULL;\n")
         with self.written(admitted | cast, built=False):
             self.assertEqual(self.refused("syntax", "records"), "")
 
@@ -199,3 +207,16 @@ class Evasions(SampleCase):
         behind = "\tu8 unknown_0d[3];\n\tstruct {\n\t\tu8 unknown_0;\n\t} *part;"
         with self.written(edit(HEADER, "\tu8 unknown_0d[3];", behind, "0x10)", "0x14)"), built=False):
             self.assertEqual(self.refused("records"), "")
+
+    def test_a_switch_of_many_cases_is_not_a_table(self) -> None:
+        cases = "".join(f"\tcase {rank}:\n\t\twheel->turns = {rank * 7 % 50};\n\t\tbreak;\n" for rank in range(40))
+        calls = "".join(f"\tcase {rank}:\n\t\twheel->weights[{rank % 8}] = {rank};\n\t\tbreak;\n" for rank in range(40))
+        ends = "\tdefault:\n\t\tbreak;\n\t}\n"
+        body = "".join(f"\tswitch (wheel->turns) {{\n{each}{ends}" for each in (cases, calls))
+        with self.written(edit(WHEEL, RESET, body)):
+            self.assertEqual(self.refused("tables"), "")
+
+    def test_a_table_of_pointers_may_be_given_whole(self) -> None:
+        used = "\tstruct wheel *wheels[2] = { wheel, wheel };\n\tconst void *whole = wheels;\n\n\twheel->turns = whole == wheel;\n"
+        with self.written(edit(WHEEL, RESET, used), built=False):
+            self.assertEqual(self.refused("syntax"), "")

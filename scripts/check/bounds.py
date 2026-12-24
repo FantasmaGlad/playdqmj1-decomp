@@ -25,7 +25,7 @@ EXPECTED = {
     "ranges.txt": "result <function> <min> <max>, parameter <name> <min> <max> or buffer <function> <rank> <bytes>",
     "domains.txt": "<function or *> <base or @pointer> <step> <count> <offset> <length> <maximum> [mask]",
     "infeasible.txt": "<function> 0x<address> <taken, passed or equal>",
-    "justified.txt": "result <function>, strict <function> <cell> 0x<call> or access <function> 0x<address>",
+    "justified.txt": "result <function>, strict <function> <cell> 0x<call>, access <function> 0x<address> or mutant <function> <16 digits>",
 }
 FORMS = {
     "analyses.txt": (r"(?P<key>(?:gcc|clang) \S+ \w+ [\w.-]+) [1-9]\d{0,3}",),
@@ -41,6 +41,7 @@ FORMS = {
         r"(?P<key>result (?P<function>\w+))",
         r"(?P<key>strict (?P<function>\w+) \S+ (?P<inside>0x[0-9a-f]{8}))",
         r"(?P<key>access (?P<function>\w+) (?P<inside>0x[0-9a-f]{8}))",
+        r"(?P<key>mutant (?P<function>\w+) (?P<mark>[0-9a-f]{16}))",
     ),
 }
 DATA = re.compile(r"(?P<module>\S+) (?P<address>0x[0-9a-f]{8}) (?P<size>[1-9]\d*) (?P<name>\w+)(?P<pointers>(?: pointers :(?: 0x[0-9a-f]+)+)?)")

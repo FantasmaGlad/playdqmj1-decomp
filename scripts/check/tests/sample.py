@@ -29,7 +29,7 @@ WRITTEN = {str(path.relative_to(TREE)): path.read_text(encoding="ascii") for pat
 
 
 def evidence_of(known: Fingerprint, infeasible: int) -> dict:
-    mode = {"cases": 40000, "reached": 6 - infeasible, "outcomes": 6}
+    mode = {"cases": 40000, "reached": 6, "outcomes": 6}
     return {
         "address": known.address,
         "name": known.name,
@@ -40,7 +40,7 @@ def evidence_of(known: Fingerprint, infeasible: int) -> dict:
         "real": mode,
         "infeasible": infeasible,
         "bounds": 2,
-        "mutants": {"planted": 10, "refused": 9, "equivalent": 1, "sites": 30},
+        "mutants": {"planted": 10, "refused": 9, "equivalent": 1, "justified": 0, "sites": 30},
         "object": known.object,
         "interface": known.interface,
         "reviewed": known.object,
