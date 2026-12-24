@@ -29,6 +29,10 @@
 
 Apart from the cover art, no byte of the ROM, text, image or sound of the game is in this repository.
 
+Works: the map of every function, and a first part of the functions of the game in C.<br>
+Not yet: most functions are drafts of a decompiler, and no result is proven.<br>
+Planned: the proof of each function against the original.
+
 The C keeps the [bugs of the original](docs/ORIGINAL_BUGS.md).
 
 ## Contributing
