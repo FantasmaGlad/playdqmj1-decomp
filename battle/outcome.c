@@ -20,9 +20,9 @@ int settle_sides(void)
 
 	if (allies > 0 && foes > 0)
 		return OUTCOME_NONE;
-	if (allies > 0 && battle.scouting[side_of(first)] == SCOUTING_DONE)
+	if (allies > 0 && battle.scouting[side_of(first)] == SCOUTING_UNDER_WAY)
 		return OUTCOME_SCOUTED;
-	if (foes > 0 && battle.scouting[side_of(second)] == SCOUTING_DONE)
+	if (foes > 0 && battle.scouting[side_of(second)] == SCOUTING_UNDER_WAY)
 		return OUTCOME_SCOUTED;
 	return OUTCOME_FALLEN;
 }

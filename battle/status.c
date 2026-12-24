@@ -21,7 +21,7 @@ int lasting_turns(int unused, int kind, u8 shortest)
 
 bool roll_line_b(int target)
 {
-	u8 tier = fighters[target].resistance[skill_element(battle.skill)];
+	u8 tier = fighters[target].resistances[skill_element(battle.skill)];
 
 	if (tiers_immune[tier] || tiers_mirrored[tier])
 		return false;

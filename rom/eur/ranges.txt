@@ -3,4 +3,16 @@ buffer normalize_vector 1 12 : both vectors hold three words, the next word of t
 parameter caster 0 7 : a battle holds eight fighters, every caller passes one of their places
 parameter slot 0 7 : a battle holds eight fighters, only formula_158 and returned_formula_158 may pass a register never set
 parameter target 0 7 : a battle holds eight fighters, every caller passes one of their places
+result arm9_0204874c 0 4 : every record of the skill table was read, and a number past its end gives zero
+result group_rank 0 10 : the loop tries the ten ranks in turn and starts from zero
+result item_gender 0 2 : the gender of every item was read in the five languages
+result level_bracket 0 3 : each of the four returns loads a constant
+result rank_of_skill 0 10 : the loop tries the ten ranks in turn and starts from zero
+result skill_aim 0 3 : every record of the skill table was read, and a number past its end gives zero
 result skill_element 0 27 : the element of every record of the skill table was read
+result skill_foe_resistance_class 0 9 : every record of the skill table was read, and a number past its end gives zero
+result skill_gender 0 2 : the gender of every skill was read in the five languages, and a number past the end gives zero
+result skill_icon 0 5 : every record of the skill table was read, and a number past its end gives zero
+result skill_place 0 2 : every record of the skill table was read, and a number past its end gives zero
+result skill_reach 0 3 : every record of the skill table was read, and a number past its end gives zero
+result skill_resistance_class 0 10 : every record of the skill table was read, and a number past its end gives zero

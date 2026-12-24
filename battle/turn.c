@@ -6,21 +6,21 @@
 
 int overlay1_021bcc64(void)
 {
-	switch (battle.unknown_15a) {
+	switch (battle.payment_step) {
 	case 0:
-		battle.unknown_168 = 7;
+		battle.opening_step = 7;
 		break;
 	case 1:
-		battle.unknown_15a = 2;
+		battle.payment_step = 2;
 		break;
 	case 2:
-		battle.unknown_15a = 3;
+		battle.payment_step = 3;
 		break;
 	case 3:
 		pay_mp();
-		battle.unknown_17a = 7;
-		battle.unknown_168 = 0;
-		battle.unknown_15a = 0;
+		battle.action_step = 7;
+		battle.opening_step = 0;
+		battle.payment_step = 0;
 		break;
 	}
 	return 2;
@@ -102,7 +102,7 @@ void announce_action(int skill, int caster, int target)
 	(void)arm9_020677a0(first_slot_of(caster) != battle.first_slot[0]);
 	start_message();
 	battle.messages[0].number = overlay1_021dffa4(skill, caster, target);
-	if (battle.scouting[side_of(caster)] == SCOUTING_DONE)
+	if (battle.scouting[side_of(caster)] == SCOUTING_UNDER_WAY)
 		battle.messages[0].number = 0x1cc;
 	(void)arm9_02067994(skill);
 }
