@@ -12,7 +12,7 @@ fetch() {
 }
 
 fetch --max-time 30 "$site/data/dates.json" --output "$work/dates.json"
-"$root/scripts/fetch-map.sh"
+"$root/../scripts/fetch-map.sh"
 node "$root/src/build.ts" --dates "$work/dates.json" --output "$work/dist"
 mapfile -t files < <(cd "$work/dist" && {
   printf '%s\n' robots.txt sitemap.xml

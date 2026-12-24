@@ -5,15 +5,16 @@ import { type Atlas, buildAtlas } from "./map/atlas.ts";
 import { type Files, readLock } from "./map/lock.ts";
 import { readPinned } from "./map/source.ts";
 
-const ROOT = join(import.meta.dirname, "..");
+const SITE = join(import.meta.dirname, "..");
+const ROOT = join(SITE, "..");
 export const PATHS = {
   root: ROOT,
   lock: join(ROOT, "map.lock"),
   cache: join(ROOT, ".map"),
   code: join(ROOT, "code"),
-  public: join(ROOT, "public"),
-  output: join(ROOT, "dist"),
-  preview: join(ROOT, "dist-preview"),
+  public: join(SITE, "public"),
+  output: join(SITE, "dist"),
+  preview: join(SITE, "dist-preview"),
 } as const;
 
 export type Project = { readonly atlas: Atlas; readonly files: Files; readonly library: Library };

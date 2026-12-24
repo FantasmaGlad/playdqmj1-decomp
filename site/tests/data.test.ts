@@ -50,7 +50,7 @@ test("the downloads are the files of the map, unchanged", () => {
   for (const [path, text] of filesOf(written())) assert.equal(SAMPLE.get(path.replace("map/", "/data/")), text);
   for (const kind of ["facts", "notes", "status"]) {
     const name = `${kind}.schema.json`;
-    assert.equal(SAMPLE.get(`/data/schema/${name}`), readFileSync(new URL(`../schema/${name}`, import.meta.url), "utf8"));
+    assert.equal(SAMPLE.get(`/data/schema/${name}`), readFileSync(new URL(`../../schema/${name}`, import.meta.url), "utf8"));
   }
   assert.equal(
     SAMPLE.get("/data/arm9/symbols.txt"),

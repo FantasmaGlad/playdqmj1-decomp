@@ -33,7 +33,7 @@ const replace = (from: string, to: string) => (text: string): string => {
 
 test("the sample is admitted, with the common header of the repository, which never changes", () => {
   check({});
-  assert.equal(readFileSync(new URL("../code/pseudocode.h", import.meta.url), "utf8"), read("pseudocode.h"));
+  assert.equal(readFileSync(new URL("../../code/pseudocode.h", import.meta.url), "utf8"), read("pseudocode.h"));
   for (const more of ['#include "/etc/hostname"\n', 'static const char slime[] = "Slime";\n', "\n"]) {
     assert.throws(() => check({ "pseudocode.h": (text) => text + more }), /code\/pseudocode\.h: digest [0-9a-f]{64}, [0-9a-f]{64} expected/);
   }

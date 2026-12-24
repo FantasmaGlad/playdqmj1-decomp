@@ -43,18 +43,18 @@ const folderServer = (folder: string, headers: Readonly<Record<string, string>> 
 
 test("the lock moves to the last commit of the map", async () => {
   const { folder, map, revision } = mapped("advance");
-  const moved = await run(folder, "node", "src/commands/advance.ts", map);
+  const moved = await run(folder, "node", "site/src/commands/advance.ts", map);
   assert.equal(moved.code, 0, moved.output);
   assert.equal(readFileSync(join(folder, "map.lock"), "utf8"), writeLock(revision, files));
-  assert.match((await run(folder, "node", "src/commands/check.ts")).output, /^pseudocode admitted: /);
-  const bare = await run(folder, "node", "src/commands/advance.ts");
+  assert.match((await run(folder, "node", "site/src/commands/check.ts")).output, /^pseudocode admitted: /);
+  const bare = await run(folder, "node", "site/src/commands/advance.ts");
   assert.equal(bare.code, 1);
   assert.match(bare.output, /usage: pnpm run advance <copy of playdqmj1-reverse>/);
 });
 
 test("the pseudocode is that of the functions of the game in the pinned map, no more and no less", async () => {
   const { folder, map } = pinned("coverage");
-  const commands = [["src/commands/check.ts"], ["src/commands/advance.ts", map]];
+  const commands = [["site/src/commands/check.ts"], ["site/src/commands/advance.ts", map]];
   const outcomes = async (): Promise<string[]> => {
     const found = [];
     for (const command of commands) {
@@ -89,7 +89,7 @@ test("a map must be a commit of main in its repository", async () => {
 
 test("the published dates are read, a failure stops the publication, and a fresh one leaves them aside", async () => {
   const output = join(temporary("dates"), "dates.json");
-  const script = join(copyOfRepository("dates"), "scripts/published-dates.sh");
+  const script = join(copyOfRepository("dates"), "site/scripts/published-dates.sh");
   let [status, body] = [200, '{"/": 1}'];
   const read = async (origin: string, ...before: string[]): Promise<{ code: number | null; output: string }> => run("/", "env", ...before, script, output, origin);
   await serve(
@@ -114,7 +114,7 @@ test("a page keeps its day from one publication to the next, and the published s
   const { folder } = pinned("published");
   commitAll(folder, "2026-01-02");
   const site = temporary("site");
-  const build = await run(folder, "node", "src/build.ts", "--output", site);
+  const build = await run(folder, "node", "site/src/build.ts", "--output", site);
   assert.equal(build.code, 0, build.output);
   const sitemap = readFileSync(join(site, "sitemap.xml"), "utf8");
   assert.equal(sitemap.split("<lastmod>2026-01-02</lastmod>").length, 14);
@@ -122,7 +122,7 @@ test("a page keeps its day from one publication to the next, and the published s
   const compare = async (headers: Readonly<Record<string, string>> = HEADERS, absent = 404): Promise<[number | null, string]> => {
     let outcome: [number | null, string] = [null, ""];
     await serve(folderServer(site, headers, absent), async (origin) => {
-      const { code, output } = await run(folder, "scripts/check-published.sh", origin);
+      const { code, output } = await run(folder, "site/scripts/check-published.sh", origin);
       outcome = [code, output];
     });
     return outcome;
@@ -156,16 +156,16 @@ test("only the addresses whose day changed are announced, with the key of the si
       request.on("data", (part: Buffer) => (body += part.toString())).on("end", () => void (bodies.push(body), response.writeHead(202).end()));
     },
     async (origin) => {
-      const changed = await run(folder, "scripts/changed-addresses.sh", "new.xml", `${origin}/old.xml`);
+      const changed = await run(folder, "site/scripts/changed-addresses.sh", "new.xml", `${origin}/old.xml`);
       assert.equal(changed.output, "https://reverse.dqmj1.wiki/\nhttps://reverse.dqmj1.wiki/arm9/\n");
-      assert.notEqual((await run(folder, "scripts/changed-addresses.sh", "new.xml", `${origin}/absent.xml`)).code, 0);
-      const told = await run(folder, "bash", "-c", `printf '%s' "$1" | scripts/announce.sh "$2"`, "announce", changed.output, `${origin}/indexnow`);
+      assert.notEqual((await run(folder, "site/scripts/changed-addresses.sh", "new.xml", `${origin}/absent.xml`)).code, 0);
+      const told = await run(folder, "bash", "-c", `printf '%s' "$1" | site/scripts/announce.sh "$2"`, "announce", changed.output, `${origin}/indexnow`);
       assert.match(told.output, /IndexNow answered 202/);
-      assert.match((await run(folder, "bash", "-c", 'scripts/announce.sh "$1" < /dev/null', "announce", `${origin}/indexnow`)).output, /no address changed/);
+      assert.match((await run(folder, "bash", "-c", 'site/scripts/announce.sh "$1" < /dev/null', "announce", `${origin}/indexnow`)).output, /no address changed/);
     },
   );
   assert.equal(bodies.length, 1);
-  const published = readdirSync(join(folder, "public")).find((name) => /^[0-9a-f]{32}\.txt$/.test(name));
+  const published = readdirSync(join(folder, "site/public")).find((name) => /^[0-9a-f]{32}\.txt$/.test(name));
   assert.deepEqual(JSON.parse(bodies[0] ?? ""), { host: "reverse.dqmj1.wiki", key: published?.slice(0, -4), urlList: ["https://reverse.dqmj1.wiki/", "https://reverse.dqmj1.wiki/arm9/"] });
 });
 
@@ -174,11 +174,11 @@ test("a link that leaves the site must answer", async () => {
   await serve(
     (request, response) => void response.writeHead(request.url === "/broken" ? 410 : 200).end(),
     async (origin) => {
-      const site = (link: string): void => write(folder, ["", "fr/", "ja/"].flatMap((lang) => ["", "progress/", "guide/"].map((path) => [`site/${lang}${path}index.html`, `<a href="/inside/">x</a><a class="y" href="${origin}/${link}">z</a>\n`] as const)));
+      const site = (link: string): void => write(folder, ["", "fr/", "ja/"].flatMap((lang) => ["", "progress/", "guide/"].map((path) => [`pages/${lang}${path}index.html`, `<a href="/inside/">x</a><a class="y" href="${origin}/${link}">z</a>\n`] as const)));
       site("fine");
-      assert.equal((await run(folder, "scripts/check-links.sh", "site")).code, 0);
+      assert.equal((await run(folder, "site/scripts/check-links.sh", "pages")).code, 0);
       site("broken");
-      const { code, output } = await run(folder, "scripts/check-links.sh", "site");
+      const { code, output } = await run(folder, "site/scripts/check-links.sh", "pages");
       assert.equal(code, 1);
       assert.match(output, /\/broken answers 410/);
     },

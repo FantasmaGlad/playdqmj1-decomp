@@ -47,7 +47,7 @@ type Kind = (typeof CONTRACT)[number];
 type Content = { facts: Facts; notes: Notes; status: StatusFile };
 
 export const schemaText = (kind: Kind): string =>
-  readFileSync(new URL(`../../schema/${kind}.schema.json`, import.meta.url), "utf8");
+  readFileSync(new URL(`../../../schema/${kind}.schema.json`, import.meta.url), "utf8");
 
 export function readContract<K extends Kind>(kind: K, text: string, name: string): Content[K] {
   const value = readJson(text, name) as never;
