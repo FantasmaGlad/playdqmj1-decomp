@@ -22,4 +22,3 @@ export const hex = (address: number): string => `0x${address.toString(16).padSta
 export const defaultName = (module: ModuleId | null, address: string): string =>
   `${module === null ? "unresolved" : module.replace("-", "_")}_${address.slice(2)}`;
 export const isDefaultName = (name: string): boolean => RESERVED.test(name);
-export const dataName = (module: ModuleId, address: string): string => `${module.replace("-", "_")}_data_${address.slice(2)}`;

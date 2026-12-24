@@ -19,24 +19,32 @@ function language(other: Locale, current: Locale, translated: string | undefined
 }
 
 export function renderFooter(locale: Locale, translated: string | undefined): string {
-  const { label, rights, project, source, languages } = locale.footer;
+  const { label, rights, game, project, languages } = locale.footer;
   const home = pathOf(locale);
+  const games = [
+    link(`${GAME}${home}`, game.play),
+    link(`${GAME}${home}leaderboards`, game.leaderboards),
+    link(`${GAME}${home}replays`, game.replays),
+    link(`${GAME}${home}status`, game.status),
+  ];
   const projects = [
-    link(`${HOME}${home}`, project.home),
-    link(`${GAME}${home}`, project.play),
+    link(`${HOME}${home}project/`, project.about),
+    link(SOURCE, project.source),
+    link(COPY, project.copy),
+    `<a href="${home}"${translated === "/" ? ' aria-current="page"' : ""}>${escape(project.decompilation)}</a>`,
     link(`${MUSIC}${home}`, project.music),
     link(`${PACKAGES}${home}`, project.packages),
+    link(CONTRIBUTING, project.contribute),
     link(`${SECURITY}${home}`, project.report),
   ];
-  const sources = [link(SOURCE, "GitHub"), link(COPY, project.copy), link(CONTRIBUTING, project.contribute)];
   return `<footer>
 <nav class="columns" aria-label="${escape(label)}">
 <div class="about">
 <p class="brand">PlayDQMJ1</p>
 <p class="rights">${escape(rights)}</p>
 </div>
+${column(game.title, games)}
 ${column(project.title, projects)}
-${column(source, sources)}
 ${column(
   languages,
   LOCALES.map((other) => language(other, locale, translated)),

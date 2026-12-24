@@ -29,9 +29,11 @@
 
 En dehors de la jaquette et de l'icône du jeu, ce dépôt ne contient ni donnée, ni texte, ni image, ni son du jeu.
 
-Marche : la carte de toutes les fonctions, et une première partie des fonctions du jeu en C.<br>
-Pas encore : la plupart des fonctions du jeu sont des brouillons d'un décompilateur, et aucun résultat n'est prouvé.<br>
+Marche : la carte de toutes les fonctions, les structures et les prototypes dont le C a besoin, et 30 fonctions du jeu en C.<br>
+Pas encore : les autres fonctions du jeu sont des brouillons d'un décompilateur, et aucun résultat n'est prouvé.<br>
 Prévu : la preuve de chaque fonction face à l'original.
+
+Ce travail est en pause : le moteur qui fait tourner le jeu passe devant.
 
 Le C garde les [erreurs du jeu d'origine](ORIGINAL_BUGS.md) (page en anglais).
 

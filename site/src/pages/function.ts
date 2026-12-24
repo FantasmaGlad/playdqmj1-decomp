@@ -80,7 +80,7 @@ function codeOf(atlas: Atlas, entry: Entry): string {
     return section("Code", `<p>${escape(reason)}</p>`);
   }
   const { name, meaning } = locale.code[state];
-  const heading = state === "raw" ? "Pseudocode" : "C";
+  const heading = state === "raw" ? "Draft" : "C";
   return section(
     heading,
     `<p class="state ${state}"><b>${name}</b>. ${escape(meaning)} ${link(`${SOURCE}/blob/main/${file}`, "Source file")}</p>
