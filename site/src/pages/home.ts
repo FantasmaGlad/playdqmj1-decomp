@@ -9,6 +9,7 @@ import { titleOf } from "../map/modules.ts";
 import { BRIEF_STATES, briefly, tallyOf, totalOf } from "../record/tally.ts";
 import { link, table, terms } from "./html.ts";
 import type { Page } from "./page.ts";
+import { pauseNote } from "./pause.ts";
 
 export const kindOf = (locale: Locale, kind: PartKind): Meaning =>
   kind === "data" || kind === "unattributed" ? locale.plan[kind] : locale.status[kind];
@@ -105,6 +106,7 @@ export function homePage(locale: Locale, atlas: Atlas): Page {
   const { home, unpinned } = locale;
   const full = atlas.modules.length > 0;
   const facts = [
+    pauseNote(locale, atlas),
     summary(locale, atlas),
     search(locale),
     `<section>\n<h2>${escape(home.parts)}</h2>\n<p>${escape(home.partsNote)}</p>\n${parts(locale, atlas)}\n</section>`,

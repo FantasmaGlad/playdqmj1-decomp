@@ -1,15 +1,18 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { BUDGET, weigh } from "../src/budget.ts";
-import { LOCALES } from "../src/locales/index.ts";
-import { fill } from "../src/locales/words.ts";
+import { LOCALES, pathOf } from "../src/locales/index.ts";
+import { amount, fill } from "../src/locales/words.ts";
 import { digestOf } from "../src/map/lock.ts";
+import { briefly, tallyOf } from "../src/record/tally.ts";
 import { dated } from "./content.ts";
 import { filesOf, sampleAtlas, sampleLibrary, type Written, written } from "./fixture.ts";
 import { large } from "./large.ts";
 import { captures, EMPTY, page, PAGES, pagesIn, render, SAMPLE } from "./served.ts";
 
 const EVERY = [...PAGES.map(({ html }) => html), ...pagesIn(EMPTY).map(({ html }) => html), SAMPLE.get("/404.html") ?? ""];
+const LARGE = large();
+const LARGE_SITE = render(LARGE);
 const rendered = (change: (map: Written) => void): Map<string, string> => {
   const map = written();
   change(map);
@@ -28,7 +31,7 @@ test("a total equals the sum of its parts in every table, by row and by column",
   const counted = (row: string): number[] => captures(row, /<td class="number">([^<]*)<\/td>/g).map((text) => Number(text.replaceAll(/[^\d]/g, "")));
   const sum = (values: readonly number[]): number => values.reduce((total, value) => total + value, 0);
   let tables = 0;
-  for (const site of [SAMPLE, render(large())]) {
+  for (const site of [SAMPLE, LARGE_SITE]) {
     for (const { path, html } of pagesIn(site).filter((each) => /^\/(?:(?:fr|ja)\/)?(?:progress\/)?$/.test(each.path))) {
       for (const [, body = "", foot] of html.matchAll(/<tbody>([^]*?)<\/tbody>(?:\s*<tfoot>([^]*?)<\/tfoot>)?/g)) {
         if (foot === undefined) continue;
@@ -154,15 +157,33 @@ test("every page names the holders of the rights and links the rest of the proje
     const footer = html.slice(html.indexOf("<footer>"));
     for (const holder of ["ARMOR PROJECT", "BIRD STUDIO", "SQUARE ENIX", "SUGIYAMA KOBO"]) assert.ok(footer.includes(holder), `${path} ${holder}`);
     assert.deepEqual(captures(footer, /href="(https:[^"]+)"/g), [
-      `https://dqmj1.wiki${home}`,
       `https://play.dqmj1.wiki${home}`,
-      `https://music.dqmj1.wiki${home}`,
-      `https://packages.dqmj1.wiki${home}`,
-      `https://security.dqmj1.wiki${home}`,
+      `https://play.dqmj1.wiki${home}leaderboards`,
+      `https://play.dqmj1.wiki${home}replays`,
+      `https://play.dqmj1.wiki${home}status`,
+      `https://dqmj1.wiki${home}project/`,
       "https://github.com/FantasmaGlad/playdqmj1-decomp",
       "https://codeberg.org/FantasmaGlad/playdqmj1-decomp",
+      `https://music.dqmj1.wiki${home}`,
+      `https://packages.dqmj1.wiki${home}`,
       "https://github.com/FantasmaGlad/playdqmj1-decomp/blob/main/docs/CONTRIBUTING.md",
+      `https://security.dqmj1.wiki${home}`,
     ]);
+    const { decompilation } = (LOCALES.find((locale) => locale.lang === (lang ?? "en")) ?? assert.fail(path)).footer.project;
+    assert.ok(footer.includes(`<a href="${home}"${path === home ? ' aria-current="page"' : ""}>${decompilation}</a>`), path);
+  }
+});
+
+test("the home page and the progress say in each language that the work is on pause, with counts of the map", () => {
+  const { c, raw } = briefly(tallyOf(LARGE.atlas.entries));
+  assert.ok(c > 0 && raw > 0 && c !== raw);
+  for (const locale of LOCALES) {
+    for (const path of ["/", "/progress/"]) {
+      const html = LARGE_SITE.get(`${pathOf(locale, path)}index.html`) ?? "";
+      const [note = ""] = captures(html, /<p id="pause">([^<]+)<\/p>/g);
+      assert.deepEqual(note.match(/\d[\d,\u202f]*/g), [c, raw].map((count) => amount(locale, count)), `${locale.lang} ${path}`);
+      assert.match(note, /on pause|en pause|休止中/);
+    }
   }
 });
 
@@ -187,9 +208,9 @@ test("a page, a file and a site that weigh too much are refused", () => {
 });
 
 test("ten thousand described functions stay within the budgets", () => {
-  const content = large();
-  const { site, sent } = weigh(render(content));
-  assert.ok(content.atlas.entries.length > 10_000 && content.atlas.entries.every(({ note }) => note !== undefined));
+  const { entries } = LARGE.atlas;
+  const { site, sent } = weigh(LARGE_SITE);
+  assert.ok(entries.length > 10_000 && entries.every(({ note }) => note !== undefined));
   assert.ok(site < BUDGET.site && sent < BUDGET.sentPage);
 });
 

@@ -8,6 +8,8 @@ export const JA: Locale = {
   share: { title: "逆コンパイル", lines: ["ドラゴンクエストモンスターズ ジョーカー", "関数ごとに読む"] },
   skip: "本文へ移動",
   unpinned: "このリポジトリには構成図が登録されていないため、表示できる関数がありません。",
+  pause:
+    "この作業は休止中です。ゲームを動かすエンジンの開発を優先しています。ゲームの関数のうち {written} 個が C で書かれ、必要な構造体とプロトタイプも宣言済みです。ここに掲載している残りの {drafts} 個は、逆コンパイラの下書きです。",
   nav: { label: "ページ", home: "構成図", progress: "進捗", guide: "使い方" },
   status: {
     located: { name: "特定済み", meaning: "モジュール、アドレス、サイズがわかっています。" },
@@ -135,17 +137,24 @@ export const JA: Locale = {
     label: "サイトマップ",
     rights:
       "ファンによる非公式のプロジェクトであり、SQUARE ENIX とは関係ありません。『ドラゴンクエストモンスターズ ジョーカー』とそのプログラム、音楽の権利は、すべて ARMOR PROJECT、BIRD STUDIO、SQUARE ENIX、SUGIYAMA KOBO に帰属します。",
+    game: {
+      title: "ゲーム",
+      play: "ビューアを開く",
+      leaderboards: "ランキング",
+      replays: "リプレイ",
+      status: "サーバーの稼働状況",
+    },
     project: {
       title: "プロジェクト",
-      home: "PlayDQMJ1",
-      play: "ビューアを開く",
+      about: "プロジェクトについて",
+      source: "ソースコード",
+      copy: "Codeberg のバックアップ",
+      decompilation: "逆コンパイル",
       music: "作曲ツール",
       packages: "パッケージ",
-      copy: "Codeberg のバックアップ",
       contribute: "開発に参加する",
       report: "脆弱性を報告する",
     },
-    source: "ソースコード",
     languages: "言語",
   },
 };
