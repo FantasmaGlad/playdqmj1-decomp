@@ -84,7 +84,7 @@ class Walk:
         if cause and not (begin[0] == HARDWARE and node["castKind"] == "IntegralToPointer"):
             self.refuse(*(begin if begin[0] else at), cause)
         if is_reread_pointer(node):
-            self.refuse(*(begin if begin[0] else at), "a pointer read again as another type")
+            self.refuse(*(begin if begin[0] else at), "the address of a pointer given as that of another type")
         if kind == "InitListExpr" and not listed:
             self.table(node, *begin)
         for child in children(node):
@@ -235,11 +235,17 @@ def is_pointer(kind: str) -> bool:
 
 
 def is_reread_pointer(node: dict) -> bool:
-    if node.get("kind") != "CStyleCastExpr" or node.get("castKind") != "BitCast":
+    if node.get("castKind") != "BitCast":
         return False
-    source, target = (QUALIFIED.sub("", type_of(each)) for each in (next(children(node)), node))
+    given = next(children(node))
+    source, target = (QUALIFIED.sub("", type_of(each)) for each in (given, node))
     pointed = QUALIFIED.sub("", target.removesuffix("*"))
-    return is_pointer(source.removesuffix("*")) and not is_pointer(pointed) and pointed != "void" and "(*" not in target
+    if not is_pointer(source.removesuffix("*")) or is_pointer(pointed) or "(*" in target:
+        return False
+    while given.get("kind") in {"ParenExpr", "ImplicitCastExpr"}:
+        given = next(children(given))
+    taken = given.get("kind") == "UnaryOperator" and given.get("opcode") == "&"
+    return taken or (node["kind"] == "CStyleCastExpr" and pointed != "void")
 
 
 def is_aggregate(kind: str) -> bool:
