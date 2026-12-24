@@ -20,7 +20,7 @@ static bool lose_action(void)
 	struct fighter *fighter = &fighters[battle.caster];
 
 	fighter->turn_state = TURN_DONE;
-	fighter->unknown_1a1++;
+	fighter->actions_taken++;
 	return false;
 }
 
