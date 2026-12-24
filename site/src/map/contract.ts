@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import type { ModuleId } from "./modules.ts";
+import { admit } from "./refusal.ts";
 import { validate } from "./schema.ts";
 import { readJson } from "./text.ts";
 
@@ -43,14 +44,23 @@ export type StatusFile = {
 };
 
 export const CONTRACT = ["facts", "notes", "status"] as const;
+export const MEASURES = ["flow", "accesses"] as const;
 type Kind = (typeof CONTRACT)[number];
 type Content = { facts: Facts; notes: Notes; status: StatusFile };
 
-export const schemaText = (kind: Kind): string =>
+export const schemaText = (kind: Kind | (typeof MEASURES)[number]): string =>
   readFileSync(new URL(`../../../schema/${kind}.schema.json`, import.meta.url), "utf8");
 
 export function readContract<K extends Kind>(kind: K, text: string, name: string): Content[K] {
   const value = readJson(text, name) as never;
   validate(JSON.parse(schemaText(kind)) as Record<string, unknown>, value, name);
   return value;
+}
+
+export function checkMeasure(kind: (typeof MEASURES)[number], text: string, name: string, facts: Facts): void {
+  const value = readJson(text, name) as { readonly module: string; readonly functions: readonly { readonly address: string }[] };
+  validate(JSON.parse(schemaText(kind)) as Record<string, unknown>, value as never, name);
+  admit(value.module === facts.module, () => `${name} describes ${value.module}`);
+  const known = facts.functions.map(({ address }) => address).join();
+  admit(value.functions.map(({ address }) => address).join() === known, () => `${name}: its functions are not those of facts.json`);
 }

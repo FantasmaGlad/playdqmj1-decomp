@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from clang import Options
-from lock import PATH, write_lock
+from lock import PATH, check_same_code, write_lock
 from objects import fingerprints_of
 from report import Refused
 from session import Session
@@ -21,6 +21,7 @@ def arguments() -> argparse.Namespace:
     parser.add_argument("--list", action="store_true", help="name the checks")
     parser.add_argument("--fingerprints", action="store_true", help="print the fingerprint of each function, as proof/ holds it")
     parser.add_argument("--write-lock", action="store_true", help=f"write the digests of the objects to {PATH}")
+    parser.add_argument("--same-code", metavar="folder", help="refuse the objects of this folder whose machine code is not that of build/")
     parser.add_argument("--json", action="store_true", help="answer in JSON")
     parser.add_argument("--root", type=Path, default=ROOT, help="the tree to check")
     parser.add_argument("--gcc", type=shlex.split, required=True, help="the compiler of the objects and its options")
@@ -55,12 +56,14 @@ def main() -> int:
     except Refused as refused:
         print(f"error: {refused}", file=sys.stderr)
         return 1
+    if choice.same_code:
+        session.checks = {"same-code": lambda: check_same_code(session.tree, session.objects, choice.same_code)}
     names = choice.checks or list(session.checks)
     refusals = session.refusals(names)
     tree = session.tree
-    summary = f"{len(names)} checks, {len(tree.sources)} sources, {len(tree.headers)} headers: {len(refusals)} refused"
-    answer = {"checks": names, "sources": len(tree.sources), "headers": len(tree.headers), "refusals": [vars(each) for each in refusals]}
-    show(answer, [*map(str, refusals), summary], choice.json)
+    summary = f"{len(names)} checks, {len(tree.sources)} sources, {len(tree.headers)} headers: {len(refusals)} refused, {len(session.notes)} uncertain"
+    answer = {"checks": names, "sources": len(tree.sources), "headers": len(tree.headers), "refusals": [vars(each) for each in refusals], "uncertain": [vars(each) for each in session.notes]}
+    show(answer, [*map(str, refusals), *(f"uncertain: {each}" for each in session.notes), summary], choice.json)
     return 1 if refusals else 0
 
 

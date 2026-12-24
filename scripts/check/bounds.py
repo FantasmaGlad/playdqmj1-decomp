@@ -7,36 +7,48 @@ from gamemap import GameMap
 from report import Refusal
 from symbols import FOLDER, Symbols, path_of, rows_of
 from tree import MODULES, Tree
+from walk import Prototype, is_aggregate
 
-NUMBER = r"-?(?:0x[0-9a-f]+|\d+)"
-WIDEST = 1 << 32
+NUMBER = r"-?(?:0x[0-9a-f]{1,8}|\d{1,10})"
+LOWEST, HIGHEST = -(1 << 31), (1 << 32) - 1
+LARGEST_BUFFER = 1024
+LARGEST_TABLE = 4 << 20
+INSTRUCTION = 4
 LONGEST_REASON = 300
 SEPARATOR = " : "
 REASON = re.compile(r"[\x20-\x21\x23-\x7e]+")
 EXPECTED = {
-    "analyses.txt": "<gcc or clang> <source> <function> <warning>",
+    "analyses.txt": "<gcc or clang> <source> <function> <warning> <count>",
+    "calls.txt": "indirect <function> <calls of the object>",
     "ranges.txt": "result <function> <min> <max>, parameter <name> <min> <max> or buffer <function> <rank> <bytes>",
     "domains.txt": "<function or *> <base or @pointer> <step> <count> <offset> <length> <maximum> [mask]",
-    "infeasible.txt": "<function> 0x<address> <taken or passed>",
-    "justified.txt": "result <function> or strict <function> <cell> <call>",
+    "infeasible.txt": "<function> 0x<address> <taken, passed or equal>",
+    "justified.txt": "result <function>, strict <function> <cell> 0x<call> or access <function> 0x<address>",
 }
 FORMS = {
-    "analyses.txt": (r"(?:gcc|clang) \S+ \w+ [\w.-]+",),
+    "analyses.txt": (r"(?P<key>(?:gcc|clang) \S+ \w+ [\w.-]+) [1-9]\d{0,3}",),
+    "calls.txt": (r"(?P<key>indirect (?P<function>\w+)) \d{1,3}",),
     "ranges.txt": (
-        rf"(?P<kind>result) (?P<function>\w+) (?P<low>{NUMBER}) (?P<high>{NUMBER})",
-        rf"(?P<kind>parameter) (?P<parameter>\w+) (?P<low>{NUMBER}) (?P<high>{NUMBER})",
-        r"(?P<kind>buffer) (?P<function>\w+) \d+ [1-9]\d*",
+        rf"(?P<key>result (?P<function>\w+)) (?P<low>{NUMBER}) (?P<high>{NUMBER})",
+        rf"(?P<key>parameter (?P<parameter>\w+)) (?P<low>{NUMBER}) (?P<high>{NUMBER})",
+        r"(?P<key>buffer (?P<function>\w+) (?P<rank>\d{1,2})) (?P<bytes>[1-9]\d{0,4})",
     ),
-    "domains.txt": (rf"(?P<every>\w+|\*) @?(?P<base>\w+)(?: {NUMBER}){{5,6}}",),
-    "infeasible.txt": (r"(?P<function>\w+) (?P<inside>0x[0-9a-f]{8}) (?:taken|passed)",),
-    "justified.txt": (r"result (?P<function>\w+)", r"strict (?P<function>\w+) \S+ \S+"),
+    "domains.txt": (rf"(?P<key>(?P<every>\w+|\*) @?(?P<base>\w+)(?P<field>(?: {NUMBER}){{4}}))(?P<top>(?: {NUMBER}){{1,2}})",),
+    "infeasible.txt": (r"(?P<key>(?P<function>\w+) (?P<inside>0x[0-9a-f]{8})) (?:taken|passed|equal)",),
+    "justified.txt": (
+        r"(?P<key>result (?P<function>\w+))",
+        r"(?P<key>strict (?P<function>\w+) \S+ (?P<inside>0x[0-9a-f]{8}))",
+        r"(?P<key>access (?P<function>\w+) (?P<inside>0x[0-9a-f]{8}))",
+    ),
 }
 DATA = re.compile(r"(?P<module>\S+) (?P<address>0x[0-9a-f]{8}) (?P<size>[1-9]\d*) (?P<name>\w+)(?P<pointers>(?: pointers :(?: 0x[0-9a-f]+)+)?)")
 
 
 class Bounds:
-    def __init__(self, tree: Tree, game: GameMap, symbols: Symbols, parameters: frozenset[str]) -> None:
-        self.tree, self.game, self.symbols, self.parameters = tree, game, symbols, parameters
+    def __init__(self, tree: Tree, game: GameMap, symbols: Symbols, prototypes: tuple[Prototype, ...]) -> None:
+        self.tree, self.game, self.symbols = tree, game, symbols
+        self.prototypes = {each.name: each for each in prototypes}
+        self.parameters = {name for each in prototypes for name, _ in each.parameters}
 
     def check(self) -> Iterator[Refusal]:
         known = {f"{FOLDER}/{name}" for name in (*FORMS, "data.txt")} | {path_of(module) for module in MODULES}
@@ -52,19 +64,20 @@ class Bounds:
         keys: dict[str, int] = {}
         before = ""
         for line, row in rows_of(self.tree, path):
-            key, mark, reason = row.partition(SEPARATOR)
+            fact, mark, reason = row.partition(SEPARATOR)
             if not mark or not reason.strip():
                 yield Refusal(path, line, "no reason after the colon")
             elif len(reason) > LONGEST_REASON or REASON.fullmatch(reason) is None:
                 yield Refusal(path, line, f"the reason is one sentence without a quotation, {LONGEST_REASON} characters at most")
-            forms = (re.fullmatch(form, key) for form in FORMS[name])
+            forms = (re.fullmatch(form, fact) for form in FORMS[name])
             found = next((form for form in forms if form is not None), None)
             if found is None:
                 yield Refusal(path, line, f"write {EXPECTED[name]}")
                 continue
             yield from (Refusal(path, line, cause) for cause in self._causes(found.groupdict()))
+            key = found["key"]
             if key in keys:
-                yield Refusal(path, line, f"the same line is at {path}:{keys[key]}")
+                yield Refusal(path, line, f"{key} is already at {path}:{keys[key]}")
             if row < before:
                 yield Refusal(path, line, "the lines are not sorted")
             keys.setdefault(key, line)
@@ -76,17 +89,40 @@ class Bounds:
             yield f"{function} is not a function of {FOLDER}"
         if "parameter" in found and found["parameter"] not in self.parameters:
             yield f"no prototype has a parameter named {found['parameter']}"
-        if "low" in found:
-            low, high = int(found["low"], 0), int(found["high"], 0)
-            if low > high or max(abs(low), abs(high)) >= WIDEST:
-                yield "the bounds are not a range of 32 bits"
-        if "base" in found and not self._known(found["base"]):
-            yield f"{found['base']} is neither a symbol nor an address of a module"
+        if "low" in found and not LOWEST <= int(found["low"], 0) <= int(found["high"], 0) <= HIGHEST:
+            yield "the bounds are not a range of 32 bits"
+        if "rank" in found:
+            yield from self._buffer(function, int(found["rank"]), int(found["bytes"]))
+        if "base" in found:
+            yield from self._domain(found["base"], found["field"], found["top"])
         if "inside" in found and self.symbols.is_function(function):
             place = self.symbols.by_name[function].place
-            size = self.game.functions[place].size
-            if not place[1] <= int(found["inside"], 16) < place[1] + size:
-                yield f"{found['inside']} is outside {function}"
+            past = int(found["inside"], 16) - place[1]
+            if not 0 <= past < self.game.functions[place].size or past % INSTRUCTION:
+                yield f"{found['inside']} is not an instruction of {function}"
+
+    def _buffer(self, function: str, rank: int, size: int) -> Iterator[str]:
+        if size > LARGEST_BUFFER:
+            yield f"a buffer holds {LARGEST_BUFFER} bytes at most"
+        prototype = self.prototypes.get(function)
+        if prototype is None:
+            yield f"{function} has no prototype"
+            return
+        kinds = [kind for _, kind in prototype.parameters]
+        if is_aggregate(prototype.result):
+            kinds.insert(0, f"{prototype.result} *")
+        if rank >= len(kinds) or "*" not in kinds[rank]:
+            yield f"the parameter {rank} of {function} is not a pointer"
+
+    def _domain(self, base: str, field: str, top: str) -> Iterator[str]:
+        if not self._known(base):
+            yield f"{base} is neither a symbol nor an address of a module"
+        step, count, offset, length = (int(word, 0) for word in field.split())
+        highest, mask = [*(int(word, 0) for word in top.split()), 255][:2]
+        if step < 1 or count < 1 or length < 1 or step * count > LARGEST_TABLE or not 0 <= offset <= step - length:
+            yield "the field is not inside its table"
+        if not 0 <= highest <= 255 or not 0 < mask <= 255 or highest & ~mask:
+            yield "the maximum is not a byte under its mask"
 
     def _known(self, base: str) -> bool:
         if base in self.symbols.by_name:

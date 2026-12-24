@@ -29,6 +29,18 @@ class Mapped:
 
 
 @dataclass(frozen=True)
+class Arguments:
+    read: frozenset[int]
+    uncertain: dict[int, str]
+
+
+def word_of(argument: str) -> int:
+    if argument.startswith("stack"):
+        return REGISTERS + int(argument.removeprefix("stack"))
+    return int(argument.removeprefix("r"))
+
+
+@dataclass(frozen=True)
 class Extent:
     start: int
     end: int
@@ -62,15 +74,15 @@ class GameMap:
         return found
 
     @functools.cached_property
-    def arguments(self) -> dict[Place, int]:
-        words = {}
+    def arguments(self) -> dict[Place, Arguments]:
+        found = {}
         for module, flow in self.flows.items():
             with expected(f"map/{module}/flow.json"):
                 for each in flow["functions"]:
-                    registers = [int(name.removeprefix("r")) + 1 for name in each["arguments"]]
-                    stacked = [REGISTERS + rank + 1 for rank in each["stack_arguments"]]
-                    words[module, int(each["address"], 16)] = max([0, *registers, *stacked])
-        return words
+                    read = {word_of(name) for name in each["arguments"]} | {REGISTERS + rank for rank in each["stack_arguments"]}
+                    uncertain = {word_of(row["argument"]): row["reason"] for row in each["uncertain_arguments"]}
+                    found[module, int(each["address"], 16)] = Arguments(frozenset(read), uncertain)
+        return found
 
     @functools.cached_property
     def flows(self) -> dict[str, dict]:

@@ -5,14 +5,15 @@ from collections.abc import Callable, Iterator
 from pathlib import Path
 
 from analyses import check_analyses
+from arguments import check_arguments
 from bounds import Bounds
-from clang import Options, Unit, check_units, read_units, run
+from clang import Options, check_units, read_units, run
 from content import check_content
 from drafts import check_drafts
 from evidence import check_evidence
 from gamemap import GameMap
 from layers import check_homes, check_layers
-from layout import Declared, check_prototypes, check_records, check_variables, merged, parameters_of
+from layout import Declared, check_prototypes, check_records, check_variables, merged
 from lexer import Source, read_source
 from lock import check_lock
 from maintainers import check_maintainers
@@ -21,12 +22,14 @@ from report import Refusal, Refused
 from style import check_style
 from symbols import Symbols, check_symbols
 from tree import Tree
+from walk import Unit
 
 
 class Session:
     def __init__(self, root: Path, options: Options, formatter: str) -> None:
         self.tree, self.options, self.formatter = Tree(root), options, formatter
         self.game = GameMap(self.tree)
+        self.notes: list[Refusal] = []
         self.checks: dict[str, Callable[[], Iterator[Refusal]]] = {
             "maintainers": lambda: check_maintainers(self.tree),
             "style": self._style,
@@ -34,13 +37,14 @@ class Session:
             "format": self._format,
             "layers": lambda: check_layers(self.tree, self.sources),
             "symbols": lambda: check_symbols(self.symbols),
-            "bounds": lambda: Bounds(self.tree, self.game, self.symbols, parameters_of(self.declared.prototypes)).check(),
-            "casts": lambda: check_units(self.units),
+            "bounds": lambda: Bounds(self.tree, self.game, self.symbols, self.declared.prototypes).check(),
+            "syntax": lambda: check_units(self.units),
             "variables": lambda: check_variables(self.symbols, self.declared.variables),
             "records": self._records,
-            "prototypes": self._prototypes,
+            "prototypes": lambda: check_prototypes(self.symbols, self.declared.prototypes, common_functions(self.objects)),
+            "arguments": lambda: check_arguments(self.tree, self.options, self.game, self.symbols, self.declared.prototypes, self.notes),
             "homes": lambda: check_homes(self.declared.prototypes, self.owners),
-            "objects": lambda: check_objects(self.objects, self.game),
+            "objects": lambda: check_objects(self.tree, self.objects, self.game),
             "analyses": lambda: check_analyses(self.tree),
             "drafts": lambda: check_drafts(self.tree, self.game, self.objects),
             "evidence": lambda: check_evidence(self.tree, self.game, self.symbols, fingerprints_of(self.objects)),
@@ -102,7 +106,3 @@ class Session:
     def _records(self) -> Iterator[Refusal]:
         headers = [source for source in self.sources if source.path in self.tree.headers]
         yield from check_records(self.tree, self.options, headers, self.declared.records)
-
-    def _prototypes(self) -> Iterator[Refusal]:
-        common = common_functions(self.objects)
-        yield from check_prototypes(self.tree, self.options, self.game, self.symbols, self.declared.prototypes, common)

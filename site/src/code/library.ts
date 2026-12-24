@@ -12,7 +12,7 @@ export type Library = { readonly names: Names; readonly code: ReadonlyMap<string
 
 export const EMPTY_LIBRARY: Library = { names: new Map(), code: new Map() };
 const DRAFT = new RegExp(`^(${MODULES.join("|")})/(0x[0-9a-f]{8})\\.c$`);
-const NOT_WRITTEN = new Set(["build", "code", "node_modules", "scripts", "site"]);
+const NOT_WRITTEN = new Set(["build", "code", "debug", "node_modules", "scripts", "site"]);
 
 function filesIn(folder: string): string[] {
   if (!existsSync(folder)) return [];

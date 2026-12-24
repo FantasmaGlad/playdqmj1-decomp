@@ -37,7 +37,7 @@ def rows_of(tree: Tree, path: str) -> Iterator[tuple[int, str]]:
     text = tree.text(path)
     if text and not text.endswith("\n"):
         raise Refused(path, text.count("\n") + 1, "no line break at the end of the file")
-    yield from enumerate(text.splitlines(), 1)
+    yield from enumerate(text.split("\n")[:-1], 1)
 
 
 class Symbols:

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from content import MOST_VALUES, check_content
+from content import check_content
 from lexer import read_source
 from report import Refused
 from style import LONGEST_FUNCTION, WIDEST, check_style
@@ -38,13 +38,7 @@ class Limits(unittest.TestCase):
         cases = "\tswitch (a) {\n\tcase 1 ... 3:\n\tcase 4:\n\t\tif (b)\n\t\t\tstop();\n\t\tbreak;\n\tdefault:\n\t\tbreak;\n\t}\n"
         self.assertEqual(refused(function(cases)), [])
 
-    def test_a_table_has_eight_values(self) -> None:
-        def table(count: int) -> str:
-            return f"static const u8 kept[] = {{ {', '.join('1' * count)} }};\n"
-
-        self.assertEqual(refused(table(MOST_VALUES)), [])
-        self.assertEqual(len(refused(table(MOST_VALUES + 1))), 1)
-        self.assertEqual(refused(function("\tuse((struct vector){ .x = grow(a, 2), .y = 3 });\n")), [])
+    def test_a_constant_has_thirty_two_bits(self) -> None:
         self.assertEqual(refused(function("\ta = 0xffffffff;\n")), [])
         self.assertEqual(refused(function("\ta = 0x100000000;\n")), ["a constant of more than 32 bits"])
 

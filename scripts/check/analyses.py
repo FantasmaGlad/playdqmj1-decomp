@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import plistlib
+from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass
 
@@ -55,9 +56,13 @@ def found_by_clang(tree: Tree, source: str) -> Iterator[Finding]:
 
 def check_analyses(tree: Tree) -> Iterator[Refusal]:
     findings = [each for source in tree.sources for found in (found_by_gcc, found_by_clang) for each in found(tree, source)]
-    exceptions = {row.partition(SEPARATOR)[0]: line for line, row in rows_of(tree, EXCEPTIONS)}
+    counts = Counter(each.key for each in findings)
+    excused: Counter[str] = Counter()
+    for line, row in rows_of(tree, EXCEPTIONS):
+        key, _, given = row.partition(SEPARATOR)[0].rpartition(" ")
+        excused[key] = counts[key]
+        if given != str(counts[key]):
+            yield Refusal(EXCEPTIONS, line, f"the analyses find this {counts[key]} times, not {given}")
     for each in sorted(findings):
-        if each.key not in exceptions:
+        if each.key not in excused:
             yield Refusal(each.path, each.line, f"{each.tool}, {each.function}, {each.rule}: {each.message}")
-    for key in exceptions.keys() - {each.key for each in findings}:
-        yield Refusal(EXCEPTIONS, exceptions[key], "no analysis finds this: delete the line")

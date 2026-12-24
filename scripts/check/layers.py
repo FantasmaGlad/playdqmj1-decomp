@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 
-from clang import Prototype
 from lexer import Source
 from report import Refusal
 from tree import Tree
+from walk import Prototype
 
 RANKS = {
     **dict.fromkeys(("lib", "system"), 0),

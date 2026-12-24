@@ -16,7 +16,9 @@ make check
 
 `make check` compiles the C and refuses what the rules below do not admit. `python3 scripts/check --help` names each check. `make format` formats the C, `make lock` writes the digests of the objects to `objects.lock`, `make flags` prints the options of the compiler.
 
-With your own ROM, and a copy of playdqmj1-reverse beside this repository:
+An argument that the original may read is printed as uncertain, and refuses nothing.
+
+With a copy of playdqmj1-reverse beside this repository, `make types` compares the structures with the memory that the original reaches. With your own ROM too:
 
 ```bash
 make ROM=<file> prove
@@ -43,10 +45,10 @@ pnpm run build
 A function of the game is written in C, in the folder of its part of the game, and its draft in `code/<module>/<address>.c`, the output of a decompiler, is deleted. `make check` refuses a change that breaks these rules:
 
 1. The style is that of the Linux kernel: tabulations of 8 columns, 80 columns, functions of 50 lines and three levels at most, no `goto`. There is no comment: a fact about the original belongs to its note in the map.
-2. Types, prototypes and variables are declared once, in `include/<part>/`. A structure has its size frozen by `SIZE_IS`. A field that is not understood is named by its offset in hexadecimal: `unknown_1c`.
-3. A function calls what the original calls, no more and no less. Its prototype has every argument that the original reads.
+2. Types, prototypes and variables are declared once, in `include/<part>/`. A structure, nested or not, has its size frozen by `SIZE_IS`. A union does not mix a pointer with another type. A field that is not understood is named by its offset in hexadecimal: `unknown_1c`.
+3. A function calls what the original calls, no more and no less. It has as many indirect calls, or a line of `calls.txt` that says why not. Its prototype has every argument that the original reads, and a parameter that the original never reads is named `unused`.
 4. No pointer becomes an address, and no address becomes a pointer outside `include/system/hardware.h`.
-5. No string, no character constant, and no table of more than eight values: they stay in the ROM, and the C declares them `extern`.
+5. No string, no character constant, and no table of more than eight values: they stay in the ROM, and the C declares them `extern`. The constants of an enumeration rise. No variable is `static`, unless it is `const`.
 6. `lib` and `system` depend on nothing else. Then come `graphics`, `sound` and `text`, then `monster`, `skill`, `item`, `save` and `script`, then `battle`, `field`, `menu` and `net`. A part includes headers of its own row or of a row before.
 7. An object has functions of one module of the ROM.
 
@@ -59,9 +61,10 @@ The order of reads, writes, calls and random draws is that of the original, and 
 | `<module>.sym` | `<name> 0x<address>`, sorted by address |
 | `ranges.txt` | `result <function> <min> <max> : <reason>`, `parameter <name> <min> <max> : <reason>` or `buffer <function> <rank> <bytes> : <reason>` |
 | `domains.txt` | `<function or *> <base or @pointer> <step> <count> <offset> <length> <maximum> [mask] : <reason>` |
-| `infeasible.txt` | `<function> 0x<address> <taken or passed> : <reason>` |
-| `justified.txt` | `result <function> : <reason>` or `strict <function> <cell> <call> : <reason>` |
-| `analyses.txt` | `<gcc or clang> <source> <function> <warning> : <reason>` |
+| `infeasible.txt` | `<function> 0x<address> <taken, passed or equal> : <reason>`, `equal` at the instruction that compares |
+| `justified.txt` | `result <function> : <reason>`, `strict <function> <cell> 0x<call> : <reason>` or `access <function> 0x<address> : <reason>` |
+| `calls.txt` | `indirect <function> <calls of the object> : <reason>` |
+| `analyses.txt` | `<gcc or clang> <source> <function> <warning> <count> : <reason>` |
 | `data.txt` | `<module> 0x<address> <bytes> <symbol> [pointers : 0x<offset> ...]`, written by a program |
 
 `proof/<module>.json` is written by the test bench of playdqmj1-reverse and follows [its schema](../schema/proof.schema.json). `make fingerprints` prints the fingerprint of each function, which ties the evidence to the code: the bytes of its sections, those of its private functions and tables, and the module and the address of each symbol they use. A new name changes no fingerprint.

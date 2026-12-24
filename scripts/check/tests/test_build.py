@@ -2,7 +2,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import random
+import shlex
+import shutil
 import subprocess
 import sys
 
@@ -27,9 +30,11 @@ class Build(SampleCase):
         command = ["make", "--silent", "-C", str(self.sample.root), *targets, *options]
         return subprocess.run(command, capture_output=True, text=True, check=False)
 
+    def compilers(self) -> list[str]:
+        return [f"--gcc={' '.join(self.sample.options.gcc)}", f"--clang={' '.join(self.sample.options.clang)}"]
+
     def check(self, *options: str) -> subprocess.CompletedProcess[str]:
-        compilers = [f"--gcc={' '.join(self.sample.options.gcc)}", f"--clang={' '.join(self.sample.options.clang)}"]
-        command = [sys.executable, "-B", str(REPOSITORY / "scripts/check"), f"--root={self.sample.root}", *compilers, *options]
+        command = [sys.executable, "-B", str(REPOSITORY / "scripts/check"), f"--root={self.sample.root}", *self.compilers(), *options]
         return subprocess.run(command, capture_output=True, text=True, check=False)
 
     def test_two_constructions_give_the_same_bytes(self) -> None:
@@ -71,7 +76,7 @@ class Build(SampleCase):
             found = "\n".join(self.sample.refusals("analyses"))
             self.assertRegex(found, r"wheel\.c:\d+: gcc, restart_wheel, analyzer-null-dereference")
             self.assertRegex(found, r"wheel\.c:\d+: clang, restart_wheel, core\.NullDereference")
-            rows = [f"{tool} {WHEEL} restart_wheel {rule} : the original does it\n" for tool, rule in (("clang", "core.NullDereference"), ("gcc", "analyzer-null-dereference"))]
+            rows = [f"{tool} {WHEEL} restart_wheel {rule} 1 : the original does it\n" for tool, rule in (("clang", "core.NullDereference"), ("gcc", "analyzer-null-dereference"))]
             self.sample.write("rom/eur/analyses.txt", "".join(rows).replace("restart_wheel", "pick_slot"))
             self.assertRegex("\n".join(self.sample.refusals("analyses")), r"clang, restart_wheel[^\n]*\n[^\n]*gcc, restart_wheel")
             self.sample.write("rom/eur/analyses.txt", "".join(rows))
@@ -148,3 +153,34 @@ class Build(SampleCase):
             missing = self.command("ROM=Makefile", "REVERSE=absent", targets=(target,))
             self.assertIn(f"absent/{tool} is missing", missing.stderr)
             self.assertNotEqual(missing.returncode, 0)
+
+    def test_the_types_come_from_the_same_machine_code(self) -> None:
+        reverse = self.sample.root / "reverse"
+        (reverse / "crates/dqmj1-map").mkdir(parents=True)
+        (reverse / "crates/dqmj1-map/Cargo.toml").write_text("")
+        (reverse / "cargo").write_text('#!/bin/sh\necho "$@"\n')
+        (reverse / "cargo").chmod(0o755)
+        self.addCleanup(shutil.rmtree, reverse)
+        self.addCleanup(self.sample.make, "clean", "all", "analyses")
+
+        def types(*options: str) -> subprocess.CompletedProcess[str]:
+            path = f"{reverse}:{os.environ['PATH']}"
+            checked = shlex.join([sys.executable, "-B", str(REPOSITORY / "scripts/check"), f"--root={self.sample.root}", *self.compilers()])
+            command = ["make", "--silent", "-C", str(self.sample.root), "types", f"CHECK={checked}", *options]
+            return subprocess.run(command, capture_output=True, text=True, check=False, env=os.environ | {"PATH": path})
+
+        self.assertIn("absent/crates/dqmj1-map/Cargo.toml is missing", types("REVERSE=absent").stderr)
+        done = types(f"REVERSE={reverse}")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn(f"--manifest-path {reverse}/Cargo.toml --package dqmj1-map -- accesses {reverse}/map .\n", done.stdout)
+        typed = self.sample.root / "debug/battle/wheel.o"
+        self.assertIn(b".debug_info", typed.read_bytes())
+        shutil.copy(typed, typed.with_name("former.o"))
+        types(f"REVERSE={reverse}")
+        self.assertFalse(typed.with_name("former.o").exists())
+        shutil.copy(self.sample.root / "debug/lib/random.o", typed)
+        done = types(f"REVERSE={reverse}")
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("debug/battle/wheel.o: its machine code is not that of build/battle/wheel.o", done.stdout)
+        self.assertNotIn("accesses", done.stdout)
+        self.assertEqual(self.sample.refusals("objects", "layers"), [])

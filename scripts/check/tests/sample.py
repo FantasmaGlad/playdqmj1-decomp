@@ -58,7 +58,7 @@ class Sample:
         for path, text in WRITTEN.items():
             self.write(path, text)
         self.pin(map_files())
-        subprocess.run(["git", "init", "--quiet", str(root)], check=True)
+        self.git("init", "--quiet")
         self.make("all", "analyses")
         self.options = Options(tuple(self.variable("CLANG CLANGFLAGS")), tuple(self.variable("CC CFLAGS")))
         self.lock()
@@ -67,6 +67,9 @@ class Sample:
     def write(self, path: str, text: str) -> None:
         (self.root / path).parent.mkdir(parents=True, exist_ok=True)
         (self.root / path).write_text(text, encoding="utf-8")
+
+    def git(self, *command: str) -> None:
+        subprocess.run(["git", "-C", str(self.root), *command], check=True)
 
     def pin(self, files: dict[str, dict]) -> None:
         digests = {}
@@ -132,5 +135,23 @@ class SampleCase(unittest.TestCase):
             yield
         finally:
             self.sample.write(path, text)
+            if built:
+                self.sample.make("all", "analyses")
+
+    @contextmanager
+    def written(self, files: dict[str, str], built: bool = True) -> Iterator[None]:
+        before = {path: (self.sample.root / path).read_bytes() for path in files if (self.sample.root / path).exists()}
+        for path, text in files.items():
+            self.sample.write(path, text)
+        try:
+            if built:
+                self.sample.make("all", "analyses")
+            yield
+        finally:
+            for path in files:
+                if path in before:
+                    (self.sample.root / path).write_bytes(before[path])
+                else:
+                    (self.sample.root / path).unlink()
             if built:
                 self.sample.make("all", "analyses")

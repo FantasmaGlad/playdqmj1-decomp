@@ -54,6 +54,29 @@ test("the lock moves to the last commit of the map", async () => {
   assert.match(bare.output, /usage: pnpm run advance <copy of playdqmj1-reverse>/);
 });
 
+test("the lock pins what the programs measured, once it follows its schema, and the site does not serve it", async () => {
+  const { folder, map } = mapped("measures");
+  const path = "map/overlay1/flow.json";
+  const unread = { stack_arguments: [], uncertain_arguments: [], result: ["word"], result_read: "yes", result_high: [], result_high_read: "no", jumps: [], unreached: [] };
+  const routines = written().overlay1.functions.map(({ address }) => ({ address, arguments: ["r0"], ...unread }));
+  const pin = async (content: object): Promise<{ code: number | null; output: string }> => {
+    write(map, [[path, JSON.stringify(content)]]);
+    commitAll(map, "2026-01-03");
+    return run(folder, "node", "site/src/commands/advance.ts", map);
+  };
+  const flow = { schema: 1, module: "overlay1", functions: routines };
+  assert.match((await pin({ ...flow, functions: routines.map((routine) => ({ ...routine, result: ["wide"] })) })).output, /flow\.json.*"wide" is not one of/);
+  assert.match((await pin({ ...flow, functions: routines.slice(1) })).output, /flow\.json: its functions are not those of facts\.json/);
+  assert.match((await pin({ ...flow, module: "overlay0" })).output, /flow\.json describes overlay0/);
+  assert.ok(!readFileSync(join(folder, "map.lock"), "utf8").includes(path));
+  assert.equal((await pin(flow)).code, 0);
+  assert.ok(readFileSync(join(folder, "map.lock"), "utf8").includes(path));
+  commitAll(folder, "2026-01-03");
+  const site = temporary("site");
+  assert.equal((await run(folder, "node", "site/src/build.ts", "--output", site)).code, 0);
+  assert.deepEqual(readdirSync(join(site, "data/overlay1")).sort(), ["facts.json", "notes.json", "symbols.txt"]);
+});
+
 test("the code is that of the functions of the game in the pinned map, no more and no less", async () => {
   const { folder, map } = pinned("coverage");
   const commands = [["site/src/commands/check.ts"], ["site/src/commands/advance.ts", map]];
