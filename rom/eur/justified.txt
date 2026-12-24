@@ -3,6 +3,12 @@ access fighter_from_monster 0x021c0784 : the two parents are copied whole, by ha
 access fighter_from_monster 0x021c07b0 : the two parents are copied whole, by half-words since the structure is aligned on them
 access fighter_from_monster 0x021c07b4 : the two parents are copied whole, by half-words since the structure is aligned on them
 result amount_at_stage : the amount received is a half-word and is given back untouched or cut to a half-word
+strict announce_refusal battle+0xa 0x021bd968 : the side goes to the text buffer, never to the battle
+strict announce_refusal battle+0xa 0x021bd974 : the name goes to the text buffer, never to the battle
+strict announce_refusal battle+0xa 0x021bd97c : the number of the skill goes to the text buffer, never to the battle
+strict announce_refusal battle+0xa 0x021bd9e4 : the side goes to the text buffer, never to the battle
+strict announce_refusal battle+0xa 0x021bd9f0 : the name goes to the text buffer, never to the battle
+strict announce_refusal battle+0xa 0x021bd9f8 : the number of the skill goes to the text buffer, never to the battle
 strict announce_refusal battle+0xa 0x021bda60 : the name goes to the text buffer, never to the battle
 strict announce_refusal battle+0xa 0x021bda6c : the name goes to the text buffer, never to the battle
 strict announce_refusal battle+0xa 0x021bda74 : the name goes to the text buffer, never to the battle
@@ -19,4 +25,7 @@ strict pass_status_gate battle+0x8 0x021bd554 : the name goes to the text buffer
 strict pass_status_gate battle+0x9 0x021bd4f8 : the stage is a pure computation, nothing is written
 strict pass_status_gate fighters[]+0x1ec 0x021bd554 : the name goes to the text buffer, never to the battle
 strict pay_mp battle+0x8 0x021bdad8 : the cost of a skill is computed from two tables and nothing is written
+strict roll_line_b line_b_chances[]+0x0 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b line_b_chances[]+0x0 0x021a6d64 : the draw writes its own counters, never this table
+strict roll_line_b tiers_immune[]+0x0 0x021a6d2c : the element is read from a table and nothing is written
 strict roll_line_b tiers_mirrored[]+0x0 0x021a6d2c : the table is in the ROM and nobody writes it
