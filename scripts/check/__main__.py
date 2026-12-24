@@ -8,7 +8,6 @@ from pathlib import Path
 
 from clang import Options
 from lock import PATH, check_same_code, write_lock
-from objects import fingerprints_of
 from report import Refused
 from session import Session
 
@@ -19,7 +18,7 @@ def arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="scripts/check", description="Check the C of this repository without the ROM. Exit status: 0 when nothing is refused, 1 when something is, 2 for a wrong command.")
     parser.add_argument("checks", nargs="*", metavar="check", help="the checks to run, all of them by default")
     parser.add_argument("--list", action="store_true", help="name the checks")
-    parser.add_argument("--fingerprints", action="store_true", help="print the fingerprint of each function, as proof/ holds it")
+    parser.add_argument("--fingerprints", action="store_true", help="print the fingerprints of each function in JSON, as proof/ holds them")
     parser.add_argument("--write-lock", action="store_true", help=f"write the digests of the objects to {PATH}")
     parser.add_argument("--same-code", metavar="folder", help="refuse the objects of this folder whose machine code is not that of build/")
     parser.add_argument("--json", action="store_true", help="answer in JSON")
@@ -41,6 +40,9 @@ def main() -> int:
     if unknown:
         print(f"error: no check is named {', '.join(unknown)}: {', '.join(session.checks)}", file=sys.stderr)
         return 2
+    if choice.same_code and choice.checks:
+        print("error: --same-code is a check of its own", file=sys.stderr)
+        return 2
     if choice.list:
         show({"checks": list(session.checks)}, list(session.checks), choice.json)
         return 0
@@ -50,8 +52,8 @@ def main() -> int:
             show({"objects": count}, [f"{PATH}: {count} objects"], choice.json)
             return 0
         if choice.fingerprints:
-            found = fingerprints_of(session.objects)
-            show({"fingerprints": found}, [f"{digest}  {name}" for name, digest in sorted(found.items())], choice.json)
+            rows = ",".join(f"\n  {json.dumps(vars(each))}" for each in session.fingerprints)
+            print(f'{{"schema": 1, "functions": [{rows}]}}')
             return 0
     except Refused as refused:
         print(f"error: {refused}", file=sys.stderr)

@@ -5,12 +5,10 @@ from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-from clang import Options
 from gamemap import Arguments, GameMap
-from layout import WORD, measure
+from layout import WORD, Kind
 from report import Refusal
 from symbols import Symbols
-from tree import Tree
 from walk import Prototype, is_aggregate
 
 UNUSED = re.compile(r"unused(?:_\d+)?")
@@ -22,11 +20,14 @@ class Slot:
     words: range
 
 
-def slots_of(prototype: Prototype, sizes: dict[str, tuple[int, int]]) -> list[Slot]:
-    hidden = is_aggregate(prototype.result) and sizes[prototype.result][0] > WORD
-    slots = [Slot("the pointer of its result", range(1))] if hidden else []
+def returns_through_memory(prototype: Prototype, types: dict[str, Kind]) -> bool:
+    return is_aggregate(prototype.result) and types[prototype.result].size > WORD
+
+
+def slots_of(prototype: Prototype, types: dict[str, Kind]) -> list[Slot]:
+    slots = [Slot("the pointer of its result", range(1))] if returns_through_memory(prototype, types) else []
     for rank, (name, kind) in enumerate(prototype.parameters):
-        size, align = sizes[kind]
+        size, align = types[kind].size, types[kind].align
         start = slots[-1].words.stop if slots else 0
         start += start % 2 if align > WORD else 0
         slots.append(Slot(name or f"its parameter {rank}", range(start, start + (size + WORD - 1) // WORD)))
@@ -52,12 +53,12 @@ def doubts(slots: list[Slot], given: Arguments) -> Iterator[str]:
     for word, reason in sorted(given.uncertain.items()):
         if word not in held:
             yield f"may read the word {word} of its arguments, {reason}: its prototype does not say so"
+    for register in given.unusual:
+        yield f"reads {register} before it sets it: no prototype says so"
 
 
-def check_arguments(tree: Tree, options: Options, game: GameMap, symbols: Symbols, prototypes: tuple[Prototype, ...], notes: list[Refusal]) -> Iterator[Refusal]:
+def check_arguments(types: dict[str, Kind], game: GameMap, symbols: Symbols, prototypes: tuple[Prototype, ...], notes: list[Refusal]) -> Iterator[Refusal]:
     placed = [each for each in prototypes if symbols.is_function(each.name)]
-    kinds = {kind for each in placed for _, kind in each.parameters} | {each.result for each in placed if is_aggregate(each.result)}
-    sizes = measure(tree, options, sorted(kinds))
     unread = Counter(symbols.by_name[each.name].module for each in placed) - Counter(dict.fromkeys(game.flows, len(placed)))
     for module, count in sorted(unread.items()):
         yield Refusal("map.lock", 0, f"map/{module}/flow.json is not pinned: the arguments of {count} functions are not checked")
@@ -69,6 +70,6 @@ def check_arguments(tree: Tree, options: Options, game: GameMap, symbols: Symbol
         if read is None:
             yield Refusal(each.path, each.line, f"map/{place[0]}/flow.json says nothing of {each.name}")
             continue
-        slots = slots_of(each, sizes)
+        slots = slots_of(each, types)
         yield from (Refusal(each.path, each.line, f"{each.name} {cause}") for cause in disagreements(slots, read))
         notes.extend(Refusal(each.path, each.line, f"{each.name} {doubt}") for doubt in doubts(slots, read))

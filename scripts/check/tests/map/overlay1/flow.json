@@ -2,8 +2,8 @@
  "schema": 1,
  "module": "overlay1",
  "functions": [
-  {"address": "0x021f0000", "arguments": ["r0"], "stack_arguments": [], "uncertain_arguments": [], "result": ["word"], "result_read": "yes", "result_high": [], "result_high_read": "no", "jumps": [], "unreached": []},
-  {"address": "0x021f0040", "arguments": ["r0", "r1"], "stack_arguments": [], "uncertain_arguments": [], "result": ["word"], "result_read": "yes", "result_high": [], "result_high_read": "no", "jumps": [], "unreached": []},
-  {"address": "0x021f00c0", "arguments": [], "stack_arguments": [], "uncertain_arguments": [], "result": ["word"], "result_read": "yes", "result_high": [], "result_high_read": "no", "jumps": [], "unreached": []}
+  {"address": "0x021f0000", "arguments": ["r0"], "stack_arguments": [], "uncertain_arguments": [], "unusual_registers": [], "result": ["word"], "result_read": "yes", "result_high": [], "result_high_read": "no", "jumps": [], "unreached": []},
+  {"address": "0x021f0040", "arguments": ["r0", "r1"], "stack_arguments": [], "uncertain_arguments": [], "unusual_registers": [], "result": ["word"], "result_read": "yes", "result_high": [], "result_high_read": "no", "jumps": [], "unreached": []},
+  {"address": "0x021f00c0", "arguments": [], "stack_arguments": [], "uncertain_arguments": [], "unusual_registers": [], "result": ["word"], "result_read": "yes", "result_high": [], "result_high_read": "no", "jumps": [], "unreached": []}
  ]
 }

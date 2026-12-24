@@ -44,11 +44,11 @@ pnpm run build
 
 A function of the game is written in C, in the folder of its part of the game, and its draft in `code/<module>/<address>.c`, the output of a decompiler, is deleted. `make check` refuses a change that breaks these rules:
 
-1. The style is that of the Linux kernel: tabulations of 8 columns, 80 columns, functions of 50 lines and three levels at most, no `goto`. There is no comment: a fact about the original belongs to its note in the map.
-2. Types, prototypes and variables are declared once, in `include/<part>/`. A structure, nested or not, has its size frozen by `SIZE_IS`. A union does not mix a pointer with another type. A field that is not understood is named by its offset in hexadecimal: `unknown_1c`.
+1. The style is that of the Linux kernel: tabs of 8 columns, 80 columns, functions of 50 lines and three levels at most, no `goto`. There is no comment: a fact about the original belongs to its note in the map.
+2. Types, prototypes and variables are declared once, in `include/<part>/`. A structure, nested or not, has its size frozen by `SIZE_IS`. A union does not mix a pointer with another type, and a structure behind a pointer has a tag. A field that is not understood is named by its offset in hexadecimal: `unknown_1c`.
 3. A function calls what the original calls, no more and no less. It has as many indirect calls, or a line of `calls.txt` that says why not. Its prototype has every argument that the original reads, and a parameter that the original never reads is named `unused`.
-4. No pointer becomes an address, and no address becomes a pointer outside `include/system/hardware.h`.
-5. No string, no character constant, and no table of more than eight values: they stay in the ROM, and the C declares them `extern`. The constants of an enumeration rise. No variable is `static`, unless it is `const`.
+4. No cast and no union turns a pointer into an address, or reads a pointer again as another type. No address becomes a pointer outside `include/system/hardware.h`.
+5. No string, no character constant, and no table of more than eight values, nor more than 32 bytes of tables in a function: they stay in the ROM, and the C declares them `extern`. The constants of an enumeration rise. No variable is `static`, unless it is `const`.
 6. `lib` and `system` depend on nothing else. Then come `graphics`, `sound` and `text`, then `monster`, `skill`, `item`, `save` and `script`, then `battle`, `field`, `menu` and `net`. A part includes headers of its own row or of a row before.
 7. An object has functions of one module of the ROM.
 
@@ -63,11 +63,11 @@ The order of reads, writes, calls and random draws is that of the original, and 
 | `domains.txt` | `<function or *> <base or @pointer> <step> <count> <offset> <length> <maximum> [mask] : <reason>` |
 | `infeasible.txt` | `<function> 0x<address> <taken, passed or equal> : <reason>`, `equal` at the instruction that compares |
 | `justified.txt` | `result <function> : <reason>`, `strict <function> <cell> 0x<call> : <reason>` or `access <function> 0x<address> : <reason>` |
-| `calls.txt` | `indirect <function> <calls of the object> : <reason>` |
+| `calls.txt` | `indirect <function> <calls of the object> [target ...] : <reason>`, with the functions that a pointer reaches when the original calls them by name |
 | `analyses.txt` | `<gcc or clang> <source> <function> <warning> <count> : <reason>` |
 | `data.txt` | `<module> 0x<address> <bytes> <symbol> [pointers : 0x<offset> ...]`, written by a program |
 
-`proof/<module>.json` is written by the test bench of playdqmj1-reverse and follows [its schema](../schema/proof.schema.json). `make fingerprints` prints the fingerprint of each function, which ties the evidence to the code: the bytes of its sections, those of its private functions and tables, and the module and the address of each symbol they use. A new name changes no fingerprint.
+`proof/<module>.json` is written by the test bench of playdqmj1-reverse and follows [its schema](../schema/proof.schema.json). `make --silent fingerprints` prints in JSON the two fingerprints that tie the evidence to each function, and `make check` refuses evidence that has others. `object` covers the bytes of its sections, those of its private functions and tables, and the module and the address of each symbol they use. `interface` covers its prototype and those of the functions it calls, with the size and the sign of each type, and the lines of `rom/eur/` that bear on them. A table of `domains.txt` that is given for every function bears on those that reach it, themselves or through a call, as far as the map knows. A new name changes no fingerprint.
 
 ## Map
 

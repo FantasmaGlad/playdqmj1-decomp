@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 
-from tests.sample import WRITTEN_FUNCTIONS, SampleCase
+from tests.sample import WRITTEN, WRITTEN_FUNCTIONS, SampleCase
 
 WEAKER: list[tuple[dict, str]] = [
     ({"object": "d" * 64}, r"draw_below: the evidence is that of another object"),
@@ -14,10 +14,17 @@ WEAKER: list[tuple[dict, str]] = [
     ({"rules": 0}, r"\.rules is below 1"),
     ({"verdict": "EQUAL"}, r"\.verdict has an unexpected value"),
     ({"seconds": 12}, r"\.seconds is not known"),
-    ({"infeasible": 0}, r"an outcome neither reached nor infeasible"),
-    ({"mutants": {"planted": 10, "refused": 8, "equivalent": 1}}, r"a mutant that survives"),
-    ({"mutants": {"planted": 1, "refused": 1, "equivalent": 1}}, r"more mutants judged than planted"),
-    ({"real": {"cases": 0, "reached": 0, "outcomes": 6}}, r"equal, without a case"),
+    ({"interface": "d" * 64}, r"the evidence is that of other prototypes or other bounds"),
+    ({"infeasible": 6}, r"6 impossible outcomes, 0 in infeasible\.txt"),
+    ({"simulated": {"cases": 40000, "reached": 5, "outcomes": 6}}, r"an outcome neither reached nor infeasible"),
+    ({"simulated": {"cases": 40000, "reached": 7, "outcomes": 6}}, r"more outcomes reached than there are in simulated"),
+    ({"simulated": {"cases": 39999, "reached": 6, "outcomes": 6}}, r"less than 40000 simulated cases"),
+    ({"real": {"cases": 499, "reached": 6, "outcomes": 6}}, r"or 500 real ones"),
+    ({"mutants": {"planted": 9, "refused": 9, "equivalent": 0, "sites": 30}}, r"less than 10 mutants and sites left aside"),
+    ({"mutants": {"planted": 0, "refused": 0, "equivalent": 0, "sites": 0}}, r"less than 10 mutants"),
+    ({"mutants": {"planted": 9, "refused": 9, "equivalent": 0, "sites": 8}}, r"planted than there are sites"),
+    ({"mutants": {"planted": 10, "refused": 8, "equivalent": 1, "sites": 30}}, r"a mutant that survives"),
+    ({"mutants": {"planted": 1, "refused": 1, "equivalent": 1, "sites": 30}}, r"more mutants judged than planted"),
     ({"real": {"cases": 9, "reached": 7, "outcomes": 6}}, r"more outcomes reached than there are in real"),
 ]
 
@@ -31,7 +38,9 @@ class Evidence(SampleCase):
             with self.subTest(change=change):
                 self.sample.prove("draw_below", **change)
                 self.assertRegex(self.refused("evidence"), cause)
-        self.sample.prove("draw_below", verdict="PARTIAL", infeasible=0, reviewed=None)
+        self.sample.prove("draw_below", mutants={"planted": 3, "refused": 2, "equivalent": 1, "sites": 3})
+        self.assertEqual(self.refused("evidence"), "")
+        self.sample.prove("draw_below", verdict="PARTIAL", simulated={"cases": 1, "reached": 0, "outcomes": 6}, reviewed=None)
         self.assertEqual(self.refused("evidence"), "")
         self.sample.prove(*WRITTEN_FUNCTIONS)
 
@@ -48,6 +57,7 @@ class Evidence(SampleCase):
             (json.dumps({"schema": 1, "module": "overlay1"}), r"\$\.entries is missing"),
             (json.dumps([]), r"\$ is not of type object"),
             (kept[:-9], r"not JSON"),
+            ("[" * 200000, r"not JSON"),
         ]
         for text, cause in cases:
             with self.subTest(cause=cause):
@@ -57,3 +67,18 @@ class Evidence(SampleCase):
         self.sample.write("proof/arm7.json", kept)
         self.assertRegex(self.refused("evidence"), r"proof/arm7\.json: not the evidence of a module")
         (self.sample.root / "proof/arm7.json").unlink()
+
+    def test_a_schema_that_the_check_cannot_read_is_refused(self) -> None:
+        path = self.sample.root / "schema/proof.schema.json"
+        kept = path.read_text()
+        path.write_text(kept.replace('"minimum": 1', '"maximum": 1'))
+        self.assertRegex(self.refused("evidence"), r"proof\.schema\.json: maximum is not read by this check")
+        path.write_text(kept)
+
+    def test_an_impossible_outcome_is_counted_from_its_list(self) -> None:
+        equal = "pick_slot 0x021f0044 equal : a\npick_slot 0x021f0048 taken : b\n"
+        self.sample.write("rom/eur/infeasible.txt", equal)
+        self.sample.prove("restart_wheel", "pick_slot")
+        self.assertRegex(self.refused("evidence"), r"pick_slot: equal, with an outcome neither reached nor infeasible")
+        self.sample.write("rom/eur/infeasible.txt", WRITTEN["rom/eur/infeasible.txt"])
+        self.sample.prove(*WRITTEN_FUNCTIONS)

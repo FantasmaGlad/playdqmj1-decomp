@@ -62,7 +62,7 @@ LISTS: list[Case] = [
     ("bounds", "rom/eur/ranges.txt", "a slot or none", 'a slot or "none"', r"without a quotation"),
     ("bounds", "rom/eur/ranges.txt", "pick_slot -1 7", "pick_slot 7 -1", r"not a range of 32 bits"),
     ("bounds", "rom/eur/ranges.txt", "result pick_slot", "result pick_slots", r"pick_slots is not a function"),
-    ("bounds", "rom/eur/ranges.txt", "parameter count", "parameter counts", r"no prototype has a parameter named counts"),
+    ("bounds", "rom/eur/ranges.txt", "parameter count", "parameter counts", r"no prototype has an integer parameter named counts"),
     ("bounds", "rom/eur/ranges.txt", "buffer pick_slot 0 16", "buffer pick_slot 16", r"ranges\.txt:1: write result"),
     ("bounds", "rom/eur/ranges.txt", "buffer pick_slot 0 16 : the caller owns one wheel\n", "result draw_below 0 9 : below\nresult draw_below 0 9 : again\n", r"the lines are not sorted"),
     ("bounds", "rom/eur/ranges.txt", "result pick_slot -1 7 : a slot or none\n", "result pick_slot -1 7 : a slot or none\nresult pick_slot -1 7 : b\n", r"result pick_slot is already at rom/eur/ranges\.txt:3"),

@@ -3,9 +3,10 @@ import { test } from "node:test";
 import { robots } from "../src/crawlers.ts";
 import { LOCALES, pathOf } from "../src/locales/index.ts";
 import { MODULES } from "../src/map/modules.ts";
+import { functionPage } from "../src/pages/function.ts";
 import { modulePage } from "../src/pages/module.ts";
 import { DAY, dated } from "./content.ts";
-import { filesOf, sampleAtlas, written } from "./fixture.ts";
+import { filesOf, sampleAtlas, sampleLibrary, written } from "./fixture.ts";
 import { captures, page, PAGES, render, SAMPLE, SITE } from "./served.ts";
 
 const one = (html: string, pattern: RegExp): string => {
@@ -26,6 +27,16 @@ test("only a page with something to say is offered to the search engines", () =>
   for (const [, , day] of listed) assert.equal(day, DAY);
   assert.ok((SAMPLE.get("/404.html") ?? "").includes(HIDDEN));
   assert.equal(robots, `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+});
+
+test("the page of a function is offered once its C is reviewed, not before", () => {
+  const { names, code } = sampleLibrary();
+  const written = code.get("overlay1/0x021f0040") ?? assert.fail("sample");
+  for (const [state, offered] of [["done", true], ["unreached", true], ["reviewed", true], ["equal", false], ["written", false], ["raw", false]] as const) {
+    const atlas = sampleAtlas(undefined, { names, code: new Map(code).set("overlay1/0x021f0040", { ...written, state }) });
+    const entry = atlas.entryAt({ module: "overlay1", address: "0x021f0040" }) ?? assert.fail("sample");
+    assert.equal(functionPage(atlas, entry).indexed, offered, state);
+  }
 });
 
 test("a page names its address, its title and its description once, each its own", () => {

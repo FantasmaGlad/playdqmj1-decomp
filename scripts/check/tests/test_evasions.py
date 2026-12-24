@@ -6,6 +6,8 @@ from tests.sample import PICK, REPOSITORY, WRITTEN, SampleCase, map_files
 ANALYSES, RANGES, DOMAINS, CALLS = (f"rom/eur/{name}.txt" for name in ("analyses", "ranges", "domains", "calls"))
 PICKED = "\t(void)pick_slot(wheel, SLOTS);\n"
 LIST = "#define LIST 1, 2, 3, 4, 5, 6, 7, 8, 9, 10\n#define MORE LIST, LIST, LIST, LIST\n\n"
+FORTY = ", ".join(str(value) for value in range(1, 41))
+WHEELS = "struct wheel {"
 POINTED = "\twheel->on_pick(1);\n\twheel->on_pick = (void (*)(u32))(void (*)(void))pick_slot;\n"
 SYSTEM = "include/system/hardware.h"
 IGNORED = (REPOSITORY / ".gitignore").read_text(encoding="ascii")
@@ -28,11 +30,11 @@ HIDDEN: list[tuple[str, str, Files, str]] = [
     ),
     (
         "several tables of a file",
-        "objects",
+        "tables",
         edit(WHEEL, TABLE, "".join(f"static const u32 part_{rank}[] = {{ 1, 2, 3, 4, 5, 6, 7, {rank} }};\n" for rank in range(4)) + TABLE, RESET, "\twheel->turns = part_0[wheel->turns] + part_1[wheel->turns] +\n\t\t       part_2[wheel->turns] + part_3[wheel->turns];\n"),
         r"restart_wheel: its tables hold 128 bytes, 32 at most",
     ),
-    ("a table that is nearly empty", "objects", edit(WHEEL, "{ 0, 2, 4 }", "{ [35] = 4 }"), r"pick_slot: its tables hold 36 bytes, 32 at most"),
+    ("a table that is nearly empty", "tables", edit(WHEEL, "{ 0, 2, 4 }", "{ [35] = 4 }"), r"pick_slot: its tables hold 36 bytes, 32 at most"),
     ("an enumeration as a table", "syntax", edit(HEADER, "struct wheel {", "enum price { PRICE_0 = 9, PRICE_1 = 4 };\n\nstruct wheel {"), r"PRICE_1 is not above the constant before it"),
     ("a static variable", "objects", edit(WHEEL, "void restart_wheel(struct wheel *wheel)\n{\n", "static u32 calls;\n\nvoid restart_wheel(struct wheel *wheel)\n{\n\tcalls++;\n"), r"\.bss\.calls can be written"),
     ("a static variable of a function", "objects", edit(WHEEL, RESET, "\tstatic u32 calls = 3;\n\n\tcalls++;\n" + RESET), r"\.data\.calls\S* can be written"),
@@ -46,6 +48,7 @@ HIDDEN: list[tuple[str, str, Files, str]] = [
     ("an offset in an anonymous member", "records", edit(HEADER, "\tu8 unknown_0d[3];", "\tstruct {\n\t\tu8 unknown_0[3];\n\t};"), r"unknown_0 is not at its offset in struct wheel"),
     ("the time of the construction", "content", edit(WHEEL, RESET, "\twheel->turns = __TIME__[7];\n"), r"__TIME__ depends on where or when"),
     ("the line of the source", "content", edit(WHEEL, RESET, "\twheel->turns = __LINE__;\n"), r"__LINE__ depends on where or when"),
+    ("the name of the function", "content", edit(WHEEL, RESET, "\twheel->turns = __func__[0];\n"), r"__func__ depends on where or when"),
     ("a control statement in a macro", "style", edit(WHEEL, TABLE, "#define STOP return\n" + TABLE), r"a macro that holds statements"),
     ("a loop in a macro", "style", edit(WHEEL, TABLE, "#define AGAIN while (1)\n" + TABLE), r"a macro that holds statements"),
     ("a line break of another system", "style", edit(WHEEL, RESET, RESET.replace("\n", "\r\n")), r"wheel\.c:\d+: a control character"),
@@ -68,7 +71,23 @@ HIDDEN: list[tuple[str, str, Files, str]] = [
     ),
     ("a symbol with another line break", "symbols", {"rom/eur/arm9.sym": WRITTEN["rom/eur/arm9.sym"].replace("\n", "\r\n")}, r"arm9\.sym:1: write <name>"),
 ]
+MORE_HIDDEN: list[tuple[str, str, Files, str]] = [
+    ("a table in a table", "syntax", edit(WHEEL, RESET, f"\tconst u8 *const kept[] = {{ (const u8[]){{ {FORTY} }} }};\n\n\twheel->turns = kept[0][wheel->turns];\n"), r"a table of 40 values"),
+    ("a table in a table of the file", "syntax", edit(WHEEL, TABLE, f"static const u8 *const kept[] = {{ (const u8[]){{ {FORTY} }} }};\n" + TABLE, RESET, "\twheel->turns = kept[0][wheel->turns];\n"), r"a table of 40 values"),
+    ("a table without a name", "tables", edit(WHEEL, RESET, "\tconst u8 kept[40] = { 1, 2, [39] = 3 };\n\n\twheel->turns = kept[wheel->turns];\n"), r"restart_wheel: its tables hold 40 bytes"),
+    ("a table that is filled at its end", "syntax", edit(WHEEL, RESET, f"\tconst u8 kept[60] = {{ {FORTY} }};\n\n\twheel->turns = kept[wheel->turns];\n"), r"a table of 40 values"),
+    ("a pointer in a structure of a union", "syntax", edit(HEADER, WHEELS, "union both {\n\tstruct {\n\t\tu8 *name;\n\t} held;\n\tu32 address;\n};\n\n" + WHEELS), r"union both holds a pointer and another type"),
+    ("a pointer in a named structure of a union", "syntax", edit(HEADER, WHEELS, "struct held {\n\tu8 *name;\n};\n\nunion both {\n\tstruct held held;\n\tu32 address;\n};\n\n" + WHEELS), r"union both holds a pointer and another type"),
+    ("a constant pointer in a union", "syntax", edit(HEADER, WHEELS, "union both {\n\tu8 *const name;\n\tu32 address;\n};\n\n" + WHEELS), r"union both holds a pointer and another type"),
+    ("a pointer to a function in a union", "syntax", edit(HEADER, WHEELS, "union both {\n\tvoid (*run)(void);\n\tu32 address;\n};\n\n" + WHEELS), r"union both holds a pointer and another type"),
+    ("a pointer read as an integer", "syntax", edit(WHEEL, RESET, "\twheel->turns = *(u32 *)&wheel;\n"), r"wheel\.c:\d+: a pointer read again as another type"),
+    ("a structure without a tag behind a pointer", "syntax", edit(HEADER, "\tu8 unknown_0d[3];", "\tu8 unknown_0d[3];\n\tstruct {\n\t\tu8 unknown_0;\n\t} *part;", "0x10)", "0x14)"), r"struct wheel points at a structure without a tag: name it"),
+    ("two constants of one value", "syntax", edit(HEADER, WHEELS, "enum side { SIDE_LEFT, SIDE_RIGHT, SIDE_LAST = 1 };\n\n" + WHEELS), r"SIDE_LAST is not above the constant before it"),
+]
 LISTS: list[tuple[Files, str]] = [
+    (edit(RANGES, "parameter count 0 8", "parameter wheel 0 8"), r"no prototype has an integer parameter named wheel"),
+    (edit(RANGES, "pick_slot -1 7", "pick_slot -2147483649 7"), r"the bounds are not a range of 32 bits"),
+    (edit(RANGES, "pick_slot -1 7", "pick_slot -1 4294967296"), r"the bounds are not a range of 32 bits"),
     (edit(RANGES, "result pick_slot -1 7 : a slot or none\n", "result pick_slot -1 7 : a slot or none\nresult pick_slot -1 9 : a slot or none\n"), r"ranges\.txt:4: result pick_slot is already at"),
     (edit(RANGES, "parameter count 0 8 : a wheel has eight slots\n", "parameter count 0 8 : a wheel has eight slots\nparameter count 0 9 : other\n"), r"parameter count is already at"),
     (edit(RANGES, "pick_slot 0 16", "pick_slot 7 16"), r"the parameter 7 of pick_slot is not a pointer"),
@@ -102,8 +121,8 @@ class Evasions(SampleCase):
         return "\n".join(self.sample.refusals(*checks))
 
     def test_a_fault_that_hides_is_refused(self) -> None:
-        for name, check, files, cause in HIDDEN:
-            with self.subTest(name), self.written(files, check in {"objects", "analyses"}):
+        for name, check, files, cause in HIDDEN + MORE_HIDDEN:
+            with self.subTest(name), self.written(files, check in {"objects", "tables", "analyses"}):
                 self.assertRegex(self.refused(check), cause)
 
     def test_a_list_that_says_two_things_or_nothing_is_refused(self) -> None:
@@ -119,10 +138,16 @@ class Evasions(SampleCase):
 
     def test_an_indirect_call_that_the_map_lacks_has_its_reason_and_its_count(self) -> None:
         aimed = edit(WHEEL, PICKED, POINTED)
-        with self.written(aimed | {CALLS: "indirect restart_wheel 1 : the table of the original is one function\n"}):
+        with self.written(aimed | {CALLS: "indirect restart_wheel 1 pick_slot : the table of the original is one function\n"}):
             self.assertEqual(self.refused("objects", "bounds"), "")
-            self.sample.write(CALLS, "indirect restart_wheel 2 : two\n")
+            self.sample.write(CALLS, "indirect restart_wheel 2 pick_slot : two\n")
             self.assertRegex(self.refused("objects"), r"restart_wheel: 1 indirect calls in the object, 0 in the map, 2 in rom/eur/calls\.txt")
+            self.sample.write(CALLS, "indirect restart_wheel 1 : one\n")
+            self.assertRegex(self.refused("objects"), r"restart_wheel: the map calls 0x021f0040 of overlay1, the object does not")
+            self.sample.write(CALLS, "indirect restart_wheel 1 draw_below pick_slot : one\n")
+            self.assertRegex(self.refused("objects"), r"names draw_below, whose address the object does not take")
+        with self.written({CALLS: "indirect pick_slot 2 draw_below : as the map\n"}):
+            self.assertRegex(self.refused("objects"), r"names targets, and the map has 1 indirect calls")
         with self.written({CALLS: "indirect pick_slot 1 : as the map\n"}):
             self.assertRegex(self.refused("objects"), r"pick_slot: rom/eur/calls\.txt excuses nothing")
         with self.written({CALLS: "indirect spin_wheel 1 : not written\n"}):
@@ -153,3 +178,24 @@ class Evasions(SampleCase):
         computed = f"\tconst u32 kept[] = {{ {', '.join(['wheel->turns'] * 12)} }};\n\n\twheel->turns = kept[0];\n"
         with self.written(edit(WHEEL, RESET, computed), built=False):
             self.assertEqual(self.refused("syntax"), "")
+
+    def test_what_only_looks_like_a_fault_is_admitted(self) -> None:
+        held = "union both {\n\tstruct wheel *wheel;\n\tstruct {\n\t\tu8 *name;\n\t} held;\n};\n\nSIZE_IS(union both, 4);\n\n"
+        fields = "\tu8 unknown_1 : 4;\n\tu8 unknown_2 : 4;\n\tstruct {\n\t\tu8 unknown_0;\n\t\tu8 unknown_1;\n\t} part;"
+        admitted = edit(HEADER, WHEELS, held + WHEELS, "\tu8 unknown_0d[3];", fields)
+        cast = edit(WHEEL, RESET, "\twheel->turns = *(u8 *)wheel;\n\twheel->turns += (void *)&wheel == NULL;\n")
+        with self.written(admitted | cast, built=False):
+            self.assertEqual(self.refused("syntax", "records"), "")
+
+    def test_the_rank_of_a_buffer_counts_the_pointer_of_a_result_in_memory(self) -> None:
+        small = "struct small {\n\tu32 word;\n};\n\nSIZE_IS(struct small, 4);\n\n"
+        for shape, size, ranks in (("u32 word;", 4, {0: True, 1: False}), ("u32 word[2];", 8, {0: True, 1: True, 2: False})):
+            header = edit(HEADER, WHEELS, small.replace("u32 word;", shape).replace("4);", f"{size});") + WHEELS, "s32 pick_slot", "struct small pick_slot")
+            for rank, admitted in ranks.items():
+                with self.subTest(size=size, rank=rank), self.written(header | edit(WHEEL, WRITTEN[WHEEL], "") | edit(RANGES, "pick_slot 0 16", f"pick_slot {rank} 16"), built=False):
+                    self.assertEqual("is not a pointer" not in self.refused("bounds"), admitted)
+
+    def test_a_structure_behind_a_pointer_has_no_offset_in_its_holder(self) -> None:
+        behind = "\tu8 unknown_0d[3];\n\tstruct {\n\t\tu8 unknown_0;\n\t} *part;"
+        with self.written(edit(HEADER, "\tu8 unknown_0d[3];", behind, "0x10)", "0x14)"), built=False):
+            self.assertEqual(self.refused("records"), "")

@@ -3,11 +3,13 @@ from __future__ import annotations
 import re
 from collections.abc import Callable, Iterator
 
+from arguments import returns_through_memory
 from gamemap import GameMap
+from layout import Kind
 from report import Refusal
 from symbols import FOLDER, Symbols, path_of, rows_of
 from tree import MODULES, Tree
-from walk import Prototype, is_aggregate
+from walk import Prototype, is_aggregate, is_pointer
 
 NUMBER = r"-?(?:0x[0-9a-f]{1,8}|\d{1,10})"
 LOWEST, HIGHEST = -(1 << 31), (1 << 32) - 1
@@ -19,7 +21,7 @@ SEPARATOR = " : "
 REASON = re.compile(r"[\x20-\x21\x23-\x7e]+")
 EXPECTED = {
     "analyses.txt": "<gcc or clang> <source> <function> <warning> <count>",
-    "calls.txt": "indirect <function> <calls of the object>",
+    "calls.txt": "indirect <function> <calls of the object> [target ...]",
     "ranges.txt": "result <function> <min> <max>, parameter <name> <min> <max> or buffer <function> <rank> <bytes>",
     "domains.txt": "<function or *> <base or @pointer> <step> <count> <offset> <length> <maximum> [mask]",
     "infeasible.txt": "<function> 0x<address> <taken, passed or equal>",
@@ -27,7 +29,7 @@ EXPECTED = {
 }
 FORMS = {
     "analyses.txt": (r"(?P<key>(?:gcc|clang) \S+ \w+ [\w.-]+) [1-9]\d{0,3}",),
-    "calls.txt": (r"(?P<key>indirect (?P<function>\w+)) \d{1,3}",),
+    "calls.txt": (r"(?P<key>indirect (?P<function>\w+)) (?P<calls>\d{1,3})(?P<targets>(?: \w+)*)",),
     "ranges.txt": (
         rf"(?P<key>result (?P<function>\w+)) (?P<low>{NUMBER}) (?P<high>{NUMBER})",
         rf"(?P<key>parameter (?P<parameter>\w+)) (?P<low>{NUMBER}) (?P<high>{NUMBER})",
@@ -44,11 +46,22 @@ FORMS = {
 DATA = re.compile(r"(?P<module>\S+) (?P<address>0x[0-9a-f]{8}) (?P<size>[1-9]\d*) (?P<name>\w+)(?P<pointers>(?: pointers :(?: 0x[0-9a-f]+)+)?)")
 
 
+def read_fact(name: str, fact: str) -> re.Match[str] | None:
+    return next((found for form in FORMS[name] if (found := re.fullmatch(form, fact)) is not None), None)
+
+
+def facts_in(tree: Tree, name: str) -> Iterator[dict[str, str]]:
+    for _, row in rows_of(tree, f"{FOLDER}/{name}"):
+        found = read_fact(name, row.partition(SEPARATOR)[0])
+        if found is not None:
+            yield {"fact": found[0], **{key: value for key, value in found.groupdict().items() if value is not None}}
+
+
 class Bounds:
-    def __init__(self, tree: Tree, game: GameMap, symbols: Symbols, prototypes: tuple[Prototype, ...]) -> None:
-        self.tree, self.game, self.symbols = tree, game, symbols
+    def __init__(self, tree: Tree, game: GameMap, symbols: Symbols, prototypes: tuple[Prototype, ...], types: dict[str, Kind]) -> None:
+        self.tree, self.game, self.symbols, self.types = tree, game, symbols, types
         self.prototypes = {each.name: each for each in prototypes}
-        self.parameters = {name for each in prototypes for name, _ in each.parameters}
+        self.parameters = {name for each in prototypes for name, kind in each.parameters if not is_pointer(kind) and not is_aggregate(kind)}
 
     def check(self) -> Iterator[Refusal]:
         known = {f"{FOLDER}/{name}" for name in (*FORMS, "data.txt")} | {path_of(module) for module in MODULES}
@@ -69,8 +82,7 @@ class Bounds:
                 yield Refusal(path, line, "no reason after the colon")
             elif len(reason) > LONGEST_REASON or REASON.fullmatch(reason) is None:
                 yield Refusal(path, line, f"the reason is one sentence without a quotation, {LONGEST_REASON} characters at most")
-            forms = (re.fullmatch(form, fact) for form in FORMS[name])
-            found = next((form for form in forms if form is not None), None)
+            found = read_fact(name, fact)
             if found is None:
                 yield Refusal(path, line, f"write {EXPECTED[name]}")
                 continue
@@ -88,7 +100,7 @@ class Bounds:
         if function != "*" and not self.symbols.is_function(function):
             yield f"{function} is not a function of {FOLDER}"
         if "parameter" in found and found["parameter"] not in self.parameters:
-            yield f"no prototype has a parameter named {found['parameter']}"
+            yield f"no prototype has an integer parameter named {found['parameter']}"
         if "low" in found and not LOWEST <= int(found["low"], 0) <= int(found["high"], 0) <= HIGHEST:
             yield "the bounds are not a range of 32 bits"
         if "rank" in found:
@@ -109,9 +121,9 @@ class Bounds:
             yield f"{function} has no prototype"
             return
         kinds = [kind for _, kind in prototype.parameters]
-        if is_aggregate(prototype.result):
+        if returns_through_memory(prototype, self.types):
             kinds.insert(0, f"{prototype.result} *")
-        if rank >= len(kinds) or "*" not in kinds[rank]:
+        if rank >= len(kinds) or not is_pointer(kinds[rank]):
             yield f"the parameter {rank} of {function} is not a pointer"
 
     def _domain(self, base: str, field: str, top: str) -> Iterator[str]:

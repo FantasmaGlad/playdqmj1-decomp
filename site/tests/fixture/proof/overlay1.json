@@ -23,9 +23,11 @@
    "mutants": {
     "planted": 10,
     "refused": 10,
-    "equivalent": 0
+    "equivalent": 0,
+    "sites": 30
    },
    "object": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+   "interface": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
    "reviewed": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
    "scenes": [
     {

@@ -57,7 +57,7 @@ test("the lock moves to the last commit of the map", async () => {
 test("the lock pins what the programs measured, once it follows its schema, and the site does not serve it", async () => {
   const { folder, map } = mapped("measures");
   const path = "map/overlay1/flow.json";
-  const unread = { stack_arguments: [], uncertain_arguments: [], result: ["word"], result_read: "yes", result_high: [], result_high_read: "no", jumps: [], unreached: [] };
+  const unread = { stack_arguments: [], uncertain_arguments: [], result: ["word"], result_read: "yes", result_high: [], result_high_read: "no", jumps: [], unreached: [], unusual_registers: [] };
   const routines = written().overlay1.functions.map(({ address }) => ({ address, arguments: ["r0"], ...unread }));
   const pin = async (content: object): Promise<{ code: number | null; output: string }> => {
     write(map, [[path, JSON.stringify(content)]]);
@@ -69,8 +69,20 @@ test("the lock pins what the programs measured, once it follows its schema, and 
   assert.match((await pin({ ...flow, functions: routines.slice(1) })).output, /flow\.json: its functions are not those of facts\.json/);
   assert.match((await pin({ ...flow, module: "overlay0" })).output, /flow\.json describes overlay0/);
   assert.ok(!readFileSync(join(folder, "map.lock"), "utf8").includes(path));
-  assert.equal((await pin(flow)).code, 0);
-  assert.ok(readFileSync(join(folder, "map.lock"), "utf8").includes(path));
+  write(map, [[path, JSON.stringify(flow)]]);
+  const reached = "map/overlay1/accesses.json";
+  const access = { at: "0x021f0044", base: { kind: "fixed", module: "overlay1", address: "0x021f0180" }, steps: [4], offset: "0x0", width: 2, signed: false, write: false };
+  const accesses = written().overlay1.functions.map(({ address }, rank) => ({ address, accesses: rank === 0 ? [access, { ...access, signed: null, write: true }] : [] }));
+  const pinAccesses = async (changed: object): Promise<{ code: number | null; output: string }> => {
+    write(map, [[reached, JSON.stringify({ schema: 1, module: "overlay1", functions: accesses, ...changed })]]);
+    commitAll(map, "2026-01-03");
+    return run(folder, "node", "site/src/commands/advance.ts", map);
+  };
+  const wrong = [{ ...accesses[0], accesses: [{ ...access, write: "no" }] }, ...accesses.slice(1)];
+  assert.match((await pinAccesses({ functions: wrong })).output, /accesses\.json.*write: boolean expected, "no" read/);
+  const { code, output } = await pinAccesses({});
+  assert.equal(code, 0, output);
+  for (const pinnedPath of [path, reached]) assert.ok(readFileSync(join(folder, "map.lock"), "utf8").includes(pinnedPath));
   commitAll(folder, "2026-01-03");
   const site = temporary("site");
   assert.equal((await run(folder, "node", "site/src/build.ts", "--output", site)).code, 0);

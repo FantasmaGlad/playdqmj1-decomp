@@ -71,6 +71,7 @@
         "arguments",
         "stack_arguments",
         "uncertain_arguments",
+        "unusual_registers",
         "result",
         "result_read",
         "result_high",
@@ -106,6 +107,23 @@
             "$ref": "#/$defs/uncertain"
           }
         },
+        "unusual_registers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^r[4-9]$"
+              },
+              {
+                "type": "string",
+                "pattern": "^r1[0-2]$"
+              }
+            ]
+          },
+          "description": "Registers r4 to r12 read before they are set, which no C prototype gives"
+        },
         "result": {
           "$ref": "#/$defs/left",
           "description": "What r0 holds at the returns, empty when the function never returns"
@@ -120,7 +138,7 @@
         },
         "result_high_read": {
           "$ref": "#/$defs/answer",
-          "description": "Whether a caller reads r1 before it sets it"
+          "description": "Whether a caller reads r1 before it sets it; an r1 that a call leaves and that only an unknown function may read counts as unread"
         },
         "jumps": {
           "type": "array",

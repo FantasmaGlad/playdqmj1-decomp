@@ -34,9 +34,10 @@ SOURCES := $(sort $(shell find . \
 OBJECTS := $(SOURCES:%.c=$(BUILD)/%.o)
 SARIFS := $(OBJECTS:.o=.sarif)
 PLISTS := $(OBJECTS:.o=.plist)
-MADE := $(OBJECTS) $(OBJECTS:.o=.d) $(SARIFS) $(PLISTS)
+PLAINS := $(OBJECTS:.o=.plain)
+MADE := $(OBJECTS) $(OBJECTS:.o=.d) $(SARIFS) $(PLISTS) $(PLAINS)
 BUILT := $(if $(wildcard $(BUILD)),$(shell find $(BUILD) -name '*.o' -o -name '*.d' \
-	-o -name '*.sarif' -o -name '*.plist'))
+	-o -name '*.sarif' -o -name '*.plist' -o -name '*.plain'))
 STALE := $(filter-out $(MADE),$(BUILT))
 TYPED := $(OBJECTS:$(BUILD)/%=$(DEBUG)/%)
 FORMER := $(filter-out $(TYPED),$(if $(wildcard $(DEBUG)),$(shell find $(DEBUG) -name '*.o')))
@@ -57,23 +58,26 @@ $(BUILD)/compiler $(BUILD)/analyzer: force
 
 $(OBJECTS): $(BUILD)/%.o: %.c $(BUILD)/compiler
 	@mkdir -p $(@D)
-	@echo 'compile $<'
+	@echo 'compile $<' >&2
 	@$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
 
 $(SARIFS): $(BUILD)/%.sarif: %.c $(BUILD)/%.o
-	@echo 'analyse $< with gcc'
+	@echo 'analyse $< with gcc' >&2
 	@$(CC) $(CFLAGS) -Wno-error -fanalyzer -fdiagnostics-set-output=sarif:file=$@ -c $< -o /dev/null
 
 $(PLISTS): $(BUILD)/%.plist: %.c $(BUILD)/%.o $(BUILD)/analyzer
-	@echo 'analyse $< with clang'
+	@echo 'analyse $< with clang' >&2
 	@$(CLANG) $(CLANGFLAGS) --analyze --analyzer-output plist $< -o $@
 
 $(TYPED): $(DEBUG)/%.o: %.c $(BUILD)/%.o
 	@mkdir -p $(@D)
-	@echo 'compile $< with its types'
+	@echo 'compile $< with its types' >&2
 	@$(CC) $(CFLAGS) -g -gdwarf-5 -c $< -o $@
 
-analyses: $(SARIFS) $(PLISTS)
+$(PLAINS): $(BUILD)/%.plain: %.c $(BUILD)/%.o
+	@$(CC) $(CFLAGS) -fno-jump-tables -fno-tree-switch-conversion -c $< -o $@
+
+analyses: $(SARIFS) $(PLISTS) $(PLAINS)
 
 flags:
 	@echo '$(CFLAGS)'

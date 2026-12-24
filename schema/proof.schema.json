@@ -25,11 +25,12 @@
     "mutants": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["planted", "refused", "equivalent"],
+      "required": ["planted", "refused", "equivalent", "sites"],
       "properties": {
         "planted": { "$ref": "#/$defs/count" },
         "refused": { "$ref": "#/$defs/count" },
-        "equivalent": { "$ref": "#/$defs/count" }
+        "equivalent": { "$ref": "#/$defs/count" },
+        "sites": { "$ref": "#/$defs/count" }
       }
     },
     "scene": {
@@ -44,7 +45,7 @@
     "entry": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["address", "name", "key", "rules", "verdict", "simulated", "real", "infeasible", "bounds", "mutants", "object", "reviewed", "scenes"],
+      "required": ["address", "name", "key", "rules", "verdict", "simulated", "real", "infeasible", "bounds", "mutants", "object", "interface", "reviewed", "scenes"],
       "properties": {
         "address": { "type": "string", "pattern": "^0x[0-9a-f]{8}$" },
         "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
@@ -57,6 +58,7 @@
         "bounds": { "$ref": "#/$defs/count" },
         "mutants": { "$ref": "#/$defs/mutants" },
         "object": { "$ref": "#/$defs/digest" },
+        "interface": { "$ref": "#/$defs/digest" },
         "reviewed": { "anyOf": [{ "$ref": "#/$defs/digest" }, { "type": "null" }] },
         "scenes": { "type": "array", "items": { "$ref": "#/$defs/scene" } }
       }

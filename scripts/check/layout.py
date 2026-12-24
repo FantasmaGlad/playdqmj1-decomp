@@ -14,9 +14,9 @@ from lexer import Source
 from report import Refusal, Refused
 from symbols import FOLDER, Symbols
 from tree import Tree
-from walk import Prototype, Record, Unit, Variable
+from walk import QUALIFIED, Prototype, Record, Unit, Variable, is_aggregate, is_pointer
 
-MEASURE = struct.Struct("<II")
+MEASURE = struct.Struct("<7I")
 WORD = 4
 
 
@@ -75,11 +75,42 @@ def place_of(record: Record, base: str, name: str) -> str:
     return f"{whole} - __builtin_offsetof({record.name}, {base.removesuffix('.')})" if base else whole
 
 
-def measure(tree: Tree, options: Options, types: list[str]) -> dict[str, tuple[int, int]]:
-    if not types:
+@dataclass(frozen=True)
+class Kind:
+    size: int
+    align: int
+    form: int
+    is_signed: int
+    is_bool: int
+    pointed: int
+    is_constant: int
+
+
+def pointed_by(kind: str, complete: frozenset[str]) -> str | None:
+    if "(*" in kind or not kind.endswith("*"):
+        return None
+    pointed = QUALIFIED.sub("", kind.removesuffix("*"))
+    bare = pointed.removeprefix("const ").removeprefix("volatile ")
+    return None if bare == "void" or (is_aggregate(bare) and bare not in complete) else pointed
+
+
+def row_of(kind: str, complete: frozenset[str]) -> str:
+    signed = "0" if is_aggregate(kind) or is_pointer(kind) else f"({kind})-1 < ({kind})1"
+    pointed = pointed_by(kind, complete)
+    constant = int(is_pointer(kind) and kind.startswith("const "))
+    form = f"__builtin_classify_type(*(__typeof__({kind}) *)0)"
+    size = "0" if pointed is None else f"sizeof({pointed})"
+    return f"\t{{ sizeof({kind}), _Alignof({kind}), {form}, {signed}, __builtin_types_compatible_p({kind}, bool), {size}, {constant} }},\n"
+
+
+def measure(tree: Tree, options: Options, declared: Declared) -> dict[str, Kind]:
+    used = {kind for each in declared.prototypes for _, kind in each.parameters} | {each.result for each in declared.prototypes}
+    kinds = sorted(used - {"void"})
+    if not kinds:
         return {}
-    rows = "".join(f"\t{{ sizeof({each}), _Alignof({each}) }},\n" for each in types)
-    probe = f"{included(tree.headers)}\nconst unsigned int measures[][2];\nconst unsigned int measures[][2] = {{\n{rows}}};\n"
+    complete = frozenset(record.name for record in declared.records)
+    rows = "".join(row_of(kind, complete) for kind in kinds)
+    probe = f"{included(tree.headers)}\nconst unsigned int measures[][7];\nconst unsigned int measures[][7] = {{\n{rows}}};\n"
     with tempfile.TemporaryDirectory(prefix="decomp-check-") as folder:
         output = Path(folder) / "measures.o"
         done = run([*options.gcc, "-c", "-x", "c", "-", "-o", str(output)], tree, probe)
@@ -87,7 +118,7 @@ def measure(tree: Tree, options: Options, types: list[str]) -> dict[str, tuple[i
             raise Refused("include", 0, f"gcc cannot measure the types: {done.stderr.strip()[:2000]}")
         elf = read_elf("measures.o", output.read_bytes())
     content = next(section.content for section in elf.sections if section.name == ".rodata.measures")
-    return dict(zip(types, MEASURE.iter_unpack(content), strict=True))
+    return {kind: Kind(*row) for kind, row in zip(kinds, MEASURE.iter_unpack(content), strict=True)}
 
 
 def check_prototypes(symbols: Symbols, prototypes: tuple[Prototype, ...], common: frozenset[str]) -> Iterator[Refusal]:

@@ -7,13 +7,15 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from collections import Counter
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
+from bounds import facts_in
 from clang import Options
-from lock import write_lock
-from objects import fingerprints_of
+from interface import Fingerprint
+from lock import check_same_code, write_lock
 from session import Session
 
 REPOSITORY = Path(__file__).resolve().parents[3]
@@ -26,21 +28,22 @@ MAP = Path(__file__).with_name("map")
 WRITTEN = {str(path.relative_to(TREE)): path.read_text(encoding="ascii") for path in sorted(TREE.rglob("*")) if path.is_file()}
 
 
-def evidence_of(name: str, address: int, digest: str) -> dict:
-    mode = {"cases": 40000, "reached": 5, "outcomes": 6}
+def evidence_of(known: Fingerprint, infeasible: int) -> dict:
+    mode = {"cases": 40000, "reached": 6 - infeasible, "outcomes": 6}
     return {
-        "address": f"{address:#010x}",
-        "name": name,
+        "address": known.address,
+        "name": known.name,
         "key": "c" * 64,
         "rules": 1,
         "verdict": "equal",
         "simulated": mode,
         "real": mode,
-        "infeasible": 1,
+        "infeasible": infeasible,
         "bounds": 2,
-        "mutants": {"planted": 10, "refused": 9, "equivalent": 1},
-        "object": digest,
-        "reviewed": digest,
+        "mutants": {"planted": 10, "refused": 9, "equivalent": 1, "sites": 30},
+        "object": known.object,
+        "interface": known.interface,
+        "reviewed": known.object,
         "scenes": [{"name": "first-battle", "passages": 3}],
     }
 
@@ -83,7 +86,7 @@ class Sample:
         done = subprocess.run(["make", "--silent", "-C", str(self.root), *targets], capture_output=True, text=True, check=False)
         if done.returncode:
             raise AssertionError(done.stderr)
-        return done.stdout
+        return done.stderr + done.stdout
 
     def variable(self, names: str) -> list[str]:
         rule = "print: ; @echo '" + " ".join(f"$({name})" for name in names.split()) + "'"
@@ -99,15 +102,20 @@ class Sample:
 
     def prove(self, *names: str, **changes: object) -> None:
         session = self.session()
-        fingerprints = fingerprints_of(session.objects)
+        prints = {each.name: each for each in session.fingerprints}
+        infeasible = Counter(row["function"] for row in facts_in(session.tree, "infeasible.txt"))
         entries: dict[str, list[dict]] = {}
         for name in names:
             symbol = session.symbols.by_name[name]
-            entry = evidence_of(name, symbol.address, fingerprints[name]) | changes
+            entry = evidence_of(prints[name], infeasible[name]) | changes
             entries.setdefault(symbol.module, []).append(entry)
         for module, kept in entries.items():
             content = {"schema": 1, "module": module, "entries": kept}
             self.write(f"proof/{module}.json", json.dumps(content))
+
+    def same_code(self, folder: str) -> list[str]:
+        session = self.session()
+        return [str(each) for each in check_same_code(session.tree, session.objects, folder)]
 
     def refusals(self, *names: str) -> list[str]:
         session = self.session()

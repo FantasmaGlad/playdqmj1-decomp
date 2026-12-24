@@ -85,6 +85,43 @@ class Mapped(SampleCase):
         self.sample.write(source, WRITTEN[source])
         self.sample.pin(map_files())
 
+    def test_a_small_result_takes_no_argument(self) -> None:
+        header, source = "include/battle/wheel.h", "battle/wheel.c"
+        small = "struct small {\n\tu32 word;\n};\n\nSIZE_IS(struct small, 4);\n\nstruct wheel {"
+        self.sample.write(header, WRITTEN[header].replace("struct wheel {", small, 1).replace("s32 pick_slot", "struct small pick_slot"))
+        self.sample.write(source, "")
+        self.assertEqual(self.refused("arguments"), "")
+        self.sample.write(header, WRITTEN[header])
+        self.sample.write(source, WRITTEN[source])
+
+    def test_a_register_that_no_prototype_gives_is_named(self) -> None:
+        files = map_files()
+        for each in files["map/overlay1/flow.json"]["functions"]:
+            if each["address"] == f"{PICK:#010x}":
+                each["unusual_registers"] = ["r6"]
+                each["uncertain_arguments"] = [{"argument": "r4", "reason": "stack slot"}]
+        self.sample.pin(files)
+        session = self.sample.session()
+        self.assertEqual(session.refusals(["arguments"]), [])
+        self.assertEqual([each.cause for each in session.notes], ["pick_slot reads r6 before it sets it: no prototype says so"])
+        self.sample.pin(map_files())
+
+    def test_an_uncertain_argument_may_be_unused_and_may_be_named(self) -> None:
+        header = "include/battle/wheel.h"
+        files = map_files()
+        for each in files["map/overlay1/flow.json"]["functions"]:
+            if each["address"] == f"{PICK:#010x}":
+                each["arguments"], each["uncertain_arguments"] = ["r0"], [{"argument": "r1", "reason": "stack slot"}]
+        self.sample.pin(files)
+        for name, notes in (("count", 0), ("unused", 1)):
+            self.sample.write(header, WRITTEN[header].replace("*wheel, u32 count)", f"*wheel, u32 {name})"))
+            session = self.sample.session()
+            with self.subTest(name=name):
+                self.assertEqual(session.refusals(["arguments"]), [])
+                self.assertEqual(len(session.notes), notes)
+        self.sample.write(header, WRITTEN[header])
+        self.sample.pin(map_files())
+
     def test_a_file_of_the_map_is_the_pinned_one(self) -> None:
         cached = self.sample.root / f".map/{json.loads((self.sample.root / 'map.lock').read_text())['files']['map/arm9/facts.json']}.json"
         kept = cached.read_text()

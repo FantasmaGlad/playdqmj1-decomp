@@ -12,12 +12,13 @@ from content import check_content
 from drafts import check_drafts
 from evidence import check_evidence
 from gamemap import GameMap
+from interface import Fingerprint, Interfaces
 from layers import check_homes, check_layers
-from layout import Declared, check_prototypes, check_records, check_variables, merged
+from layout import Declared, Kind, check_prototypes, check_records, check_variables, measure, merged
 from lexer import Source, read_source
 from lock import check_lock
 from maintainers import check_maintainers
-from objects import Object, check_objects, common_functions, fingerprints_of, read_objects
+from objects import Object, check_objects, check_tables, common_functions, read_objects
 from report import Refusal, Refused
 from style import check_style
 from symbols import Symbols, check_symbols
@@ -37,17 +38,18 @@ class Session:
             "format": self._format,
             "layers": lambda: check_layers(self.tree, self.sources),
             "symbols": lambda: check_symbols(self.symbols),
-            "bounds": lambda: Bounds(self.tree, self.game, self.symbols, self.declared.prototypes).check(),
+            "bounds": lambda: Bounds(self.tree, self.game, self.symbols, self.declared.prototypes, self.types).check(),
             "syntax": lambda: check_units(self.units),
             "variables": lambda: check_variables(self.symbols, self.declared.variables),
             "records": self._records,
             "prototypes": lambda: check_prototypes(self.symbols, self.declared.prototypes, common_functions(self.objects)),
-            "arguments": lambda: check_arguments(self.tree, self.options, self.game, self.symbols, self.declared.prototypes, self.notes),
+            "arguments": lambda: check_arguments(self.types, self.game, self.symbols, self.declared.prototypes, self.notes),
             "homes": lambda: check_homes(self.declared.prototypes, self.owners),
             "objects": lambda: check_objects(self.tree, self.objects, self.game),
+            "tables": lambda: check_tables(self.tree, self.symbols),
             "analyses": lambda: check_analyses(self.tree),
             "drafts": lambda: check_drafts(self.tree, self.game, self.objects),
-            "evidence": lambda: check_evidence(self.tree, self.game, self.symbols, fingerprints_of(self.objects)),
+            "evidence": lambda: check_evidence(self.tree, self.symbols, self.fingerprints),
             "lock": lambda: check_lock(self.tree, self.objects),
         }
 
@@ -66,6 +68,15 @@ class Session:
     @functools.cached_property
     def declared(self) -> Declared:
         return merged(self.units)
+
+    @functools.cached_property
+    def types(self) -> dict[str, Kind]:
+        return measure(self.tree, self.options, self.declared)
+
+    @functools.cached_property
+    def fingerprints(self) -> list[Fingerprint]:
+        interfaces = Interfaces(self.tree, self.game, self.symbols, self.declared.prototypes, self.types)
+        return interfaces.fingerprints(self.objects)
 
     @functools.cached_property
     def objects(self) -> list[Object]:

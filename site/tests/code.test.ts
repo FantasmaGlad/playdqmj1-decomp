@@ -42,6 +42,13 @@ test("a function is shown in C once it is written, and as a draft before", () =>
   assert.throws(() => check({}, { [`code/${PICK}.c`]: draft }), /battle\/wheel\.c and code\/overlay1\/0x021f0040\.c hold the same function/);
 });
 
+test("the C of a folder that the tools make is not that of the repository", () => {
+  const spun = "void restart_wheel(struct wheel *wheel)\n{\n}\n";
+  const made = Object.fromEntries(["build", "debug", "site", "scripts", ".cache"].map((name) => [`${name}/wheel.c`, spun]));
+  assert.equal(check({}, made).code.get("overlay1/0x021f0000")?.state, "raw");
+  assert.throws(() => check({}, { "battle/other.c": spun }), /battle\/other\.c and code\/overlay1\/0x021f0000\.c hold the same function/);
+});
+
 test("the state of a function is computed from its evidence", () => {
   const state = (from: string, to: string): string | undefined => check({ [PROOF]: replace(from, to) }).code.get(PICK)?.state;
   assert.equal(state('"passages": 3', '"passages": 0'), "unreached");

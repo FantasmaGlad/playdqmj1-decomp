@@ -10,6 +10,7 @@ from style import HARDWARE
 CASTS = {"PointerToIntegral": "a pointer turned into an address", "IntegralToPointer": "an address turned into a pointer"}
 MOST_VALUES = 8
 ARRAY = re.compile(r"(?:\[\d*\])+$")
+QUALIFIED = re.compile(r"\s*(?:\b(?:const|volatile|restrict)\b\s*)*$")
 UNKNOWN = re.compile(r"unknown_([0-9a-f]+)")
 
 
@@ -51,6 +52,7 @@ class Walk:
         self.unit = unit
         self.file, self.line = "", 0
         self.values = 0
+        self.pointed: dict[str, bool] = {}
 
     def bare(self, place: dict) -> tuple[str, int]:
         self.file = place.get("file", self.file)
@@ -81,6 +83,8 @@ class Walk:
         cause = CASTS.get(node.get("castKind", ""))
         if cause and not (begin[0] == HARDWARE and node["castKind"] == "IntegralToPointer"):
             self.refuse(*(begin if begin[0] else at), cause)
+        if is_reread_pointer(node):
+            self.refuse(*(begin if begin[0] else at), "a pointer read again as another type")
         if kind == "InitListExpr" and not listed:
             self.table(node, *begin)
         for child in children(node):
@@ -119,10 +123,20 @@ class Walk:
         if path.endswith(".c"):
             self.refuse(path, line, f"{name} belongs to a header of include/")
             return
-        if node["tagUsed"] == "union" and mixes_pointers(node):
+        members = list(self.members(node))
+        self.pointed[name] = any(members)
+        if node["tagUsed"] == "union" and any(members) and not all(members):
             self.refuse(path, line, f"{name} holds a pointer and another type: it turns one into the other")
+        if any(is_pointer(type_of(child)) and nested is not None for child, nested in fields_of(node)):
+            self.refuse(path, line, f"{name} points at a structure without a tag: name it")
         if "name" in node:
             self.unit.records.append(Record(name, path, line, tuple(unknowns_of(node))))
+
+    def members(self, node: dict) -> Iterator[bool]:
+        for child, nested in fields_of(node):
+            kind = type_of(child)
+            named = self.pointed.get(kind.removeprefix("const "), False)
+            yield is_pointer(kind) or (any(self.members(nested)) if nested is not None else named)
 
     def enumeration(self, node: dict, path: str, line: int) -> None:
         before = None
@@ -156,7 +170,7 @@ class Walk:
 
     def prototype(self, node: dict, path: str, line: int) -> Prototype:
         parameters = [child for child in children(node) if child.get("kind") == "ParmVarDecl"]
-        types = tuple((each.get("name", ""), each["type"]["qualType"]) for each in parameters)
+        types = tuple((each.get("name", ""), QUALIFIED.sub("", each["type"]["qualType"])) for each in parameters)
         whole = node["type"]["qualType"]
         return Prototype(node["name"], path, line, whole[: result_end(whole)].strip(), types)
 
@@ -174,7 +188,16 @@ def constants_in(node: dict) -> int:
         return sum(constants_in(child) for child in children(node))
     if node.get("kind") == "ImplicitValueInitExpr":
         return 0
-    return int(is_constant(node))
+    lists = list(lists_in(node))
+    return sum(map(constants_in, lists)) if lists else int(is_constant(node))
+
+
+def lists_in(node: dict) -> Iterator[dict]:
+    for child in children(node):
+        if child.get("kind") == "InitListExpr":
+            yield child
+        else:
+            yield from lists_in(child)
 
 
 def is_constant(node: dict) -> bool:
@@ -183,26 +206,40 @@ def is_constant(node: dict) -> bool:
     return all(is_constant(child) for child in children(node))
 
 
-def unknowns_of(node: dict, base: str = "") -> Iterator[tuple[str, str, int]]:
+def fields_of(node: dict) -> Iterator[tuple[dict, dict | None]]:
     before: dict = {}
     for child in children(node):
-        nested = before if before.get("kind") == "RecordDecl" and "name" not in before else None
-        if child.get("kind") == "FieldDecl" and not child.get("isBitfield"):
-            name = child.get("name", "")
-            found = UNKNOWN.fullmatch(name)
-            if found is not None:
-                yield base, name, int(found[1], 16)
-            if nested is not None:
-                kind = child["type"]["qualType"]
-                ranks = "[0]" * kind[kind.rfind(")") :].count("[")
-                yield from unknowns_of(nested, f"{base}{name}{ranks}." if name else base)
+        if child.get("kind") == "FieldDecl":
+            yield child, before if before.get("kind") == "RecordDecl" and "name" not in before else None
         before = child
 
 
-def mixes_pointers(node: dict) -> bool:
-    kinds = [child["type"].get("desugaredQualType", child["type"]["qualType"]) for child in children(node) if child.get("kind") == "FieldDecl"]
-    pointers = ["(*" in kind or ARRAY.sub("", kind).rstrip().endswith("*") for kind in kinds]
-    return any(pointers) and not all(pointers)
+def unknowns_of(node: dict, base: str = "") -> Iterator[tuple[str, str, int]]:
+    for child, nested in fields_of(node):
+        name = child.get("name", "")
+        found = UNKNOWN.fullmatch(name)
+        if found is not None and not child.get("isBitfield"):
+            yield base, name, int(found[1], 16)
+        if nested is not None and not is_pointer(type_of(child)):
+            kind = child["type"]["qualType"]
+            ranks = "[0]" * kind[kind.rfind(")") :].count("[")
+            yield from unknowns_of(nested, f"{base}{name}{ranks}." if name else base)
+
+
+def type_of(node: dict) -> str:
+    return ARRAY.sub("", node["type"].get("desugaredQualType", node["type"]["qualType"]))
+
+
+def is_pointer(kind: str) -> bool:
+    return "(*" in kind or QUALIFIED.sub("", kind).endswith("*")
+
+
+def is_reread_pointer(node: dict) -> bool:
+    if node.get("kind") != "CStyleCastExpr" or node.get("castKind") != "BitCast":
+        return False
+    source, target = (QUALIFIED.sub("", type_of(each)) for each in (next(children(node)), node))
+    pointed = QUALIFIED.sub("", target.removesuffix("*"))
+    return is_pointer(source.removesuffix("*")) and not is_pointer(pointed) and pointed != "void" and "(*" not in target
 
 
 def is_aggregate(kind: str) -> bool:

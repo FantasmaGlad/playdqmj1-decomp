@@ -8,7 +8,7 @@ from report import Refusal
 from style import HARDWARE
 
 WIDEST_CONSTANT = 0xFFFFFFFF
-CHANGING = re.compile(r"__[A-Z_]+__")
+CHANGING = re.compile(r"__(?:[A-Z_]+|func)__")
 
 
 def value_of(token: Token) -> int | None:
