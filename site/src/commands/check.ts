@@ -1,9 +1,9 @@
 import { checkCode, checkCoverage } from "../code/check.ts";
-import { PATHS, readProject } from "../project.ts";
-import { PSEUDOCODE_STATES, tallyOf } from "../record/tally.ts";
+import { readProject } from "../project.ts";
+import { CODE_STATES, tallyOf } from "../record/tally.ts";
 
 const { atlas, library } = readProject();
-checkCode(PATHS.code, atlas, library);
+checkCode(atlas, library);
 checkCoverage(atlas);
-const { pseudocode } = tallyOf(atlas.entries);
-console.log(`pseudocode admitted: ${PSEUDOCODE_STATES.map((state) => `${pseudocode[state]} ${state}`).join(", ")}`);
+const { code } = tallyOf(atlas.entries);
+console.log(`code admitted: ${CODE_STATES.map((state) => `${code[state]} ${state}`).join(", ")}`);

@@ -6,21 +6,21 @@ import type { Locale, Meaning } from "../locales/text.ts";
 import { amount } from "../locales/words.ts";
 import type { Atlas } from "../map/atlas.ts";
 import { titleOf } from "../map/modules.ts";
-import { PSEUDOCODE_STATES, tallyOf, totalOf } from "../record/tally.ts";
+import { BRIEF_STATES, briefly, tallyOf, totalOf } from "../record/tally.ts";
 import { link, table, terms } from "./html.ts";
 import type { Page } from "./page.ts";
 
 export const kindOf = (locale: Locale, kind: PartKind): Meaning =>
   kind === "data" || kind === "unattributed" ? locale.plan[kind] : locale.status[kind];
 
+const headOf = ({ table: { code, written }, code: names }: Locale, state: (typeof BRIEF_STATES)[number]): string =>
+  `${code} (${state === "c" ? written : names[state].name})`;
+
 function summary(locale: Locale, atlas: Atlas): string {
-  const { pseudocode } = tallyOf(atlas.entries);
+  const code = briefly(tallyOf(atlas.entries));
   return `<div class="figures">\n${terms([
-    [locale.home.functions, amount(locale, totalOf(pseudocode))],
-    ...PSEUDOCODE_STATES.map((state): [string, string] => [
-      `${locale.table.pseudocode} (${locale.pseudocode[state].name})`,
-      amount(locale, pseudocode[state]),
-    ]),
+    [locale.home.functions, amount(locale, totalOf(code))],
+    ...BRIEF_STATES.map((state): [string, string] => [headOf(locale, state), amount(locale, code[state])]),
   ])}\n</div>`;
 }
 
@@ -62,24 +62,24 @@ ${legend.join("\n")}
 }
 
 function parts(locale: Locale, atlas: Atlas): string {
-  const { table: heads, home, pseudocode } = locale;
+  const { table: heads, home } = locale;
   const rows = atlas.modules.map(({ module, entries }) => {
-    const tally = tallyOf(entries);
+    const tally = briefly(tallyOf(entries));
     return [
       link(`/${module}/`, titleOf(module)),
       escape(locale.modules[module]),
       { number: amount(locale, entries.length) },
-      ...PSEUDOCODE_STATES.map((state) => ({ number: amount(locale, tally.pseudocode[state]) })),
+      ...BRIEF_STATES.map((state) => ({ number: amount(locale, tally[state]) })),
     ];
   });
-  const all = tallyOf(atlas.entries);
+  const all = briefly(tallyOf(atlas.entries));
   const total = [
     escape(heads.total),
     "",
     { number: amount(locale, atlas.entries.length) },
-    ...PSEUDOCODE_STATES.map((state) => ({ number: amount(locale, all.pseudocode[state]) })),
+    ...BRIEF_STATES.map((state) => ({ number: amount(locale, all[state]) })),
   ];
-  const states = PSEUDOCODE_STATES.map((state) => `${heads.pseudocode} (${pseudocode[state].name})`);
+  const states = BRIEF_STATES.map((state) => headOf(locale, state));
   return table(home.parts, [heads.module, heads.content, heads.functions, ...states], rows, total);
 }
 

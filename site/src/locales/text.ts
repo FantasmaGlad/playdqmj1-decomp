@@ -1,6 +1,6 @@
 import type { ModuleId } from "../map/modules.ts";
 import type { Origin, Status } from "../map/contract.ts";
-import type { PseudocodeState } from "../map/atlas.ts";
+import type { CodeState } from "../map/atlas.ts";
 
 export type Meaning = { name: string; meaning: string };
 
@@ -14,7 +14,7 @@ export type Locale = {
   unpinned: string;
   nav: { label: string; home: string; progress: string; guide: string };
   status: Record<Status, Meaning>;
-  pseudocode: Record<PseudocodeState, Meaning>;
+  code: Record<CodeState, Meaning>;
   origin: Record<Origin, Meaning>;
   modules: Record<ModuleId, string>;
   home: {
@@ -26,7 +26,7 @@ export type Locale = {
     parts: string;
     partsNote: string;
   };
-  table: { module: string; content: string; functions: string; status: string; pseudocode: string; origin: string; total: string };
+  table: { module: string; content: string; functions: string; status: string; code: string; written: string; origin: string; total: string };
   search: { heading: string; label: string; hint: string; absent: string; none: string; found: string; more: string; failed: string };
   plan: {
     heading: string;
@@ -45,7 +45,7 @@ export type Locale = {
     heading: string;
     lead: string;
     byStatus: string;
-    byPseudocode: string;
+    byCode: string;
     byOrigin: string;
   };
   guide: {
@@ -55,7 +55,7 @@ export type Locale = {
     lead: string;
     page: { heading: string; text: string };
     status: { heading: string; text: string };
-    pseudocode: { heading: string; text: string };
+    code: { heading: string; text: string };
     origin: { heading: string; text: string };
     downloads: { heading: string; text: string; facts: string; notes: string; status: string; symbols: string; schemas: string };
     contribute: { heading: string; text: string; style: string; rules: string };

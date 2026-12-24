@@ -1,5 +1,5 @@
 name: Function problem
-description: The pseudocode, the name or the notes of a function are wrong. Never a vulnerability.
+description: The code, the name or the notes of a function are wrong. Never a vulnerability.
 labels: [bug]
 body:
   - type: input

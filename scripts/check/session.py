@@ -9,13 +9,14 @@ from bounds import Bounds
 from clang import Options, Unit, check_units, read_units, run
 from content import check_content
 from drafts import check_drafts
+from evidence import check_evidence
 from gamemap import GameMap
 from layers import check_homes, check_layers
 from layout import Declared, check_prototypes, check_records, check_variables, merged, parameters_of
 from lexer import Source, read_source
 from lock import check_lock
 from maintainers import check_maintainers
-from objects import Object, check_objects, common_functions, read_objects
+from objects import Object, check_objects, common_functions, fingerprints_of, read_objects
 from report import Refusal, Refused
 from style import check_style
 from symbols import Symbols, check_symbols
@@ -42,6 +43,7 @@ class Session:
             "objects": lambda: check_objects(self.objects, self.game),
             "analyses": lambda: check_analyses(self.tree),
             "drafts": lambda: check_drafts(self.tree, self.game, self.objects),
+            "evidence": lambda: check_evidence(self.tree, self.game, self.symbols, fingerprints_of(self.objects)),
             "lock": lambda: check_lock(self.tree, self.objects),
         }
 

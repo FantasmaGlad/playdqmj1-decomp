@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
+import { EMPTY_LIBRARY } from "../src/code/library.ts";
 import { searchIndex } from "../src/data/search.ts";
 import { sampleAtlas } from "./fixture.ts";
 import { captures, page, SAMPLE } from "./served.ts";
@@ -185,7 +186,7 @@ test("the exact name of a function finds it, whatever its words", async () => {
       map.arm9Notes.entries.push({ ...note, address, id, summary: "Described." });
       map.status.entries.splice(rank, 0, { module: "arm9", address, value: "located" });
     });
-  });
+  }, EMPTY_LIBRARY);
   const content = Object.fromEntries([...searchIndex(atlas).files].map(([path, text]) => [path.split("/").at(-1) ?? "", JSON.parse(text) as unknown]));
   const { root, input, results } = searchField();
   run("search", root, answering(content));

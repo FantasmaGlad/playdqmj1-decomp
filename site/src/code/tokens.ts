@@ -4,10 +4,10 @@ const TOKEN = /\s+|0[xX][0-9a-fA-F]+[uUlL]*|\d+[uUlL]*|[A-Za-z_]\w*|->|\+\+|--|<
 
 const TYPES = ["void", "char", "short", "int", "long", "float", "double", "signed", "unsigned", "struct", "union", "enum", "const", "volatile"];
 const STATEMENTS = ["if", "else", "for", "while", "do", "switch", "case", "default", "return", "break", "continue", "goto", "sizeof"];
-export const TYPE_WORDS: ReadonlySet<string> = new Set(TYPES);
-export const STATEMENT_WORDS: ReadonlySet<string> = new Set(STATEMENTS);
+const TYPE_WORDS: ReadonlySet<string> = new Set(TYPES);
+const STATEMENT_WORDS: ReadonlySet<string> = new Set(STATEMENTS);
 
-export const isWord = (token: string | undefined): token is string => token !== undefined && /^[A-Za-z_]/.test(token);
+const isWord = (token: string | undefined): token is string => token !== undefined && /^[A-Za-z_]/.test(token);
 export const isName = (token: string | undefined): token is string =>
   isWord(token) && !TYPE_WORDS.has(token) && !STATEMENT_WORDS.has(token);
 

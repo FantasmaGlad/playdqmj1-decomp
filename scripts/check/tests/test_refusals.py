@@ -93,6 +93,7 @@ OBJECTS: list[Case] = [
     ("objects", RANDOM, "u32 draw_below(", "static const u32 kept[9] __attribute__((used)) = { 1 };\n\nu32 draw_below(", r"\.rodata\.kept belongs to no function"),
     ("objects", RANDOM, "u32 draw_below(", "__attribute__((section(\".text.x\"))) u32 draw_below(", r"draw_below: it is not alone in a section named"),
     ("lock", RANDOM, "* 5", "* 7", r"build/lib/random\.o is not the locked object"),
+    ("evidence", RANDOM, "* 5", "* 7", r"draw_below: the evidence is that of another object"),
 ]
 
 

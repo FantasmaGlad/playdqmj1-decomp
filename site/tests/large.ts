@@ -2,7 +2,7 @@ import { buildAtlas } from "../src/map/atlas.ts";
 import type { Origin, Status } from "../src/map/contract.ts";
 import { digestOf, type Files } from "../src/map/lock.ts";
 import { hex, type ModuleId } from "../src/map/modules.ts";
-import type { Written } from "../src/code/rules.ts";
+import type { Code } from "../src/code/library.ts";
 import { type Dated, dated } from "./content.ts";
 import { REVISION } from "./fixture.ts";
 
@@ -40,7 +40,7 @@ function starts({ start, count }: Shape, random: Random): { address: string; siz
   });
 }
 
-function moduleFiles(shape: Shape, random: Random, arm9: readonly string[]): { facts: object; notes: object; statuses: object[]; code: [string, Written][] } {
+function moduleFiles(shape: Shape, random: Random, arm9: readonly string[]): { facts: object; notes: object; statuses: object[]; code: [string, Code][] } {
   const { module, start } = shape;
   const spans = starts(shape, random);
   const end = spans.reduce((total, { size }) => total + size, start);
@@ -53,13 +53,13 @@ function moduleFiles(shape: Shape, random: Random, arm9: readonly string[]): { f
     return { address, size, mode: "arm", signature: digestOf(module + address), calls: unique(calls), indirect_calls: [], reads: unique(reads), writes: [], regions: {} };
   });
   const statuses: object[] = [];
-  const code: [string, Written][] = [];
+  const code: [string, Code][] = [];
   const entries = own.flatMap((address, rank) => {
     const value: Status = STATUSES[random(STATUSES.length)] ?? "located";
     const origin: Origin = (["game", "game", "game", "sdk", "library"] as const)[random(5)] ?? "game";
     statuses.push({ module, address, value });
     const lines = Array.from({ length: 8 + random(60) }, (_, line) => `  iVar${line} = *(int *)(param_1 + 0x${line.toString(16)});`);
-    if (origin === "game") code.push([`${module}/${address}`, { state: random(4) === 0 ? "reviewed" : "raw", text: `void FUN_${address.slice(2)}(int param_1)\n\n{\n${lines.join("\n")}\n}\n` }]);
+    if (origin === "game") code.push([`${module}/${address}`, { state: random(4) === 0 ? "reviewed" : "raw", file: `code/${module}/${address}.c`, text: `void FUN_${address.slice(2)}(int param_1)\n\n{\n${lines.join("\n")}\n}\n` }]);
     const id = `${pick(WORDS)}_${pick(WORDS)}_${module.replace("-", "_")}_${rank}`;
     return [{ address, id, kind: "function", origin: { value: origin, evidence: `Uses the variable at 0x02099e04, as arm9 ${address} does, a function of the game.` }, summary: `Moves the ${pick(WORDS)} of the ${pick(WORDS)} to the ${pick(WORDS)}, then counts each ${pick(WORDS)} by its rank in the table ${rank}. ${pick(VERBS)} the ${pick(WORDS)} left.`, core: `crates/sample/src/${pick(WORDS)}.rs::rule_${random(300)}` }];
   });
@@ -71,7 +71,7 @@ function moduleFiles(shape: Shape, random: Random, arm9: readonly string[]): { f
 export function large(): Dated {
   const random = generator(20_260_102);
   const files = new Map<string, string>();
-  const code = new Map<string, Written>();
+  const code = new Map<string, Code>();
   const statuses: object[] = [];
   let arm9: string[] = [];
   for (const shape of SHAPES) {
@@ -83,6 +83,6 @@ export function large(): Dated {
     for (const [key, text] of made.code) code.set(key, text);
   }
   files.set("map/status.json", JSON.stringify({ schema: 1, core_revision: "b".repeat(40), entries: statuses }));
-  const atlas = buildAtlas(REVISION, files as Files, code);
+  const atlas = buildAtlas(REVISION, files as Files, { names: new Map(), code });
   return dated(atlas, files);
 }

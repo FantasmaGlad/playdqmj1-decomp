@@ -1,0 +1,10 @@
+{
+ "schema": 1,
+ "module": "arm9-itcm",
+ "image": {"region": "eur", "sha256": "229a88f373fcee8cfe0c617381605d8a28015bf9715da4ca5c382612199423ae", "address": "0x01ff8000", "size": 1536, "zeroed": 256},
+ "functions": [],
+ "data": [
+  {"address": "0x01ff8000", "size": 1536}
+ ],
+ "unattributed": []
+}

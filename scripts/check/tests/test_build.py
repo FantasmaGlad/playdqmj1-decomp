@@ -137,7 +137,7 @@ class Build(SampleCase):
             self.assertEqual(json.loads(refused.stdout)["refusals"][0]["path"], "objects.lock")
         self.assertEqual(self.check("nothing").returncode, 2)
         self.assertEqual(self.check("--nothing").returncode, 2)
-        self.assertIn("objects", self.check("--list").stdout.split())
+        self.assertIn("evidence", self.check("--list").stdout.split())
         self.assertIn("  pick_slot", self.check("--fingerprints").stdout)
         self.assertIn("-Iinclude", self.sample.make("flags"))
 

@@ -2,13 +2,14 @@ import { escape } from "../escape.ts";
 import { CORE, MAP, SOURCE } from "../links.ts";
 import { DEFAULT_LOCALE } from "../locales/index.ts";
 import { amount } from "../locales/words.ts";
-import { type Atlas, type Entry, holders, pathTo } from "../map/atlas.ts";
+import { type Atlas, type CodeState, type Entry, holders, pathTo } from "../map/atlas.ts";
 import type { Place } from "../map/contract.ts";
 import { titleOf } from "../map/modules.ts";
 import { code, link, shorten, terms } from "./html.ts";
 import type { Page } from "./page.ts";
 
 const locale = DEFAULT_LOCALE;
+const REVIEWED: ReadonlySet<CodeState> = new Set(["done", "unreached", "reviewed"]);
 const LONGEST_TITLE = 60;
 const LONGEST_DESCRIPTION = 160;
 
@@ -61,9 +62,9 @@ function identity(atlas: Atlas, entry: Entry): string {
 function linked(atlas: Atlas, entry: Entry): string {
   const targets = new Map(entry.facts.calls.flatMap((place) => {
     const target = atlas.entryAt(place);
-    return target === undefined ? [] : [[target.name, pathTo(target)] as const];
+    return target === undefined ? [] : [target.name, target.note?.id ?? target.name].map((name) => [name, pathTo(target)] as const);
   }));
-  return entry.pseudocode.text
+  return entry.code.text
     .split(/\b([a-z]\w*)\b/)
     .map((part) => {
       const path = targets.get(part);
@@ -72,18 +73,18 @@ function linked(atlas: Atlas, entry: Entry): string {
     .join("");
 }
 
-function pseudocode(atlas: Atlas, entry: Entry): string {
-  const { state } = entry.pseudocode;
-  if (state === "none") {
-    const reason = entry.origin === "game" ? locale.pseudocode.none.meaning : locale.origin[entry.origin].meaning;
-    return section("Pseudocode", `<p>${escape(reason)}</p>`);
+function codeOf(atlas: Atlas, entry: Entry): string {
+  const { state, file } = entry.code;
+  if (file === undefined) {
+    const reason = entry.origin === "game" ? locale.code.none.meaning : locale.origin[entry.origin].meaning;
+    return section("Code", `<p>${escape(reason)}</p>`);
   }
-  const { name, meaning } = locale.pseudocode[state];
-  const file = `${SOURCE}/blob/main/code/${entry.module}/${entry.facts.address}.c`;
+  const { name, meaning } = locale.code[state];
+  const heading = state === "raw" ? "Pseudocode" : "C";
   return section(
-    "Pseudocode",
-    `<p class="state ${state}"><b>${name}</b>. ${escape(meaning)} ${link(file, "Source file")}</p>
-<pre tabindex="0" role="region" aria-label="Pseudocode"><code>${linked(atlas, entry)}</code></pre>`,
+    heading,
+    `<p class="state ${state}"><b>${name}</b>. ${escape(meaning)} ${link(`${SOURCE}/blob/main/${file}`, "Source file")}</p>
+<pre tabindex="0" role="region" aria-label="${heading}"><code>${linked(atlas, entry)}</code></pre>`,
   );
 }
 
@@ -93,10 +94,10 @@ function described({ note }: Entry): string[] {
 }
 
 export function functionPage(atlas: Atlas, entry: Entry): Page {
-  const { module, name, facts, note, pseudocode: written } = entry;
+  const { module, name, facts, note, code: { state } } = entry;
   const lead = note?.summary ?? "No note describes this function.";
   const full = `${name} | ${titleOf(module)} | PlayDQMJ1`;
-  const reviewed = written.state === "reviewed";
+  const reviewed = REVIEWED.has(state);
   return {
     path: pathTo(entry),
     locale,
@@ -107,7 +108,7 @@ export function functionPage(atlas: Atlas, entry: Entry): Page {
       `<h1>${escape(name)}</h1>`,
       `<p class="lead">${escape(lead)}</p>`,
       identity(atlas, entry),
-      pseudocode(atlas, entry),
+      codeOf(atlas, entry),
       ...described(entry),
       section(`Called by (${entry.callers.length})`, list(entry.callers.map(reference))),
       section(`Calls (${facts.calls.length})`, list(facts.calls.map((place) => called(atlas, place)))),

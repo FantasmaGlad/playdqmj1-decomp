@@ -19,7 +19,7 @@ def arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="scripts/check", description="Check the C of this repository without the ROM. Exit status: 0 when nothing is refused, 1 when something is, 2 for a wrong command.")
     parser.add_argument("checks", nargs="*", metavar="check", help="the checks to run, all of them by default")
     parser.add_argument("--list", action="store_true", help="name the checks")
-    parser.add_argument("--fingerprints", action="store_true", help="print the fingerprint of each function")
+    parser.add_argument("--fingerprints", action="store_true", help="print the fingerprint of each function, as proof/ holds it")
     parser.add_argument("--write-lock", action="store_true", help=f"write the digests of the objects to {PATH}")
     parser.add_argument("--json", action="store_true", help="answer in JSON")
     parser.add_argument("--root", type=Path, default=ROOT, help="the tree to check")

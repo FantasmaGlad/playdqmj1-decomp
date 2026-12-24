@@ -1,0 +1,9 @@
+{
+ "schema": 1,
+ "module": "overlay1",
+ "entries": [
+  {"address": "0x021f0000", "id": "restart_wheel", "kind": "function", "origin": {"value": "game", "evidence": "An invented function"}, "summary": "Stands for a function of the game."},
+  {"address": "0x021f0040", "id": "pick_slot", "kind": "function", "origin": {"value": "game", "evidence": "An invented function"}, "summary": "Stands for a function of the game."},
+  {"address": "0x021f00c0", "id": "spin_wheel", "kind": "function", "origin": {"value": "game", "evidence": "An invented function"}, "summary": "Stands for a function of the game."}
+ ]
+}

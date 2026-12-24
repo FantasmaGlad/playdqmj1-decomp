@@ -13,50 +13,40 @@ from pathlib import Path
 
 from clang import Options
 from lock import write_lock
+from objects import fingerprints_of
 from session import Session
 
 REPOSITORY = Path(__file__).resolve().parents[3]
-SHARED = ("Makefile", ".clang-format", ".gitignore", "include/types.h")
-BASES = {"arm9": 0x02000000, "arm9-itcm": 0x01FF8000, "overlay0": 0x021F0000, "overlay1": 0x021F0000, "overlay2": 0x021F0000}
-START_UP, DRAW, DIVIDE = (0x02000000, 0x02000040, 0x020000C0)
-RESTART, PICK, SPARE = (0x021F0000, 0x021F0040, 0x021F00C0)
-FUNCTIONS = {
-    "arm9": {START_UP: ([], 0), DRAW: ([("arm9", DIVIDE)], 0), DIVIDE: ([], 0)},
-    "overlay1": {RESTART: ([("overlay1", PICK)], 0), PICK: ([("arm9", DRAW)], 1), SPARE: ([], 0)},
-}
-ARGUMENTS = {DRAW: ["r0"], PICK: ["r0", "r1"], RESTART: ["r0"], SPARE: [], START_UP: [], DIVIDE: ["r0", "r1"]}
-GAME = {DRAW, RESTART, PICK, SPARE}
+SHARED = ("Makefile", ".clang-format", ".gitignore", "include/types.h", "schema/proof.schema.json")
+DRAW, RESTART, PICK, SPARE = (0x02000040, 0x021F0000, 0x021F0040, 0x021F00C0)
+WRITTEN_FUNCTIONS = ("draw_below", "restart_wheel", "pick_slot")
 
 TREE = Path(__file__).with_name("tree")
+MAP = Path(__file__).with_name("map")
 WRITTEN = {str(path.relative_to(TREE)): path.read_text(encoding="ascii") for path in sorted(TREE.rglob("*")) if path.is_file()}
 
 
-def facts_of(module: str) -> dict:
-    functions = [
-        {
-            "address": f"{address:#010x}",
-            "size": 0x40,
-            "calls": [{"module": place, "address": f"{called:#010x}"} for place, called in calls],
-            "indirect_calls": [f"{address + 8:#010x}"] * indirect,
-        }
-        for address, (calls, indirect) in FUNCTIONS.get(module, {}).items()
-    ]
-    return {"module": module, "image": {"address": f"{BASES[module]:#010x}", "size": 0x600, "zeroed": 0x100}, "functions": functions}
-
-
-def notes_of(module: str) -> dict:
-    kind = {True: "game", False: "sdk"}
-    entries = [{"address": f"{address:#010x}", "kind": "function", "origin": {"value": kind[address in GAME]}} for address in FUNCTIONS.get(module, {})]
-    return {"module": module, "entries": entries}
-
-
-def flow_of(module: str) -> dict:
-    return {"functions": [{"address": f"{address:#010x}", "arguments": ARGUMENTS[address], "stack_arguments": []} for address in FUNCTIONS.get(module, {})]}
+def evidence_of(name: str, address: int, digest: str) -> dict:
+    mode = {"cases": 40000, "reached": 5, "outcomes": 6}
+    return {
+        "address": f"{address:#010x}",
+        "name": name,
+        "key": "c" * 64,
+        "rules": 1,
+        "verdict": "equal",
+        "simulated": mode,
+        "real": mode,
+        "infeasible": 1,
+        "bounds": 2,
+        "mutants": {"planted": 10, "refused": 9, "equivalent": 1},
+        "object": digest,
+        "reviewed": digest,
+        "scenes": [{"name": "first-battle", "passages": 3}],
+    }
 
 
 def map_files() -> dict[str, dict]:
-    makers = {"facts": facts_of, "notes": notes_of, "flow": flow_of}
-    return {f"map/{module}/{kind}.json": make(module) for module in BASES for kind, make in makers.items()}
+    return {f"map/{path.relative_to(MAP)}": json.loads(path.read_text(encoding="ascii")) for path in sorted(MAP.rglob("*.json"))}
 
 
 class Sample:
@@ -72,6 +62,7 @@ class Sample:
         self.make("all", "analyses")
         self.options = Options(tuple(self.variable("CLANG CLANGFLAGS")), tuple(self.variable("CC CFLAGS")))
         self.lock()
+        self.prove(*WRITTEN_FUNCTIONS)
 
     def write(self, path: str, text: str) -> None:
         (self.root / path).parent.mkdir(parents=True, exist_ok=True)
@@ -102,6 +93,18 @@ class Sample:
     def lock(self) -> None:
         session = self.session()
         write_lock(session.tree, session.objects)
+
+    def prove(self, *names: str, **changes: object) -> None:
+        session = self.session()
+        fingerprints = fingerprints_of(session.objects)
+        entries: dict[str, list[dict]] = {}
+        for name in names:
+            symbol = session.symbols.by_name[name]
+            entry = evidence_of(name, symbol.address, fingerprints[name]) | changes
+            entries.setdefault(symbol.module, []).append(entry)
+        for module, kept in entries.items():
+            content = {"schema": 1, "module": module, "entries": kept}
+            self.write(f"proof/{module}.json", json.dumps(content))
 
     def refusals(self, *names: str) -> list[str]:
         session = self.session()

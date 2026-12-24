@@ -6,7 +6,25 @@ Every line comes from reading the ROM. Nothing comes from another project that d
 
 ## Checks
 
-They need Node.js 24, pnpm, clang, curl and jq. The site is in `site/`, where these commands run:
+The C needs GNU make, Python 3.12, git, curl, jq, `arm-none-eabi-gcc` 15.3.rel1, binutils 2.47, clang 22 and clang-format 22. [install-compilers.sh](../scripts/install-compilers.sh) installs the locked versions in an `ubuntu:26.10` container. No ROM is needed:
+
+```bash
+make
+make test
+make check
+```
+
+`make check` compiles the C and refuses what the rules below do not admit. `python3 scripts/check --help` names each check. `make format` formats the C, `make lock` writes the digests of the objects to `objects.lock`, `make flags` prints the options of the compiler.
+
+With your own ROM, and a copy of playdqmj1-reverse beside this repository:
+
+```bash
+make ROM=<file> prove
+make ROM=<file> rom
+make ROM=<file> scenes
+```
+
+The site needs Node.js 24, pnpm, curl and jq. It is in `site/`, where these commands run:
 
 ```bash
 pnpm install --frozen-lockfile
@@ -20,21 +38,37 @@ pnpm run build
 
 `pnpm run share` draws the images of `site/public/share/`, which a link to a page shows, from the texts of `site/src/locales/`. The files of `site/scripts/share/` are the same in each repository that has a site. Its font, under its own [license](../site/scripts/share/OFL.txt), holds the letters in use: `subset.py` adds one.
 
-## Pseudocode
+## C
 
-`code/<module>/<address>.c` holds one function of the game, at its European address. A raw file is the output of the decompiler. A reviewed one is rewritten, then compared with the instructions of the function. An invented example, which is in no game: [before](../site/tests/fixture/raw/0x021f0040.c), [after](../site/tests/fixture/code/overlay1/0x021f0040.c), [its types](../site/tests/fixture/code/overlay1/types.h). `pnpm run check` refuses a comment, a string, a table of values, a macro, a name of the decompiler and any call that the map does not have. The review refuses a file that breaks these rules:
+A function of the game is written in C, in the folder of its part of the game, and its draft in `code/<module>/<address>.c`, the output of a decompiler, is deleted. `make check` refuses a change that breaks these rules:
 
-1. The order of reads, writes, calls and random draws is that of the original. A bug of the original stays, and the note of the function names it.
-2. A function or a variable has the name of its note in the map, or its module and its address: `arm9_02000070`, `arm9_data_02000400`. A field that is not understood is named by its offset: `unknown_1c`.
-3. A name says the role and not the type, in `lower_snake_case`. A monster, a skill or an item is known by its number.
-4. `types.h` holds the types, the variables and the prototypes of its module only. A type has the size and the sign that the instructions use: `u8`, `s16`, `u32`.
-5. A random draw is a statement of its own, never in a condition or in an argument. A result that the original ignores is written `(void)draw_below(100);`.
-6. An indirect call gives the address of its instruction: `INDIRECT(0x021f00a4, wheel->on_pick)(wheel, slot);`.
-7. There is no `goto` and no code that never runs.
+1. The style is that of the Linux kernel: tabulations of 8 columns, 80 columns, functions of 50 lines and three levels at most, no `goto`. There is no comment: a fact about the original belongs to its note in the map.
+2. Types, prototypes and variables are declared once, in `include/<part>/`. A structure has its size frozen by `SIZE_IS`. A field that is not understood is named by its offset in hexadecimal: `unknown_1c`.
+3. A function calls what the original calls, no more and no less. Its prototype has every argument that the original reads.
+4. No pointer becomes an address, and no address becomes a pointer outside `include/system/hardware.h`.
+5. No string, no character constant, and no table of more than eight values: they stay in the ROM, and the C declares them `extern`.
+6. `lib` and `system` depend on nothing else. Then come `graphics`, `sound` and `text`, then `monster`, `skill`, `item`, `save` and `script`, then `battle`, `field`, `menu` and `net`. A part includes headers of its own row or of a row before.
+7. An object has functions of one module of the ROM.
+
+The order of reads, writes, calls and random draws is that of the original, and a bug of the original stays. A name says the role and not the type, in `lower_snake_case`. A monster, a skill or an item is known by its number. A function without a name takes those of its module and its address: `arm9_02000070`.
+
+`rom/eur/` holds what the C cannot say, one fact per line, sorted. After the colon comes its reason, one sentence in English, without a value or a text of the game.
+
+| File | Line |
+| :--- | :--- |
+| `<module>.sym` | `<name> 0x<address>`, sorted by address |
+| `ranges.txt` | `result <function> <min> <max> : <reason>`, `parameter <name> <min> <max> : <reason>` or `buffer <function> <rank> <bytes> : <reason>` |
+| `domains.txt` | `<function or *> <base or @pointer> <step> <count> <offset> <length> <maximum> [mask] : <reason>` |
+| `infeasible.txt` | `<function> 0x<address> <taken or passed> : <reason>` |
+| `justified.txt` | `result <function> : <reason>` or `strict <function> <cell> <call> : <reason>` |
+| `analyses.txt` | `<gcc or clang> <source> <function> <warning> : <reason>` |
+| `data.txt` | `<module> 0x<address> <bytes> <symbol> [pointers : 0x<offset> ...]`, written by a program |
+
+`proof/<module>.json` is written by the test bench of playdqmj1-reverse and follows [its schema](../schema/proof.schema.json). `make fingerprints` prints the fingerprint of each function, which ties the evidence to the code: the bytes of its sections, those of its private functions and tables, and the module and the address of each symbol they use. A new name changes no fingerprint.
 
 ## Map
 
-The map belongs to [playdqmj1-reverse](https://github.com/FantasmaGlad/playdqmj1-reverse). `map.lock` pins its revision and the digest of each file. This command, run in `site/`, moves it to the last commit of a local copy, once `code/` holds the functions of that map:
+The map belongs to [playdqmj1-reverse](https://github.com/FantasmaGlad/playdqmj1-reverse). `map.lock` pins its revision and the digest of each file. This command, run in `site/`, moves it to the last commit of a local copy, once each function of the game in that map has its C or its draft:
 
 ```bash
 pnpm run advance ../../playdqmj1-reverse

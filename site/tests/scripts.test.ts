@@ -4,7 +4,8 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { join } from "node:path";
 import { test } from "node:test";
 import { digestOf, writeLock } from "../src/map/lock.ts";
-import { CODE, filesOf, written } from "./fixture.ts";
+import { PATHS } from "../src/project.ts";
+import { filesOf, TREE, written } from "./fixture.ts";
 import { commitAll, copyOfRepository, gitIn, run, serve, temporary, write } from "./workspace.ts";
 
 const DRAW = "code/arm9/0x02000040.c";
@@ -22,7 +23,8 @@ function mapped(name: string): { folder: string; map: string; revision: string }
   write(map, files);
   const revision = commitAll(map, "2026-01-02");
   const folder = copyOfRepository(name);
-  cpSync(CODE, join(folder, "code"), { recursive: true });
+  cpSync(TREE, folder, { recursive: true });
+  rmSync(join(folder, "raw"), { recursive: true });
   write(folder, [[DRAW, "#pragma pseudocode raw\nvoid FUN_02000040(void)\n{\n}\n"]]);
   return { folder, map, revision };
 }
@@ -46,13 +48,13 @@ test("the lock moves to the last commit of the map", async () => {
   const moved = await run(folder, "node", "site/src/commands/advance.ts", map);
   assert.equal(moved.code, 0, moved.output);
   assert.equal(readFileSync(join(folder, "map.lock"), "utf8"), writeLock(revision, files));
-  assert.match((await run(folder, "node", "site/src/commands/check.ts")).output, /^pseudocode admitted: /);
+  assert.match((await run(folder, "node", "site/src/commands/check.ts")).output, /^code admitted: 1 done, /);
   const bare = await run(folder, "node", "site/src/commands/advance.ts");
   assert.equal(bare.code, 1);
   assert.match(bare.output, /usage: pnpm run advance <copy of playdqmj1-reverse>/);
 });
 
-test("the pseudocode is that of the functions of the game in the pinned map, no more and no less", async () => {
+test("the code is that of the functions of the game in the pinned map, no more and no less", async () => {
   const { folder, map } = pinned("coverage");
   const commands = [["site/src/commands/check.ts"], ["site/src/commands/advance.ts", map]];
   const outcomes = async (): Promise<string[]> => {
@@ -66,9 +68,29 @@ test("the pseudocode is that of the functions of the game in the pinned map, no 
   for (const outcome of await outcomes()) assert.match(outcome, /^0 /);
   const text = readFileSync(join(folder, DRAW), "utf8");
   rmSync(join(folder, DRAW));
-  for (const outcome of await outcomes()) assert.match(outcome, /^1 [^]*code\/arm9\/0x02000040\.c is missing: 1 functions of the game have no pseudocode/);
+  for (const outcome of await outcomes()) assert.match(outcome, /^1 [^]*code\/arm9\/0x02000040\.c is missing: 1 functions of the game have neither C nor a draft/);
   write(folder, [[DRAW, text], ["code/arm9/0x02000000.c", text.replace("02000040", "02000000")]]);
-  for (const outcome of await outcomes()) assert.match(outcome, /^1 [^]*code\/arm9\/0x02000000\.c: the origin in the map is sdk, not game/);
+  for (const outcome of await outcomes()) assert.match(outcome, /^1 [^]*code\/arm9\/0x02000000\.c: the origin of arm9\/0x02000000 in the map is sdk, not game/);
+});
+
+test("a function written in C, without its draft, is admitted on the tree that make check admits", async () => {
+  const folder = copyOfRepository("shared");
+  const shared = join(PATHS.root, "scripts/check/tests");
+  const spare = "code/overlay1/0x021f00c0.c";
+  cpSync(join(shared, "tree"), folder, { recursive: true });
+  const map = readdirSync(join(shared, "map"), { recursive: true, encoding: "utf8" })
+    .filter((path) => path.endsWith(".json"))
+    .map((path) => [`map/${path}`, readFileSync(join(shared, "map", path), "utf8")] as const);
+  write(folder, map.map(([, text]) => [`.map/${digestOf(text)}.json`, text] as const));
+  write(folder, [["map.lock", writeLock("a".repeat(40), new Map(map))]]);
+  const check = (): ReturnType<typeof run> => run(folder, "node", "site/src/commands/check.ts");
+  assert.match((await check()).output, /^code admitted: 0 done, 0 unreached, 0 reviewed, 0 equal, 3 written, 1 raw, 2 none/);
+  const draft = readFileSync(join(folder, spare), "utf8");
+  write(folder, [["code/overlay1/0x021f0040.c", draft]]);
+  assert.match((await check()).output, /battle\/wheel\.c and code\/overlay1\/0x021f0040\.c hold the same function/);
+  rmSync(join(folder, "code/overlay1/0x021f0040.c"));
+  rmSync(join(folder, spare));
+  assert.match((await check()).output, /0x021f00c0\.c is missing: 1 functions of the game have neither C nor a draft/);
 });
 
 test("a map must be a commit of main in its repository", async () => {

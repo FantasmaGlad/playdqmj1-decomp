@@ -16,13 +16,17 @@ export const EN: Locale = {
     written: { name: "Written", meaning: "A Rust function reproduces it, tested against results of the original." },
     proven: { name: "Proven", meaning: "The bench finds no difference between the Rust function and the original." },
   },
-  pseudocode: {
-    reviewed: { name: "Reviewed", meaning: "Rewritten to be read, then compared with the instructions in a separate review." },
-    raw: { name: "Raw", meaning: "Output of a decompiler, to be reviewed. It can be wrong." },
-    none: { name: "None", meaning: "No pseudocode is published." },
+  code: {
+    done: { name: "Done", meaning: "Equal, reviewed, and run without a difference by a scene of the game." },
+    unreached: { name: "Not reached", meaning: "Equal and reviewed. No scene played so far runs it." },
+    reviewed: { name: "Reviewed", meaning: "Equal, then compared with the original instructions in a separate review." },
+    equal: { name: "Equal", meaning: "The test bench finds no difference between this C and the original." },
+    written: { name: "Written", meaning: "Written in C. It makes the calls of the original. Its results are not proven yet." },
+    raw: { name: "Draft", meaning: "Output of a decompiler, to be rewritten in C. It can be wrong." },
+    none: { name: "None", meaning: "No code is published." },
   },
   origin: {
-    game: { name: "Game", meaning: "Written for this game. Its pseudocode can be published." },
+    game: { name: "Game", meaning: "Written for this game. Its code can be published." },
     sdk: { name: "Nintendo kit", meaning: "Part of the development kit of the console. Named, without its code." },
     library: { name: "Library", meaning: "Part of a third-party library. Named, without its code." },
     unknown: { name: "Not classified", meaning: "Its origin is not established. No code is published." },
@@ -41,9 +45,9 @@ export const EN: Locale = {
   home: {
     title: "Dragon Quest Monsters: Joker decompilation | PlayDQMJ1",
     description:
-      "Map of the European ROM of Dragon Quest Monsters: Joker: each located function, its status, its pseudocode, and the functions that call it.",
+      "Map of the European ROM of Dragon Quest Monsters: Joker: each located function, its status, its code, and the functions that call it.",
     heading: "Dragon Quest Monsters: Joker, function by function",
-    lead: "Each located function of the European ROM has a page: its address, its status, what it calls, what calls it, and its pseudocode when it is published.",
+    lead: "Each located function of the European ROM has a page: its address, its status, what it calls, what calls it, and its code when it is published.",
     functions: "Functions",
     parts: "Parts of the ROM",
     partsNote: "The three overlays take turns at the same addresses: an address means nothing without its module.",
@@ -53,7 +57,8 @@ export const EN: Locale = {
     content: "Content",
     functions: "Functions",
     status: "Status",
-    pseudocode: "Pseudocode",
+    code: "Code",
+    written: "C",
     origin: "Origin",
     total: "Total",
   },
@@ -84,12 +89,12 @@ export const EN: Locale = {
     heading: "Progress",
     lead: "These counts are read from the map that this site pins. None is an estimate.",
     byStatus: "By status",
-    byPseudocode: "By pseudocode",
+    byCode: "By code",
     byOrigin: "By origin",
   },
   guide: {
     title: "How to read the map of the ROM | PlayDQMJ1",
-    description: "What the statuses, the origins and the pseudocode of this site mean, which files can be downloaded, and how to propose a function.",
+    description: "What the statuses, the origins and the code of this site mean, which files can be downloaded, and how to propose a function.",
     heading: "Guide",
     lead: "What each word of this site means, and where its facts come from.",
     page: {
@@ -100,13 +105,13 @@ export const EN: Locale = {
       heading: "Status",
       text: "The status is computed from evidence in the repository of the map. This site only shows it. Each status includes the ones before it.",
     },
-    pseudocode: {
-      heading: "Pseudocode",
-      text: "Pseudocode is close to C. It does not rebuild the ROM. Text, tables, names, images and sounds of the game are left out.",
+    code: {
+      heading: "Code",
+      text: "A function is shown in C once it is written, and as a draft before. Its state is computed from the evidence that the repository holds. Text, tables, names, images and sounds of the game are left out.",
     },
     origin: {
       heading: "Origin",
-      text: "The ROM holds more than the game. Only functions of the game have pseudocode.",
+      text: "The ROM holds more than the game. Only functions of the game have code here.",
     },
     downloads: {
       heading: "Files",
@@ -120,7 +125,7 @@ export const EN: Locale = {
     contribute: {
       heading: "Propose a function",
       text: "A proposal states where it comes from, and its evidence is replayed against the ROM before it is accepted. Nothing may come from another project on the series, from a leak, or from the development kit.",
-      style: "Style of the pseudocode",
+      style: "Style of the C",
       rules: "Rules and checks",
     },
   },

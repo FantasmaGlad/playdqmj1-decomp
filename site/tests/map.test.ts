@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { EMPTY_LIBRARY } from "../src/code/library.ts";
 import { buildAtlas, holders } from "../src/map/atlas.ts";
 import { readContract } from "../src/map/contract.ts";
 import { validate } from "../src/map/schema.ts";
@@ -13,14 +14,14 @@ const refused = (name: string, cause: RegExp, change: Change): void => {
 
 test("the map gives each function its name, its origin, its status and its callers", () => {
   const atlas = sampleAtlas();
-  const facts = atlas.entries.map(({ name, origin, status, pseudocode, callers }) => [name, origin, status, pseudocode.state, callers.map((caller) => caller.name)]);
+  const facts = atlas.entries.map(({ name, origin, status, code, callers }) => [name, origin, status, code.state, callers.map((caller) => caller.name)]);
   assert.deepEqual(facts, [
     ["start_up", "sdk", "located", "none", []],
     ["draw_below", "game", "written", "none", ["pick_weighted_slot"]],
     ["arm9_02000070", "unknown", "located", "none", ["draw_below"]],
     ["arm9_02000080", "unknown", "located", "none", []],
     ["restart_wheel", "game", "read", "raw", []],
-    ["pick_weighted_slot", "game", "proven", "reviewed", ["restart_wheel"]],
+    ["pick_weighted_slot", "game", "proven", "done", ["restart_wheel"]],
     ["overlay1_021f00c0", "unknown", "traced", "none", []],
     ["overlay2_021f0040", "unknown", "located", "none", []],
   ]);
@@ -92,6 +93,6 @@ test("a map whose parts do not fit together is refused", () => {
 test("a map without one of its files is refused", () => {
   const files = filesOf(written());
   files.delete("map/overlay1/facts.json");
-  assert.throws(() => buildAtlas(REVISION, files, new Map()), /map\/overlay1\/facts\.json is missing/);
-  assert.throws(() => buildAtlas(null, new Map(), new Map([["arm9/0x02000000", { state: "raw", text: "" }]])), /map\.lock pins no map/);
+  assert.throws(() => buildAtlas(REVISION, files, EMPTY_LIBRARY), /map\/overlay1\/facts\.json is missing/);
+  assert.throws(() => buildAtlas(null, new Map(), { names: new Map(), code: new Map([["arm9/0x02000000", { state: "raw", text: "", file: "code/arm9/0x02000000.c" }]]) }), /map\.lock pins no map/);
 });

@@ -40,7 +40,7 @@ export function progressPage(locale: Locale, atlas: Atlas): Page {
   const full = atlas.modules.length > 0;
   const facts = [
     counts(locale, atlas, progress.byStatus, "status", locale.status),
-    counts(locale, atlas, progress.byPseudocode, "pseudocode", locale.pseudocode),
+    counts(locale, atlas, progress.byCode, "code", locale.code),
     counts(locale, atlas, progress.byOrigin, "origin", locale.origin),
   ];
   return {

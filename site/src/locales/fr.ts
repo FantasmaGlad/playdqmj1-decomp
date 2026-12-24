@@ -16,13 +16,17 @@ export const FR: Locale = {
     written: { name: "Écrite", meaning: "Une fonction Rust la reproduit, testée sur des résultats de l’original." },
     proven: { name: "Prouvée", meaning: "Le banc ne trouve aucun écart entre la fonction Rust et l’original." },
   },
-  pseudocode: {
-    reviewed: { name: "Relu", meaning: "Réécrit pour être lu, puis comparé aux instructions lors d’une relecture séparée." },
-    raw: { name: "Brut", meaning: "Sortie d’un décompilateur, à relire. Il peut être faux." },
-    none: { name: "Aucun", meaning: "Aucun pseudo-code n’est publié." },
+  code: {
+    done: { name: "Terminée", meaning: "Égale, relue, et exécutée sans écart par une scène du jeu." },
+    unreached: { name: "Non atteinte", meaning: "Égale et relue. Aucune scène jouée jusqu’ici ne l’exécute." },
+    reviewed: { name: "Relue", meaning: "Égale, puis comparée aux instructions d’origine lors d’une relecture séparée." },
+    equal: { name: "Égale", meaning: "Le banc d’essai ne trouve aucun écart entre ce C et l’original." },
+    written: { name: "Écrite", meaning: "Écrite en C. Elle fait les appels de l’original. Ses résultats ne sont pas encore prouvés." },
+    raw: { name: "Brouillon", meaning: "Sortie d’un décompilateur, à réécrire en C. Il peut être faux." },
+    none: { name: "Aucun", meaning: "Aucun code n’est publié." },
   },
   origin: {
-    game: { name: "Jeu", meaning: "Écrite pour ce jeu. Son pseudo-code peut être publié." },
+    game: { name: "Jeu", meaning: "Écrite pour ce jeu. Son code peut être publié." },
     sdk: { name: "Kit Nintendo", meaning: "Fait partie du kit de développement de la console. Nommée, sans son code." },
     library: { name: "Bibliothèque", meaning: "Fait partie d’une bibliothèque tierce. Nommée, sans son code." },
     unknown: { name: "Non classée", meaning: "Son origine n’est pas établie. Aucun code n’est publié." },
@@ -41,9 +45,9 @@ export const FR: Locale = {
   home: {
     title: "Décompilation de Dragon Quest Monsters: Joker | PlayDQMJ1",
     description:
-      "Carte de la ROM européenne de Dragon Quest Monsters: Joker : chaque fonction repérée, son statut, son pseudo-code et les fonctions qui l’appellent.",
+      "Carte de la ROM européenne de Dragon Quest Monsters: Joker : chaque fonction repérée, son statut, son code et les fonctions qui l’appellent.",
     heading: "Dragon Quest Monsters: Joker, fonction par fonction",
-    lead: "Chaque fonction repérée de la ROM européenne a sa page, en anglais : son adresse, son statut, ce qu’elle appelle, ce qui l’appelle, et son pseudo-code quand il est publié.",
+    lead: "Chaque fonction repérée de la ROM européenne a sa page, en anglais : son adresse, son statut, ce qu’elle appelle, ce qui l’appelle, et son code quand il est publié.",
     functions: "Fonctions",
     parts: "Parties de la ROM",
     partsNote: "Les trois overlays occupent tour à tour les mêmes adresses : une adresse ne désigne rien sans son module.",
@@ -53,7 +57,8 @@ export const FR: Locale = {
     content: "Contenu",
     functions: "Fonctions",
     status: "Statut",
-    pseudocode: "Pseudo-code",
+    code: "Code",
+    written: "C",
     origin: "Origine",
     total: "Total",
   },
@@ -85,13 +90,13 @@ export const FR: Locale = {
     heading: "Avancement",
     lead: "Ces nombres sont lus dans la carte que ce site épingle. Aucun n’est une estimation.",
     byStatus: "Par statut",
-    byPseudocode: "Par pseudo-code",
+    byCode: "Par code",
     byOrigin: "Par origine",
   },
   guide: {
     title: "Lire la carte de la ROM, mode d’emploi | PlayDQMJ1",
     description:
-      "Ce que signifient les statuts, les origines et le pseudo-code de ce site, quels fichiers télécharger et comment proposer une fonction.",
+      "Ce que signifient les statuts, les origines et le code de ce site, quels fichiers télécharger et comment proposer une fonction.",
     heading: "Mode d’emploi",
     lead: "Ce que signifie chaque mot de ce site, et d’où viennent ses faits.",
     page: {
@@ -102,13 +107,13 @@ export const FR: Locale = {
       heading: "Statut",
       text: "Le statut est calculé depuis des preuves, dans le dépôt de la carte. Ce site ne fait que l’afficher. Chaque statut comprend ceux qui le précèdent.",
     },
-    pseudocode: {
-      heading: "Pseudo-code",
-      text: "Le pseudo-code est proche du C. Il ne reconstruit pas la ROM. Les textes, tables, noms, images et sons du jeu en sont absents.",
+    code: {
+      heading: "Code",
+      text: "Une fonction est montrée en C dès qu’elle est écrite, et en brouillon avant. Son état est calculé depuis les preuves que contient le dépôt. Les textes, tables, noms, images et sons du jeu en sont absents.",
     },
     origin: {
       heading: "Origine",
-      text: "La ROM contient plus que le jeu. Seules les fonctions du jeu ont un pseudo-code.",
+      text: "La ROM contient plus que le jeu. Seules les fonctions du jeu ont leur code ici.",
     },
     downloads: {
       heading: "Fichiers",
@@ -122,7 +127,7 @@ export const FR: Locale = {
     contribute: {
       heading: "Proposer une fonction",
       text: "Une proposition dit d’où elle vient, et ses preuves sont rejouées avec la ROM avant d’être acceptées. Rien ne peut venir d’un autre projet sur la série, d’une fuite ou du kit de développement.",
-      style: "Style du pseudo-code (en anglais)",
+      style: "Style du C (en anglais)",
       rules: "Règles et contrôles (en anglais)",
     },
   },

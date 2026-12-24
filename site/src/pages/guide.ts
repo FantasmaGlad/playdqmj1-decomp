@@ -47,7 +47,7 @@ export function guidePage(locale: Locale, atlas: Atlas): Page {
       `<p class="lead">${escape(guide.lead)}</p>`,
       section("address", guide.page),
       section("status", guide.status, meanings(locale.status)),
-      section("pseudocode", guide.pseudocode, meanings(locale.pseudocode)),
+      section("code", guide.code, meanings(locale.code)),
       section("origin", guide.origin, meanings(locale.origin)),
       section("files", guide.downloads, files(locale, atlas)),
       section("contribute", guide.contribute, `<p>${link(STYLE_GUIDE, guide.contribute.style)}<br>${link(CONTRIBUTING, guide.contribute.rules)}</p>`),

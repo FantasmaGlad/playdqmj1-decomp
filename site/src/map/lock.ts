@@ -6,13 +6,15 @@ export type Lock = { readonly revision: string | null; readonly files: Readonly<
 export type Files = ReadonlyMap<string, string>;
 
 export const EMPTY_LOCK: Lock = { revision: null, files: {} };
-const FILE = new RegExp(`^map/(?:status|(?:${MODULES.join("|")})/(?:facts|notes))\\.json$`);
+const FILE = new RegExp(`^map/(?:status|(?:${MODULES.join("|")})/(?:facts|notes|flow))\\.json$`);
 
 export const digestOf = (content: string | Uint8Array): string => createHash("sha256").update(content).digest("hex");
 
 export function isMapFile(path: string): boolean {
   return FILE.test(path);
 }
+
+export const shown = (files: Files): Files => new Map([...files].filter(([path]) => !path.endsWith("/flow.json")));
 
 export function readLock(text: string): Lock {
   const lock = JSON.parse(text) as { schema?: unknown; revision?: unknown; files?: unknown };

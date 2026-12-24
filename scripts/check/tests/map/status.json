@@ -1,0 +1,12 @@
+{
+ "schema": 1,
+ "core_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+ "entries": [
+  {"module": "arm9", "address": "0x02000000", "value": "located"},
+  {"module": "arm9", "address": "0x02000040", "value": "located"},
+  {"module": "arm9", "address": "0x020000c0", "value": "located"},
+  {"module": "overlay1", "address": "0x021f0000", "value": "located"},
+  {"module": "overlay1", "address": "0x021f0040", "value": "located"},
+  {"module": "overlay1", "address": "0x021f00c0", "value": "located"}
+ ]
+}

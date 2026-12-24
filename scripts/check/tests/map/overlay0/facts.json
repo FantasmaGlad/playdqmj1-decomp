@@ -1,0 +1,10 @@
+{
+ "schema": 1,
+ "module": "overlay0",
+ "image": {"region": "eur", "sha256": "4820349f2c79e88a616a8e3d2cac06cc3ba2156198c02439c61297d11f0c1799", "address": "0x021f0000", "size": 1536, "zeroed": 256},
+ "functions": [],
+ "data": [
+  {"address": "0x021f0000", "size": 1536}
+ ],
+ "unattributed": []
+}

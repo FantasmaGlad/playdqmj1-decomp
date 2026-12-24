@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence of the functions of one module: counts and fingerprints, never a value of the game",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "module", "entries"],
+  "properties": {
+    "schema": { "const": 1 },
+    "module": { "enum": ["arm9", "arm9-itcm", "overlay0", "overlay1", "overlay2"] },
+    "entries": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
+  },
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "count": { "type": "integer", "minimum": 0 },
+    "mode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cases", "reached", "outcomes"],
+      "properties": {
+        "cases": { "$ref": "#/$defs/count" },
+        "reached": { "$ref": "#/$defs/count" },
+        "outcomes": { "$ref": "#/$defs/count" }
+      }
+    },
+    "mutants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["planted", "refused", "equivalent"],
+      "properties": {
+        "planted": { "$ref": "#/$defs/count" },
+        "refused": { "$ref": "#/$defs/count" },
+        "equivalent": { "$ref": "#/$defs/count" }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "passages"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "passages": { "$ref": "#/$defs/count" }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["address", "name", "key", "rules", "verdict", "simulated", "real", "infeasible", "bounds", "mutants", "object", "reviewed", "scenes"],
+      "properties": {
+        "address": { "type": "string", "pattern": "^0x[0-9a-f]{8}$" },
+        "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "key": { "$ref": "#/$defs/digest" },
+        "rules": { "type": "integer", "minimum": 1 },
+        "verdict": { "enum": ["equal", "SHORT", "PARTIAL", "DIVERGES", "CRASHED", "PROTOTYPE", "unstable"] },
+        "simulated": { "$ref": "#/$defs/mode" },
+        "real": { "$ref": "#/$defs/mode" },
+        "infeasible": { "$ref": "#/$defs/count" },
+        "bounds": { "$ref": "#/$defs/count" },
+        "mutants": { "$ref": "#/$defs/mutants" },
+        "object": { "$ref": "#/$defs/digest" },
+        "reviewed": { "anyOf": [{ "$ref": "#/$defs/digest" }, { "type": "null" }] },
+        "scenes": { "type": "array", "items": { "$ref": "#/$defs/scene" } }
+      }
+    }
+  }
+}
