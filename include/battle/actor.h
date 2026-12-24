@@ -26,7 +26,7 @@ struct actor {
 	u32 marks_reached[ACTOR_MARKS];
 	u32 loaded;
 	u32 visible;
-	struct actor_model model;
+	struct model model;
 	struct vector position;
 	s32 angle;
 	u32 moving;
