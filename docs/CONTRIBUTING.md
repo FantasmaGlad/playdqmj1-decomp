@@ -52,7 +52,7 @@ A function of the game is written in C, in the folder of its part of the game, a
 6. `lib` and `system` depend on nothing else. Then come `graphics`, `sound` and `text`, then `monster`, `skill`, `item`, `save` and `script`, then `battle`, `field`, `menu` and `net`. A part includes headers of its own row or of a row before.
 7. An object has functions of one module of the ROM.
 
-The order of reads, writes, calls and random draws is that of the original, and a bug of the original stays. A name says the role and not the type, in `lower_snake_case`. A monster, a skill or an item is known by its number. A function without a name takes those of its module and its address: `arm9_02000070`.
+The order of reads, writes, calls and random draws is that of the original, and a [bug of the original](ORIGINAL_BUGS.md) stays. A name says the role and not the type, in `lower_snake_case`. A monster, a skill or an item is known by its number. A function without a name takes those of its module and its address: `arm9_02000070`.
 
 `rom/eur/` holds what the C cannot say, one fact per line, sorted. After the colon comes its reason, one sentence in English, without a value or a text of the game.
 

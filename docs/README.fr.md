@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Pseudo-code de Dragon Quest Monsters: Joker, et carte de sa ROM.
+  Décompilation en C de Dragon Quest Monsters: Joker, et carte de sa ROM.
 </p>
 
 <p align="center">
@@ -28,6 +28,8 @@
 </p>
 
 En dehors de la jaquette, ce dépôt ne contient aucun octet de la ROM, ni texte, ni image, ni son du jeu.
+
+Le C garde les [erreurs du jeu d'origine](ORIGINAL_BUGS.md), en anglais.
 
 ## Contribuer
 
