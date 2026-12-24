@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://reverse.dqmj1.wiki"><b>reverse.dqmj1.wiki</b></a> ·
-  <a href="https://play.dqmj1.wiki"><b>Play</b></a> ·
+  <a href="https://play.dqmj1.wiki"><b>Open the viewer</b></a> ·
   <a href="docs/SECURITY.md">Security</a>
 </p>
 
@@ -27,7 +27,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License: MIT"></a>
 </p>
 
-Apart from the cover art, no byte of the ROM, text, image or sound of the game is in this repository.
+Apart from the cover art and the icon of the game, no data, text, image or sound of the game is in this repository.
 
 Works: the map of every function, and a first part of the functions of the game in C.<br>
 Not yet: most functions of the game are drafts of a decompiler, and no result is proven.<br>
@@ -55,4 +55,4 @@ Read the [contributing guide](docs/CONTRIBUTING.md) and the [code of conduct](do
 
 ## License
 
-MIT: [LICENSE](LICENSE). It covers the C, the text, the tools and the site of this repository, to the extent of the rights of their author. It covers neither the cover art, nor the game Dragon Quest Monsters: Joker, nor the original code that the C and the drafts describe: all rights to them, and to the music, belong to ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX and SUGIYAMA KOBO. PlayDQMJ1 is an unofficial fan project, not affiliated with SQUARE ENIX. The logos belong to their owners.
+MIT: [LICENSE](LICENSE). It covers the C, the text, the tools and the site of this repository, to the extent of the rights of their author. It covers neither the cover art, nor the icon of the game, nor the game Dragon Quest Monsters: Joker, nor the original code that the C and the drafts describe: all rights to them, and to the music, belong to ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX and SUGIYAMA KOBO. PlayDQMJ1 is an unofficial fan project, not affiliated with SQUARE ENIX. The logos belong to their owners.

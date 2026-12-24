@@ -138,10 +138,10 @@ export const JA: Locale = {
     project: {
       title: "プロジェクト",
       home: "PlayDQMJ1",
-      play: "遊ぶ",
+      play: "ビューアを開く",
       music: "作曲ツール",
       packages: "パッケージ",
-      copy: "Codeberg のミラー",
+      copy: "Codeberg のバックアップ",
       contribute: "開発に参加する",
       report: "脆弱性を報告する",
     },

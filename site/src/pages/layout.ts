@@ -1,5 +1,6 @@
 import type { Assets } from "../assets.ts";
 import { escape } from "../escape.ts";
+import { FAVICON } from "../favicon.ts";
 import { SITE } from "../links.ts";
 import { DEFAULT_LOCALE, LOCALES, pathOf } from "../locales/index.ts";
 import type { Locale } from "../locales/text.ts";
@@ -49,6 +50,7 @@ function head(page: Page, assets: Assets): string {
     ...sharing(page),
     ...shareImage(page.locale),
     ...structured(page),
+    ...FAVICON,
     `<link rel="stylesheet" href="${assets.style}">`,
     ...scripts(page, assets),
   ].join("\n");
