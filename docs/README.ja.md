@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://reverse.dqmj1.wiki/ja/"><b>reverse.dqmj1.wiki</b></a> ·
-  <a href="https://play.dqmj1.wiki/ja/"><b>遊ぶ</b></a> ·
+  <a href="https://play.dqmj1.wiki/ja/"><b>ビューアを開く</b></a> ·
   <a href="https://security.dqmj1.wiki/ja/">セキュリティ</a>
 </p>
 
@@ -27,9 +27,9 @@
   <a href="../LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="ライセンス：MIT"></a>
 </p>
 
-パッケージ画像を除き、このリポジトリに ROM のデータやゲームのテキスト、画像、音声は一切含まれていません。
+パッケージ画像とゲームのアイコンを除き、このリポジトリにゲームのデータ、テキスト、画像、音声は一切含まれていません。
 
-動作：全関数の構成図と、C で書いたゲーム関数の一部。<br>
+対応済み：全関数の構成図と、C で書いたゲーム関数の一部。<br>
 未対応：ゲーム関数のほとんどは逆コンパイラーの下書きで、結果はまだ検証されていません。<br>
 予定：各関数をオリジナルと照合する検証。
 
@@ -55,4 +55,4 @@ C のコードは[元のゲームのバグ](ORIGINAL_BUGS.md)（英語）をそ�
 
 ## ライセンス
 
-MIT：[LICENSE](../LICENSE)。対象は、このリポジトリの C のコード、文章、ツール、サイトで、作者が権利を持つ範囲に限ります。パッケージ画像、ゲーム『ドラゴンクエストモンスターズ ジョーカー』、C のコードと下書きの元になったプログラムは、このライセンスの対象外です。これらの権利と音楽の権利は、すべて ARMOR PROJECT、BIRD STUDIO、SQUARE ENIX、SUGIYAMA KOBO に帰属します。PlayDQMJ1 はファンによる非公式のプロジェクトであり、SQUARE ENIX とは関係ありません。各ロゴの権利は、それぞれの所有者に帰属します。
+MIT：[LICENSE](../LICENSE)。対象は、このリポジトリの C のコード、文章、ツール、サイトで、作者が権利を持つ範囲に限ります。パッケージ画像、ゲームのアイコン、ゲーム『ドラゴンクエストモンスターズ ジョーカー』、C のコードと下書きの元になったプログラムは、このライセンスの対象外です。これらの権利と音楽の権利は、すべて ARMOR PROJECT、BIRD STUDIO、SQUARE ENIX、SUGIYAMA KOBO に帰属します。PlayDQMJ1 はファンによる非公式のプロジェクトであり、SQUARE ENIX とは関係ありません。各ロゴの権利は、それぞれの所有者に帰属します。

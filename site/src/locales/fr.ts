@@ -138,7 +138,7 @@ export const FR: Locale = {
     project: {
       title: "Projet",
       home: "PlayDQMJ1",
-      play: "Jouer",
+      play: "Ouvrir la visionneuse",
       music: "Atelier de musique",
       packages: "Paquets",
       copy: "Copie de secours sur Codeberg",

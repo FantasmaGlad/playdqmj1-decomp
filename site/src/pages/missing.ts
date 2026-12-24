@@ -1,5 +1,6 @@
 import type { Assets } from "../assets.ts";
 import { escape } from "../escape.ts";
+import { FAVICON } from "../favicon.ts";
 import { DEFAULT_LOCALE, LOCALES, pathOf } from "../locales/index.ts";
 import { renderFooter } from "./footer.ts";
 import { renderHeader } from "./layout.ts";
@@ -15,6 +16,7 @@ export function renderMissing(assets: Assets): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>404 | PlayDQMJ1</title>
+${FAVICON.join("\n")}
 <link rel="stylesheet" href="${assets.style}">
 </head>
 <body>

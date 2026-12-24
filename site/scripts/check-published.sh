@@ -15,7 +15,7 @@ fetch --max-time 30 "$site/data/dates.json" --output "$work/dates.json"
 "$root/../scripts/fetch-map.sh"
 node "$root/src/build.ts" --dates "$work/dates.json" --output "$work/dist"
 mapfile -t files < <(cd "$work/dist" && {
-  printf '%s\n' robots.txt sitemap.xml
+  printf '%s\n' robots.txt sitemap.xml favicon.ico icon.png
   find .well-known share assets search data -type f 2> /dev/null || true
   sed --quiet --regexp-extended "s#.*<loc>$SITEMAP/([^<]*)</loc>.*#\1index.html#p" sitemap.xml
 })
