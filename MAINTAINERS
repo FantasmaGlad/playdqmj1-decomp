@@ -1,0 +1,129 @@
+BATTLES
+S:	Maintained
+M:	FantasmaGlad
+F:	battle/
+F:	include/battle/
+
+BUILD AND CHECKS
+S:	Maintained
+M:	FantasmaGlad
+F:	.clang-format
+F:	.gitignore
+F:	Makefile
+F:	objects.lock
+F:	schema/
+F:	scripts/
+
+COMMON PROGRAM
+S:	Maintained
+M:	FantasmaGlad
+F:	include/lib/
+F:	include/types.h
+F:	lib/
+
+CONTRACTS OF THE CONSOLE KIT
+S:	Maintained
+M:	FantasmaGlad
+F:	include/nintendo/
+
+DRAFTS
+S:	Maintained
+M:	FantasmaGlad
+F:	code/
+
+EVIDENCE
+S:	Maintained
+M:	FantasmaGlad
+F:	proof/
+
+FIELD
+S:	Maintained
+M:	FantasmaGlad
+F:	field/
+F:	include/field/
+
+GRAPHICS
+S:	Maintained
+M:	FantasmaGlad
+F:	graphics/
+F:	include/graphics/
+
+ITEMS
+S:	Maintained
+M:	FantasmaGlad
+F:	include/item/
+F:	item/
+
+MENUS
+S:	Maintained
+M:	FantasmaGlad
+F:	include/menu/
+F:	menu/
+
+MONSTERS
+S:	Maintained
+M:	FantasmaGlad
+F:	include/monster/
+F:	monster/
+
+NETWORK
+S:	Maintained
+M:	FantasmaGlad
+F:	include/net/
+F:	net/
+
+REPOSITORY
+S:	Maintained
+M:	FantasmaGlad
+F:	.github/
+F:	LICENSE
+F:	MAINTAINERS
+F:	README.md
+F:	docs/
+
+ROM
+S:	Maintained
+M:	FantasmaGlad
+F:	map.lock
+F:	rom/
+
+SAVED GAME
+S:	Maintained
+M:	FantasmaGlad
+F:	include/save/
+F:	save/
+
+SCRIPTS
+S:	Maintained
+M:	FantasmaGlad
+F:	include/script/
+F:	script/
+
+SITE
+S:	Maintained
+M:	FantasmaGlad
+F:	site/
+
+SKILLS
+S:	Maintained
+M:	FantasmaGlad
+F:	include/skill/
+F:	skill/
+
+SOUND
+S:	Maintained
+M:	FantasmaGlad
+F:	include/sound/
+F:	sound/
+
+SYSTEM
+S:	Maintained
+M:	FantasmaGlad
+F:	include/system/
+F:	system/
+
+TEXT
+S:	Maintained
+M:	FantasmaGlad
+F:	include/text/
+F:	text/

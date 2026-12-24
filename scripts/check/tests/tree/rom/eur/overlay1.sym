@@ -1,0 +1,3 @@
+restart_wheel 0x021f0000
+pick_slot 0x021f0040
+wheel_labels 0x021f0180

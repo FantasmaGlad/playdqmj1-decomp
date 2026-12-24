@@ -1,0 +1,16 @@
+BATTLES
+S:	Maintained
+M:	someone
+F:	battle/
+F:	include/battle/
+
+REST
+S:	Maintained
+M:	someone
+F:	*
+F:	code/
+F:	include/lib/
+F:	include/types.h
+F:	lib/
+F:	proof/
+F:	rom/

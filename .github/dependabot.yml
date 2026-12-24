@@ -10,7 +10,7 @@ updates:
       github-actions:
         patterns: ["*"]
   - package-ecosystem: npm
-    directory: /
+    directory: /site
     schedule:
       interval: weekly
     cooldown:

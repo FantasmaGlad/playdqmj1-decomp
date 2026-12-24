@@ -1,0 +1,1 @@
+pick_slot 0x021f0044 taken : the total is never negative

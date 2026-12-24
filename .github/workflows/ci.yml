@@ -22,22 +22,54 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+    defaults:
+      run:
+        working-directory: site
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Require a map from main of its repository
-        run: scripts/check-map-origin.sh
+        run: ../scripts/check-map-origin.sh
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: site/package.json
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
           cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm audit
       - run: pnpm run typecheck
       - run: pnpm run test
       - run: pnpm run build
+
+  code:
+    name: code
+    runs-on: ubuntu-24.04
+    container:
+      image: ubuntu:26.10@sha256:29ac5e68db830ab61b7d77c1ffdb78c73f0631de88a5d77bf4399868f64f38dd
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install git
+        run: |
+          set -euo pipefail
+          apt-get update --quiet
+          apt-get install --quiet --yes --no-install-recommends ca-certificates git
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Trust the folder of the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: scripts/install-compilers.sh
+      - run: make test
+      - run: make --jobs=2 check
 
   workflow-lint:
     name: workflow-lint
@@ -66,7 +98,7 @@ jobs:
             https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-x86_64-unknown-linux-gnu.tar.gz \
             3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43
           shellcheck --version
-          shellcheck .github/scripts/*.sh scripts/*.sh
+          shellcheck .github/scripts/*.sh scripts/*.sh site/scripts/*.sh
           "$tmp/actionlint"
           "$tmp/zizmor" --persona auditor --offline .github
       - name: Test the copy to Codeberg
@@ -82,7 +114,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: [actions, javascript-typescript]
+        language: [actions, javascript-typescript, python]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -112,7 +144,7 @@ jobs:
     name: ci result
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    needs: [verify, workflow-lint, codeql]
+    needs: [verify, code, workflow-lint, codeql]
     if: always()
     steps:
       - name: Require every job to succeed
@@ -121,6 +153,6 @@ jobs:
         run: |
           set -euo pipefail
           jq -e '
-            keys == ["codeql", "verify", "workflow-lint"] and
+            keys == ["code", "codeql", "verify", "workflow-lint"] and
             all(.[]; .result == "success")
           ' <<< "$RESULTS"

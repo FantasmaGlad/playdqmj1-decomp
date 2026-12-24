@@ -25,13 +25,18 @@ jobs:
       contents: read
     outputs:
       changed: ${{ steps.addresses.outputs.changed }}
+    defaults:
+      run:
+        working-directory: site
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Require a map from main of its repository
-        run: scripts/check-map-origin.sh
+        run: ../scripts/check-map-origin.sh
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: site/package.json
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
@@ -54,7 +59,7 @@ jobs:
           printf 'changed<<ADDRESSES\n%s\nADDRESSES\n' "$changed" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: dist
+          path: site/dist
           include-hidden-files: true
           retention-days: 1
 
@@ -81,6 +86,9 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+    defaults:
+      run:
+        working-directory: site
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

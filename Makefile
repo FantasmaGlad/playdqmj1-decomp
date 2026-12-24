@@ -1,0 +1,115 @@
+CROSS ?= arm-none-eabi-
+CC := $(CROSS)gcc
+CLANG ?= clang
+CLANG_FORMAT ?= clang-format
+PYTHON ?= python3
+REVERSE ?= ../playdqmj1-reverse
+SCENES ?= '$(REVERSE)'/scenes/library/*.json
+BUILD := build
+
+CFLAGS := -mcpu=arm946e-s -marm -mfloat-abi=soft -mabi=aapcs -mthumb-interwork \
+	-O2 -std=gnu11 -ffreestanding -nostdinc -fno-builtin -fno-common \
+	-ffunction-sections -fdata-sections \
+	-fno-tree-loop-distribute-patterns -fno-asynchronous-unwind-tables -fno-ident \
+	-fwrapv -fno-strict-aliasing -fno-delete-null-pointer-checks \
+	-fno-isolate-erroneous-paths-dereference \
+	-fno-inline-functions -fno-inline-small-functions \
+	-fno-inline-functions-called-once -fno-partial-inlining \
+	-fno-ipa-ra -fno-ipa-icf -fno-ipa-cp -fno-ipa-sra -fno-ipa-pure-const \
+	-fno-ipa-modref -fno-ipa-reference -fno-ipa-vrp -fno-ipa-bit-cp \
+	-Wall -Wextra -Wshadow -Wstrict-prototypes -Wmissing-prototypes -Wvla -Wundef \
+	-Wcast-align -Wwrite-strings -Werror \
+	-Iinclude
+CLANGFLAGS := --target=armv5te-none-eabi -mfloat-abi=soft -fshort-enums -std=gnu11 \
+	-ffreestanding -nostdinc -fno-builtin -fwrapv -Iinclude
+
+CHECK := $(PYTHON) -B scripts/check --gcc '$(CC) $(CFLAGS)' --clang '$(CLANG) $(CLANGFLAGS)' \
+	--clang-format '$(CLANG_FORMAT)'
+
+SOURCES := $(sort $(shell find . \
+	\( -path './.*' -o -path ./$(BUILD) -o -path ./code \
+		-o -path ./scripts -o -path ./site \) -prune \
+	-o -name '*.c' -printf '%P\n'))
+OBJECTS := $(SOURCES:%.c=$(BUILD)/%.o)
+SARIFS := $(OBJECTS:.o=.sarif)
+PLISTS := $(OBJECTS:.o=.plist)
+MADE := $(OBJECTS) $(OBJECTS:.o=.d) $(SARIFS) $(PLISTS)
+BUILT := $(if $(wildcard $(BUILD)),$(shell find $(BUILD) -name '*.o' -o -name '*.d' \
+	-o -name '*.sarif' -o -name '*.plist'))
+STALE := $(filter-out $(MADE),$(BUILT))
+
+.DELETE_ON_ERROR:
+.SUFFIXES:
+.PHONY: all analyses check clean fingerprints flags force format lock map prove rom scenes test
+
+all: $(OBJECTS)
+	@$(if $(STALE),rm -f $(STALE))
+
+$(BUILD)/compiler: OPTIONS = $(CC) $(CFLAGS)
+$(BUILD)/analyzer: OPTIONS = $(CLANG) $(CLANGFLAGS)
+$(BUILD)/compiler $(BUILD)/analyzer: force
+	@mkdir -p $(@D)
+	@{ $(firstword $(OPTIONS)) --version && echo '$(OPTIONS)'; } > $@.new
+	@if cmp -s $@.new $@; then rm $@.new; else mv $@.new $@; fi
+
+$(OBJECTS): $(BUILD)/%.o: %.c $(BUILD)/compiler
+	@mkdir -p $(@D)
+	@echo 'compile $<'
+	@$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
+
+$(SARIFS): $(BUILD)/%.sarif: %.c $(BUILD)/%.o
+	@echo 'analyse $< with gcc'
+	@$(CC) $(CFLAGS) -Wno-error -fanalyzer -fdiagnostics-set-output=sarif:file=$@ -c $< -o /dev/null
+
+$(PLISTS): $(BUILD)/%.plist: %.c $(BUILD)/%.o $(BUILD)/analyzer
+	@echo 'analyse $< with clang'
+	@$(CLANG) $(CLANGFLAGS) --analyze --analyzer-output plist $< -o $@
+
+analyses: $(SARIFS) $(PLISTS)
+
+flags:
+	@echo '$(CFLAGS)'
+
+map:
+	scripts/fetch-map.sh
+
+check: all analyses map
+	@$(CHECK)
+
+test:
+	$(PYTHON) -B -m unittest discover -s scripts/check/tests -t scripts/check
+
+lock: all
+	@$(CHECK) --write-lock
+
+define require
+	@test -n '$(ROM)' || { echo 'error: name the ROM: make ROM=<file> $@' >&2; exit 2; }
+	@test -f '$(ROM)' || { echo 'error: $(ROM) is not a file' >&2; exit 2; }
+	@test -e '$(REVERSE)/$(1)' || { echo 'error: $(REVERSE)/$(1) is missing: make REVERSE=<copy of playdqmj1-reverse>' >&2; exit 2; }
+endef
+
+prove: all
+	$(call require,proof/run.py)
+	$(PYTHON) -B '$(REVERSE)/proof/run.py' prove --rom '$(ROM)' --tree .
+
+rom: all
+	$(call require,crates/dqmj1-link/Cargo.toml)
+	cargo run --quiet --release --locked --manifest-path '$(REVERSE)/Cargo.toml' \
+		--package dqmj1-link -- hybrid '$(ROM)' . $(BUILD)/hybrid.nds --map '$(REVERSE)/map' --witness
+
+scenes: rom
+	$(call require,scenes/run.py)
+	@set -e; for scene in $(SCENES); do \
+		$(PYTHON) -B '$(REVERSE)/scenes/run.py' compare "$$scene" --rom '$(ROM)' --built $(BUILD)/hybrid.nds; \
+	done
+
+fingerprints: all
+	@$(CHECK) --fingerprints
+
+format:
+	$(CLANG_FORMAT) -i $(SOURCES) $(shell find include -name '*.h')
+
+clean:
+	rm -rf $(BUILD)
+
+-include $(OBJECTS:.o=.d)

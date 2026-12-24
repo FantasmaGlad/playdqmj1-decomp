@@ -1,0 +1,3 @@
+buffer pick_slot 0 16 : the caller owns one wheel
+parameter count 0 8 : a wheel has eight slots
+result pick_slot -1 7 : a slot or none

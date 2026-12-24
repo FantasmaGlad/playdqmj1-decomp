@@ -1,0 +1,32 @@
+BasedOnStyle: LLVM
+Language: C
+Standard: Latest
+ColumnLimit: 80
+IndentWidth: 8
+TabWidth: 8
+UseTab: Always
+ContinuationIndentWidth: 8
+BreakBeforeBraces: Linux
+IndentCaseLabels: false
+IndentGotoLabels: false
+AlignAfterOpenBracket: Align
+AlignConsecutiveMacros: false
+AlignEscapedNewlines: Left
+AllowShortBlocksOnASingleLine: Never
+AllowShortEnumsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+BitFieldColonSpacing: Both
+InsertNewlineAtEOF: true
+KeepEmptyLines:
+  AtEndOfFile: false
+  AtStartOfBlock: false
+  AtStartOfFile: false
+MaxEmptyLinesToKeep: 1
+PointerAlignment: Right
+SortIncludes: Never
+SpaceAfterCStyleCast: false
+SpaceBeforeInheritanceColon: true
+SpacesInContainerLiterals: true
+Cpp11BracedListStyle: false
