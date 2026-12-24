@@ -3,22 +3,20 @@ from __future__ import annotations
 import re
 import struct
 import tempfile
-from collections import Counter
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TypeVar
 
-from clang import Options, Prototype, Record, Unit, Variable, is_aggregate, run
+from clang import Options, run
 from elf import read_elf
-from gamemap import GameMap
 from lexer import Source
 from report import Refusal, Refused
 from symbols import FOLDER, Symbols
 from tree import Tree
+from walk import QUALIFIED, Prototype, Record, Unit, Variable, is_aggregate, is_pointer
 
-UNKNOWN = re.compile(r"unknown_([0-9a-f]+)")
-MEASURE = struct.Struct("<II")
+MEASURE = struct.Struct("<7I")
 WORD = 4
 
 
@@ -51,34 +49,68 @@ def included(headers: Iterable[str]) -> str:
 
 def check_records(tree: Tree, options: Options, headers: list[Source], records: tuple[Record, ...]) -> Iterator[Refusal]:
     frozen = {
-        " ".join(token.text for token in header.code[rank + 2 : rank + 4])
+        f"{header.code[rank + 2].text} {header.code[rank + 3].text}"
         for header in headers
-        for rank, token in enumerate(header.code)
-        if token.text == "SIZE_IS"
+        for rank, token in enumerate(header.code[:-4])
+        if token.text == "SIZE_IS" and header.code[rank + 4].text == ","
     }
     for record in records:
         if record.name not in frozen:
             yield Refusal(record.path, record.line, f"the size of {record.name} is not frozen by SIZE_IS")
-    offsets = [
-        (record, name, int(found[1], 16)) for record in records for name in record.fields if (found := UNKNOWN.fullmatch(name)) is not None
-    ]
+    offsets = [(record, *unknown) for record in records for unknown in record.unknowns]
     probe = included(tree.headers)
     start = probe.count("\n") + 1
-    probe += "".join(f'_Static_assert(__builtin_offsetof({record.name}, {name}) == {offset}, "");\n' for record, name, offset in offsets)
+    probe += "".join(f'_Static_assert({place_of(record, base, name)} == {offset}, "");\n' for record, base, name, offset in offsets)
     done = run([*options.gcc, "-fsyntax-only", "-x", "c", "-"], tree, probe)
     wrong = sorted({int(line) - start for line in re.findall(r"^<stdin>:(\d+):\d+: error", done.stderr, re.MULTILINE)})
     if done.returncode and (not wrong or wrong[0] < 0):
         raise Refused("include", 0, f"gcc refuses the headers together: {done.stderr.strip()[:2000]}")
     for rank in wrong:
-        record, name, _ = offsets[rank]
-        yield Refusal(record.path, record.line, f"{name} is not at its offset in {record.name}")
+        record, base, name, _ = offsets[rank]
+        yield Refusal(record.path, record.line, f"{base}{name} is not at its offset in {record.name}")
 
 
-def measure(tree: Tree, options: Options, types: list[str]) -> dict[str, tuple[int, int]]:
-    if not types:
+def place_of(record: Record, base: str, name: str) -> str:
+    whole = f"__builtin_offsetof({record.name}, {base}{name})"
+    return f"{whole} - __builtin_offsetof({record.name}, {base.removesuffix('.')})" if base else whole
+
+
+@dataclass(frozen=True)
+class Kind:
+    size: int
+    align: int
+    form: int
+    is_signed: int
+    is_bool: int
+    pointed: int
+    is_constant: int
+
+
+def pointed_by(kind: str, complete: frozenset[str]) -> str | None:
+    if "(*" in kind or not kind.endswith("*"):
+        return None
+    pointed = QUALIFIED.sub("", kind.removesuffix("*"))
+    bare = pointed.removeprefix("const ").removeprefix("volatile ")
+    return None if bare == "void" or (is_aggregate(bare) and bare not in complete) else pointed
+
+
+def row_of(kind: str, complete: frozenset[str]) -> str:
+    signed = "0" if is_aggregate(kind) or is_pointer(kind) else f"({kind})-1 < ({kind})1"
+    pointed = pointed_by(kind, complete)
+    constant = int(is_pointer(kind) and kind.startswith("const "))
+    form = f"__builtin_classify_type(*(__typeof__({kind}) *)0)"
+    size = "0" if pointed is None else f"sizeof({pointed})"
+    return f"\t{{ sizeof({kind}), _Alignof({kind}), {form}, {signed}, __builtin_types_compatible_p({kind}, bool), {size}, {constant} }},\n"
+
+
+def measure(tree: Tree, options: Options, declared: Declared) -> dict[str, Kind]:
+    used = {kind for each in declared.prototypes for _, kind in each.parameters} | {each.result for each in declared.prototypes}
+    kinds = sorted(used - {"void"})
+    if not kinds:
         return {}
-    rows = "".join(f"\t{{ sizeof({each}), _Alignof({each}) }},\n" for each in types)
-    probe = f"{included(tree.headers)}\nconst unsigned int measures[][2];\nconst unsigned int measures[][2] = {{\n{rows}}};\n"
+    complete = frozenset(record.name for record in declared.records)
+    rows = "".join(row_of(kind, complete) for kind in kinds)
+    probe = f"{included(tree.headers)}\nconst unsigned int measures[][7];\nconst unsigned int measures[][7] = {{\n{rows}}};\n"
     with tempfile.TemporaryDirectory(prefix="decomp-check-") as folder:
         output = Path(folder) / "measures.o"
         done = run([*options.gcc, "-c", "-x", "c", "-", "-o", str(output)], tree, probe)
@@ -86,19 +118,10 @@ def measure(tree: Tree, options: Options, types: list[str]) -> dict[str, tuple[i
             raise Refused("include", 0, f"gcc cannot measure the types: {done.stderr.strip()[:2000]}")
         elf = read_elf("measures.o", output.read_bytes())
     content = next(section.content for section in elf.sections if section.name == ".rodata.measures")
-    return dict(zip(types, MEASURE.iter_unpack(content), strict=True))
+    return {kind: Kind(*row) for kind, row in zip(kinds, MEASURE.iter_unpack(content), strict=True)}
 
 
-def words_of(prototype: Prototype, sizes: dict[str, tuple[int, int]]) -> int:
-    words = int(is_aggregate(prototype.result) and sizes[prototype.result][0] > WORD)
-    for _, kind in prototype.parameters:
-        size, align = sizes[kind]
-        words += words % 2 if align > WORD else 0
-        words += (size + WORD - 1) // WORD
-    return words
-
-
-def check_prototypes(tree: Tree, options: Options, game: GameMap, symbols: Symbols, prototypes: tuple[Prototype, ...], common: frozenset[str]) -> Iterator[Refusal]:
+def check_prototypes(symbols: Symbols, prototypes: tuple[Prototype, ...], common: frozenset[str]) -> Iterator[Refusal]:
     first: dict[str, Prototype] = {}
     for each in prototypes:
         if each.name in first:
@@ -106,25 +129,6 @@ def check_prototypes(tree: Tree, options: Options, game: GameMap, symbols: Symbo
         elif each.name not in common and not symbols.is_function(each.name):
             yield Refusal(each.path, each.line, f"{each.name} is not a function of {FOLDER}")
         first.setdefault(each.name, each)
-    placed = [each for each in first.values() if symbols.is_function(each.name)]
-    kinds = {kind for each in placed for _, kind in each.parameters} | {each.result for each in placed if is_aggregate(each.result)}
-    sizes = measure(tree, options, sorted(kinds))
-    unread = Counter(symbols.by_name[each.name].module for each in placed) - Counter(dict.fromkeys(game.flows, len(placed)))
-    for module, count in sorted(unread.items()):
-        yield Refusal("map.lock", 0, f"map/{module}/flow.json is not pinned: the arguments of {count} functions are not checked")
-    for each in placed:
-        place = symbols.by_name[each.name].place
-        if place[0] in unread:
-            continue
-        read = game.arguments.get(place)
-        if read is None:
-            yield Refusal(each.path, each.line, f"map/{place[0]}/flow.json says nothing of {each.name}")
-        elif read > words_of(each, sizes):
-            yield Refusal(each.path, each.line, f"{each.name} reads {read} words of arguments, its prototype has {words_of(each, sizes)}")
-
-
-def parameters_of(prototypes: tuple[Prototype, ...]) -> frozenset[str]:
-    return frozenset(name for each in prototypes for name, _ in each.parameters if name)
 
 
 def check_variables(symbols: Symbols, variables: tuple[Variable, ...]) -> Iterator[Refusal]:

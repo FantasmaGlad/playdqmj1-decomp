@@ -5,7 +5,7 @@ from tests.sample import DRAW, PICK, RESTART, SPARE, SampleCase
 WHEEL, HEADER, RANDOM = "battle/wheel.c", "include/battle/wheel.h", "lib/random.c"
 RESET = "\twheel->turns = 0;\n"
 PROTOTYPE = "void restart_wheel(struct wheel *wheel);\n"
-TEXTUAL = {"style", "content", "format", "layers", "casts", "records", "variables"}
+TEXTUAL = {"style", "content", "format", "layers", "syntax", "records", "variables"}
 Case = tuple[str, str, str, str, str]
 
 STYLE: list[Case] = [
@@ -27,21 +27,21 @@ STYLE: list[Case] = [
     ("style", HEADER, "#ifndef BATTLE_WHEEL_H\n#define BATTLE_WHEEL_H", "#ifndef WHEEL\n#define WHEEL", r"not guarded by BATTLE_WHEEL_H"),
     ("content", WHEEL, RESET, '\twheel->turns = sizeof("Slime");\n', r"a string"),
     ("content", WHEEL, RESET, "\twheel->turns = 'S';\n", r"a character constant"),
-    ("content", WHEEL, "{ 0, 2, 4 }", "{ 0, 2, 4, 5, 6, 7, 8, 9, 1 }", r"a table of 9 values, 8 at most"),
-    ("content", WHEEL, "{ 0, 2, 4 }", "{ 0, 2, SLOTS, SLOTS, 1, 1, 1, 1, 1 }", r"a table of 9 values"),
+    ("syntax", WHEEL, "{ 0, 2, 4 }", "{ 0, 2, 4, 5, 6, 7, 8, 9, 1 }", r"a table of 9 values, 8 at most"),
+    ("syntax", WHEEL, "{ 0, 2, 4 }", "{ 0, 2, SLOTS, SLOTS, 1, 1, 1, 1, 1 }", r"a table of 9 values"),
     ("content", WHEEL, RESET, "\twheel->turns = 0x536c696d6553ULL >> 40;\n", r"more than 32 bits"),
     ("content", WHEEL, RESET, "\twheel->turns = (u8)1.5;\n", r"1\.5 is not an integer"),
     ("format", WHEEL, RESET, "\twheel->turns=0;\n", r"wheel\.c:\d+: not formatted"),
 ]
 MEANING: list[Case] = [
     ("layers", RANDOM, '#include "lib/random.h"\n', '#include "lib/random.h"\n#include "battle/wheel.h"\n', r"lib does not depend on battle"),
-    ("casts", WHEEL, RESET, "\twheel->turns = (u32)wheel;\n", r"wheel\.c:\d+: a pointer turned into an address"),
-    ("casts", WHEEL, RESET, "\t*(volatile u16 *)0x04000208 = 0;\n", r"wheel\.c:\d+: an address turned into a pointer"),
-    ("casts", WHEEL, RESET, "\textern u32 draw_state;\n\n\twheel->turns = draw_state;\n", r"wheel\.c:\d+: draw_state is declared inside a function"),
-    ("casts", WHEEL, RESET, "\tvoid stop_wheel(void);\n\n\twheel->turns = 0;\n", r"stop_wheel is declared inside a function"),
-    ("casts", WHEEL, "s32 pick_slot(struct", "void stop_wheel(void);\n\ns32 pick_slot(struct", r"stop_wheel is declared here"),
-    ("casts", WHEEL, "static const u8 doubled", "extern u32 wheel_labels;\n\nstatic const u8 doubled", r"wheel_labels belongs to a header"),
-    ("casts", HEADER, PROTOTYPE, PROTOTYPE + "typedef struct wheel round;\n", r"round hides a structure"),
+    ("syntax", WHEEL, RESET, "\twheel->turns = (u32)wheel;\n", r"wheel\.c:\d+: a pointer turned into an address"),
+    ("syntax", WHEEL, RESET, "\t*(volatile u16 *)0x04000208 = 0;\n", r"wheel\.c:\d+: an address turned into a pointer"),
+    ("syntax", WHEEL, RESET, "\textern u32 draw_state;\n\n\twheel->turns = draw_state;\n", r"wheel\.c:\d+: draw_state is declared inside a function"),
+    ("syntax", WHEEL, RESET, "\tvoid stop_wheel(void);\n\n\twheel->turns = 0;\n", r"stop_wheel is declared inside a function"),
+    ("syntax", WHEEL, "s32 pick_slot(struct", "void stop_wheel(void);\n\ns32 pick_slot(struct", r"stop_wheel is declared here"),
+    ("syntax", WHEEL, "static const u8 doubled", "extern u32 wheel_labels;\n\nstatic const u8 doubled", r"wheel_labels belongs to a header"),
+    ("syntax", HEADER, PROTOTYPE, PROTOTYPE + "typedef struct wheel round;\n", r"round hides a structure"),
     ("variables", HEADER, PROTOTYPE, PROTOTYPE + "\nextern u32 wheel_label;\n", r"wheel_label is not a variable of rom/eur"),
     ("variables", HEADER, PROTOTYPE, PROTOTYPE + "\nextern u32 draw_state;\n", r"draw_state is already declared"),
     ("records", HEADER, "SIZE_IS(struct wheel, 0x10);\n\n", "", r"the size of struct wheel is not frozen"),
@@ -62,20 +62,20 @@ LISTS: list[Case] = [
     ("bounds", "rom/eur/ranges.txt", "a slot or none", 'a slot or "none"', r"without a quotation"),
     ("bounds", "rom/eur/ranges.txt", "pick_slot -1 7", "pick_slot 7 -1", r"not a range of 32 bits"),
     ("bounds", "rom/eur/ranges.txt", "result pick_slot", "result pick_slots", r"pick_slots is not a function"),
-    ("bounds", "rom/eur/ranges.txt", "parameter count", "parameter counts", r"no prototype has a parameter named counts"),
+    ("bounds", "rom/eur/ranges.txt", "parameter count", "parameter counts", r"no prototype has an integer parameter named counts"),
     ("bounds", "rom/eur/ranges.txt", "buffer pick_slot 0 16", "buffer pick_slot 16", r"ranges\.txt:1: write result"),
     ("bounds", "rom/eur/ranges.txt", "buffer pick_slot 0 16 : the caller owns one wheel\n", "result draw_below 0 9 : below\nresult draw_below 0 9 : again\n", r"the lines are not sorted"),
-    ("bounds", "rom/eur/ranges.txt", "result pick_slot -1 7 : a slot or none\n", "result pick_slot -1 7 : a slot or none\nresult pick_slot -1 7 : b\n", r"the same line is at"),
+    ("bounds", "rom/eur/ranges.txt", "result pick_slot -1 7 : a slot or none\n", "result pick_slot -1 7 : a slot or none\nresult pick_slot -1 7 : b\n", r"result pick_slot is already at rom/eur/ranges\.txt:3"),
     ("bounds", "rom/eur/domains.txt", "wheel_labels", "wheel_label", r"wheel_label is neither a symbol nor an address"),
     ("bounds", "rom/eur/domains.txt", "wheel_labels", "@0x09000000", r"0x09000000 is neither"),
-    ("bounds", "rom/eur/infeasible.txt", f"{PICK + 4:#010x}", f"{SPARE:#010x}", r"is outside pick_slot"),
-    ("bounds", "rom/eur/infeasible.txt", "taken", "True", r"write <function> 0x<address> <taken or passed>"),
+    ("bounds", "rom/eur/infeasible.txt", f"{PICK + 4:#010x}", f"{SPARE:#010x}", r"0x021f00c0 is not an instruction of pick_slot"),
+    ("bounds", "rom/eur/infeasible.txt", "taken", "True", r"write <function> 0x<address> <taken, passed or equal>"),
     ("bounds", "rom/eur/justified.txt", "result draw_below", "result draw_state", r"draw_state is not a function"),
     ("bounds", "rom/eur/data.txt", "0x021f0180 32", "0x021f0180 9999", r"goes past the end of overlay1"),
     ("bounds", "rom/eur/data.txt", "0x0 0x4", "0x0 0x6", r"not sorted words"),
     ("bounds", "rom/eur/data.txt", "4 draw_state", "4 wheel_labels", r"wheel_labels is not the data symbol"),
     ("bounds", "rom/eur/data.txt", "arm9 0x02000400 4 draw_state\n", "arm9 0x02000400 4 draw_state\narm9 0x02000402 4 arm9_02000402\n", r"overlap or are not sorted"),
-    ("analyses", "rom/eur/analyses.txt", "", "gcc battle/wheel.c pick_slot analyzer-null-dereference : as the game\n", r"no analysis finds this"),
+    ("analyses", "rom/eur/analyses.txt", "", "gcc battle/wheel.c pick_slot analyzer-null-dereference 1 : as the game\n", r"the analyses find this 0 times, not 1"),
     ("maintainers", "MAINTAINERS", "F:\tlib/\n", "", r"lib/random\.c: no entry of MAINTAINERS covers it"),
     ("maintainers", "MAINTAINERS", "F:\tlib/\n", "F:\tlibs/\n", r"libs/ matches no file"),
     ("maintainers", "MAINTAINERS", "BATTLES\nS:\tMaintained\n", "BATTLES\n", r"BATTLES needs one S:"),
@@ -93,6 +93,7 @@ OBJECTS: list[Case] = [
     ("objects", RANDOM, "u32 draw_below(", "static const u32 kept[9] __attribute__((used)) = { 1 };\n\nu32 draw_below(", r"\.rodata\.kept belongs to no function"),
     ("objects", RANDOM, "u32 draw_below(", "__attribute__((section(\".text.x\"))) u32 draw_below(", r"draw_below: it is not alone in a section named"),
     ("lock", RANDOM, "* 5", "* 7", r"build/lib/random\.o is not the locked object"),
+    ("evidence", RANDOM, "* 5", "* 7", r"draw_below: the evidence is that of another object"),
 ]
 
 

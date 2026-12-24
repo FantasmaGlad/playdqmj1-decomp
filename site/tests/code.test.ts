@@ -3,81 +3,85 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writ
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, test } from "node:test";
+import { checkCode } from "../src/code/check.ts";
+import { excerptsOf } from "../src/code/excerpt.ts";
+import { type Library, readLibrary } from "../src/code/library.ts";
 import { isRawName } from "../src/code/names.ts";
-import { callsOf } from "../src/code/calls.ts";
-import { checkCode, CLANG } from "../src/code/check.ts";
-import { readLibrary } from "../src/code/library.ts";
-import { CODE, sampleAtlas, type Written } from "./fixture.ts";
+import { sampleAtlas, TREE } from "./fixture.ts";
 
 const folder = mkdtempSync(join(tmpdir(), "decomp-code-"));
 after(() => rmSync(folder, { recursive: true, force: true }));
-const FUNCTION = "overlay1/0x021f0040.c";
-const RAW = "overlay1/0x021f0000.c";
-const TYPES = "overlay1/types.h";
-const read = (path: string): string => readFileSync(join(CODE, path), "utf8");
+const [RAW, WHEEL, PROOF, NAMES] = ["code/overlay1/0x021f0000.c", "battle/wheel.c", "proof/overlay1.json", "rom/eur/overlay1.sym"];
+const PICK = "overlay1/0x021f0040";
+const read = (path: string): string => readFileSync(join(TREE, path), "utf8");
 
 let copies = 0;
-function check(changes: Readonly<Record<string, (text: string) => string>>, map: (map: Written) => void = () => undefined): void {
+function check(changes: Readonly<Record<string, (text: string) => string>>, added: Readonly<Record<string, string>> = {}): Library {
   const copy = join(folder, String((copies += 1)));
-  cpSync(CODE, copy, { recursive: true });
-  for (const [path, change] of Object.entries(changes)) {
-    writeFileSync(join(copy, path), change(read(path)));
+  cpSync(TREE, copy, { recursive: true });
+  const texts = [...Object.entries(changes).map(([path, change]) => [path, change(read(path))] as const), ...Object.entries(added)];
+  for (const [path, text] of texts) {
+    mkdirSync(dirname(join(copy, path)), { recursive: true });
+    writeFileSync(join(copy, path), text);
   }
   const library = readLibrary(copy);
-  checkCode(copy, sampleAtlas(map, library), library);
+  checkCode(sampleAtlas(undefined, library), library);
+  return library;
 }
 const replace = (from: string, to: string) => (text: string): string => {
   assert.ok(text.includes(from), from);
   return text.replace(from, to);
 };
 
-test("the sample is admitted, with the common header of the repository, which never changes", () => {
-  check({});
-  assert.equal(readFileSync(new URL("../../code/pseudocode.h", import.meta.url), "utf8"), read("pseudocode.h"));
-  for (const more of ['#include "/etc/hostname"\n', 'static const char slime[] = "Slime";\n', "\n"]) {
-    assert.throws(() => check({ "pseudocode.h": (text) => text + more }), /code\/pseudocode\.h: digest [0-9a-f]{64}, [0-9a-f]{64} expected/);
-  }
+test("a function is shown in C once it is written, and as a draft before", () => {
+  const { code } = check({});
+  assert.deepEqual([...code].map(([key, { state, file }]) => [key, state, file]).sort(), [["overlay1/0x021f0000", "raw", RAW], [PICK, "done", WHEEL]]);
+  const draft = readFileSync(new URL("fixture/raw/0x021f0040.c", import.meta.url), "utf8");
+  const drafted = check({ [WHEEL]: replace("pick_weighted_slot", "pick_slot") }, { [`code/${PICK}.c`]: draft });
+  assert.equal(drafted.code.get(PICK)?.state, "raw");
+  assert.throws(() => check({}, { [`code/${PICK}.c`]: draft }), /battle\/wheel\.c and code\/overlay1\/0x021f0040\.c hold the same function/);
 });
 
-test("the sample is admitted as the decompiler writes it, then once it is reviewed", () => {
-  const raw = readFileSync(new URL("fixture/raw/0x021f0040.c", import.meta.url), "utf8");
-  assert.match(raw, /^#pragma pseudocode raw\n/);
-  assert.match(read(FUNCTION), /^#pragma pseudocode reviewed\n/);
-  check({ [FUNCTION]: () => raw });
+test("the C of a folder that the tools make is not that of the repository", () => {
+  const spun = "void restart_wheel(struct wheel *wheel)\n{\n}\n";
+  const made = Object.fromEntries(["build", "debug", "site", "scripts", ".cache"].map((name) => [`${name}/wheel.c`, spun]));
+  assert.equal(check({}, made).code.get("overlay1/0x021f0000")?.state, "raw");
+  assert.throws(() => check({}, { "battle/other.c": spun }), /battle\/other\.c and code\/overlay1\/0x021f0000\.c hold the same function/);
 });
 
-test("a reviewed file that breaks the style is refused with its cause", () => {
-  const cases: [string, string, string, RegExp][] = [
-    ["no header", "#pragma pseudocode reviewed\n", "", /the first line is neither/],
-    ["another state", "pseudocode reviewed", "pseudocode done", /the first line is neither/],
-    ["no types", '#include "types.h"\n', "", /the second line is not #include "types\.h"/],
-    ["another file included", '#include "types.h"\n', '#include "types.h"\n#include "/etc/passwd"\n', /a string|a preprocessor line/],
-    ["an include spelled otherwise", '#include "types.h"\n', '#include "types.h"\n%:include <stdio.h>\n', /an alternative spelling/],
-    ["a string", "return NO_SLOT;", 'return (s32)"Slime";', /a string, line 9 of the code/],
-    ["a character", "== 0)", "== 'S')", /a character constant/],
-    ["Japanese text", "u32 total", "u32 \u30b9\u30e9", /outside printable ASCII/],
-    ["a line comment", "u32 total = 0;", "u32 total = 0; // sum", /a comment/],
-    ["a block comment", "u32 total = 0;", "u32 total = 0; /* sum */", /a comment/],
-    ["a table of values", "u32 total = 0;", "u32 total = 0;\n    u8 name[4] = {0x53, 0x6c, 0x69, 0x6d};", /a table of values/],
-    ["a macro", "u32 total = 0;", "u32 total = 0;\n#define X 1", /a preprocessor line/],
-    ["goto", "return NO_SLOT;\n    }", "goto end;\n    }", /goto/],
-    ["a decompiler name", "u32 drawn", "u32 uVar1", /uVar1 is a name left by the decompiler/],
-    ["a register of the decompiler", "u32 drawn", "u32 extraout_r1", /extraout_r1 is a name left by the decompiler/],
-    ["another one", "u32 drawn", "u32 unaff_r4", /unaff_r4 is a name left/],
-    ["an integer without its size", "u32 total", "long total", /an integer without its size/],
-    ["a table without a name", "u32 total = 0;", "u32 total = ((const u8[]){0x53, 0x6c})[0];", /a table of values, or a type, after \)/],
-    ["values hidden in an enumeration", "u32 total = 0;", "enum { A = 0x536c };\n    u32 total = 0;", /a table of values, or a type, after enum/],
-    ["assembly", "u32 total = 0;", "u32 total = 0;\n    asm(0);", /a word that pseudocode does not use/],
-    ["a compiler builtin", "u32 total = 0;", "u32 total = 0;\n    __builtin_trap();", /reserved for the compiler/],
-    ["a long line", "u32 total = 0;", `u32 total = 0${" + 0".repeat(20)};`, /more than 80 characters/],
-    ["a space at the end", "u32 total = 0;", "u32 total = 0; ", /a space at the end of a line/],
-    ["no last line break", "    return NO_SLOT;\n}\n", "    return NO_SLOT;\n}", /one line break/],
-  ];
-  for (const [name, from, to, cause] of cases) assert.throws(() => check({ [FUNCTION]: replace(from, to) }), cause, name);
+test("the state of a function is computed from its evidence", () => {
+  const state = (from: string, to: string): string | undefined => check({ [PROOF]: replace(from, to) }).code.get(PICK)?.state;
+  assert.equal(state('"passages": 3', '"passages": 0'), "unreached");
+  assert.equal(state(read(PROOF).slice(read(PROOF).indexOf('"scenes"')), '"scenes": []}]}'), "reviewed");
+  assert.equal(state(`"reviewed": "${"d".repeat(64)}"`, '"reviewed": null'), "equal");
+  assert.equal(state(`"reviewed": "${"d".repeat(64)}"`, `"reviewed": "${"e".repeat(64)}"`), "equal");
+  assert.equal(state('"verdict": "equal"', '"verdict": "PARTIAL"'), "written");
+  assert.equal(state('"address": "0x021f0040"', '"address": "0x021f00c0"'), "written");
+  assert.throws(() => state('"verdict": "equal"', '"verdict": "yes"'), /verdict: "yes" is not one of/);
+  assert.throws(() => state('"module": "overlay1"', '"module": "overlay0"'), /it names the module overlay0/);
 });
 
-test("a raw file admits known forms only, and none of them shows a text of the game", () => {
+test("an excerpt holds the function and what it uses, in the order of the file", () => {
+  const excerpts = excerptsOf(read(WHEEL));
+  assert.deepEqual([...excerpts.keys()], ["pick_weighted_slot", "stop_wheel"]);
+  for (const text of ["#define LEAST 2", "struct tally {", "enum side {", "doubled[]", "static u32 weight_of", "return SIDE_RIGHT;\n}\n"]) assert.ok(excerpts.get("pick_weighted_slot")?.includes(text), text);
+  for (const text of ["halved", "half_of", "stop_wheel", "#include"]) assert.ok(!excerpts.get("pick_weighted_slot")?.includes(text), text);
+  assert.equal(excerpts.get("stop_wheel"), "static const u8 halved[] = { 0, 1, 1 };\n\nstatic u32 half_of(u32 weight)\n{\n\treturn halved[weight & 1];\n}\n\nvoid stop_wheel(struct wheel *wheel)\n{\n\twheel->turns = half_of(wheel->turns);\n}\n");
+});
+
+test("the name of a function is that of the C, without moving its page", () => {
+  const library = check({ [NAMES]: replace("restart_wheel", "spin_wheel") });
+  const entry = sampleAtlas(undefined, library).entryAt({ module: "overlay1", address: "0x021f0000" });
+  assert.equal(entry?.name, "spin_wheel");
+  assert.throws(() => check({ [NAMES]: (text) => `${text}draw_below 0x021f00c0\n` }), /draw_below or its address is given twice/);
+  assert.throws(() => check({ [NAMES]: (text) => `${text}wheel 21f00c0\n` }), /overlay1\.sym:3: write <name> <address>/);
+  assert.throws(() => check({ [NAMES]: (text) => `${text}start_up 0x021f00c0\n` }), /the name start_up already belongs to arm9\/0x02000000/);
+});
+
+test("a draft admits known forms only, and none of them shows a text of the game", () => {
   const cases: [string, string, RegExp][] = [
+    ["#pragma pseudocode raw\n", "", /the first line is not "#pragma pseudocode raw"/],
+    ["return;\n}\n", "return;\n}", /one line break/],
     ["s_021f0180", '"Slime"', /a string/],
     ["s_021f0180", "s_Slime_attacks_021f0180", /s_Slime_attacks_021f0180 is not a name the decompiler gives to an address/],
     ["s_021f0180", "u_Slime_021f0180", /is not a name/],
@@ -101,7 +105,7 @@ test("a raw file admits known forms only, and none of them shows a text of the g
   for (const [from, to, cause] of cases) assert.throws(() => check({ [RAW]: replace(from, to) }), cause, to);
 });
 
-test("a raw file admits what the decompiler writes", () => {
+test("a draft admits what the decompiler writes", () => {
   const lines = [
     "undefined4 *puVar1;", "undefined auStack_1c [12];", "uStack0000000c = 1;", "byte abStack_e8 [4];", "undefined4 **ppuVar2;", "ushort local_1c;",
     "DAT_021f0180 = extraout_r1;", "_DAT_021f0180 = unaff_r4;", "PTR_s_021f0180 = PTR_DAT_021f0180;", "puVar1 = (undefined4 *)&DAT_021f0180;",
@@ -116,151 +120,18 @@ test("a raw file admits what the decompiler writes", () => {
   check({ [RAW]: replace("FUN_021f0000", "restart_wheel") });
 });
 
-test("the C syntax is checked with the types, for the integer sizes of the console", () => {
-  const syntax = /the C syntax is refused/;
-  assert.throws(() => check({ [FUNCTION]: replace("u32 total = 0;", "u32 total = ;") }), syntax);
-  assert.throws(() => check({ [FUNCTION]: replace("].weight;", "].height;") }), syntax);
-  assert.throws(() => check({ [FUNCTION]: replace("draw_below(total)", "draw_below(total, 1)") }), syntax);
-  assert.throws(() => check({ [TYPES]: replace("SIZE(struct wheel, 0x28)", "SIZE(struct wheel, 0x30)") }), syntax);
-  assert.throws(() => check({ [TYPES]: replace("slots, 0x08", "slots, 0x0c") }), syntax);
-});
-
-test("a mistake that C forgives is refused by name, whatever the version of the compiler", () => {
-  const more = (text: string) => replace("u32 total = 0;", `u32 total = 0;\n${text}`);
-  const cases: [string, (text: string) => string][] = [
-    ["unused-variable", more("    u32 forgotten;")],
-    ["unused-value", more("    total + 1;")],
-    ["parentheses", replace("if (total == 0)", "if (total = 0)")],
-    ["uninitialized", replace("u32 total = 0;", "u32 total;")],
-    ["int-conversion", replace("(wheel, slot);", "(slot, slot);")],
-    ["return-type", replace("        drawn -= weight;\n    }\n    return NO_SLOT;", "        drawn -= weight;\n    }")],
-  ];
-  for (const [name, change] of cases) assert.throws(() => check({ [FUNCTION]: change }), new RegExp(`-W${name}`), name);
-});
-
-test("the compiler has a bounded time and reads every file, one batch after the other", () => {
-  const library = readLibrary(CODE);
-  const atlas = sampleAtlas(undefined, library);
-  const slow = join(folder, "slow");
-  writeFileSync(slow, "#!/bin/sh\nexec sleep 20\n", { mode: 0o755 });
-  assert.throws(() => checkCode(CODE, atlas, library, { ...CLANG, command: slow, longestMs: 100 }), /ETIMEDOUT/);
-  assert.throws(() => checkCode(CODE, atlas, library, { ...CLANG, command: join(folder, "absent") }), /ENOENT/);
-  const [log, witness] = [join(folder, "read.log"), join(folder, "witness")];
-  writeFileSync(witness, `#!/bin/sh\nfor last; do :; done\necho "$last" >> '${log}'\n`, { mode: 0o755 });
-  checkCode(CODE, atlas, library, { ...CLANG, command: witness, batch: 1 });
-  assert.deepEqual(readFileSync(log, "utf8").trim().split("\n"), ["pseudocode.h", "arm9/types.h", TYPES, FUNCTION]);
-  checkCode(CODE, atlas, library, { ...CLANG, batch: 1 });
-});
-
-test("the calls of a reviewed file are those of the map, indirect ones apart", () => {
-  const more = (text: string) => replace("u32 total = 0;", `u32 total = 0;\n\n    ${text}`);
-  const cases: [string, (text: string) => string, RegExp][] = [
-    ["a missing call", replace("draw_below(total)", "total"), /the map has the calls draw_below, the code does not/],
-    ["an added call", more("restart_wheel(wheel);"), /the code has the calls restart_wheel, the map does not/],
-    ["an unknown name", more("shuffle(wheel);"), /the code has the calls shuffle/],
-    ["a call through a field", replace("INDIRECT(0x021f00a4, wheel->on_pick)", "wheel->on_pick"), /through on_pick is not written with INDIRECT/],
-    ["a call through brackets", replace("draw_below(total)", "(draw_below)(total)"), /through an expression is not written with INDIRECT/],
-    ["a call through a table", more("handlers[0](wheel);"), /through a table is not written with INDIRECT/],
-    ["another call address", replace("0x021f00a4", "0x021f00a8"), /the map has the indirect calls 0x021f00a4/],
-    ["an indirect call without its address", replace("0x021f00a4, ", ""), /write INDIRECT\(/],
-    ["an indirect call left aside", replace("INDIRECT(0x021f00a4, wheel->on_pick)(wheel, slot);", "weight = 0;"), /the map has the indirect calls/],
-    ["a call that only declares", replace("u32 drawn = draw_below(total);", "u32 draw_below(u32 bound);\n    u32 drawn = total;"), /draw_below \( is not the declaration of a variable/],
-    ["a call that is only measured", replace("draw_below(total)", "sizeof(draw_below(total))"), /sizeof measures something else/],
-    ["a call that is only measured, without parentheses", replace("draw_below(total)", "sizeof draw_below(total)"), /sizeof measures something else/],
-    ["a call declared after a comma", replace("draw_below(total);", "total, draw_below(u32 bound);"), /draw_below \( is not the declaration of a variable/],
-    ["a call declared in a loop", replace("for (u32 slot = 0; slot", "for (u32 slot = 0, draw_below(u32 bound); slot"), /draw_below \( is not the declaration/],
-    ["a call declared with a pointer", replace("u32 drawn = draw_below(total);", "void *draw_below(u32 bound);\n    u32 drawn = total;"), /draw_below \( is not the declaration/],
-    ["a call declared with a structure", replace("u32 drawn = draw_below(total);", "struct wheel *draw_below(u32 bound);\n    u32 drawn = total;"), /draw_below \( is not the declaration/],
-    ["a call to a variable of that name", more("pick_handler draw_below = wheel->on_pick;"), /draw_below is a variable, its call is not written with INDIRECT/],
-    ["a call to a parameter of that name", replace("u32 count)", "u32 count, pick_handler draw_below)"), /draw_below is a variable/],
-    ["another name", replace("pick_weighted_slot", "pick_slot"), /defines pick_slot, the map names it pick_weighted_slot/],
-    ["a second function", (text) => `${text}\nvoid other(void)\n{\n}\n`, /something follows the function/],
-    ["a declaration before", replace("\ns32 pick", "\nu32 other;\n\ns32 pick"), /something precedes the function/],
-  ];
-  for (const [name, change, cause] of cases) assert.throws(() => check({ [FUNCTION]: change }), cause, name);
-  assert.throws(() => check({}, (map) => (map.overlay1.functions[1]?.calls.push({ module: null, address: "0x021f0000" }))), /the calls unresolved_021f0000/);
-});
-
-test("casts and conditions are not calls", () => {
-  const source = "void f(s32 a)\n{\n    s32 b[2] = {0}, *c = b;\n    struct x *d = 0;\n    const u8 e = sizeof(struct x);\n    if (a) (a)++;\n    a = (s32)(a + 1);\n    a = (s32)(struct x *)(a);\n    while (g(a)) {\n    }\n}\n";
-  assert.deepEqual([...callsOf(source, new Set(["s32", "u8"]), "f").direct], ["g"]);
-});
-
 test("only a function of the game has a file, under its address", () => {
-  const added = (path: string): (() => void) => () => {
-    const copy = join(folder, String((copies += 1)));
-    cpSync(CODE, copy, { recursive: true });
-    mkdirSync(dirname(join(copy, path)), { recursive: true });
-    writeFileSync(join(copy, path), `#pragma pseudocode raw\nvoid FUN_${path.slice(-10, -2)}(void)\n{\n}\n`);
-    const library = readLibrary(copy);
-    checkCode(copy, sampleAtlas(undefined, library), library);
-  };
-  assert.throws(added("arm9/0x02000000.c"), /arm9\/0x02000000\.c: the origin in the map is sdk, not game/);
-  assert.throws(added("arm9/0x02000070.c"), /the origin in the map is unknown, not game/);
-  assert.throws(added("arm9/0x02000044.c"), /the map has no function there/);
-  assert.throws(added("arm9/start_up.c"), /neither <module>\/<address>\.c nor a header/);
-  assert.throws(added("arm9/0x0200004.c"), /neither <module>\/<address>\.c nor a header/);
-  assert.throws(added("overlay3/0x02000040.c"), /neither <module>\/<address>\.c nor a header/);
+  const added = (path: string): (() => void) => () => void check({}, { [`code/${path}`]: `#pragma pseudocode raw\nvoid FUN_${path.slice(-10, -2)}(void)\n{\n}\n` });
+  assert.throws(added("arm9/0x02000000.c"), /arm9\/0x02000000\.c: the origin of arm9\/0x02000000 in the map is sdk, not game/);
+  assert.throws(added("arm9/0x02000070.c"), /in the map is unknown, not game/);
+  assert.throws(added("arm9/0x02000044.c"), /the map has no function at arm9\/0x02000044/);
+  assert.throws(added("arm9/start_up.c"), /is not named <module>\/<address>\.c/);
+  assert.throws(added("arm9/0x0200004.c"), /is not named <module>\/<address>\.c/);
+  assert.throws(added("overlay3/0x02000040.c"), /is not named <module>\/<address>\.c/);
   const linked = join(folder, "linked");
-  mkdirSync(join(linked, "arm9"), { recursive: true });
-  symlinkSync("/etc/hostname", join(linked, "arm9/0x02000040.c"));
+  cpSync(TREE, linked, { recursive: true });
+  symlinkSync("/etc/hostname", join(linked, "code/overlay1/0x021f00c0.c"));
   assert.throws(() => readLibrary(linked), /is not a plain file/);
-});
-
-test("a header holds types, variables and prototypes only", () => {
-  const PROTOTYPE = "s32 pick_weighted_slot(struct wheel *wheel, u32 count);";
-  const cases: [string, string, RegExp][] = [
-    ["#define NO_SLOT -1", "#define NO_SLOT(x) x", /is not admitted/],
-    ["#define NO_SLOT -1", '#include "/etc/passwd"', /is not admitted/],
-    [PROTOTYPE, `${PROTOTYPE.slice(0, -1)} { return 0; }`, /a block that is neither a structure/],
-    [PROTOTYPE, "u32 forgotten(u32 bound);", /forgotten is not a function of overlay1/],
-    [PROTOTYPE, "u32 draw_below(u32 bound);", /draw_below is not a function of overlay1/],
-    [PROTOTYPE, "typedef s32 pick_weighted_slot(u32 count);", /pick_weighted_slot is not a function of overlay1/],
-    [PROTOTYPE, "typedef u32 draw_below;", /draw_below is a function of the map, not another name/],
-    [PROTOTYPE, "enum { draw_below };", /draw_below is a function of the map, not another name/],
-    ["u32 turns;", "u32 turns; // left", /a comment/],
-    ["u32 turns;", "long turns;", /an integer without its size/],
-    ["u32 turns;", "__attribute__((packed)) u32 turns;", /a word that a header does not use/],
-    [PROTOTYPE, "u8 names[2] = {1, 2};", /a value outside an enumeration|a block that is neither/],
-    [PROTOTYPE, "u32 seed = 0x656d696c\n;", /a value outside an enumeration/],
-    [PROTOTYPE, "u32 seed;", /u32 seed is neither a type, a prototype nor a VARIABLE/],
-    [PROTOTYPE, "u32 (*handler)(u32 count);", /is neither a type, a prototype nor a VARIABLE/],
-    [PROTOTYPE, "struct pair { u32 one; } pairs[2];", /is neither a type, a prototype nor a VARIABLE/],
-    [PROTOTYPE, "extern u32 seed;", /a word that a header does not use/],
-    [PROTOTYPE, "VARIABLE(0x021f0180, u32 labels);", /the variable 0x021f0180 is named labels, the map names it wheel_labels/],
-    [PROTOTYPE, "VARIABLE(0x021f0180, struct slot (*labels)[8]);", /the variable 0x021f0180 is named labels/],
-    [PROTOTYPE, "VARIABLE(0x021f0184, u32 labels);", /the map names it overlay1_data_021f0184/],
-    [PROTOTYPE, "VARIABLE(0x02000400, u32 draw_state);", /0x02000400 is outside overlay1/],
-    [PROTOTYPE, "VARIABLE(seed, u32 seed);", /write VARIABLE/],
-    [PROTOTYPE, "u32 overlay1_data_021f0184;", /is neither a type, a prototype nor a VARIABLE/],
-  ];
-  for (const [from, to, cause] of cases) assert.throws(() => check({ [TYPES]: replace(from, to) }), cause, to);
-});
-
-test("a header admits what the style asks for", () => {
-  const PROTOTYPE = "s32 pick_weighted_slot(struct wheel *wheel, u32 count);";
-  const admitted = [
-    "typedef u32 (*measure_handler)(struct wheel *wheel);",
-    "typedef bool (*test_handler)(struct wheel *wheel);",
-    "typedef u8 *(*find_handler)(struct wheel *wheel);",
-    "enum color { COLOR_NONE, COLOR_RED = 4, COLOR_BLUE = 0x10 };",
-    "struct pair { union { u32 whole; u16 half[2]; }; };\nSIZE(struct pair, 0x04);",
-    "VARIABLE(0x021f0180, u32 wheel_labels[8]);",
-    "VARIABLE(0x021f0184, struct wheel *overlay1_data_021f0184);",
-    "VARIABLE(0x021f0180, struct slot (*wheel_labels)[8]);",
-    "VARIABLE(0x021f0184, pick_handler overlay1_data_021f0184[8]);",
-    "#define INTERRUPT_MASTER 0x04000208",
-  ];
-  for (const line of admitted) check({ [TYPES]: replace(PROTOTYPE, `${line}\n\n${PROTOTYPE}`) });
-  check({ [TYPES]: replace(PROTOTYPE, `${PROTOTYPE}\nvoid unresolved_021f0040(void);`) }, (map) => map.overlay1.functions[0]?.calls.push({ module: null, address: "0x021f0040" }));
-});
-
-test("a case that runs on and a hardware register have one way to be written", () => {
-  const more = (text: string) => ({ [FUNCTION]: replace("u32 total = 0;", `u32 total = 0;\n\n${text}`) });
-  const cases = (end: string): string => `    switch (count) {\n    case 0:\n        total = 1;\n${end}    case 1:\n        total = 2;\n        break;\n    default:\n        break;\n    }`;
-  check(more(cases("        [[fallthrough]];\n")));
-  assert.throws(() => check(more(cases(""))), /-Wimplicit-fallthrough/);
-  check({ ...more("    *(volatile u16 *)INTERRUPT_MASTER = 0;"), [TYPES]: replace("#define NO_SLOT -1", "#define NO_SLOT -1\n#define INTERRUPT_MASTER 0x04000208") });
 });
 
 test("a name of the decompiler carries no text in its numbers", () => {

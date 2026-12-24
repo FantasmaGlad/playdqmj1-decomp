@@ -13,6 +13,7 @@ const TYPES: Record<string, (value: Json) => boolean> = {
   array: (value) => Array.isArray(value),
   string: (value) => typeof value === "string",
   integer: (value) => Number.isSafeInteger(value),
+  boolean: (value) => typeof value === "boolean",
   null: (value) => value === null,
 };
 const patterns = (source: string): RegExp => new RegExp(source, "u");

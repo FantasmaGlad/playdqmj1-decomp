@@ -13,7 +13,5 @@ const SWITCHES = `switchD_${ADDRESS}_(?:default|caseD_[0-9a-f]{1,8})|UNRECOVERED
 const OPERATIONS = `(?:CONCAT|SUB|ZEXT|SEXT|CARRY|SCARRY|SBORROW|ABS)\\d{1,3}|LZCOUNT|POPCOUNT|NAN|software_(?:interrupt|bkpt|hlt)|SupervisorCall|halt_baddata|coprocessor_(?:function|load|store|loadlong|storelong|moveto|movefrom|movefromRt)2?|coproc_move(?:to|from)(?:_(?:${COPROCESSOR}))+`;
 
 const RAW = new RegExp(`^(?:${[TYPES, LOCALS, REGISTERS, LABELS, SWITCHES, OPERATIONS].join("|")})$`);
-const KEPT = new Set(["bool", "true", "false"]);
 
 export const isRawName = (name: string): boolean => RAW.test(name);
-export const isLeftover = (name: string): boolean => RAW.test(name) && !KEPT.has(name);

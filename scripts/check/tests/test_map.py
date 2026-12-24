@@ -30,15 +30,43 @@ class Mapped(SampleCase):
             else:
                 next(each for each in flow["functions"] if each["address"] == f"{DRAW:#010x}").update(change)
             self.sample.pin(files)
-            return self.refused("prototypes")
+            return self.refused("arguments")
 
-        self.assertRegex(pinned({"arguments": ["r0", "r1"]}), r"random\.h:\d+: draw_below reads 2 words of arguments, its prototype has 1")
-        self.assertRegex(pinned({"arguments": ["r1"]}), r"draw_below reads 2 words")
-        self.assertRegex(pinned({"stack_arguments": [0]}), r"draw_below reads 5 words")
+        self.assertRegex(pinned({"arguments": ["r0", "r1"]}), r"random\.h:\d+: draw_below reads the word 1 of its arguments, its prototype has 1")
+        self.assertRegex(pinned({"arguments": ["r1"]}), r"draw_below never reads bound: name it unused\n[^\n]*draw_below reads the word 1 ")
+        self.assertRegex(pinned({"stack_arguments": [0]}), r"draw_below reads the word 4 of its arguments")
         self.assertRegex(pinned({"address": "0x02000048"}), r"map/arm9/flow\.json says nothing of draw_below")
         self.assertRegex(pinned({"stack_arguments": 1}), r"map/arm9/flow\.json: not of the form that this check reads")
         self.assertRegex(pinned(None), r"map\.lock: map/arm9/flow\.json is not pinned: the arguments of 1 functions are not checked")
         self.assertEqual(pinned({}), "")
+
+    def test_an_argument_that_is_never_read_is_named_unused(self) -> None:
+        header, source = "include/battle/wheel.h", "battle/wheel.c"
+        for name, cause in (("extra", r"restart_wheel never reads extra: name it unused"), ("unused", None), ("unused_1", None)):
+            prototype = f"void restart_wheel(struct wheel *wheel, u32 {name})"
+            self.sample.write(header, WRITTEN[header].replace("void restart_wheel(struct wheel *wheel)", prototype))
+            self.sample.write(source, WRITTEN[source].split("static const")[0])
+            with self.subTest(name=name):
+                self.assertRegex(self.refused("arguments"), cause or r"^$")
+        self.sample.write(header, WRITTEN[header].replace("(struct wheel *wheel, u32 count)", "(struct wheel *wheel, u32 unused)"))
+        self.assertRegex(self.refused("arguments"), r"pick_slot reads unused: name it for its role")
+        self.sample.write(header, WRITTEN[header])
+        self.sample.write(source, WRITTEN[source])
+
+    def test_an_uncertain_argument_is_named_and_refuses_nothing(self) -> None:
+        def noted(*arguments: str) -> tuple[list[str], list[str]]:
+            files = map_files()
+            for each in files["map/overlay1/flow.json"]["functions"]:
+                if each["address"] == f"{PICK:#010x}":
+                    each["uncertain_arguments"] = [{"argument": name, "reason": "unknown function"} for name in arguments]
+            self.sample.pin(files)
+            session = self.sample.session()
+            return [str(each) for each in session.refusals(["arguments"])], [each.cause for each in session.notes]
+
+        doubt = "of its arguments, unknown function: its prototype does not say so"
+        self.assertEqual(noted("r1", "r3", "stack0"), ([], [f"pick_slot may read the word 3 {doubt}", f"pick_slot may read the word 4 {doubt}"]))
+        self.assertEqual(noted(), ([], []))
+        self.sample.pin(map_files())
 
     def test_words_of_arguments_follow_the_call_standard(self) -> None:
         header, source = "include/battle/wheel.h", "battle/wheel.c"
@@ -52,9 +80,46 @@ class Mapped(SampleCase):
             with self.subTest(prototype=prototype):
                 self.sample.write(header, WRITTEN[header].replace(wide, prototype))
                 self.sample.write(source, WRITTEN[source].split("static const")[0])
-                self.assertRegex(self.refused("prototypes"), rf"pick_slot reads {words + 1} words of arguments, its prototype has {words}")
+                self.assertRegex(self.refused("arguments"), rf"pick_slot reads the word {words} of its arguments, its prototype has {words}")
         self.sample.write(header, WRITTEN[header])
         self.sample.write(source, WRITTEN[source])
+        self.sample.pin(map_files())
+
+    def test_a_small_result_takes_no_argument(self) -> None:
+        header, source = "include/battle/wheel.h", "battle/wheel.c"
+        small = "struct small {\n\tu32 word;\n};\n\nSIZE_IS(struct small, 4);\n\nstruct wheel {"
+        self.sample.write(header, WRITTEN[header].replace("struct wheel {", small, 1).replace("s32 pick_slot", "struct small pick_slot"))
+        self.sample.write(source, "")
+        self.assertEqual(self.refused("arguments"), "")
+        self.sample.write(header, WRITTEN[header])
+        self.sample.write(source, WRITTEN[source])
+
+    def test_a_register_that_no_prototype_gives_is_named(self) -> None:
+        files = map_files()
+        for each in files["map/overlay1/flow.json"]["functions"]:
+            if each["address"] == f"{PICK:#010x}":
+                each["unusual_registers"] = ["r6"]
+                each["uncertain_arguments"] = [{"argument": "r4", "reason": "stack slot"}]
+        self.sample.pin(files)
+        session = self.sample.session()
+        self.assertEqual(session.refusals(["arguments"]), [])
+        self.assertEqual([each.cause for each in session.notes], ["pick_slot reads r6 before it sets it: no prototype says so"])
+        self.sample.pin(map_files())
+
+    def test_an_uncertain_argument_may_be_unused_and_may_be_named(self) -> None:
+        header = "include/battle/wheel.h"
+        files = map_files()
+        for each in files["map/overlay1/flow.json"]["functions"]:
+            if each["address"] == f"{PICK:#010x}":
+                each["arguments"], each["uncertain_arguments"] = ["r0"], [{"argument": "r1", "reason": "stack slot"}]
+        self.sample.pin(files)
+        for name, notes in (("count", 0), ("unused", 1)):
+            self.sample.write(header, WRITTEN[header].replace("*wheel, u32 count)", f"*wheel, u32 {name})"))
+            session = self.sample.session()
+            with self.subTest(name=name):
+                self.assertEqual(session.refusals(["arguments"]), [])
+                self.assertEqual(len(session.notes), notes)
+        self.sample.write(header, WRITTEN[header])
         self.sample.pin(map_files())
 
     def test_a_file_of_the_map_is_the_pinned_one(self) -> None:

@@ -1,3 +1,4 @@
+import { EMPTY_LIBRARY } from "../src/code/library.ts";
 import { type Atlas, buildAtlas } from "../src/map/atlas.ts";
 import type { Files } from "../src/map/lock.ts";
 import { dateOf, type Dates } from "../src/record/dates.ts";
@@ -14,6 +15,6 @@ export function dated(atlas: Atlas, files: Files, day = DAY): Dated {
 
 export const sample = (): Dated => dated(sampleAtlas(), filesOf(written()));
 export const emptyContent = (): Dated => {
-  const content = { atlas: buildAtlas(null, new Map(), new Map()), files: new Map() };
+  const content = { atlas: buildAtlas(null, new Map(), EMPTY_LIBRARY), files: new Map() };
   return { ...content, dates: dateOf(pagesOf(content), {}, DAY) };
 };

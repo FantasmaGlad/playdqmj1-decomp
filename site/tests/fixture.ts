@@ -17,7 +17,7 @@ export type Written = {
 
 export const REVISION = "a".repeat(40);
 export const CORE_REVISION = "b".repeat(40);
-export const CODE = join(import.meta.dirname, "fixture/code");
+export const TREE = join(import.meta.dirname, "fixture");
 
 const routine = (address: string, size: number, more: Partial<FunctionFacts> = {}): Mutable<FunctionFacts> =>
   ({ address, size, mode: "arm", signature: digestOf(address), calls: [], indirect_calls: [], reads: [], writes: [], regions: {}, ...more }) as Mutable<FunctionFacts>;
@@ -134,7 +134,7 @@ export function filesOf(map: Written): Map<string, string> {
   ]);
 }
 
-export const sampleLibrary = (): Library => readLibrary(CODE);
+export const sampleLibrary = (): Library => readLibrary(TREE);
 
 export function sampleAtlas(change: (map: Written) => void = () => undefined, library: Library = sampleLibrary()): Atlas {
   const map = written();

@@ -6,6 +6,7 @@ PYTHON ?= python3
 REVERSE ?= ../playdqmj1-reverse
 SCENES ?= '$(REVERSE)'/scenes/library/*.json
 BUILD := build
+DEBUG := debug
 
 CFLAGS := -mcpu=arm946e-s -marm -mfloat-abi=soft -mabi=aapcs -mthumb-interwork \
 	-O2 -std=gnu11 -ffreestanding -nostdinc -fno-builtin -fno-common \
@@ -27,20 +28,23 @@ CHECK := $(PYTHON) -B scripts/check --gcc '$(CC) $(CFLAGS)' --clang '$(CLANG) $(
 	--clang-format '$(CLANG_FORMAT)'
 
 SOURCES := $(sort $(shell find . \
-	\( -path './.*' -o -path ./$(BUILD) -o -path ./code \
+	\( -path './.*' -o -path ./$(BUILD) -o -path ./$(DEBUG) -o -path ./code \
 		-o -path ./scripts -o -path ./site \) -prune \
 	-o -name '*.c' -printf '%P\n'))
 OBJECTS := $(SOURCES:%.c=$(BUILD)/%.o)
 SARIFS := $(OBJECTS:.o=.sarif)
 PLISTS := $(OBJECTS:.o=.plist)
-MADE := $(OBJECTS) $(OBJECTS:.o=.d) $(SARIFS) $(PLISTS)
+PLAINS := $(OBJECTS:.o=.plain)
+MADE := $(OBJECTS) $(OBJECTS:.o=.d) $(SARIFS) $(PLISTS) $(PLAINS)
 BUILT := $(if $(wildcard $(BUILD)),$(shell find $(BUILD) -name '*.o' -o -name '*.d' \
-	-o -name '*.sarif' -o -name '*.plist'))
+	-o -name '*.sarif' -o -name '*.plist' -o -name '*.plain'))
 STALE := $(filter-out $(MADE),$(BUILT))
+TYPED := $(OBJECTS:$(BUILD)/%=$(DEBUG)/%)
+FORMER := $(filter-out $(TYPED),$(if $(wildcard $(DEBUG)),$(shell find $(DEBUG) -name '*.o')))
 
 .DELETE_ON_ERROR:
 .SUFFIXES:
-.PHONY: all analyses check clean fingerprints flags force format lock map prove rom scenes test
+.PHONY: all analyses check clean fingerprints flags force format lock map prove rom scenes test types
 
 all: $(OBJECTS)
 	@$(if $(STALE),rm -f $(STALE))
@@ -54,18 +58,26 @@ $(BUILD)/compiler $(BUILD)/analyzer: force
 
 $(OBJECTS): $(BUILD)/%.o: %.c $(BUILD)/compiler
 	@mkdir -p $(@D)
-	@echo 'compile $<'
+	@echo 'compile $<' >&2
 	@$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
 
 $(SARIFS): $(BUILD)/%.sarif: %.c $(BUILD)/%.o
-	@echo 'analyse $< with gcc'
+	@echo 'analyse $< with gcc' >&2
 	@$(CC) $(CFLAGS) -Wno-error -fanalyzer -fdiagnostics-set-output=sarif:file=$@ -c $< -o /dev/null
 
 $(PLISTS): $(BUILD)/%.plist: %.c $(BUILD)/%.o $(BUILD)/analyzer
-	@echo 'analyse $< with clang'
+	@echo 'analyse $< with clang' >&2
 	@$(CLANG) $(CLANGFLAGS) --analyze --analyzer-output plist $< -o $@
 
-analyses: $(SARIFS) $(PLISTS)
+$(TYPED): $(DEBUG)/%.o: %.c $(BUILD)/%.o
+	@mkdir -p $(@D)
+	@echo 'compile $< with its types' >&2
+	@$(CC) $(CFLAGS) -g -gdwarf-5 -c $< -o $@
+
+$(PLAINS): $(BUILD)/%.plain: %.c $(BUILD)/%.o
+	@$(CC) $(CFLAGS) -fno-jump-tables -fno-tree-switch-conversion -c $< -o $@
+
+analyses: $(SARIFS) $(PLISTS) $(PLAINS)
 
 flags:
 	@echo '$(CFLAGS)'
@@ -82,11 +94,22 @@ test:
 lock: all
 	@$(CHECK) --write-lock
 
+define tool
+	@test -e '$(REVERSE)/$(1)' || { echo 'error: $(REVERSE)/$(1) is missing: make REVERSE=<copy of playdqmj1-reverse>' >&2; exit 2; }
+endef
+
 define require
 	@test -n '$(ROM)' || { echo 'error: name the ROM: make ROM=<file> $@' >&2; exit 2; }
 	@test -f '$(ROM)' || { echo 'error: $(ROM) is not a file' >&2; exit 2; }
-	@test -e '$(REVERSE)/$(1)' || { echo 'error: $(REVERSE)/$(1) is missing: make REVERSE=<copy of playdqmj1-reverse>' >&2; exit 2; }
+	$(call tool,$(1))
 endef
+
+types: all $(TYPED)
+	$(call tool,crates/dqmj1-map/Cargo.toml)
+	@$(if $(FORMER),rm -f $(FORMER))
+	@$(CHECK) --same-code $(DEBUG)
+	cargo run --quiet --release --locked --manifest-path '$(REVERSE)/Cargo.toml' \
+		--package dqmj1-map -- accesses '$(REVERSE)/map' .
 
 prove: all
 	$(call require,proof/run.py)
@@ -110,6 +133,6 @@ format:
 	$(CLANG_FORMAT) -i $(SOURCES) $(shell find include -name '*.h')
 
 clean:
-	rm -rf $(BUILD)
+	rm -rf $(BUILD) $(DEBUG)
 
 -include $(OBJECTS:.o=.d)

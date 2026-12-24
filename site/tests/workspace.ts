@@ -39,7 +39,7 @@ export function commitAll(folder: string, day: string): string {
 
 export function copyOfRepository(name: string): string {
   const folder = temporary(name);
-  for (const part of ["site/src", "site/scripts", "site/public", "site/package.json", "schema", "scripts", "code/pseudocode.h"]) cpSync(join(PATHS.root, part), join(folder, part), { recursive: true });
+  for (const part of ["site/src", "site/scripts", "site/public", "site/package.json", "schema", "scripts", "rom"]) cpSync(join(PATHS.root, part), join(folder, part), { recursive: true });
   write(folder, [["map.lock", `${JSON.stringify({ schema: 1, ...EMPTY_LOCK }, null, 2)}\n`]]);
   return folder;
 }

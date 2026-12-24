@@ -49,4 +49,4 @@ Read the [contributing guide](docs/CONTRIBUTING.md) and the [code of conduct](do
 
 ## License
 
-MIT: [LICENSE](LICENSE). It covers the text, the tools and the site of this repository. It covers neither the cover art, nor the game Dragon Quest Monsters: Joker, nor the original code that the pseudocode describes: all rights to them, and to the music, belong to ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX and SUGIYAMA KOBO. PlayDQMJ1 is an unofficial fan project, not affiliated with SQUARE ENIX. The logos belong to their owners.
+MIT: [LICENSE](LICENSE). It covers the C, the text, the tools and the site of this repository, to the extent of the rights of their author. It covers neither the cover art, nor the game Dragon Quest Monsters: Joker, nor the original code that the C and the drafts describe: all rights to them, and to the music, belong to ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX and SUGIYAMA KOBO. PlayDQMJ1 is an unofficial fan project, not affiliated with SQUARE ENIX. The logos belong to their owners.

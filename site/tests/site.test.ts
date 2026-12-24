@@ -53,17 +53,18 @@ test("a function page says what the map says", () => {
     "<h1>pick_weighted_slot</h1>",
     "<b>Proven</b>. The bench finds no difference between the Rust function and the original.",
     '<a href="https://github.com/FantasmaGlad/playdqmj1-core/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/crates/sample/src/wheel.rs">crates/sample/src/wheel.rs::Wheel::pick</a>',
-    "<b>Reviewed</b>.",
+    '<p class="state done"><b>Done</b>. Equal, reviewed, and run without a difference by a scene of the game.',
     'Case <code>wheel:pick</code> of the <a href="https://github.com/FantasmaGlad/playdqmj1-reverse/tree/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/diff-harness">test bench</a>',
-    'u32 drawn = <a href="/arm9/0x02000040/">draw_below</a>(total);',
+    'wheel-&gt;on_pick(wheel, <a href="/arm9/0x02000040/">draw_below</a>(tally.total));',
+    "static const u8 doubled[] = { 0, 2, 4 };",
     "Called by (1)",
     '<a href="/overlay1/0x021f0000/">restart_wheel</a>',
     "<code>0x021f00a4</code>",
-    "https://github.com/FantasmaGlad/playdqmj1-decomp/blob/main/code/overlay1/0x021f0040.c",
+    "https://github.com/FantasmaGlad/playdqmj1-decomp/blob/main/battle/wheel.c",
   ]) assert.ok(html.includes(text), text);
-  assert.ok(!html.includes("#pragma") && !html.includes("#include"));
+  assert.ok(["#pragma", "#include", "halved", "stop_wheel"].every((text) => !html.includes(text)));
   const raw = page("/overlay1/0x021f0000/");
-  assert.ok(raw.includes('<p class="state raw"><b>Raw</b>. Output of a decompiler, to be reviewed.'));
+  assert.ok(raw.includes('<p class="state raw"><b>Draft</b>. Output of a decompiler, to be rewritten in C.'));
   assert.ok(raw.includes('<a href="/overlay1/#note-wheel_labels">wheel_labels</a>'));
   assert.ok(page("/overlay1/").includes('id="note-wheel_labels"'));
   assert.ok(page("/arm9/0x02000000/").includes("<p>Part of the development kit of the console. Named, without its code.</p>"));
@@ -83,9 +84,9 @@ test("each list, each count and each address of a page is its own", () => {
   assert.deepEqual(list(draw, "Data written (1)"), ["0x04000208 module not established"]);
   const module = page("/overlay1/");
   assert.ok(module.includes("<dd><code>0x021f0000</code> to <code>0x021f01ff</code></dd>"));
-  const counts = captures(module.split("By status")[1]?.split("By pseudocode")[0] ?? "", /<\/svg>([^<]+)<\/span>/g);
+  const counts = captures(module.split("By status")[1]?.split("By code")[0] ?? "", /<\/svg>([^<]+)<\/span>/g);
   assert.deepEqual(counts, ["Located: 0", "Read: 1", "Traced: 1", "Written: 0", "Proven: 1"]);
-  assert.ok(module.includes("<dd>Reviewed: 1, Raw: 1, None: 1</dd>"));
+  assert.ok(module.includes("<dd>Done: 1, Not reached: 0, Reviewed: 0, Equal: 0, Written: 0, Draft: 1, None: 1</dd>"));
 });
 
 test("only a function written in the core links its Rust equivalent", () => {
@@ -117,8 +118,9 @@ test("what the map says never becomes markup", () => {
     shown += html.split("&lt;img src=x onerror=alert(1)&gt;&quot;'&amp;").length - 1;
   }
   assert.ok(shown > 20, String(shown));
-  const code = new Map(sampleLibrary()).set("overlay1/0x021f0000", { state: "raw", text: "a < b && c > d; <script>\n" });
-  const html = render(dated(sampleAtlas(undefined, code), filesOf(written()))).get("/overlay1/0x021f0000/index.html") ?? "";
+  const { names, code: before } = sampleLibrary();
+  const code = new Map(before).set("overlay1/0x021f0000", { state: "raw", file: "code/overlay1/0x021f0000.c", text: "a < b && c > d; <script>\n" });
+  const html = render(dated(sampleAtlas(undefined, { names, code }), filesOf(written()))).get("/overlay1/0x021f0000/index.html") ?? "";
   assert.ok(html.includes("a &lt; b &amp;&amp; c &gt; d; &lt;script&gt;"));
 });
 

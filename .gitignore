@@ -1,5 +1,6 @@
-build/
-node_modules/
-dist/
-dist-preview/
-.map/
+/.map/
+/build/
+/debug/
+/site/dist/
+/site/dist-preview/
+/site/node_modules/

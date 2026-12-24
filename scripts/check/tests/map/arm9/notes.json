@@ -1,0 +1,9 @@
+{
+ "schema": 1,
+ "module": "arm9",
+ "entries": [
+  {"address": "0x02000000", "id": "start_up", "kind": "function", "origin": {"value": "sdk", "evidence": "An invented function"}, "summary": "Stands for a function of the game."},
+  {"address": "0x02000040", "id": "draw_below", "kind": "function", "origin": {"value": "game", "evidence": "An invented function"}, "summary": "Stands for a function of the game."},
+  {"address": "0x020000c0", "id": "divide", "kind": "function", "origin": {"value": "sdk", "evidence": "An invented function"}, "summary": "Stands for a function of the game."}
+ ]
+}

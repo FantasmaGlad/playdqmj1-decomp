@@ -26,6 +26,21 @@ class Mapped:
     origin: str
     calls: frozenset[tuple[str | None, int]]
     indirect: int
+    cells: frozenset[tuple[str | None, int]]
+
+
+@dataclass(frozen=True)
+class Arguments:
+    read: frozenset[int]
+    uncertain: dict[int, str]
+    unusual: tuple[str, ...]
+
+
+def word_of(argument: str) -> int | None:
+    if argument.startswith("stack"):
+        return REGISTERS + int(argument.removeprefix("stack"))
+    register = int(argument.removeprefix("r"))
+    return register if register < REGISTERS else None
 
 
 @dataclass(frozen=True)
@@ -47,9 +62,21 @@ class GameMap:
                 for each in facts["functions"]:
                     address = int(each["address"], 16)
                     calls = frozenset((call["module"], int(call["address"], 16)) for call in each["calls"])
+                    cells = frozenset((cell["module"], int(cell["address"], 16)) for cell in (*each["reads"], *each["writes"]))
                     origin = origins.get(address, "unknown")
-                    found[module, address] = Mapped(each["size"], origin, calls, len(each["indirect_calls"]))
+                    found[module, address] = Mapped(each["size"], origin, calls, len(each["indirect_calls"]), cells)
         return found
+
+    def reached(self, start: Place) -> frozenset[tuple[str | None, int]]:
+        cells: set[tuple[str | None, int]] = set()
+        seen, waiting = {start}, [start]
+        while waiting:
+            function = self.functions[waiting.pop()]
+            cells |= function.cells
+            called = {place for place in function.calls if place in self.functions} - seen
+            seen |= called
+            waiting.extend(called)
+        return frozenset(cells)
 
     @functools.cached_property
     def extents(self) -> dict[str, Extent]:
@@ -62,15 +89,16 @@ class GameMap:
         return found
 
     @functools.cached_property
-    def arguments(self) -> dict[Place, int]:
-        words = {}
+    def arguments(self) -> dict[Place, Arguments]:
+        found = {}
         for module, flow in self.flows.items():
             with expected(f"map/{module}/flow.json"):
                 for each in flow["functions"]:
-                    registers = [int(name.removeprefix("r")) + 1 for name in each["arguments"]]
-                    stacked = [REGISTERS + rank + 1 for rank in each["stack_arguments"]]
-                    words[module, int(each["address"], 16)] = max([0, *registers, *stacked])
-        return words
+                    read = {word_of(name) for name in each["arguments"]} | {REGISTERS + rank for rank in each["stack_arguments"]}
+                    doubts = {word_of(row["argument"]): row["reason"] for row in each["uncertain_arguments"]}
+                    uncertain = {word: reason for word, reason in doubts.items() if word is not None}
+                    found[module, int(each["address"], 16)] = Arguments(frozenset(read), uncertain, tuple(each["unusual_registers"]))
+        return found
 
     @functools.cached_property
     def flows(self) -> dict[str, dict]:

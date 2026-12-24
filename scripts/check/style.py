@@ -15,6 +15,7 @@ ALTERNATIVE = {"<:", ":>", "<%", "%>", "%:"}
 HARDWARE = "include/system/hardware.h"
 MACRO_HOLDERS = {"include/types.h", HARDWARE}
 CONTROL = {"if", "for", "while", "switch"}
+STATEMENTS = CONTROL | {"{", "}", ";", ",", "do", "else", "return", "break", "continue", "case", "default", "goto"}
 
 
 def check_text(source: Source) -> Iterator[Refusal]:
@@ -22,6 +23,8 @@ def check_text(source: Source) -> Iterator[Refusal]:
     for comment in source.comments:
         yield Refusal(path, comment.line, "a comment")
     for line, text in enumerate(source.text.split("\n"), 1):
+        if not text.replace("\t", "").isprintable():
+            yield Refusal(path, line, "a control character")
         width = len(text.expandtabs(TAB))
         if width > WIDEST:
             yield Refusal(path, line, f"{width} columns, {WIDEST} at most")
@@ -55,7 +58,7 @@ def causes_of(path: str, directive: tuple[Token, ...]) -> Iterator[str]:
     elif name != "define":
         yield f"#{name} is not admitted"
     elif path not in MACRO_HOLDERS:
-        if any(token.text in {"{", "}", ";"} for token in directive):
+        if any(token.text in STATEMENTS for token in directive[3:]):
             yield "a macro that holds statements"
         if len(directive) > 3 and directive[3].text == "(" and directive[3].start == directive[2].start + len(directive[2].text):
             yield "a macro with parameters: write a static inline function"

@@ -5,11 +5,12 @@ import struct
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 
-from elf import ALLOC, EXECUTE, FUNCTION, NOBITS, OBJECT, UNDEFINED, Elf, ElfSymbol, Section, read_elf
+from bounds import facts_in
+from elf import ALLOC, EXECUTE, FUNCTION, NOBITS, UNDEFINED, WRITE, Elf, ElfSymbol, Section, read_elf
 from gamemap import GameMap, Place
 from report import Refusal, Refused
 from symbols import FOLDER, Symbols
-from tree import Tree, object_of
+from tree import BUILD, Tree, object_of
 
 LARGEST_OBJECT = 16 << 20
 CALLS = {1, 28, 29}
@@ -17,7 +18,10 @@ WORDS = {2}
 NOTHING = {40}
 LARGEST_DATA = 32
 COMMON = "lib/"
-SWITCH = "CSWTCH."
+CALLED_BY_GCC = frozenset({"memcmp", "memcpy", "memmove", "memset"})
+CALLS_LIST = "calls.txt"
+EXCUSED = f"{FOLDER}/{CALLS_LIST}"
+PLAIN = ".plain"
 INSTRUCTIONS = struct.Struct("<I")
 BRANCH_MASK, BRANCH, BRANCH_AND_LINK = 0x0FFFFFF0, 0x012FFF10, 0x012FFF30
 RETURN = 14
@@ -33,8 +37,8 @@ class Body:
 
 
 class Object:
-    def __init__(self, tree: Tree, source: str, symbols: Symbols) -> None:
-        self.source, self.path, self.symbols = source, object_of(source), symbols
+    def __init__(self, tree: Tree, source: str, symbols: Symbols, suffix: str = ".o") -> None:
+        self.source, self.path, self.symbols = source, object_of(source).removesuffix(".o") + suffix, symbols
         self.content = tree.bytes(self.path, LARGEST_OBJECT)
         self.elf: Elf = read_elf(self.path, self.content)
         self.functions = {
@@ -104,14 +108,38 @@ def read_objects(tree: Tree, symbols: Symbols) -> list[Object]:
 
 
 def common_functions(objects: Iterable[Object]) -> frozenset[str]:
-    return frozenset(
-        name for each in objects if each.source.startswith(COMMON) for name in each.functions if name not in each.symbols.by_name
-    )
+    defined = {name for each in objects if each.source.startswith(COMMON) for name in each.functions}
+    return CALLED_BY_GCC & defined
 
 
-def check_objects(objects: list[Object], game: GameMap) -> Iterator[Refusal]:
+@dataclass(frozen=True)
+class Excuse:
+    calls: int
+    targets: frozenset[str]
+
+
+def excused_calls(tree: Tree) -> dict[str, Excuse]:
+    return {row["function"]: Excuse(int(row["calls"]), frozenset(row["targets"].split())) for row in facts_in(tree, CALLS_LIST)}
+
+
+def check_tables(tree: Tree, symbols: Symbols) -> Iterator[Refusal]:
+    for source in tree.sources:
+        plain = Object(tree, source, symbols, PLAIN)
+        for name, function in plain.functions.items():
+            sections = (plain.section(rank) for rank in plain.body(function).sections)
+            held = sum(section.size for section in sections if section.flags & ALLOC and not section.flags & EXECUTE)
+            if held > LARGEST_DATA:
+                yield Refusal(source, 0, f"{name}: its tables hold {held} bytes, {LARGEST_DATA} at most: their bytes stay in the ROM")
+
+
+def check_objects(tree: Tree, objects: list[Object], game: GameMap) -> Iterator[Refusal]:
     common = common_functions(objects)
+    excused = excused_calls(tree)
     owners: dict[str, str] = {}
+    known = {each.path for each in objects}
+    for path in sorted(str(path.relative_to(tree.root)) for path in (tree.root / BUILD).rglob("*.o")):
+        if path not in known:
+            yield Refusal(path, 0, "no source that git sees makes this object")
     for each in objects:
         if len(each.modules()) > 1:
             yield Refusal(each.source, 0, f"functions of {' and '.join(sorted(each.modules()))} in one object")
@@ -120,7 +148,8 @@ def check_objects(objects: list[Object], game: GameMap) -> Iterator[Refusal]:
             if name in owners:
                 yield Refusal(each.source, 0, f"{name} is also in {owners[name]}")
             owners[name] = each.source
-            yield from (Refusal(each.source, 0, f"{name}: {cause}") for cause in causes_of(each, function, common, game))
+            yield from (Refusal(each.source, 0, f"{name}: {cause}") for cause in causes_of(each, function, common, game, excused.get(name)))
+    yield from (Refusal(EXCUSED, 0, f"no object holds {name}") for name in sorted(excused.keys() - owners.keys()))
 
 
 def contents_of(each: Object, common: frozenset[str]) -> Iterator[str]:
@@ -140,12 +169,11 @@ def contents_of(each: Object, common: frozenset[str]) -> Iterator[str]:
     for rank, section in enumerate(each.elf.sections):
         if section.flags & ALLOC and section.size and rank not in used:
             yield f"{section.name} belongs to no function"
-    for symbol in each.elf.symbols:
-        if symbol.kind == OBJECT and symbol.size > LARGEST_DATA and not symbol.name.startswith(SWITCH):
-            yield f"{symbol.name} holds {symbol.size} bytes, {LARGEST_DATA} at most: its bytes stay in the ROM"
+        if section.flags & ALLOC and section.flags & WRITE and section.size:
+            yield f"{section.name} can be written: a variable of the game is declared extern"
 
 
-def causes_of(each: Object, function: ElfSymbol, common: frozenset[str], game: GameMap) -> Iterator[str]:
+def causes_of(each: Object, function: ElfSymbol, common: frozenset[str], game: GameMap, excuse: Excuse | None) -> Iterator[str]:
     holders = [symbol for symbol in each.elf.symbols if symbol.kind == FUNCTION and symbol.section == function.section]
     if len(holders) != 1 or function.value or each.section(function.section).name != f".text.{function.name}":
         yield f"it is not alone in a section named .text.{function.name}"
@@ -162,12 +190,18 @@ def causes_of(each: Object, function: ElfSymbol, common: frozenset[str], game: G
         yield f"its origin in the map is {mapped.origin}, not game"
     body = each.body(function)
     direct = {place for _, place in placed(each.symbols, body.calls)}
-    aimed = set()
-    if body.indirect and not mapped.indirect:
-        aimed = {place for is_function, place in placed(each.symbols, body.taken) if is_function}
+    targets = frozenset() if excuse is None else excuse.targets
+    if targets and mapped.indirect:
+        yield f"{EXCUSED} names targets, and the map has {mapped.indirect} indirect calls"
+        targets = frozenset()
+    for name in sorted(targets - body.taken):
+        yield f"{EXCUSED} names {name}, whose address the object does not take"
+    aimed = {place for is_function, place in placed(each.symbols, targets & body.taken) if is_function}
     yield from differences(direct | aimed, mapped.calls)
-    if (body.indirect == 0) != (mapped.indirect == 0) and not aimed:
-        yield f"{body.indirect} indirect calls in the object, {mapped.indirect} in the map"
+    if excuse is not None and excuse.calls == mapped.indirect:
+        yield f"{EXCUSED} excuses nothing: the map has {excuse.calls} indirect calls too"
+    if body.indirect != (mapped.indirect if excuse is None else excuse.calls):
+        yield f"{body.indirect} indirect calls in the object, {mapped.indirect} in the map{'' if excuse is None else f', {excuse.calls} in {EXCUSED}'}"
 
 
 def placed(symbols: Symbols, names: Iterable[str]) -> Iterator[tuple[bool, Place]]:
@@ -184,7 +218,3 @@ def differences(written: set[Place], mapped: frozenset[tuple[str | None, int]]) 
     for module, address in sorted(written - mapped):
         if address not in loose:
             yield f"the object calls {address:#010x} of {module}, the map does not"
-
-
-def fingerprints_of(objects: Iterable[Object]) -> dict[str, str]:
-    return {name: each.body(function).fingerprint for each in objects for name, function in each.functions.items()}

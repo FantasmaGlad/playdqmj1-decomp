@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { dateOf, readDates, writeDates } from "../src/record/dates.ts";
-import { tallyOf, totalOf } from "../src/record/tally.ts";
+import { briefly, tallyOf, totalOf } from "../src/record/tally.ts";
 import { pagesOf } from "../src/site.ts";
 import { DAY, sample } from "./content.ts";
 import { sampleAtlas } from "./fixture.ts";
@@ -11,7 +11,8 @@ const atlas = sampleAtlas();
 test("each way to count the functions gives the same total", () => {
   const tally = tallyOf(atlas.entries);
   for (const counts of Object.values(tally)) assert.equal(totalOf(counts), atlas.entries.length);
-  assert.deepEqual(tally.pseudocode, { reviewed: 1, raw: 1, none: 6 });
+  assert.deepEqual(tally.code, { done: 1, unreached: 0, reviewed: 0, equal: 0, written: 0, raw: 1, none: 6 });
+  assert.deepEqual(briefly(tally), { c: 1, raw: 1, none: 6 });
   assert.deepEqual(tally.status, { located: 4, read: 1, traced: 1, written: 1, proven: 1 });
 });
 

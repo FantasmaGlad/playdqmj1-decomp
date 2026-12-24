@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "module": "overlay1",
+ "image": {"region": "eur", "sha256": "843432f76269af83a7f10757fd4d591c556ce2f70ccf8d91858b9ef7b970fab8", "address": "0x021f0000", "size": 1536, "zeroed": 256},
+ "functions": [
+  {"address": "0x021f0000", "size": 64, "mode": "arm", "signature": "68cfc7313d32cc098182823a52d55f511cc20c30c768cd131466a9015b40d68c", "calls": [{"module": "overlay1", "address": "0x021f0040"}], "indirect_calls": [], "reads": [], "writes": [], "regions": {}},
+  {"address": "0x021f0040", "size": 64, "mode": "arm", "signature": "3b97d57494d6526742acfdd9aeb6fa7eee6f712150b9217ecf639e413716d5eb", "calls": [{"module": "arm9", "address": "0x02000040"}], "indirect_calls": ["0x021f0048"], "reads": [{"module": "overlay1", "address": "0x021f0184"}], "writes": [], "regions": {}},
+  {"address": "0x021f00c0", "size": 64, "mode": "arm", "signature": "295b6d3d14260bc64ded20c400a78ae584a674a3eb71ea380f375b96a9c55b5f", "calls": [], "indirect_calls": [], "reads": [], "writes": [], "regions": {}}
+ ],
+ "data": [
+  {"address": "0x021f0080", "size": 64},
+  {"address": "0x021f0100", "size": 1280}
+ ],
+ "unattributed": []
+}

@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import random
+import shlex
+import shutil
 import subprocess
 import sys
 
 from elf import read_elf
-from objects import fingerprints_of
 from report import Refused
 from tests.sample import PICK, REPOSITORY, RESTART, WRITTEN, SampleCase
 
@@ -21,15 +23,21 @@ class Build(SampleCase):
         return {str(path.relative_to(self.sample.root)): hashlib.sha256(path.read_bytes()).hexdigest() for path in objects}
 
     def fingerprints(self) -> dict[str, str]:
-        return fingerprints_of(self.sample.session().objects)
+        objects = self.sample.session().objects
+        return {name: each.body(function).fingerprint for each in objects for name, function in each.functions.items()}
 
     def command(self, *options: str, targets: tuple[str, ...] = ()) -> subprocess.CompletedProcess[str]:
         command = ["make", "--silent", "-C", str(self.sample.root), *targets, *options]
         return subprocess.run(command, capture_output=True, text=True, check=False)
 
+    def compilers(self) -> list[str]:
+        return [f"--gcc={' '.join(self.sample.options.gcc)}", f"--clang={' '.join(self.sample.options.clang)}"]
+
+    def checker(self) -> str:
+        return shlex.join([sys.executable, "-B", str(REPOSITORY / "scripts/check"), f"--root={self.sample.root}", *self.compilers()])
+
     def check(self, *options: str) -> subprocess.CompletedProcess[str]:
-        compilers = [f"--gcc={' '.join(self.sample.options.gcc)}", f"--clang={' '.join(self.sample.options.clang)}"]
-        command = [sys.executable, "-B", str(REPOSITORY / "scripts/check"), f"--root={self.sample.root}", *compilers, *options]
+        command = [sys.executable, "-B", str(REPOSITORY / "scripts/check"), f"--root={self.sample.root}", *self.compilers(), *options]
         return subprocess.run(command, capture_output=True, text=True, check=False)
 
     def test_two_constructions_give_the_same_bytes(self) -> None:
@@ -71,7 +79,7 @@ class Build(SampleCase):
             found = "\n".join(self.sample.refusals("analyses"))
             self.assertRegex(found, r"wheel\.c:\d+: gcc, restart_wheel, analyzer-null-dereference")
             self.assertRegex(found, r"wheel\.c:\d+: clang, restart_wheel, core\.NullDereference")
-            rows = [f"{tool} {WHEEL} restart_wheel {rule} : the original does it\n" for tool, rule in (("clang", "core.NullDereference"), ("gcc", "analyzer-null-dereference"))]
+            rows = [f"{tool} {WHEEL} restart_wheel {rule} 1 : the original does it\n" for tool, rule in (("clang", "core.NullDereference"), ("gcc", "analyzer-null-dereference"))]
             self.sample.write("rom/eur/analyses.txt", "".join(rows).replace("restart_wheel", "pick_slot"))
             self.assertRegex("\n".join(self.sample.refusals("analyses")), r"clang, restart_wheel[^\n]*\n[^\n]*gcc, restart_wheel")
             self.sample.write("rom/eur/analyses.txt", "".join(rows))
@@ -137,8 +145,12 @@ class Build(SampleCase):
             self.assertEqual(json.loads(refused.stdout)["refusals"][0]["path"], "objects.lock")
         self.assertEqual(self.check("nothing").returncode, 2)
         self.assertEqual(self.check("--nothing").returncode, 2)
-        self.assertIn("objects", self.check("--list").stdout.split())
-        self.assertIn("  pick_slot", self.check("--fingerprints").stdout)
+        self.assertIn("evidence", self.check("--list").stdout.split())
+        self.assertEqual(self.check("objects", "--same-code", "build").returncode, 2)
+        printed = json.loads(self.sample.make("fingerprints", f"CHECK={self.checker()}"))
+        self.assertEqual([each["name"] for each in printed["functions"]], ["draw_below", "restart_wheel", "pick_slot"])
+        self.assertEqual(list(printed["functions"][0]), ["module", "address", "name", "object", "interface"])
+        self.assertEqual(printed["functions"], [vars(each) for each in self.sample.session().fingerprints])
         self.assertIn("-Iinclude", self.sample.make("flags"))
 
     def test_the_work_on_the_rom_names_what_it_lacks(self) -> None:
@@ -148,3 +160,46 @@ class Build(SampleCase):
             missing = self.command("ROM=Makefile", "REVERSE=absent", targets=(target,))
             self.assertIn(f"absent/{tool} is missing", missing.stderr)
             self.assertNotEqual(missing.returncode, 0)
+
+    def test_the_fingerprints_are_alone_on_the_output(self) -> None:
+        with self.changed(RANDOM, "* 5", "* 7", built=False):
+            command = ["env", "--unset=MAKEFLAGS", "make", "--no-print-directory", "-C", str(self.sample.root), "fingerprints", f"CHECK={self.checker()}"]
+            done = subprocess.run(command, capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(done.stdout)["schema"], 1)
+            self.assertIn("compile lib/random.c", done.stderr)
+        self.sample.make("all", "analyses")
+
+    def test_the_types_come_from_the_same_machine_code(self) -> None:
+        reverse = self.sample.root / "reverse"
+        (reverse / "crates/dqmj1-map").mkdir(parents=True)
+        (reverse / "crates/dqmj1-map/Cargo.toml").write_text("")
+        (reverse / "cargo").write_text('#!/bin/sh\necho "$@"\n')
+        (reverse / "cargo").chmod(0o755)
+        self.addCleanup(shutil.rmtree, reverse)
+        self.addCleanup(self.sample.make, "clean", "all", "analyses")
+
+        def types(*options: str) -> subprocess.CompletedProcess[str]:
+            path = f"{reverse}:{os.environ['PATH']}"
+            command = ["make", "--silent", "-C", str(self.sample.root), "types", f"CHECK={self.checker()}", *options]
+            return subprocess.run(command, capture_output=True, text=True, check=False, env=os.environ | {"PATH": path})
+
+        self.assertIn("absent/crates/dqmj1-map/Cargo.toml is missing", types("REVERSE=absent").stderr)
+        done = types(f"REVERSE={reverse}")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn(f"--manifest-path {reverse}/Cargo.toml --package dqmj1-map -- accesses {reverse}/map .\n", done.stdout)
+        typed = self.sample.root / "debug/battle/wheel.o"
+        self.assertIn(b".debug_info", typed.read_bytes())
+        shutil.copy(typed, typed.with_name("former.o"))
+        types(f"REVERSE={reverse}")
+        self.assertFalse(typed.with_name("former.o").exists())
+        shutil.copy(self.sample.root / "debug/lib/random.o", typed)
+        done = types(f"REVERSE={reverse}")
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("debug/battle/wheel.o: its machine code is not that of build/battle/wheel.o", done.stdout)
+        self.assertNotIn("accesses", done.stdout)
+        shutil.copy(self.sample.root / "build/battle/wheel.o", typed)
+        with self.changed(WHEEL, "draw_below(total)", "((u32 (*)(u32))draw_state)(total)", built=False):
+            self.sample.make("all")
+            self.assertRegex("\n".join(self.sample.same_code("debug")), r"wheel\.o: its machine code")
+        self.sample.make("all")
+        self.assertEqual(self.sample.refusals("objects", "layers"), [])

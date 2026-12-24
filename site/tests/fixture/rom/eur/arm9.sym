@@ -1,0 +1,4 @@
+draw_below 0x02000040
+__aeabi_uidiv 0x02000070
+__aeabi_uidivmod 0x02000070
+draw_state 0x02000400

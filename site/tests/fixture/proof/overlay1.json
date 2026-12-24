@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "module": "overlay1",
+ "entries": [
+  {
+   "address": "0x021f0040",
+   "name": "pick_weighted_slot",
+   "key": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "rules": 1,
+   "verdict": "equal",
+   "simulated": {
+    "cases": 40000,
+    "reached": 5,
+    "outcomes": 6
+   },
+   "real": {
+    "cases": 40000,
+    "reached": 5,
+    "outcomes": 6
+   },
+   "infeasible": 1,
+   "bounds": 0,
+   "mutants": {
+    "planted": 10,
+    "refused": 10,
+    "equivalent": 0,
+    "sites": 30
+   },
+   "object": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+   "interface": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "reviewed": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+   "scenes": [
+    {
+     "name": "first-battle",
+     "passages": 3
+    }
+   ]
+  }
+ ]
+}
