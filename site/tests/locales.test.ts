@@ -34,3 +34,10 @@ test("a language has a standard tag, its own name and one address", () => {
   assert.deepEqual(LOCALES.slice(1).map((locale) => pathOf(locale)), LOCALES.slice(1).map(({ lang }) => `/${lang}/`));
   assert.equal(new Set(LOCALES.map((locale) => pathOf(locale))).size, LOCALES.length);
 });
+
+test("the link to the client says that it opens a viewer", () => {
+  assert.deepEqual(
+    LOCALES.map(({ footer }) => footer.project.play),
+    ["Open the viewer", "Ouvrir la visionneuse", "ビューアを開く"],
+  );
+});
