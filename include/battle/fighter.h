@@ -271,6 +271,7 @@ static inline int first_slot_of(int slot)
 }
 
 void fighter_from_monster(int slot, const struct monster *monster);
+bool knows_skill(int slot, int value);
 void restore_attack(int slot);
 void restore_defence(int slot);
 int restore_agility(int slot);

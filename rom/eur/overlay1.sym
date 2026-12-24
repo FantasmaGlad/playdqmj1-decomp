@@ -37,6 +37,7 @@ fighter_from_monster 0x021c03f8
 move_battle_camera 0x021c39b8
 overlay1_021dffa4 0x021dffa4
 aim_master_item 0x02204358
+knows_skill 0x02204e28
 returned_effects 0x022186c0
 effects_of_hits 0x02218734
 returned_formulas 0x022187bc
