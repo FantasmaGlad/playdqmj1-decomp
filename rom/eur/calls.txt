@@ -1,0 +1,1 @@
+indirect takes_hold 3 roll_line_a roll_line_b roll_line_c roll_line_d roll_line_e roll_line_f roll_line_g roll_line_h : each of the eight rolls is called through the parameter of a private function, where the original names them in each case

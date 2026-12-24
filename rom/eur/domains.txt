@@ -1,0 +1,4 @@
+* @skills 40 256 0x16 1 27 : the element of every record of the skill table was read
+* battle 0x188 1 8 2 7 : a battle holds eight fighters
+* fighters 0x1f8 8 0x1f4 1 4 7 : the only writers of the tension stop at four
+* fighters 0x1f8 8 0x63 28 7 : a resistance tier is one of eight
