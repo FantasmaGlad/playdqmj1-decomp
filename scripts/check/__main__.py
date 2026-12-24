@@ -1,0 +1,68 @@
+from __future__ import annotations
+
+import argparse
+import json
+import shlex
+import sys
+from pathlib import Path
+
+from clang import Options
+from lock import PATH, write_lock
+from objects import fingerprints_of
+from report import Refused
+from session import Session
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def arguments() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(prog="scripts/check", description="Check the C of this repository without the ROM. Exit status: 0 when nothing is refused, 1 when something is, 2 for a wrong command.")
+    parser.add_argument("checks", nargs="*", metavar="check", help="the checks to run, all of them by default")
+    parser.add_argument("--list", action="store_true", help="name the checks")
+    parser.add_argument("--fingerprints", action="store_true", help="print the fingerprint of each function")
+    parser.add_argument("--write-lock", action="store_true", help=f"write the digests of the objects to {PATH}")
+    parser.add_argument("--json", action="store_true", help="answer in JSON")
+    parser.add_argument("--root", type=Path, default=ROOT, help="the tree to check")
+    parser.add_argument("--gcc", type=shlex.split, required=True, help="the compiler of the objects and its options")
+    parser.add_argument("--clang", type=shlex.split, required=True, help="clang and its options")
+    parser.add_argument("--clang-format", default="clang-format", help="the formatter")
+    return parser.parse_args()
+
+
+def show(answer: dict, lines: list[str], as_json: bool) -> None:
+    print(json.dumps(answer, indent=2) if as_json else "\n".join(lines))
+
+
+def main() -> int:
+    choice = arguments()
+    session = Session(choice.root.resolve(), Options(tuple(choice.clang), tuple(choice.gcc)), choice.clang_format)
+    unknown = [name for name in choice.checks if name not in session.checks]
+    if unknown:
+        print(f"error: no check is named {', '.join(unknown)}: {', '.join(session.checks)}", file=sys.stderr)
+        return 2
+    if choice.list:
+        show({"checks": list(session.checks)}, list(session.checks), choice.json)
+        return 0
+    try:
+        if choice.write_lock:
+            count = write_lock(session.tree, session.objects)
+            show({"objects": count}, [f"{PATH}: {count} objects"], choice.json)
+            return 0
+        if choice.fingerprints:
+            found = fingerprints_of(session.objects)
+            show({"fingerprints": found}, [f"{digest}  {name}" for name, digest in sorted(found.items())], choice.json)
+            return 0
+    except Refused as refused:
+        print(f"error: {refused}", file=sys.stderr)
+        return 1
+    names = choice.checks or list(session.checks)
+    refusals = session.refusals(names)
+    tree = session.tree
+    summary = f"{len(names)} checks, {len(tree.sources)} sources, {len(tree.headers)} headers: {len(refusals)} refused"
+    answer = {"checks": names, "sources": len(tree.sources), "headers": len(tree.headers), "refusals": [vars(each) for each in refusals]}
+    show(answer, [*map(str, refusals), summary], choice.json)
+    return 1 if refusals else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,150 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import random
+import subprocess
+import sys
+
+from elf import read_elf
+from objects import fingerprints_of
+from report import Refused
+from tests.sample import PICK, REPOSITORY, RESTART, WRITTEN, SampleCase
+
+WHEEL, HEADER, RANDOM, SYMBOLS = "battle/wheel.c", "include/battle/wheel.h", "lib/random.c", "rom/eur/overlay1.sym"
+BROKEN = 400
+
+
+class Build(SampleCase):
+    def digests(self) -> dict[str, str]:
+        objects = sorted((self.sample.root / "build").rglob("*.o"))
+        return {str(path.relative_to(self.sample.root)): hashlib.sha256(path.read_bytes()).hexdigest() for path in objects}
+
+    def fingerprints(self) -> dict[str, str]:
+        return fingerprints_of(self.sample.session().objects)
+
+    def command(self, *options: str, targets: tuple[str, ...] = ()) -> subprocess.CompletedProcess[str]:
+        command = ["make", "--silent", "-C", str(self.sample.root), *targets, *options]
+        return subprocess.run(command, capture_output=True, text=True, check=False)
+
+    def check(self, *options: str) -> subprocess.CompletedProcess[str]:
+        compilers = [f"--gcc={' '.join(self.sample.options.gcc)}", f"--clang={' '.join(self.sample.options.clang)}"]
+        command = [sys.executable, "-B", str(REPOSITORY / "scripts/check"), f"--root={self.sample.root}", *compilers, *options]
+        return subprocess.run(command, capture_output=True, text=True, check=False)
+
+    def test_two_constructions_give_the_same_bytes(self) -> None:
+        first = self.digests()
+        self.sample.make("clean")
+        self.sample.make("-j3", "all", "analyses")
+        self.assertEqual(len(first), 2)
+        self.assertEqual(self.digests(), first)
+
+    def test_a_change_rebuilds_what_depends_on_it_and_nothing_else(self) -> None:
+        self.assertEqual(self.sample.make("all", "analyses"), "")
+        with self.changed(HEADER, "#define SLOTS 8", "#define SLOTS 8 + 0", built=False):
+            self.assertEqual(self.sample.make("all"), "compile battle/wheel.c\n")
+        self.sample.make("all", "analyses")
+        self.assertIn("compile lib/random.c", self.sample.make("all", "CFLAGS=" + " ".join(self.sample.options.gcc[1:]) + " -g0"))
+        self.assertIn("compile lib/random.c", self.sample.make("all", "analyses"))
+
+    def test_the_object_of_a_deleted_source_disappears(self) -> None:
+        self.sample.write("battle/spare.c", '#include "battle/wheel.h"\n')
+        self.sample.make("all", "analyses")
+        self.assertIn("build/battle/spare.o", self.digests())
+        self.assertRegex("\n".join(self.sample.refusals("objects")), r"battle/spare\.c: no function")
+        self.assertRegex("\n".join(self.sample.refusals("lock")), r"build/battle/spare\.o is not locked")
+        (self.sample.root / "battle/spare.c").unlink()
+        self.sample.make("all")
+        self.assertEqual([path.name for path in (self.sample.root / "build/battle").iterdir() if path.stem == "spare"], [])
+
+    def test_a_warning_stops_the_construction(self) -> None:
+        self.sample.write(WHEEL, WRITTEN[WHEEL].replace("\twheel->turns = 0;\n", "\tu32 forgotten;\n"))
+        done = self.command(targets=("all",))
+        self.sample.write(WHEEL, WRITTEN[WHEEL])
+        self.sample.make("all", "analyses")
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("-Werror=unused-variable", done.stderr)
+
+    def test_an_analysis_refuses_until_its_exception_has_a_reason(self) -> None:
+        fault = "\tif (!wheel)\n\t\twheel->turns = 1;\n\twheel->turns = 0;\n"
+        with self.changed(WHEEL, "\twheel->turns = 0;\n", fault):
+            found = "\n".join(self.sample.refusals("analyses"))
+            self.assertRegex(found, r"wheel\.c:\d+: gcc, restart_wheel, analyzer-null-dereference")
+            self.assertRegex(found, r"wheel\.c:\d+: clang, restart_wheel, core\.NullDereference")
+            rows = [f"{tool} {WHEEL} restart_wheel {rule} : the original does it\n" for tool, rule in (("clang", "core.NullDereference"), ("gcc", "analyzer-null-dereference"))]
+            self.sample.write("rom/eur/analyses.txt", "".join(rows).replace("restart_wheel", "pick_slot"))
+            self.assertRegex("\n".join(self.sample.refusals("analyses")), r"clang, restart_wheel[^\n]*\n[^\n]*gcc, restart_wheel")
+            self.sample.write("rom/eur/analyses.txt", "".join(rows))
+            self.assertEqual(self.sample.refusals("analyses", "bounds"), [])
+            (self.sample.root / "build/battle/wheel.sarif").write_text("{}")
+            self.assertRegex("\n".join(self.sample.refusals("analyses")), r"wheel\.sarif: not a report of gcc")
+        self.sample.write("rom/eur/analyses.txt", "")
+        self.sample.make("clean")
+        self.sample.make("all", "analyses")
+
+    def test_a_fingerprint_holds_through_a_new_name_and_falls_with_the_code(self) -> None:
+        before = self.fingerprints()
+        with self.changed(SYMBOLS, "pick_slot", "choose_slot"):
+            with self.changed(HEADER, "pick_slot", "choose_slot", built=False):
+                text = WRITTEN[WHEEL].replace("pick_slot", "choose_slot").replace("weigh(", "measure(").replace("doubled", "twice")
+                self.sample.write(WHEEL, text)
+                self.sample.make("all")
+                after = self.fingerprints()
+                self.sample.write(WHEEL, WRITTEN[WHEEL])
+        self.sample.make("all", "analyses")
+        self.assertEqual(after["choose_slot"], before["pick_slot"])
+        self.assertEqual(after["restart_wheel"], before["restart_wheel"])
+        for old, new, fallen in (
+            ("{ 0, 2, 4 }", "{ 0, 2, 5 }", {"pick_slot"}),
+            ("total += ", "total ^= ", {"pick_slot"}),
+            ("wheel->turns = 0", "wheel->turns = 1", {"restart_wheel"}),
+        ):
+            with self.changed(WHEEL, old, new):
+                now = self.fingerprints()
+                self.assertEqual({name for name in before if now[name] != before[name]}, fallen, new)
+        with self.changed(SYMBOLS, f"{PICK:#010x}", f"{PICK + 0x10:#010x}"):
+            now = self.fingerprints()
+            self.assertEqual({name for name in before if now[name] != before[name]}, {"restart_wheel"})
+
+    def test_an_object_holds_the_functions_of_one_module(self) -> None:
+        with self.changed(SYMBOLS, f"restart_wheel {RESTART:#010x}\n", ""):
+            self.sample.write("rom/eur/overlay0.sym", f"restart_wheel {RESTART:#010x}\n")
+            self.assertRegex("\n".join(self.sample.refusals("objects")), r"battle/wheel\.c: functions of overlay0 and overlay1 in one object")
+        self.sample.write("rom/eur/overlay0.sym", "")
+
+    def test_a_broken_object_is_refused_and_never_stops_the_check(self) -> None:
+        content = (self.sample.root / "build/battle/wheel.o").read_bytes()
+        chance = random.Random(1)
+        cuts = [content[: chance.randrange(len(content))] for _ in range(BROKEN)]
+        for cut in cuts:
+            with self.assertRaises(Refused):
+                read_elf("cut.o", cut)
+        path = self.sample.root / "build/battle/wheel.o"
+        self.addCleanup(self.sample.make, "all", "analyses")
+        self.addCleanup(path.write_bytes, content)
+        for _ in range(BROKEN):
+            altered = bytearray(content)
+            altered[chance.randrange(len(altered))] ^= 1 << chance.randrange(8)
+            path.write_bytes(altered)
+            self.assertNotEqual(self.sample.refusals("objects", "lock"), [])
+
+    def test_the_command_says_how_it_ends(self) -> None:
+        self.assertEqual(self.check().returncode, 0, self.check().stdout)
+        self.assertEqual(json.loads(self.check("--json").stdout)["refusals"], [])
+        with self.changed(RANDOM, "* 5", "* 7"):
+            refused = self.check("lock", "--json")
+            self.assertEqual(refused.returncode, 1)
+            self.assertEqual(json.loads(refused.stdout)["refusals"][0]["path"], "objects.lock")
+        self.assertEqual(self.check("nothing").returncode, 2)
+        self.assertEqual(self.check("--nothing").returncode, 2)
+        self.assertIn("objects", self.check("--list").stdout.split())
+        self.assertIn("  pick_slot", self.check("--fingerprints").stdout)
+        self.assertIn("-Iinclude", self.sample.make("flags"))
+
+    def test_the_work_on_the_rom_names_what_it_lacks(self) -> None:
+        for target, tool in (("prove", "proof/run.py"), ("rom", "crates/dqmj1-link/Cargo.toml"), ("scenes", "crates/dqmj1-link/Cargo.toml")):
+            self.assertIn("name the ROM", self.command(targets=(target,)).stderr)
+            self.assertIn("absent.nds is not a file", self.command("ROM=absent.nds", targets=(target,)).stderr)
+            missing = self.command("ROM=Makefile", "REVERSE=absent", targets=(target,))
+            self.assertIn(f"absent/{tool} is missing", missing.stderr)
+            self.assertNotEqual(missing.returncode, 0)

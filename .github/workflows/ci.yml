@@ -45,6 +45,32 @@ jobs:
       - run: pnpm run test
       - run: pnpm run build
 
+  code:
+    name: code
+    runs-on: ubuntu-24.04
+    container:
+      image: ubuntu:26.10@sha256:29ac5e68db830ab61b7d77c1ffdb78c73f0631de88a5d77bf4399868f64f38dd
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install git
+        run: |
+          set -euo pipefail
+          apt-get update --quiet
+          apt-get install --quiet --yes --no-install-recommends ca-certificates git
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Trust the folder of the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: scripts/install-compilers.sh
+      - run: make test
+      - run: make --jobs=2 check
+
   workflow-lint:
     name: workflow-lint
     runs-on: ubuntu-24.04
@@ -88,7 +114,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: [actions, javascript-typescript]
+        language: [actions, javascript-typescript, python]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -118,7 +144,7 @@ jobs:
     name: ci result
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    needs: [verify, workflow-lint, codeql]
+    needs: [verify, code, workflow-lint, codeql]
     if: always()
     steps:
       - name: Require every job to succeed
@@ -127,6 +153,6 @@ jobs:
         run: |
           set -euo pipefail
           jq -e '
-            keys == ["codeql", "verify", "workflow-lint"] and
+            keys == ["code", "codeql", "verify", "workflow-lint"] and
             all(.[]; .result == "success")
           ' <<< "$RESULTS"

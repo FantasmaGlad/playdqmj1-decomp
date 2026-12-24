@@ -1,0 +1,2 @@
+arm9 0x02000400 4 draw_state
+overlay1 0x021f0180 32 wheel_labels pointers : 0x0 0x4
