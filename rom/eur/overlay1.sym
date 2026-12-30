@@ -32,6 +32,7 @@ pay_mp 0x021bdabc
 end_turn 0x021bdb74
 try_to_wake 0x021bdc38
 amend_damage 0x021bdca4
+amend_returned_damage 0x021be3f4
 clear_fallen 0x021bf7c8
 fighter_from_monster 0x021c03f8
 move_battle_camera 0x021c39b8
