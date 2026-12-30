@@ -54,6 +54,15 @@ test("the contributing guide holds the section that the site names, and its link
   for (const path of links) assert.ok(existsSync(join(folder, path)), path);
 });
 
+test("the links of each README lead to files", () => {
+  for (const name of ["README.md", "docs/README.fr.md", "docs/README.ja.md"]) {
+    const file = join(PATHS.root, name);
+    const links = [...readFileSync(file, "utf8").matchAll(/(?:\]\(|(?:src|href|srcset)=")(?!https?:|#)([^)"#\s]+)/g)].map(([, path = ""]) => path);
+    assert.ok(links.length > 4, name);
+    for (const path of links) assert.ok(existsSync(join(file, "..", path)), `${name}: ${path}`);
+  }
+});
+
 test("each README leaves the number of functions in C to the progress page of its language", () => {
   for (const [name, page, count] of [
     ["README.md", "/progress/", /\d+ (?:other )?functions/],

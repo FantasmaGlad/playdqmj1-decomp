@@ -135,7 +135,7 @@ export const FR: Locale = {
       text: "Une fonction en C n’est pas un brouillon rendu lisible. Voici par où elle passe.",
       items: [
         "Elle est réécrite depuis les instructions de l’original.",
-        "Une relecture séparée la compare à ces instructions, sur une copie où des fautes sont plantées : une relecture qui en manque une ne compte pas. Les premières fonctions écrites ont été relues sans fautes plantées.",
+        "Une relecture séparée la compare à ces instructions.",
         "Un banc d’essai l’exécute avec l’original sur les mêmes entrées, et compare ce que les deux rendent, écrivent et appellent.",
         "Elle est remise dans une ROM, qui joue de courtes scènes du jeu et que l’on compare à l’original.",
       ],
