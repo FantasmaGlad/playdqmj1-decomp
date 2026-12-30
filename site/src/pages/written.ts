@@ -1,5 +1,5 @@
 import { escape } from "../escape.ts";
-import { BUGS, MERGED, SCENES } from "../links.ts";
+import { MERGED, SCENES } from "../links.ts";
 import { pathOf } from "../locales/index.ts";
 import type { Locale } from "../locales/text.ts";
 import { amount, fill } from "../locales/words.ts";
@@ -75,10 +75,7 @@ export function checksOfC(locale: Locale, atlas: Atlas): string {
       ]),
     ]),
     section("follow", follow.heading, [
-      terms([
-        [follow.changes, link(MERGED, follow.merged)],
-        [follow.bugs, link(BUGS, follow.list)],
-      ]),
+      terms([[follow.changes, link(MERGED, follow.merged)]]),
     ]),
   ].join("\n");
 }

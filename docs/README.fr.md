@@ -33,8 +33,6 @@ Marche : la carte de toutes les fonctions, les structures et les prototypes dont
 Pas encore : les autres fonctions du jeu sont des brouillons d'un décompilateur, et la preuve de celles en C n'est pas publiée. La [page d'avancement](https://reverse.dqmj1.wiki/fr/progress/) compte les unes et les autres.<br>
 Prévu : le jeu entier construit depuis ce C.
 
-Le C garde les [erreurs du jeu d'origine](ORIGINAL_BUGS.md) (page en anglais).
-
 ## Contribuer
 
 Lisez d'abord le [guide de contribution](CONTRIBUTING.md) et le [code de conduite](CODE_OF_CONDUCT.md), en anglais.

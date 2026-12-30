@@ -150,8 +150,6 @@ export const JA: Locale = {
       heading: "変更を確認する",
       changes: "変更",
       merged: "マージ済みのプルリクエスト（英語）",
-      bugs: "不具合",
-      list: "C にそのまま残した、元のゲームの不具合（英語）",
     },
   },
   guide: {

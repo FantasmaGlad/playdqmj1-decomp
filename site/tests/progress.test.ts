@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import type { WrittenState } from "../src/code/proof.ts";
 import { escape } from "../src/escape.ts";
-import { BUGS, MAP, MERGED, SCENES, SOURCE } from "../src/links.ts";
+import { MAP, MERGED, SCENES, SOURCE } from "../src/links.ts";
 import { LOCALES, pathOf } from "../src/locales/index.ts";
 import type { Locale } from "../src/locales/text.ts";
 import { amount, fill } from "../src/locales/words.ts";
@@ -102,8 +102,6 @@ test("the sentences of the progress and of the home page give the counts of the 
 });
 
 test("the progress says how a function in C is checked, what is missing, and where to follow the changes", () => {
-  assert.ok(existsSync(join(PATHS.root, "docs/ORIGINAL_BUGS.md")));
-  assert.equal(BUGS, `${SOURCE}/blob/main/docs/ORIGINAL_BUGS.md`);
   assert.equal(MERGED, `${SOURCE}/pulls?q=is%3Apr+is%3Amerged`);
   assert.equal(SCENES, `${MAP}/tree/main/scenes/library`);
   for (const locale of LOCALES) {
@@ -112,7 +110,7 @@ test("the progress says how a function in C is checked, what is missing, and whe
     assert.equal(checks.items.length, 4);
     for (const item of checks.items) assert.ok(html.includes(`<li>${item}</li>`), item);
     assert.ok(html.includes(missing.console.text));
-    for (const href of [MERGED, BUGS, SCENES]) assert.ok(html.includes(`href="${href}"`), href);
+    for (const href of [MERGED, SCENES]) assert.ok(html.includes(`href="${href}"`), href);
     assert.ok(pageOf(CASES[0]?.site ?? new Map(), locale, "/").includes(`<a href="${pathOf(locale, "/progress/")}">${locale.home.more}</a>`));
   }
 });

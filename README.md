@@ -33,8 +33,6 @@ Works: the map of every function, the structures and the prototypes that the C n
 Not yet: the other functions of the game are drafts of a decompiler, and the evidence of those in C is not published. The [progress page](https://reverse.dqmj1.wiki/progress/) counts both.<br>
 Planned: the whole game built from this C.
 
-The C keeps the [bugs of the original](docs/ORIGINAL_BUGS.md).
-
 ## Contributing
 
 Read the [contributing guide](docs/CONTRIBUTING.md) and the [code of conduct](docs/CODE_OF_CONDUCT.md) first.

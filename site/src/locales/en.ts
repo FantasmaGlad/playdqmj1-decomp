@@ -150,8 +150,6 @@ export const EN: Locale = {
       heading: "Follow the changes",
       changes: "Changes",
       merged: "Merged pull requests",
-      bugs: "Bugs",
-      list: "Bugs of the original game, kept in the C",
     },
   },
   guide: {

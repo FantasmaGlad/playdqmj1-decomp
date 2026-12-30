@@ -150,8 +150,6 @@ export const FR: Locale = {
       heading: "Suivre les changements",
       changes: "Changements",
       merged: "Demandes de fusion acceptées (en anglais)",
-      bugs: "Erreurs",
-      list: "Erreurs du jeu d’origine, gardées dans le C (en anglais)",
     },
   },
   guide: {

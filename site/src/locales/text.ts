@@ -57,7 +57,7 @@ export type Locale = {
     heads: { written: string; game: string; share: string; writtenBytes: string; gameBytes: string; byteShare: string; wholeShare: string };
     checks: { heading: string; text: string; items: readonly string[]; scenes: string };
     missing: { heading: string; evidence: Record<"name" | "text", string>; console: Record<"name" | "text", string> };
-    follow: { heading: string; changes: string; merged: string; bugs: string; list: string };
+    follow: { heading: string; changes: string; merged: string };
   };
   guide: {
     title: string;
