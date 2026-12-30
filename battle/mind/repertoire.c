@@ -3,18 +3,7 @@
 #include "battle/mind.h"
 #include "skill/skill.h"
 
-static inline bool knows_skill_between(int slot, int first, int last)
-{
-	int skill;
-
-	for (skill = first; skill <= last; skill++) {
-		if (knows_skill((u8)slot, skill))
-			return true;
-	}
-	return false;
-}
-
-static bool knows_listed_skill(int slot)
+static bool knows_one_of_condition_110(int slot)
 {
 	bool found = false;
 	int skill;
@@ -51,7 +40,7 @@ static u16 least_ally_total(void)
 	return least;
 }
 
-static bool some_ally_about_to_play_knows(void)
+static bool some_ally_to_play_knows_32_to_38_or_188(void)
 {
 	int side = side_with(battle.chooser);
 	int slot = battle.first_slot[side];
@@ -113,7 +102,7 @@ int ai_condition_110(void)
 
 	for (; slot < end; slot++) {
 		if (fighters[slot].standing == STANDING_UP &&
-		    knows_listed_skill(slot))
+		    knows_one_of_condition_110(slot))
 			found = true;
 	}
 	return !found;
@@ -144,7 +133,7 @@ int ai_condition_111(void)
 
 int ai_condition_115(void)
 {
-	bool ready = some_ally_about_to_play_knows();
+	bool ready = some_ally_to_play_knows_32_to_38_or_188();
 	const struct fighter *chooser = &fighters[battle.chooser];
 	bool hurt = chooser->hp <= chooser->max_hp / 2;
 	bool weak = some_healthier_foe_is_weak();

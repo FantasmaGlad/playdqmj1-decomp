@@ -36,67 +36,56 @@ typedef int (*condition_fn)(void);
 extern struct mind_tables mind_tables;
 extern const condition_fn conditions[CONDITION_COUNT];
 
-static inline bool some_foe(bool (*holds)(const struct fighter *))
+static inline bool some_of(int side, bool (*holds)(const struct fighter *))
 {
-	int side = side_against(battle.chooser);
 	int slot = battle.first_slot[side];
 	int end = slot + battle.count[side];
 
 	for (; slot < end; slot++) {
-		const struct fighter *foe = &fighters[slot];
+		const struct fighter *fighter = &fighters[slot];
 
-		if (foe->standing == STANDING_UP && holds(foe))
+		if (fighter->standing == STANDING_UP && holds(fighter))
 			return true;
 	}
 	return false;
+}
+
+static inline bool every_of(int side, bool (*holds)(const struct fighter *))
+{
+	int slot = battle.first_slot[side];
+	int end = slot + battle.count[side];
+
+	for (; slot < end; slot++) {
+		const struct fighter *fighter = &fighters[slot];
+
+		if (fighter->standing == STANDING_UP && !holds(fighter))
+			return false;
+	}
+	return true;
+}
+
+static inline bool some_foe(bool (*holds)(const struct fighter *))
+{
+	return some_of(side_against(battle.chooser), holds);
 }
 
 static inline bool every_foe(bool (*holds)(const struct fighter *))
 {
-	int side = side_against(battle.chooser);
-	int slot = battle.first_slot[side];
-	int end = slot + battle.count[side];
-
-	for (; slot < end; slot++) {
-		const struct fighter *foe = &fighters[slot];
-
-		if (foe->standing == STANDING_UP && !holds(foe))
-			return false;
-	}
-	return true;
+	return every_of(side_against(battle.chooser), holds);
 }
 
 static inline bool some_ally(bool (*holds)(const struct fighter *))
 {
-	int side = side_with(battle.chooser);
-	int slot = battle.first_slot[side];
-	int end = slot + battle.count[side];
-
-	for (; slot < end; slot++) {
-		const struct fighter *ally = &fighters[slot];
-
-		if (ally->standing == STANDING_UP && holds(ally))
-			return true;
-	}
-	return false;
+	return some_of(side_with(battle.chooser), holds);
 }
 
 static inline bool every_ally(bool (*holds)(const struct fighter *))
 {
-	int side = side_with(battle.chooser);
-	int slot = battle.first_slot[side];
-	int end = slot + battle.count[side];
-
-	for (; slot < end; slot++) {
-		const struct fighter *ally = &fighters[slot];
-
-		if (ally->standing == STANDING_UP && !holds(ally))
-			return false;
-	}
-	return true;
+	return every_of(side_with(battle.chooser), holds);
 }
 
-static inline bool every_ally_slot(bool (*holds)(const struct fighter *))
+static inline bool
+every_ally_standing_or_not(bool (*holds)(const struct fighter *))
 {
 	int side = side_with(battle.chooser);
 	int slot = battle.first_slot[side];
@@ -143,27 +132,8 @@ static inline bool some_other_ally(bool (*holds)(const struct fighter *, u8))
 	return false;
 }
 
-static inline bool every_ally_numbered(bool (*holds)(u8 slot))
+static inline bool some_slot_of(int side, bool (*holds)(int slot))
 {
-	int side = side_with(battle.chooser);
-	int slot = battle.first_slot[side];
-	int end = slot + battle.count[side];
-
-	for (; slot < end; slot++) {
-		if (fighters[slot].standing == STANDING_UP && !holds(slot))
-			return false;
-	}
-	return true;
-}
-
-static inline int side_across(void)
-{
-	return side_of(first_slot_of(battle.chooser + SLOTS_PER_SIDE));
-}
-
-static inline bool some_foe_slot(bool (*holds)(int slot))
-{
-	int side = side_against(battle.chooser);
 	int slot = battle.first_slot[side];
 	int end = slot + battle.count[side];
 
@@ -172,6 +142,38 @@ static inline bool some_foe_slot(bool (*holds)(int slot))
 			return true;
 	}
 	return false;
+}
+
+static inline bool some_foe_slot(bool (*holds)(int slot))
+{
+	return some_slot_of(side_against(battle.chooser), holds);
+}
+
+static inline int side_across(void)
+{
+	return side_of(first_slot_of(battle.chooser + SLOTS_PER_SIDE));
+}
+
+static inline bool knows_skill_between(int slot, int first, int last)
+{
+	int skill;
+
+	for (skill = first; skill <= last; skill++) {
+		if (knows_skill((u8)slot, skill))
+			return true;
+	}
+	return false;
+}
+
+static inline bool knows_heavy_spell(int slot)
+{
+	return knows_skill_between(slot, 3, 4) ||
+	       knows_skill_between(slot, 7, 8) ||
+	       knows_skill_between(slot, 11, 12) ||
+	       knows_skill_between(slot, 15, 16) ||
+	       knows_skill_between(slot, 19, 20) ||
+	       knows_skill_between(slot, 23, 24) ||
+	       knows_skill_between(slot, 29, 30) || knows_skill((u8)slot, 81);
 }
 
 int ai_condition_60(void);

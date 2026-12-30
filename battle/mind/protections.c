@@ -2,9 +2,9 @@
 #include "battle/fighter.h"
 #include "battle/mind.h"
 
-static bool has_ward_ready(const struct fighter *foe)
+static bool has_ward_ready(const struct fighter *fighter)
 {
-	return foe->ward_ready;
+	return fighter->ward_ready;
 }
 
 static bool is_shrouded(const struct fighter *foe)
@@ -22,10 +22,25 @@ static bool is_countering(const struct fighter *foe)
 	return foe->countering;
 }
 
+static bool is_mirroring_or_shrouded(const struct fighter *ally)
+{
+	return ally->mirroring || ally->shrouded;
+}
+
 static bool is_protected(const struct fighter *foe)
 {
 	return foe->shrouded || foe->countering || foe->ward_ready ||
 	       foe->mirroring;
+}
+
+int ai_condition_78(void)
+{
+	return every_ally(has_ward_ready);
+}
+
+int ai_condition_79(void)
+{
+	return every_ally(is_mirroring_or_shrouded);
 }
 
 int ai_condition_117(void)

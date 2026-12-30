@@ -2,28 +2,6 @@
 #include "battle/fighter.h"
 #include "battle/mind.h"
 
-static inline bool knows_skill_between(int slot, int first, int last)
-{
-	int skill;
-
-	for (skill = first; skill <= last; skill++) {
-		if (knows_skill((u8)slot, skill))
-			return true;
-	}
-	return false;
-}
-
-static bool knows_heavy_spell(int slot)
-{
-	return knows_skill_between(slot, 3, 4) ||
-	       knows_skill_between(slot, 7, 8) ||
-	       knows_skill_between(slot, 11, 12) ||
-	       knows_skill_between(slot, 15, 16) ||
-	       knows_skill_between(slot, 19, 20) ||
-	       knows_skill_between(slot, 23, 24) ||
-	       knows_skill_between(slot, 29, 30) || knows_skill((u8)slot, 81);
-}
-
 static bool knows_blow(int slot)
 {
 	return knows_skill_between(slot, 0, 24) ||

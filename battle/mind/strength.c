@@ -2,7 +2,7 @@
 #include "battle/fighter.h"
 #include "battle/mind.h"
 
-#define HIGHEST_DEFENCE 9999
+#define ABOVE_ANY_DEFENCE 9999
 
 int ai_condition_106(void)
 {
@@ -42,7 +42,7 @@ int ai_condition_109(void)
 	int allies = side_with(battle.chooser);
 	int slot = battle.first_slot[side_against(battle.chooser)];
 	int end = battle.first_slot[allies] + battle.count[allies];
-	int least = HIGHEST_DEFENCE;
+	int least = ABOVE_ANY_DEFENCE;
 
 	for (; slot < end; slot++) {
 		const struct fighter *fighter = &fighters[slot];

@@ -3,7 +3,7 @@
 #include "battle/mind.h"
 #include "skill/skill.h"
 
-static bool has_low_resistance_21(const struct fighter *foe)
+static bool has_resistance_21_at_most_3(const struct fighter *foe)
 {
 	return foe->resistances[21] <= 3;
 }
@@ -73,7 +73,7 @@ int ai_condition_114(void)
 		    fighters[slot].action == 105)
 			chosen = true;
 	}
-	return chosen && some_foe(has_low_resistance_21);
+	return chosen && some_foe(has_resistance_21_at_most_3);
 }
 
 int ai_condition_269(void)

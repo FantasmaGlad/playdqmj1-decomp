@@ -47,12 +47,12 @@ static bool is_in_mode_0_1_10_11_20_or_21(void)
 
 int ai_condition_98(void)
 {
-	return every_ally_slot(has_not_fallen);
+	return every_ally_standing_or_not(has_not_fallen);
 }
 
 int ai_condition_99(void)
 {
-	return every_ally_slot(is_near_death);
+	return every_ally_standing_or_not(is_near_death);
 }
 
 int ai_condition_100(void)

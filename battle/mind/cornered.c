@@ -4,7 +4,7 @@
 
 static inline u8 count_other_allies(void)
 {
-	int side = !side_against(battle.chooser);
+	int side = side_with(battle.chooser);
 	int slot = battle.first_slot[side];
 	int end = slot + battle.count[side];
 	u8 count = 0;
