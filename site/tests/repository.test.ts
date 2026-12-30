@@ -4,6 +4,8 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
+import { proofFile } from "../src/code/proof.ts";
+import { SYMBOL_MODULES } from "../src/code/symbols.ts";
 import { SITE, STYLE_GUIDE } from "../src/links.ts";
 import { writeSite } from "../src/output.ts";
 import { PATHS } from "../src/project.ts";
@@ -87,4 +89,21 @@ test("each README shows the image of its language, in both themes, and leads to 
     for (const address of [dark, light]) assert.ok(SAMPLE.has((address ?? "").slice(SITE.length)), address);
     assert.doesNotMatch(alt, /\p{N}/u, name);
   }
+});
+
+test("each README says that the evidence is not published as long as none is, and no longer", () => {
+  const texts = [
+    ["README.md", /\bevidence\b[^.]*\bnot (?:yet )?published\b/g],
+    ["docs/README.fr.md", /\bpreuves? [^.]*\bpas (?:encore )?publiées?(?!\p{L})/gu],
+    ["docs/README.ja.md", /検証結果[^。]*公開していません/g],
+  ] as const;
+  const refusals = (published: boolean, read: (name: string) => string): string[] =>
+    texts.filter(([name, sentence]) => (read(name).match(sentence)?.length ?? 0) !== (published ? 0 : 1)).map(([name]) => name);
+  const all = texts.map(([name]) => name);
+  const kept = (name: string): string => readFileSync(join(PATHS.root, name), "utf8");
+  const saying = (name: string): string => ({ "README.md": "The evidence of those in C is not published.", "docs/README.fr.md": "La preuve de celles en C n'est pas publiée.", "docs/README.ja.md": "C で書いた関数の検証結果はまだ公開していません。" })[name] ?? assert.fail(name);
+  assert.deepEqual([refusals(false, saying), refusals(true, saying)], [[], all]);
+  assert.deepEqual([refusals(false, () => ""), refusals(true, () => "")], [all, []]);
+  const published = SYMBOL_MODULES.some((module) => existsSync(join(PATHS.root, proofFile(module))));
+  assert.deepEqual(refusals(published, kept), [], published ? "evidence is published: remove the sentence" : "no evidence is published: say it");
 });
