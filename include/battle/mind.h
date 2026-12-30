@@ -156,6 +156,26 @@ static inline bool every_ally_numbered(bool (*holds)(u8 slot))
 	return true;
 }
 
+static inline int side_across(void)
+{
+	return side_of(first_slot_of(battle.chooser + SLOTS_PER_SIDE));
+}
+
+int ai_condition_60(void);
+int ai_condition_61(void);
+int ai_condition_62(void);
+int ai_condition_63(void);
+int ai_condition_64(void);
+int ai_condition_65(void);
+int ai_condition_66(void);
+int ai_condition_67(int known);
+int ai_condition_68(void);
+int ai_condition_69(void);
+int ai_condition_70(void);
+int ai_condition_71(void);
+int ai_condition_72(void);
+int ai_condition_73(void);
+int ai_condition_74(void);
 int ai_condition_75(void);
 int ai_condition_76(void);
 int ai_condition_77(void);

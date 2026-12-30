@@ -109,7 +109,7 @@ int ai_condition_147(void)
 
 int ai_condition_156(void)
 {
-	int side = side_of(first_slot_of(battle.chooser + SLOTS_PER_SIDE));
+	int side = side_across();
 	int foes = side_against(battle.chooser);
 	int slot = battle.first_slot[foes];
 	int end = slot + battle.count[foes];

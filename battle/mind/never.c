@@ -2,6 +2,16 @@
 #include "battle/fighter.h"
 #include "battle/mind.h"
 
+int ai_condition_64(void)
+{
+	return false;
+}
+
+int ai_condition_73(void)
+{
+	return false;
+}
+
 int ai_condition_77(void)
 {
 	return false;
