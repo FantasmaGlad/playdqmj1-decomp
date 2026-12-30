@@ -335,7 +335,7 @@ static inline int side_with(int slot)
 
 static inline int side_against(int slot)
 {
-	return first_slot_of(slot) == battle.first_slot[0];
+	return !side_with(slot);
 }
 
 u32 draw_for_battle(void);

@@ -9,7 +9,7 @@ from dataclasses import astuple, dataclass
 from bounds import facts_in
 from gamemap import GameMap
 from layout import Kind
-from objects import Body, Object, common_functions
+from objects import Body, Object, Programs
 from symbols import Symbol, Symbols
 from tree import Tree
 from walk import Prototype, is_aggregate, is_pointer
@@ -33,12 +33,11 @@ class Interfaces:
         self.game, self.symbols, self.types = game, symbols, types
         self.prototypes = {each.name: each for each in prototypes}
         self.facts = [row for name in LISTS for row in facts_in(tree, name)]
-        self.common: dict[str, Object] = {}
         self.domains = list(facts_in(tree, "domains.txt"))
 
     def fingerprints(self, objects: Iterable[Object]) -> list[Fingerprint]:
         kept = list(objects)
-        self.common = {name: each for each in kept for name in common_functions(kept) & each.functions.keys()}
+        programs = Programs(kept)
         found = []
         for each in kept:
             for name, function in each.functions.items():
@@ -46,21 +45,8 @@ class Interfaces:
                 if symbol is not None and symbol.is_function:
                     body = each.body(function)
                     interface = self.interface(symbol, body)
-                    found.append(Fingerprint(symbol.module, f"{symbol.address:#010x}", name, self.object(body), interface))
+                    found.append(Fingerprint(symbol.module, f"{symbol.address:#010x}", name, fingerprint_of(body, programs), interface))
         return sorted(found, key=lambda each: (each.module, each.address))
-
-    def object(self, body: Body) -> str:
-        waiting = sorted((body.calls | body.taken) & self.common.keys())
-        reached: dict[str, str] = {}
-        while waiting:
-            name = waiting.pop()
-            if name not in reached:
-                inner = self.common[name].body(self.common[name].functions[name])
-                reached[name] = inner.fingerprint
-                waiting.extend((inner.calls | inner.taken) & self.common.keys())
-        if not reached:
-            return body.fingerprint
-        return hashlib.sha256(json.dumps([body.fingerprint, sorted(reached.values())]).encode()).hexdigest()
 
     def interface(self, symbol: Symbol, body: Body) -> str:
         used = {name for name in (*body.calls, *body.taken, symbol.name) if self.symbols.is_function(name)}
@@ -107,9 +93,17 @@ class Interfaces:
                 yield f"domain {row['every'] == '*'} {pointer}{self._placed(row['base'])} {numbers}"
 
     def _placed(self, word: str) -> str:
-        head = SYMBOL.match(word)
+        before, colon, place = word.rpartition(":")
+        head = SYMBOL.match(place)
         known = None if head is None else self.symbols.by_name.get(head[0])
-        return word if known is None else f"{known.module}:{known.address:#010x}{word.removeprefix(known.name)}"
+        return word if known is None else f"{before}{colon}{known.module}:{known.address:#010x}{place.removeprefix(known.name)}"
+
+
+def fingerprint_of(body: Body, programs: Programs) -> str:
+    reached = sorted(each.fingerprint for each in programs.beside(body).values())
+    if not reached:
+        return body.fingerprint
+    return hashlib.sha256(json.dumps([body.fingerprint, reached]).encode()).hexdigest()
 
 
 def bounds_of(row: dict[str, str]) -> str:
