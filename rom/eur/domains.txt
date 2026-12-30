@@ -2,3 +2,6 @@
 * battle 0x188 1 8 2 7 : a battle holds eight fighters
 * fighters 0x1f8 8 0x1f4 1 4 7 : the only writers of the tension stop at four
 * fighters 0x1f8 8 0x63 28 7 : a resistance tier is one of eight
+ai_condition_269 battle 0x188 1 4 2 4 : true as long as the save was written by the game, which never puts more than four fighters on a side; a save copied without a check may give more, and the original then overwrites its own frame too
+ai_condition_270 battle 0x188 1 4 2 4 : true as long as the save was written by the game, which never puts more than four fighters on a side; a save copied without a check may give more, and the original then overwrites its own frame too
+ai_condition_272 battle 0x188 1 4 2 4 : true as long as the save was written by the game, which never puts more than four fighters on a side; a save copied without a check may give more, and the original then overwrites its own frame too

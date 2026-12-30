@@ -49,9 +49,12 @@ class Interface(SampleCase):
                 self.assertEqual({names[address] for address in before if now[address] != before[address]}, fallen)
 
     def test_it_holds_through_the_new_name_of_a_function(self) -> None:
-        before = self.interfaces()
+        excuse = {JUSTIFIED: "ours pick_slot aaaaaaaaaaaaaaaa pick_slot+0x4 taken:pick_slot+0x8 : a\n" + WRITTEN[JUSTIFIED]}
+        with self.written(excuse, built=False):
+            before = self.interfaces()
         renamed = edit(SYMBOLS, "pick_slot", "choose_slot") | edit(IMPOSSIBLE, "pick_slot", "choose_slot") | LIST
         renamed |= edit(HEADER, "pick_slot", "choose_slot") | edit(WHEEL, "s32 pick_slot", "s32 choose_slot", "(void)pick_slot", "(void)choose_slot")
+        renamed[JUSTIFIED] = excuse[JUSTIFIED].replace("pick_slot", "choose_slot")
         with self.written(renamed):
             self.assertEqual(self.interfaces(), before)
 

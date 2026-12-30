@@ -13,15 +13,17 @@ from walk import Prototype, is_aggregate, is_pointer
 
 NUMBER = r"-?(?:0x[0-9a-f]{1,8}|\d{1,10})"
 LOWEST, HIGHEST = -(1 << 31), (1 << 32) - 1
-LARGEST_BUFFER = 1024
+LARGEST_BUFFER = 0x3000
 LARGEST_TABLE = 4 << 20
 INSTRUCTION = 4
 MOST_ENTRIES = 1024
 LONGEST_REASON = 300
 SEPARATOR = " : "
 REASON = re.compile(r"[\x20-\x21\x23-\x7e]+")
-PLACE = r"[\w.]+\+0x[0-9a-f]{1,8}"
-OUTCOME = rf"(?:(?:taken|passed|carry|no-carry)(?::{PLACE})?|zero|not-zero|negative|positive|entry-(?P<entries>\d{{1,4}}(?:[,-]\d{{1,4}})*))"
+PLACE = r"[\w.]+\+0x(?:0|[1-9a-f][0-9a-f]{0,7})"
+RANK = r"(?:0|[1-9]\d{0,3})"
+RANKS = rf"{RANK}(?:-{RANK})?"
+OUTCOME = rf"(?:(?:taken|passed|carry|no-carry)(?::(?P<setter>{PLACE}))?|zero|not-zero|negative|positive|entry-(?P<entries>{RANKS}(?:,{RANKS})*))"
 EXPECTED = {
     "analyses.txt": "<gcc or clang> <source> <function> <warning> <count>",
     "calls.txt": "indirect <function> <calls of the object> [target ...]",
@@ -45,7 +47,7 @@ FORMS = {
         r"(?P<key>strict (?P<function>\w+) \S+ (?P<inside>0x[0-9a-f]{8}))",
         r"(?P<key>access (?P<function>\w+) (?P<inside>0x[0-9a-f]{8}))",
         r"(?P<key>mutant (?P<function>\w+) (?P<mark>[0-9a-f]{16}))",
-        rf"(?P<key>ours (?P<function>\w+) (?P<program>[0-9a-f]{{16}}) {PLACE} {OUTCOME})",
+        rf"(?P<key>ours (?P<function>\w+) (?P<program>[0-9a-f]{{16}}) (?P<place>{PLACE}) {OUTCOME})",
     ),
 }
 DATA = re.compile(r"(?P<module>\S+) (?P<address>0x[0-9a-f]{8}) (?P<size>[1-9]\d*) (?P<name>\w+)(?P<pointers>(?: pointers :(?: 0x[0-9a-f]+)+)?)")
@@ -56,10 +58,10 @@ def read_fact(name: str, fact: str) -> re.Match[str] | None:
 
 
 def are_sorted_ranks(entries: str) -> bool:
-    last = -1
+    last = -2
     for run in entries.split(","):
         ranks = [int(rank) for rank in run.split("-")]
-        if len(ranks) > 2 or ranks[0] <= last or ranks != sorted(set(ranks)):
+        if ranks[0] <= last + 1 or ranks != sorted(set(ranks)):
             return False
         last = ranks[-1]
     return last < MOST_ENTRIES
@@ -73,8 +75,8 @@ def facts_in(tree: Tree, name: str) -> Iterator[dict[str, str]]:
 
 
 class Bounds:
-    def __init__(self, tree: Tree, game: GameMap, symbols: Symbols, prototypes: tuple[Prototype, ...], types: dict[str, Kind]) -> None:
-        self.tree, self.game, self.symbols, self.types = tree, game, symbols, types
+    def __init__(self, tree: Tree, game: GameMap, symbols: Symbols, prototypes: tuple[Prototype, ...], types: dict[str, Kind], sizes: Callable[[str], dict[str, int]]) -> None:
+        self.tree, self.game, self.symbols, self.types, self.sizes = tree, game, symbols, types, sizes
         self.prototypes = {each.name: each for each in prototypes}
         self.parameters = {name for each in prototypes for name, kind in each.parameters if not is_pointer(kind) and not is_aggregate(kind)}
 
@@ -119,7 +121,9 @@ class Bounds:
         if "low" in found and not LOWEST <= int(found["low"], 0) <= int(found["high"], 0) <= HIGHEST:
             yield "the bounds are not a range of 32 bits"
         if found.get("entries") and not are_sorted_ranks(found["entries"]):
-            yield f"the entries are not sorted ranks under {MOST_ENTRIES}"
+            yield f"the entries are not sorted ranks under {MOST_ENTRIES}, neighbours joined by a hyphen"
+        if "program" in found:
+            yield from self._places(function, [place for place in (found["place"], found["setter"]) if place])
         if "rank" in found:
             yield from self._buffer(function, int(found["rank"]), int(found["bytes"]))
         if "base" in found:
@@ -129,6 +133,13 @@ class Bounds:
             past = int(found["inside"], 16) - place[1]
             if not 0 <= past < self.game.functions[place].size or past % INSTRUCTION:
                 yield f"{found['inside']} is not an instruction of {function}"
+
+    def _places(self, function: str, places: list[str]) -> Iterator[str]:
+        sizes = self.sizes(function)
+        for place in places:
+            name, _, past = place.partition("+")
+            if int(past, 16) >= sizes.get(name, 0) or int(past, 16) % INSTRUCTION:
+                yield f"{place} is not an instruction of the program of {function}"
 
     def _buffer(self, function: str, rank: int, size: int) -> Iterator[str]:
         if size > LARGEST_BUFFER:

@@ -4,9 +4,9 @@
 
 #define HIGHEST_STATISTIC 999
 
-static bool has_raised_attack(const struct fighter *foe)
+static bool has_raised_attack(const struct fighter *fighter)
 {
-	return foe->attack_stage >= 1;
+	return fighter->attack_stage >= 1;
 }
 
 static bool keeps_attack(const struct fighter *foe)

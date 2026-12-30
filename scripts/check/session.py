@@ -18,7 +18,7 @@ from layout import Declared, Kind, check_prototypes, check_records, check_variab
 from lexer import Source, read_source
 from lock import check_lock
 from maintainers import check_maintainers
-from objects import Object, check_objects, check_tables, common_functions, read_objects
+from objects import Object, Programs, check_objects, check_tables, common_functions, read_objects
 from report import Refusal, Refused
 from style import check_style
 from symbols import Symbols, check_symbols
@@ -38,7 +38,7 @@ class Session:
             "format": self._format,
             "layers": lambda: check_layers(self.tree, self.sources),
             "symbols": lambda: check_symbols(self.symbols),
-            "bounds": lambda: Bounds(self.tree, self.game, self.symbols, self.declared.prototypes, self.types).check(),
+            "bounds": lambda: Bounds(self.tree, self.game, self.symbols, self.declared.prototypes, self.types, lambda name: self.programs.sizes(name)).check(),
             "syntax": lambda: check_units(self.units),
             "variables": lambda: check_variables(self.symbols, self.declared.variables),
             "records": self._records,
@@ -81,6 +81,10 @@ class Session:
     @functools.cached_property
     def objects(self) -> list[Object]:
         return read_objects(self.tree, self.symbols)
+
+    @functools.cached_property
+    def programs(self) -> Programs:
+        return Programs(self.objects)
 
     @property
     def owners(self) -> dict[str, str]:
