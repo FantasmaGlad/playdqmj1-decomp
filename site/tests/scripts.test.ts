@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { cpSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -176,10 +176,10 @@ test("a page keeps its day from one publication to the next, and the published s
   const sitemap = readFileSync(join(site, "sitemap.xml"), "utf8");
   assert.equal(sitemap.split("<lastmod>2026-01-02</lastmod>").length, 14);
   commitAll(folder, "2026-02-03");
-  const compare = async (headers: Readonly<Record<string, string>> = HEADERS, absent = 404): Promise<[number | null, string]> => {
+  const compare = async (headers: Readonly<Record<string, string>> = HEADERS, absent = 404, ...before: string[]): Promise<[number | null, string]> => {
     let outcome: [number | null, string] = [null, ""];
     await serve(folderServer(site, headers, absent), async (origin) => {
-      const { code, output } = await run(folder, "site/scripts/check-published.sh", origin);
+      const { code, output } = await run(folder, "env", ...before, "site/scripts/check-published.sh", origin);
       outcome = [code, output];
     });
     return outcome;
@@ -187,6 +187,13 @@ test("a page keeps its day from one publication to the next, and the published s
   const [code, output] = await compare();
   assert.equal(code, 0, output);
   assert.match(output, /published files are those of the repository[^]*has its headers[^]*answers 404[^]*http leads to/);
+  for (const refused of [".well-known", "progress"]) {
+    write(folder, [["bin/find", `#!/usr/bin/env bash\n/usr/bin/find "$@"\n[ "$1" != ${refused} ]\n`]]);
+    chmodSync(join(folder, "bin/find"), 0o755);
+    const [cut, told] = await compare(HEADERS, 404, `PATH=${join(folder, "bin")}:${process.env["PATH"]}`);
+    assert.notEqual(cut, 0, `${refused} ${told}`);
+    assert.doesNotMatch(told, /published files are those/, refused);
+  }
   const [weak, cause] = await compare({ ...HEADERS, "content-security-policy": "default-src *" });
   assert.equal(weak, 1);
   assert.match(cause, /has no header content-security-policy/);

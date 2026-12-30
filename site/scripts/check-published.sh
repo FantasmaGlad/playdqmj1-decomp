@@ -14,12 +14,14 @@ fetch() {
 fetch --max-time 30 "$site/data/dates.json" --output "$work/dates.json"
 "$root/../scripts/fetch-map.sh"
 node "$root/src/build.ts" --dates "$work/dates.json" --output "$work/dist"
-mapfile -t files < <(cd "$work/dist" && {
+(
+  cd "$work/dist"
   printf '%s\n' robots.txt sitemap.xml favicon.ico icon.png
-  find .well-known share assets search data -type f 2> /dev/null || true
+  find .well-known share assets search data -type f
   find progress -name '*.svg' -type f
   sed --quiet --regexp-extended "s#.*<loc>$SITEMAP/([^<]*)</loc>.*#\1index.html#p" sitemap.xml
-})
+) > "$work/files"
+mapfile -t files < "$work/files"
 [ "${#files[@]}" -gt 2 ]
 for file in "${files[@]}"; do
   printf 'url = "%s/%s"\noutput = "%s/site/%s"\n' "$site" "${file%index.html}" "$work" "$file"
