@@ -4,22 +4,6 @@
 
 #define LOW_MP 20
 
-static inline bool some_other_ally(bool (*holds)(const struct fighter *, u8))
-{
-	int side = side_with(battle.chooser);
-	int slot = battle.first_slot[side];
-	int end = slot + battle.count[side];
-
-	for (; slot < end; slot++) {
-		const struct fighter *ally = &fighters[slot];
-
-		if (slot != battle.chooser && ally->standing == STANDING_UP &&
-		    holds(ally, slot))
-			return true;
-	}
-	return false;
-}
-
 static bool knows_one_of_72_to_79(u8 slot)
 {
 	return knows_skill(slot, 72) || knows_skill(slot, 73) ||

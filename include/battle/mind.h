@@ -127,6 +127,35 @@ static inline u8 count_allies(bool (*holds)(const struct fighter *))
 	return found;
 }
 
+static inline bool some_other_ally(bool (*holds)(const struct fighter *, u8))
+{
+	int side = side_with(battle.chooser);
+	int slot = battle.first_slot[side];
+	int end = slot + battle.count[side];
+
+	for (; slot < end; slot++) {
+		const struct fighter *ally = &fighters[slot];
+
+		if (slot != battle.chooser && ally->standing == STANDING_UP &&
+		    holds(ally, slot))
+			return true;
+	}
+	return false;
+}
+
+static inline bool every_ally_numbered(bool (*holds)(u8 slot))
+{
+	int side = side_with(battle.chooser);
+	int slot = battle.first_slot[side];
+	int end = slot + battle.count[side];
+
+	for (; slot < end; slot++) {
+		if (fighters[slot].standing == STANDING_UP && !holds(slot))
+			return false;
+	}
+	return true;
+}
+
 int ai_condition_75(void);
 int ai_condition_76(void);
 int ai_condition_77(void);
@@ -210,5 +239,34 @@ int ai_condition_154(void);
 int ai_condition_155(void);
 int ai_condition_156(void);
 int ai_condition_157(void);
+int ai_condition_253(void);
+int ai_condition_254(void);
+int ai_condition_255(void);
+int ai_condition_256(void);
+int ai_condition_257(void);
+int ai_condition_258(void);
+int ai_condition_259(void);
+int ai_condition_260(void);
+int ai_condition_261(void);
+int ai_condition_262(void);
+int ai_condition_263(void);
+int ai_condition_264(void);
+int ai_condition_265(void);
+int ai_condition_266(void);
+int ai_condition_267(void);
+int ai_condition_268(void);
+int ai_condition_269(void);
+int ai_condition_270(void);
+int ai_condition_271(void);
+int ai_condition_272(void);
+int ai_condition_273(void);
+int ai_condition_274(void);
+int ai_condition_275(void);
+int ai_condition_276(void);
+int ai_condition_277(void);
+int ai_condition_278(void);
+int ai_condition_279(void);
+int ai_condition_280(void);
+int ai_condition_281(void);
 
 #endif

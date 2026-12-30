@@ -38,6 +38,30 @@ static bool is_unimpaired(const struct fighter *ally)
 	       !ally->critical_ward;
 }
 
+static int poison_loss(const struct fighter *ally)
+{
+	s16 loss = 0;
+
+	if (ally->poisoned) {
+		loss = ally->max_hp / 16;
+		if (loss < 1)
+			loss++;
+	}
+	if (ally->envenomed) {
+		loss = ally->max_hp / 6;
+		if (loss < 1)
+			loss++;
+	}
+	return loss;
+}
+
+static bool may_die_of_poison(const struct fighter *ally)
+{
+	int loss = poison_loss(ally);
+
+	return loss > 0 && ally->hp <= loss * 2;
+}
+
 int ai_condition_94(void)
 {
 	return every_ally(is_free_of_poison);
@@ -66,4 +90,18 @@ int ai_condition_142(void)
 int ai_condition_143(void)
 {
 	return every_foe(is_blinded);
+}
+
+int ai_condition_278(void)
+{
+	int side = side_with(battle.chooser);
+	int slot = first_slot_of(battle.chooser);
+	int end = battle.first_slot[side] + battle.count[side];
+
+	for (; slot < end; slot++) {
+		if (fighters[slot].standing == STANDING_UP &&
+		    may_die_of_poison(&fighters[slot]))
+			return true;
+	}
+	return false;
 }

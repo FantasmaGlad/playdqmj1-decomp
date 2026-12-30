@@ -36,3 +36,8 @@ int ai_condition_146(void)
 {
 	return false;
 }
+
+int ai_condition_275(void)
+{
+	return false;
+}

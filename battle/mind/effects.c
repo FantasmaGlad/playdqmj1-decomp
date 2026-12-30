@@ -126,3 +126,8 @@ int ai_condition_157(void)
 {
 	return some_foe(has_deep_breath);
 }
+
+int ai_condition_271(void)
+{
+	return some_ally(has_lowered_resistance);
+}
