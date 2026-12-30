@@ -161,6 +161,19 @@ static inline int side_across(void)
 	return side_of(first_slot_of(battle.chooser + SLOTS_PER_SIDE));
 }
 
+static inline bool some_foe_slot(bool (*holds)(int slot))
+{
+	int side = side_against(battle.chooser);
+	int slot = battle.first_slot[side];
+	int end = slot + battle.count[side];
+
+	for (; slot < end; slot++) {
+		if (fighters[slot].standing == STANDING_UP && holds(slot))
+			return true;
+	}
+	return false;
+}
+
 int ai_condition_60(void);
 int ai_condition_61(void);
 int ai_condition_62(void);
@@ -259,6 +272,22 @@ int ai_condition_154(void);
 int ai_condition_155(void);
 int ai_condition_156(void);
 int ai_condition_157(void);
+int ai_condition_181(void);
+int ai_condition_182(void);
+int ai_condition_183(void);
+int ai_condition_184(void);
+int ai_condition_185(void);
+int ai_condition_186(void);
+int ai_condition_187(void);
+int ai_condition_188(void);
+int ai_condition_189(void);
+int ai_condition_190(void);
+int ai_condition_191(void);
+int ai_condition_192(void);
+int ai_condition_193(void);
+int ai_condition_194(void);
+int ai_condition_195(void);
+int ai_condition_196(void);
 int ai_condition_253(void);
 int ai_condition_254(void);
 int ai_condition_255(void);
