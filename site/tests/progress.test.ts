@@ -2,55 +2,15 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import type { WrittenState } from "../src/code/proof.ts";
 import { escape } from "../src/escape.ts";
 import { MAP, MERGED, SCENES, SOURCE } from "../src/links.ts";
 import { LOCALES, pathOf } from "../src/locales/index.ts";
-import type { Locale } from "../src/locales/text.ts";
 import { amount, fill } from "../src/locales/words.ts";
 import { MODULES, titleOf } from "../src/map/modules.ts";
 import { PATHS } from "../src/project.ts";
 import { PARTS, partOf, percent } from "../src/record/game.ts";
-import { type Dated, dated, sample } from "./content.ts";
-import { filesOf, sampleAtlas, sampleLibrary, written } from "./fixture.ts";
-import { large } from "./large.ts";
-import { captures, render } from "./served.ts";
-
-type Row = { readonly module: string; readonly size: number; readonly origin: string; readonly folder: string | undefined; readonly proven: boolean };
-type Counts = { readonly all: number; readonly bytes: number; readonly c: number; readonly cBytes: number };
-
-function rowsOf({ files, atlas }: Dated): Row[] {
-  return MODULES.flatMap((module) => {
-    const read = (name: string): string | undefined => files.get(`map/${module}/${name}.json`);
-    const { functions } = JSON.parse(read("facts") ?? '{"functions":[]}') as { functions: { address: string; size: number }[] };
-    const { entries } = JSON.parse(read("notes") ?? '{"entries":[]}') as { entries: { address: string; kind: string; origin: { value: string } }[] };
-    const origins = new Map(entries.filter(({ kind }) => kind === "function").map(({ address, origin }) => [address, origin.value]));
-    return functions.map(({ address, size }) => {
-      const { state, file } = atlas.entryAt({ module, address })?.code ?? assert.fail(address);
-      const folder = state === "raw" ? undefined : file?.split("/")[0];
-      return { module, size, origin: origins.get(address) ?? "unknown", folder, proven: folder !== undefined && state !== "written" };
-    });
-  });
-}
-
-function countsOf(rows: readonly Row[]): Counts {
-  const bytes = (some: readonly Row[]): number => some.reduce((total, { size }) => total + size, 0);
-  const inC = rows.filter(({ folder }) => folder !== undefined);
-  return { all: rows.length, bytes: bytes(rows), c: inC.length, cBytes: bytes(inC) };
-}
-
-const textIn = (html: string): string => captures(`>${html}<`, />([^<>]*)</g).join("");
-const tableIn = (html: string, id: string): string[][] =>
-  captures(html.split(`<section id="${id}">`)[1]?.split("</section>")[0] ?? "", /<tr>(.*)<\/tr>/g).map((row) => captures(row, /<t[hd][^>]*>(.*?)<\/t[hd]>/g).map(textIn));
-const pageOf = (site: ReadonlyMap<string, string>, locale: Locale, path: string): string => site.get(`${pathOf(locale, path)}index.html`) ?? assert.fail(path);
-const paragraph = (html: string, id: string): string => textIn(captures(html, new RegExp(`<p id="${id}">(.*?)</p>`, "g"))[0] ?? assert.fail(id));
-
-const restated = (state: WrittenState): Dated => {
-  const { names, code } = sampleLibrary();
-  const picked = code.get("overlay1/0x021f0040") ?? assert.fail("sample");
-  return dated(sampleAtlas(undefined, { names, code: new Map(code).set("overlay1/0x021f0040", { ...picked, state }) }), filesOf(written()));
-};
-const CASES = [sample(), restated("written"), restated("equal"), large()].map((content) => ({ site: render(content), rows: rowsOf(content), game: rowsOf(content).filter(({ origin }) => origin === "game") }));
+import { CASES, type Counts, countsOf, pageOf, paragraph, tableIn } from "./counts.ts";
+import { captures } from "./served.ts";
 
 test("the progress counts the C of each module against the functions that the map gives to the game", () => {
   for (const { site, game } of CASES) {
@@ -85,9 +45,9 @@ test("the progress counts the C of each part of the game, those without any incl
   }
 });
 
-test("the sentences of the progress and of the home page give the counts of the map", () => {
+test("the sentences of the progress give the counts of the map", () => {
   for (const { site, rows, game } of CASES) {
-    const { all, bytes, c, cBytes } = countsOf(game);
+    const { all, c } = countsOf(game);
     for (const locale of LOCALES) {
       const html = pageOf(site, locale, "/progress/");
       const unknown = rows.filter(({ origin }) => origin === "unknown").length;
@@ -95,8 +55,6 @@ test("the sentences of the progress and of the home page give the counts of the 
       const proven = game.filter((row) => row.proven).length;
       assert.equal(paragraph(html, "counted"), escape(fill(byModule.text, { game: amount(locale, all), unknown: amount(locale, unknown) })), locale.lang);
       assert.equal(paragraph(html, "evidence"), escape(fill(missing.evidence.text, { proven: amount(locale, proven), written: amount(locale, c) })), locale.lang);
-      const share = fill(locale.home.share, { functions: percent(locale, c, all), bytes: percent(locale, cBytes, bytes) });
-      assert.equal(paragraph(pageOf(site, locale, "/"), "share"), escape(share + locale.home.more), locale.lang);
     }
   }
 });

@@ -1,6 +1,5 @@
 import { escape } from "../escape.ts";
 import { MERGED, SCENES } from "../links.ts";
-import { pathOf } from "../locales/index.ts";
 import type { Locale } from "../locales/text.ts";
 import { amount, fill } from "../locales/words.ts";
 import type { Atlas } from "../map/atlas.ts";
@@ -11,12 +10,6 @@ import { type Cell, link, table, terms } from "./html.ts";
 
 const section = (id: string, heading: string, content: readonly string[]): string =>
   `<section id="${id}">\n<h2>${escape(heading)}</h2>\n${content.join("\n")}\n</section>`;
-
-export function shareNote(locale: Locale, atlas: Atlas): string {
-  const { functions, bytes, written, writtenBytes } = progressOf(atlas.entries);
-  const text = fill(locale.home.share, { functions: percent(locale, written, functions), bytes: percent(locale, writtenBytes, bytes) });
-  return `<p id="share">${escape(text)}<br>${link(pathOf(locale, "/progress/"), locale.home.more)}</p>`;
-}
 
 export function writtenByModule(locale: Locale, atlas: Atlas): string {
   const { byModule, heads } = locale.progress;

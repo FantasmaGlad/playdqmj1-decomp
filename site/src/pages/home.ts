@@ -7,10 +7,10 @@ import { amount } from "../locales/words.ts";
 import type { Atlas } from "../map/atlas.ts";
 import { titleOf } from "../map/modules.ts";
 import { BRIEF_STATES, briefly, tallyOf, totalOf } from "../record/tally.ts";
+import { gaugeSection } from "./gauge.ts";
 import { link, table, terms } from "./html.ts";
 import type { Page } from "./page.ts";
 import { tallyNote } from "./tally.ts";
-import { shareNote } from "./written.ts";
 
 export const kindOf = (locale: Locale, kind: PartKind): Meaning =>
   kind === "data" || kind === "unattributed" ? locale.plan[kind] : locale.status[kind];
@@ -107,9 +107,10 @@ export function homePage(locale: Locale, atlas: Atlas): Page {
   const { home, unpinned } = locale;
   const full = atlas.modules.length > 0;
   const facts = [
+    gaugeSection(locale, atlas),
     tallyNote(locale, atlas),
+    `<p id="more">${link(pathOf(locale, "/progress/"), home.more)}</p>`,
     summary(locale, atlas),
-    shareNote(locale, atlas),
     search(locale),
     `<section>\n<h2>${escape(home.parts)}</h2>\n<p>${escape(home.partsNote)}</p>\n${parts(locale, atlas)}\n</section>`,
     plan(locale),

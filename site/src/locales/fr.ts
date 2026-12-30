@@ -9,7 +9,12 @@ export const FR: Locale = {
   skip: "Aller au contenu",
   unpinned: "Ce dépôt n’épingle aucune carte : il n’y a pas de fonction à montrer.",
   tally:
-    "{written} fonctions du jeu sont écrites en C, les structures et les prototypes dont elles ont besoin sont déclarés, et les {drafts} autres publiées ici sont des brouillons d’un décompilateur.",
+    "Les structures et les prototypes dont ce C a besoin sont déclarés. Les {drafts} autres fonctions publiées ici sont des brouillons d’un décompilateur.",
+  gauge: {
+    heading: "Le jeu en C",
+    base: "{written} des {functions} fonctions du jeu, et {bytes} de leurs octets.",
+    legend: { proven: "Prouvées : {count}", written: "Écrites, pas encore prouvées : {count}" },
+  },
   nav: { label: "Pages", home: "Carte", progress: "Avancement", guide: "Mode d’emploi" },
   status: {
     located: { name: "Repérée", meaning: "Son module, son adresse et sa taille sont connus." },
@@ -69,7 +74,6 @@ export const FR: Locale = {
     functions: "Fonctions",
     parts: "Parties de la ROM",
     partsNote: "Les trois overlays occupent tour à tour les mêmes adresses : une adresse ne désigne rien sans son module.",
-    share: "{functions} des fonctions du jeu sont en C, et {bytes} de leurs octets.",
     more: "Ce qui est fait, ce qui ne l’est pas, et comment c’est vérifié",
   },
   table: {

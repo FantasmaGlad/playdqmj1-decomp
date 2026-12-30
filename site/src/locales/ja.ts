@@ -9,7 +9,12 @@ export const JA: Locale = {
   skip: "本文へ移動",
   unpinned: "このリポジトリには構成図が登録されていないため、表示できる関数がありません。",
   tally:
-    "ゲームの関数のうち {written} 個が C で書かれ、必要な構造体とプロトタイプも宣言済みです。ここに掲載している残りの {drafts} 個は、逆コンパイラの下書きです。",
+    "この C に必要な構造体とプロトタイプは宣言済みです。ここに掲載している残りの {drafts} 個の関数は、逆コンパイラの下書きです。",
+  gauge: {
+    heading: "C で書かれた部分",
+    base: "ゲームの関数 {functions} 個のうち {written} 個、バイト数では {bytes} です。",
+    legend: { proven: "検証済み：{count} 個", written: "記述済み、未検証：{count} 個" },
+  },
   nav: { label: "ページ", home: "構成図", progress: "進捗", guide: "使い方" },
   status: {
     located: { name: "特定済み", meaning: "モジュール、アドレス、サイズがわかっています。" },
@@ -69,7 +74,6 @@ export const JA: Locale = {
     functions: "関数",
     parts: "ROM の構成",
     partsNote: "三つのオーバーレイは同じアドレスを交代で使います。そのため、アドレスだけでは場所が決まらず、モジュールの指定が必要です。",
-    share: "ゲームの関数の {functions}、バイト数では {bytes} が C で書かれています。",
     more: "完了した部分、未完了の部分、確認の方法",
   },
   table: {

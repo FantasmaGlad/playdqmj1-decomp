@@ -8,6 +8,7 @@ import type { Atlas } from "./map/atlas.ts";
 import type { Files } from "./map/lock.ts";
 import { admit } from "./map/refusal.ts";
 import { functionPage } from "./pages/function.ts";
+import { gaugeImages } from "./pages/gauge.ts";
 import { guidePage } from "./pages/guide.ts";
 import { homePage } from "./pages/home.ts";
 import { renderPage } from "./pages/layout.ts";
@@ -38,7 +39,7 @@ export function renderSite(content: Content, dates: Dates): Map<string, string> 
     site.set(path, text);
   };
   for (const page of pages) add(`${page.path}index.html`, renderPage(page, assets));
-  for (const [path, text] of [...assets.files, ...index.files, ...downloads(atlas, files)]) add(path, text);
+  for (const [path, text] of [...assets.files, ...index.files, ...downloads(atlas, files), ...gaugeImages(atlas)]) add(path, text);
   add("/data/dates.json", writeDates(dates));
   add("/404.html", renderMissing(assets));
   add("/robots.txt", robots);

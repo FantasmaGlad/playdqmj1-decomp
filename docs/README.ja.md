@@ -27,6 +27,12 @@
   <a href="../LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="ライセンス：MIT"></a>
 </p>
 
+<p align="center">
+  <a href="https://reverse.dqmj1.wiki/ja/progress/"><picture><source media="(prefers-color-scheme: dark)"
+  srcset="https://reverse.dqmj1.wiki/progress/ja-dark.svg"><img
+  src="https://reverse.dqmj1.wiki/progress/ja.svg" alt="C で書かれたゲームの割合"></picture></a>
+</p>
+
 パッケージ画像とゲームのアイコンを除き、このリポジトリにゲームのデータ、テキスト、画像、音声は一切含まれていません。
 
 対応済み：全関数の構成図、C に必要な構造体とプロトタイプ、検証環境でオリジナルと照合した C のコード（ゲームの一部）。<br>

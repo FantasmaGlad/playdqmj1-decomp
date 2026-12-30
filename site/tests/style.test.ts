@@ -30,6 +30,7 @@ test("texts and drawings stand out in both themes", () => {
     for (const mark of ["located", "read", "traced", "written", "proven", "data", "raw", "reviewed"]) {
       assert.ok(contrast(theme[mark] ?? ground, ground) >= 3, `${mark} ${contrast(theme[mark] ?? ground, ground)}`);
     }
+    for (const part of ["written", "proven"]) assert.ok(contrast(theme[part] ?? ground, theme["line"] ?? "") >= 4.5, `${part} on the rest of the bar`);
   }
   assert.match(css, /^:focus-visible \{ outline: 2px solid var\(--ink\); outline-offset: 3px; \}$/m);
   assert.equal(css.split("outline").length - 1, 2, "one rule draws the outline and none removes it");

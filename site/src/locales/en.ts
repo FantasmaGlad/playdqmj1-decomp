@@ -9,7 +9,12 @@ export const EN: Locale = {
   skip: "Skip to the content",
   unpinned: "This repository pins no map: there is no function to show.",
   tally:
-    "{written} functions of the game are written in C, the structures and the prototypes they need are declared, and the {drafts} others published here are drafts of a decompiler.",
+    "The structures and the prototypes that this C needs are declared. The {drafts} other functions published here are drafts of a decompiler.",
+  gauge: {
+    heading: "The game in C",
+    base: "{written} of the {functions} functions of the game, and {bytes} of their bytes.",
+    legend: { proven: "Proven: {count}", written: "Written, not proven yet: {count}" },
+  },
   nav: { label: "Pages", home: "Map", progress: "Progress", guide: "Guide" },
   status: {
     located: { name: "Located", meaning: "Its module, its address and its size are known." },
@@ -69,7 +74,6 @@ export const EN: Locale = {
     functions: "Functions",
     parts: "Parts of the ROM",
     partsNote: "The three overlays take turns at the same addresses: an address means nothing without its module.",
-    share: "{functions} of the functions of the game are in C, and {bytes} of their bytes.",
     more: "What is done, what is not, and how it is checked",
   },
   table: {

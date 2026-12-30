@@ -27,6 +27,12 @@
   <a href="../LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="Licence : MIT"></a>
 </p>
 
+<p align="center">
+  <a href="https://reverse.dqmj1.wiki/fr/progress/"><picture><source media="(prefers-color-scheme: dark)"
+  srcset="https://reverse.dqmj1.wiki/progress/fr-dark.svg"><img
+  src="https://reverse.dqmj1.wiki/progress/fr.svg" alt="Part du jeu écrite en C"></picture></a>
+</p>
+
 En dehors de la jaquette et de l'icône du jeu, ce dépôt ne contient ni donnée, ni texte, ni image, ni son du jeu.
 
 Marche : la carte de toutes les fonctions, les structures et les prototypes dont le C a besoin, et une partie du jeu en C qu'un banc d'essai compare à l'original.<br>

@@ -7,6 +7,7 @@ export const BUDGET = {
   page: 1024 * 1024,
   sentPage: 100 * 1024,
   sentAsset: 200 * 1024,
+  image: 2 * 1024,
 } as const;
 
 export type Weights = { readonly files: number; readonly site: number; readonly page: number; readonly heaviest: string; readonly sent: number };
@@ -21,6 +22,7 @@ export function weigh(files: ReadonlyMap<string, string>): Weights {
     const bytes = Buffer.byteLength(content);
     site += bytes;
     admit(bytes <= BUDGET.file, () => `${path}: ${bytes} bytes, ${BUDGET.file} at most`);
+    if (path.endsWith(".svg")) admit(bytes <= BUDGET.image, () => `${path}: ${bytes} bytes, ${BUDGET.image} at most`);
     if (path.endsWith(".html")) {
       admit(bytes <= BUDGET.page, () => `${path}: ${bytes} bytes, ${BUDGET.page} at most`);
       const travels = bytes > SUSPECT ? sent(content) : bytes;
