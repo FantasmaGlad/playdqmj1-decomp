@@ -22,6 +22,61 @@ static bool has_deep_breath(const struct fighter *foe)
 	return foe->deep_breath;
 }
 
+static bool has_ward_ready(const struct fighter *ally)
+{
+	return ally->ward_ready;
+}
+
+static bool is_mirroring_or_shrouded(const struct fighter *ally)
+{
+	return ally->mirroring || ally->shrouded;
+}
+
+static bool has_breath_barrier(const struct fighter *ally)
+{
+	return ally->breath_barrier;
+}
+
+static bool has_raised_resistance(const struct fighter *ally)
+{
+	return ally->resistance_raised;
+}
+
+static bool has_tension(const struct fighter *ally)
+{
+	return ally->tension;
+}
+
+int ai_condition_78(void)
+{
+	return every_ally(has_ward_ready);
+}
+
+int ai_condition_79(void)
+{
+	return every_ally(is_mirroring_or_shrouded);
+}
+
+int ai_condition_80(void)
+{
+	return every_ally(has_breath_barrier);
+}
+
+int ai_condition_82(void)
+{
+	return every_ally(has_raised_resistance);
+}
+
+int ai_condition_83(void)
+{
+	return every_ally(has_lowered_resistance);
+}
+
+int ai_condition_84(void)
+{
+	return every_ally(has_tension);
+}
+
 int ai_condition_130(void)
 {
 	return every_foe(has_critical_ward);

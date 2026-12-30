@@ -328,6 +328,11 @@ static inline bool plays_both_sides(void)
 	       battle.mode == BATTLE_ARENA;
 }
 
+static inline int side_with(int slot)
+{
+	return first_slot_of(slot) != battle.first_slot[0];
+}
+
 static inline int side_against(int slot)
 {
 	return first_slot_of(slot) == battle.first_slot[0];

@@ -66,6 +66,96 @@ static inline bool every_foe(bool (*holds)(const struct fighter *))
 	return true;
 }
 
+static inline bool some_ally(bool (*holds)(const struct fighter *))
+{
+	int side = side_with(battle.chooser);
+	int slot = battle.first_slot[side];
+	int end = slot + battle.count[side];
+
+	for (; slot < end; slot++) {
+		const struct fighter *ally = &fighters[slot];
+
+		if (ally->standing == STANDING_UP && holds(ally))
+			return true;
+	}
+	return false;
+}
+
+static inline bool every_ally(bool (*holds)(const struct fighter *))
+{
+	int side = side_with(battle.chooser);
+	int slot = battle.first_slot[side];
+	int end = slot + battle.count[side];
+
+	for (; slot < end; slot++) {
+		const struct fighter *ally = &fighters[slot];
+
+		if (ally->standing == STANDING_UP && !holds(ally))
+			return false;
+	}
+	return true;
+}
+
+static inline bool every_ally_slot(bool (*holds)(const struct fighter *))
+{
+	int side = side_with(battle.chooser);
+	int slot = battle.first_slot[side];
+	int end = slot + battle.count[side];
+
+	for (; slot < end; slot++) {
+		const struct fighter *ally = &fighters[slot];
+
+		if (!holds(ally))
+			return false;
+	}
+	return true;
+}
+
+static inline u8 count_allies(bool (*holds)(const struct fighter *))
+{
+	int side = side_with(battle.chooser);
+	int slot = battle.first_slot[side];
+	int end = slot + battle.count[side];
+	u8 found = 0;
+
+	for (; slot < end; slot++) {
+		const struct fighter *ally = &fighters[slot];
+
+		if (ally->standing == STANDING_UP && holds(ally))
+			found++;
+	}
+	return found;
+}
+
+int ai_condition_75(void);
+int ai_condition_76(void);
+int ai_condition_77(void);
+int ai_condition_78(void);
+int ai_condition_79(void);
+int ai_condition_80(void);
+int ai_condition_81(void);
+int ai_condition_82(void);
+int ai_condition_83(void);
+int ai_condition_84(void);
+int ai_condition_85(void);
+int ai_condition_86(void);
+int ai_condition_87(void);
+int ai_condition_88(void);
+int ai_condition_89(void);
+int ai_condition_90(void);
+int ai_condition_91(void);
+int ai_condition_92(void);
+int ai_condition_93(void);
+int ai_condition_94(void);
+int ai_condition_95(void);
+int ai_condition_96(void);
+int ai_condition_97(void);
+int ai_condition_98(void);
+int ai_condition_99(void);
+int ai_condition_100(void);
+int ai_condition_101(void);
+int ai_condition_102(void);
+int ai_condition_103(void);
 int ai_condition_126(void);
 int ai_condition_127(void);
 int ai_condition_128(void);

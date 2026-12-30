@@ -43,6 +43,26 @@ static bool is_hindered(const struct fighter *foe)
 	       foe->confused;
 }
 
+static bool is_not_paralysed(const struct fighter *ally)
+{
+	return !ally->paralysed;
+}
+
+static bool is_awake(const struct fighter *ally)
+{
+	return !ally->asleep;
+}
+
+int ai_condition_95(void)
+{
+	return every_ally(is_not_paralysed);
+}
+
+int ai_condition_96(void)
+{
+	return every_ally(is_awake);
+}
+
 int ai_condition_131(void)
 {
 	return every_foe(is_paralysed);

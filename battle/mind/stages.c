@@ -44,6 +44,81 @@ static bool cannot_lower_wisdom(const struct fighter *foe)
 	return foe->wisdom_stage <= -1 || foe->wisdom == 0;
 }
 
+static bool has_full_defence(const struct fighter *ally)
+{
+	return ally->defence_stage >= 2 || ally->defence >= HIGHEST_STATISTIC;
+}
+
+static bool has_full_agility(const struct fighter *ally)
+{
+	return ally->agility_stage >= 2 || ally->agility >= HIGHEST_STATISTIC;
+}
+
+static bool has_full_wisdom(const struct fighter *ally)
+{
+	return ally->wisdom_stage >= 2 || ally->wisdom >= HIGHEST_STATISTIC;
+}
+
+static bool has_lowered_attack(const struct fighter *ally)
+{
+	return ally->attack_stage <= -1;
+}
+
+static bool has_floored_defence(const struct fighter *ally)
+{
+	return ally->defence_stage <= -1 && ally->defence <= 1;
+}
+
+static bool has_floored_agility(const struct fighter *ally)
+{
+	return ally->agility_stage <= -1 && ally->agility <= 1;
+}
+
+static bool has_floored_wisdom(const struct fighter *ally)
+{
+	return ally->wisdom_stage <= -1 && ally->wisdom <= 1;
+}
+
+int ai_condition_85(void)
+{
+	return every_ally(has_raised_attack);
+}
+
+int ai_condition_86(void)
+{
+	return every_ally(has_full_defence);
+}
+
+int ai_condition_87(void)
+{
+	return every_ally(has_full_agility);
+}
+
+int ai_condition_88(void)
+{
+	return every_ally(has_full_wisdom);
+}
+
+int ai_condition_89(void)
+{
+	return some_ally(has_lowered_attack);
+}
+
+int ai_condition_90(void)
+{
+	return some_ally(has_floored_defence);
+}
+
+int ai_condition_91(void)
+{
+	return some_ally(has_floored_agility);
+}
+
+int ai_condition_92(void)
+{
+	return some_ally(has_floored_wisdom);
+}
+
 int ai_condition_148(void)
 {
 	return some_foe(has_raised_attack);
