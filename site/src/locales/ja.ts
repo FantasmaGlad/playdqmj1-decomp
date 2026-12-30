@@ -143,7 +143,7 @@ export const JA: Locale = {
     },
     missing: {
       heading: "不足している点",
-      evidence: { name: "検証結果", text: "C の関数 {written} 個のうち、検証結果を公開しているのは {proven} 個です。ほかの関数の英語のページには「Written」と表示されます。" },
+      evidence: { name: "検証結果", text: "C の関数 {written} 個のうち、検証結果を公開しているのは {proven} 個です。検証結果のない関数の英語のページには「Written」と表示されます。" },
       console: { name: "本体", text: "実際の本体では未検証です。場面はコンピューター上で再生しています。" },
     },
     follow: {

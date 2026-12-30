@@ -49,6 +49,12 @@ test("the C of a folder that the tools make is not that of the repository", () =
   assert.throws(() => check({}, { "battle/other.c": spun }), /battle\/other\.c and code\/overlay1\/0x021f0000\.c hold the same function/);
 });
 
+test("C outside the parts of the game is refused before any page is made", () => {
+  const draw = "u32 draw_below(u32 bound)\n{\n\treturn bound;\n}\n";
+  assert.equal(check({}, { "lib/draw.c": draw }).code.get("arm9/0x02000040")?.state, "written");
+  assert.throws(() => check({}, { "misc/draw.c": draw }), /misc\/draw\.c: misc is not a part of the game/);
+});
+
 test("the state of a function is computed from its evidence", () => {
   const state = (from: string, to: string): string | undefined => check({ [PROOF]: replace(from, to) }).code.get(PICK)?.state;
   assert.equal(state('"passages": 3', '"passages": 0'), "unreached");

@@ -143,7 +143,7 @@ export const EN: Locale = {
     },
     missing: {
       heading: "What is missing",
-      evidence: { name: "Evidence", text: "The evidence is published for {proven} of the {written} functions in C. The page of each other one says “Written”." },
+      evidence: { name: "Evidence", text: "The evidence is published for {proven} of the {written} functions in C. The page of a function without evidence says “Written”." },
       console: { name: "Console", text: "Not validated on a real console: the scenes run on a computer." },
     },
     follow: {

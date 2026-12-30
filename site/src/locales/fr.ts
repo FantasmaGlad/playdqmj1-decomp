@@ -143,7 +143,7 @@ export const FR: Locale = {
     },
     missing: {
       heading: "Ce qui manque",
-      evidence: { name: "Preuves", text: "Les preuves sont publiées pour {proven} des {written} fonctions en C. La page de chacune des autres, en anglais, dit « Written »." },
+      evidence: { name: "Preuves", text: "Les preuves sont publiées pour {proven} des {written} fonctions en C. La page d’une fonction sans preuve, en anglais, dit « Written »." },
       console: { name: "Console", text: "Non validé sur une vraie console : les scènes sont jouées sur un ordinateur." },
     },
     follow: {
