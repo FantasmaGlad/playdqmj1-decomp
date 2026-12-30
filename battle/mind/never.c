@@ -17,6 +17,16 @@ int ai_condition_93(void)
 	return false;
 }
 
+int ai_condition_123(void)
+{
+	return false;
+}
+
+int ai_condition_124(void)
+{
+	return false;
+}
+
 int ai_condition_127(void)
 {
 	return false;

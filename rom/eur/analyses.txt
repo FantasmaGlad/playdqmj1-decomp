@@ -1,1 +1,3 @@
+clang battle/mind/resistances.c ai_condition_112 core.DivideZero 1 : the original divides by the count without a test, at 0x02209494
+clang battle/mind/strength.c ai_condition_106 core.DivideZero 2 : the original divides by both counts without a test, at 0x02208e1c, 0x02208e2c and 0x02208e3c
 gcc item/growth.c use_growth_item analyzer-null-dereference 1 : a kind outside 12 to 18 gives the address 0, which the original reads and writes at 0x021cd34c and 0x021cd35c

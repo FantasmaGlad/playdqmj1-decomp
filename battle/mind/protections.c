@@ -1,0 +1,64 @@
+#include "battle/battle.h"
+#include "battle/fighter.h"
+#include "battle/mind.h"
+
+static bool has_ward_ready(const struct fighter *foe)
+{
+	return foe->ward_ready;
+}
+
+static bool is_shrouded(const struct fighter *foe)
+{
+	return foe->shrouded;
+}
+
+static bool is_mirroring(const struct fighter *foe)
+{
+	return foe->mirroring;
+}
+
+static bool is_countering(const struct fighter *foe)
+{
+	return foe->countering;
+}
+
+static bool is_protected(const struct fighter *foe)
+{
+	return foe->shrouded || foe->countering || foe->ward_ready ||
+	       foe->mirroring;
+}
+
+int ai_condition_117(void)
+{
+	return every_foe(has_ward_ready);
+}
+
+int ai_condition_118(void)
+{
+	return every_foe(is_shrouded);
+}
+
+int ai_condition_119(void)
+{
+	return every_foe(is_mirroring);
+}
+
+int ai_condition_120(void)
+{
+	return some_foe(is_mirroring);
+}
+
+int ai_condition_121(void)
+{
+	return every_foe(is_countering);
+}
+
+int ai_condition_122(void)
+{
+	return some_foe(is_countering);
+}
+
+int ai_condition_125(void)
+{
+	return every_foe(is_protected);
+}

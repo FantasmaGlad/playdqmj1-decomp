@@ -77,6 +77,21 @@ int ai_condition_84(void)
 	return every_ally(has_tension);
 }
 
+int ai_condition_116(void)
+{
+	int side = side_of(first_slot_of(battle.chooser + SLOTS_PER_SIDE));
+	int foes = side_against(battle.chooser);
+	int slot = battle.first_slot[foes];
+	int end = slot + battle.count[foes];
+
+	for (; slot < end; slot++) {
+		if (fighters[slot].standing == STANDING_UP &&
+		    battle.side_effects[side] != SIDE_HEADWIND)
+			return false;
+	}
+	return true;
+}
+
 int ai_condition_130(void)
 {
 	return every_foe(has_critical_ward);
