@@ -135,7 +135,7 @@ export const EN: Locale = {
       text: "A function in C is not a draft made readable. This is what it goes through.",
       items: [
         "It is rewritten from the instructions of the original.",
-        "A separate review compares it with these instructions, on a copy where faults are planted: a review that misses one does not count. The first functions written were reviewed without planted faults.",
+        "A separate review compares it with these instructions.",
         "A test bench runs it and the original on the same inputs, and compares what they return, write and call.",
         "It is put back into a ROM, which plays short scenes of the game and is compared with the original.",
       ],
@@ -150,8 +150,6 @@ export const EN: Locale = {
       heading: "Follow the changes",
       changes: "Changes",
       merged: "Merged pull requests",
-      bugs: "Bugs",
-      list: "Bugs of the original game, kept in the C",
     },
   },
   guide: {
