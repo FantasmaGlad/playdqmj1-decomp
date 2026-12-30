@@ -4,7 +4,6 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
-import { readLibrary } from "../src/code/library.ts";
 import { STYLE_GUIDE } from "../src/links.ts";
 import { writeSite } from "../src/output.ts";
 import { PATHS } from "../src/project.ts";
@@ -55,13 +54,14 @@ test("the contributing guide holds the section that the site names, and its link
   for (const path of links) assert.ok(existsSync(join(folder, path)), path);
 });
 
-test("each README gives the number of functions that the repository holds in C", () => {
-  const written = [...readLibrary(PATHS.root).code.values()].filter(({ state }) => state !== "raw").length;
-  for (const [name, count] of [
-    ["README.md", /, and (\d+) functions of the game in C\./],
-    ["docs/README.fr.md", / et (\d+) fonctions du jeu en C\./],
-    ["docs/README.ja.md", /C で書いたゲームの関数 (\d+) 個/],
+test("each README leaves the number of functions in C to the progress page of its language", () => {
+  for (const [name, page, count] of [
+    ["README.md", "/progress/", /\d+ (?:other )?functions/],
+    ["docs/README.fr.md", "/fr/progress/", /\d+ (?:autres )?fonctions/],
+    ["docs/README.ja.md", "/ja/progress/", /関数 ?\d+ ?個/],
   ] as const) {
-    assert.equal(count.exec(readFileSync(join(PATHS.root, name), "utf8"))?.[1], String(written), name);
+    const text = readFileSync(join(PATHS.root, name), "utf8");
+    assert.ok(text.includes(`(https://reverse.dqmj1.wiki${page})`), name);
+    assert.doesNotMatch(text, count, name);
   }
 });

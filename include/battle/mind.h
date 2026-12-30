@@ -36,4 +36,67 @@ typedef int (*condition_fn)(void);
 extern struct mind_tables mind_tables;
 extern const condition_fn conditions[CONDITION_COUNT];
 
+static inline bool some_foe(bool (*holds)(const struct fighter *))
+{
+	int side = side_against(battle.chooser);
+	int slot = battle.first_slot[side];
+	int end = slot + battle.count[side];
+
+	for (; slot < end; slot++) {
+		const struct fighter *foe = &fighters[slot];
+
+		if (foe->standing == STANDING_UP && holds(foe))
+			return true;
+	}
+	return false;
+}
+
+static inline bool every_foe(bool (*holds)(const struct fighter *))
+{
+	int side = side_against(battle.chooser);
+	int slot = battle.first_slot[side];
+	int end = slot + battle.count[side];
+
+	for (; slot < end; slot++) {
+		const struct fighter *foe = &fighters[slot];
+
+		if (foe->standing == STANDING_UP && !holds(foe))
+			return false;
+	}
+	return true;
+}
+
+int ai_condition_126(void);
+int ai_condition_127(void);
+int ai_condition_128(void);
+int ai_condition_129(void);
+int ai_condition_130(void);
+int ai_condition_131(void);
+int ai_condition_132(void);
+int ai_condition_133(void);
+int ai_condition_134(void);
+int ai_condition_135(void);
+int ai_condition_136(void);
+int ai_condition_137(void);
+int ai_condition_138(void);
+int ai_condition_139(void);
+int ai_condition_140(void);
+int ai_condition_141(void);
+int ai_condition_142(void);
+int ai_condition_143(void);
+int ai_condition_144(void);
+int ai_condition_145(void);
+int ai_condition_146(void);
+int ai_condition_147(void);
+int ai_condition_148(void);
+int ai_condition_149(void);
+int ai_condition_150(void);
+int ai_condition_151(void);
+int ai_condition_152(void);
+int ai_condition_153(void);
+int ai_condition_154(void);
+int ai_condition_155(void);
+int ai_condition_156(void);
+int ai_condition_157(void);
+
 #endif

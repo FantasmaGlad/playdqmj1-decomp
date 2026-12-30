@@ -1,0 +1,89 @@
+#include "battle/battle.h"
+#include "battle/fighter.h"
+#include "battle/mind.h"
+
+static bool is_paralysed(const struct fighter *foe)
+{
+	return foe->paralysed;
+}
+
+static bool is_asleep(const struct fighter *foe)
+{
+	return foe->asleep;
+}
+
+static bool is_asleep_or_paralysed(const struct fighter *foe)
+{
+	return foe->asleep || foe->paralysed;
+}
+
+static bool is_confused(const struct fighter *foe)
+{
+	return foe->confused;
+}
+
+static bool is_stunned(const struct fighter *foe)
+{
+	return foe->stunned;
+}
+
+static bool is_pinned(const struct fighter *foe)
+{
+	return foe->pinned;
+}
+
+static bool is_pinned_or_stunned(const struct fighter *foe)
+{
+	return foe->pinned || foe->stunned;
+}
+
+static bool is_hindered(const struct fighter *foe)
+{
+	return foe->stunned || foe->asleep || foe->paralysed || foe->shrouded ||
+	       foe->confused;
+}
+
+int ai_condition_131(void)
+{
+	return every_foe(is_paralysed);
+}
+
+int ai_condition_132(void)
+{
+	return every_foe(is_asleep);
+}
+
+int ai_condition_133(void)
+{
+	return every_foe(is_asleep_or_paralysed);
+}
+
+int ai_condition_134(void)
+{
+	return every_foe(is_confused);
+}
+
+int ai_condition_135(void)
+{
+	return every_foe(is_stunned);
+}
+
+int ai_condition_136(void)
+{
+	return every_foe(is_pinned);
+}
+
+int ai_condition_137(void)
+{
+	return every_foe(is_pinned_or_stunned);
+}
+
+int ai_condition_138(void)
+{
+	return every_foe(is_hindered);
+}
+
+int ai_condition_139(void)
+{
+	return some_foe(is_hindered);
+}

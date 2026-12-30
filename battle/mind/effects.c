@@ -1,0 +1,58 @@
+#include "battle/battle.h"
+#include "battle/fighter.h"
+#include "battle/mind.h"
+
+static bool has_critical_ward(const struct fighter *foe)
+{
+	return foe->critical_ward;
+}
+
+static bool has_lowered_resistance(const struct fighter *foe)
+{
+	return foe->resistance_lowered;
+}
+
+static bool lacks_breath_barrier(const struct fighter *foe)
+{
+	return !foe->breath_barrier;
+}
+
+static bool has_deep_breath(const struct fighter *foe)
+{
+	return foe->deep_breath;
+}
+
+int ai_condition_130(void)
+{
+	return every_foe(has_critical_ward);
+}
+
+int ai_condition_145(void)
+{
+	return every_foe(has_lowered_resistance);
+}
+
+int ai_condition_147(void)
+{
+	return every_foe(lacks_breath_barrier);
+}
+
+int ai_condition_156(void)
+{
+	int side = side_of(first_slot_of(battle.chooser + SLOTS_PER_SIDE));
+	int foes = side_against(battle.chooser);
+	int slot = battle.first_slot[foes];
+	int end = slot + battle.count[foes];
+
+	for (; slot < end; slot++) {
+		if (fighters[slot].standing == STANDING_UP &&
+		    battle.side_effects[side] == SIDE_INTERCEPTING)
+			return true;
+	}
+	return false;
+}
+
+int ai_condition_157(void)
+{
+	return some_foe(has_deep_breath);
+}

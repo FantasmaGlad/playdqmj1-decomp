@@ -2,6 +2,7 @@ access fighter_from_monster 0x021c0780 : the two parents are copied whole, by ha
 access fighter_from_monster 0x021c0784 : the two parents are copied whole, by half-words since the structure is aligned on them
 access fighter_from_monster 0x021c07b0 : the two parents are copied whole, by half-words since the structure is aligned on them
 access fighter_from_monster 0x021c07b4 : the two parents are copied whole, by half-words since the structure is aligned on them
+mutant ai_condition_156 4d8f4949bd22f0a9 : adding or taking away four flips the same bit, the only one that the mask keeps
 result amount_at_stage : the amount received is a half-word and is given back untouched or cut to a half-word
 strict announce_refusal battle+0xa 0x021bd968 : the side goes to the text buffer, never to the battle
 strict announce_refusal battle+0xa 0x021bd974 : the name goes to the text buffer, never to the battle

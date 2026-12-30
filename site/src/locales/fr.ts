@@ -8,8 +8,8 @@ export const FR: Locale = {
   share: { title: "Décompilation", lines: ["Dragon Quest Monsters: Joker,", "fonction par fonction"] },
   skip: "Aller au contenu",
   unpinned: "Ce dépôt n’épingle aucune carte : il n’y a pas de fonction à montrer.",
-  pause:
-    "Ce travail est en pause : le moteur qui fait tourner le jeu passe devant. {written} fonctions du jeu sont écrites en C, les structures et les prototypes dont elles ont besoin sont déclarés, et les {drafts} autres publiées ici sont des brouillons d’un décompilateur.",
+  tally:
+    "{written} fonctions du jeu sont écrites en C, les structures et les prototypes dont elles ont besoin sont déclarés, et les {drafts} autres publiées ici sont des brouillons d’un décompilateur.",
   nav: { label: "Pages", home: "Carte", progress: "Avancement", guide: "Mode d’emploi" },
   status: {
     located: { name: "Repérée", meaning: "Son module, son adresse et sa taille sont connus." },

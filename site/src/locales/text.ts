@@ -12,7 +12,7 @@ export type Locale = {
   share: { title: string; lines: readonly string[] };
   skip: string;
   unpinned: string;
-  pause: string;
+  tally: string;
   nav: { label: string; home: string; progress: string; guide: string };
   status: Record<Status, Meaning>;
   code: Record<CodeState, Meaning>;

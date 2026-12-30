@@ -174,15 +174,14 @@ test("every page names the holders of the rights and links the rest of the proje
   }
 });
 
-test("the home page and the progress say in each language that the work is on pause, with counts of the map", () => {
+test("the home page and the progress say in each language how many functions are in C, with counts of the map", () => {
   const { c, raw } = briefly(tallyOf(LARGE.atlas.entries));
   assert.ok(c > 0 && raw > 0 && c !== raw);
   for (const locale of LOCALES) {
     for (const path of ["/", "/progress/"]) {
       const html = LARGE_SITE.get(`${pathOf(locale, path)}index.html`) ?? "";
-      const [note = ""] = captures(html, /<p id="pause">([^<]+)<\/p>/g);
+      const [note = ""] = captures(html, /<p id="tally">([^<]+)<\/p>/g);
       assert.deepEqual(note.match(/\d[\d,\u202f]*/g), [c, raw].map((count) => amount(locale, count)), `${locale.lang} ${path}`);
-      assert.match(note, /on pause|en pause|休止中/);
     }
   }
 });
