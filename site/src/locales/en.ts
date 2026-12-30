@@ -8,12 +8,18 @@ export const EN: Locale = {
   share: { title: "Decompilation", lines: ["Dragon Quest Monsters: Joker,", "function by function"] },
   skip: "Skip to the content",
   unpinned: "This repository pins no map: there is no function to show.",
-  tally:
-    "The structures and the prototypes that this C needs are declared. The {drafts} other functions published here are drafts of a decompiler.",
+  tally: {
+    drafts: "The structures and the prototypes that this C needs are declared. The {drafts} other functions published here are drafts of a decompiler.",
+    complete: "The structures and the prototypes that this C needs are declared.",
+  },
   gauge: {
-    heading: "The game in C",
-    base: "{written} of the {functions} functions of the game, and {bytes} of their bytes.",
-    legend: { proven: "Proven: {count}", written: "Written, not proven yet: {count}" },
+    written: { heading: "The game in C", base: "{written} of the {functions} functions of the game, and {bytes} of their bytes." },
+    proven: {
+      heading: "The game in C, proven",
+      some: "Functions proven: {proven}, of {written} in C and {functions} in the game.",
+      all: "Functions proven: {proven}, all those in C, of {functions} in the game.",
+    },
+    legend: { proven: "C proven equal to the original", unproven: "C written, not proven yet" },
   },
   nav: { label: "Pages", home: "Map", progress: "Progress", guide: "Guide" },
   status: {

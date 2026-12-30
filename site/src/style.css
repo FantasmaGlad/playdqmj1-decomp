@@ -8,6 +8,7 @@
   --read: #2370cd;
   --traced: #1757ac;
   --written: #0e3d7e;
+  --unproven: #2370cd;
   --proven: #062348;
   --data: #8c8c8c;
   --raw: #b35309;
@@ -25,6 +26,7 @@
     --read: #338ced;
     --traced: #6aabf1;
     --written: #9dc8f7;
+    --unproven: #3089ea;
     --proven: #e0eefe;
     --data: #757575;
     --raw: #e8903f;
@@ -109,6 +111,7 @@ th .marked { margin-right: 0; }
 .fill-read { fill: var(--read); }
 .fill-traced { fill: var(--traced); }
 .fill-written { fill: var(--written); }
+.fill-unproven { fill: var(--unproven); }
 .fill-proven { fill: var(--proven); }
 .fill-data { fill: var(--line); }
 .fill-unattributed { fill: var(--ground); }

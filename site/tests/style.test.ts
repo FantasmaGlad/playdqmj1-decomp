@@ -31,9 +31,20 @@ test("texts and drawings stand out in both themes", () => {
       assert.ok(contrast(theme[mark] ?? ground, ground) >= 3, `${mark} ${contrast(theme[mark] ?? ground, ground)}`);
     }
     for (const part of ["written", "proven"]) assert.ok(contrast(theme[part] ?? ground, theme["line"] ?? "") >= 4.5, `${part} on the rest of the bar`);
+    const { proven = "", unproven = "", line = "" } = theme;
+    for (const [one, other] of [[proven, unproven], [proven, ground], [unproven, ground], [unproven, line]] as const) assert.ok(contrast(one, other) >= 3, `${one} ${other} ${contrast(one, other)}`);
   }
   assert.match(css, /^:focus-visible \{ outline: 2px solid var\(--ink\); outline-offset: 3px; \}$/m);
   assert.equal(css.split("outline").length - 1, 2, "one rule draws the outline and none removes it");
+});
+
+test("the bar has its ground, its border and its cut, and each part its own color", () => {
+  for (const rule of [
+    "#in-c .bar { border: 1px solid var(--muted); background: var(--line); }",
+    ".cut { stroke: var(--ground); vector-effect: non-scaling-stroke; }",
+    ".swatch { flex: none; width: 1rem; height: 1rem; margin-top: 0.25rem; border: 1px solid var(--muted); }",
+    ...["written", "unproven", "proven"].map((kind) => `.fill-${kind} { fill: var(--${kind}); }`),
+  ]) assert.equal(css.split(`\n${rule}\n`).length, 2, rule);
 });
 
 test("the statuses go from light to dark, or from dark to light, one step at a time", () => {

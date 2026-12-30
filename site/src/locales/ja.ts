@@ -8,12 +8,18 @@ export const JA: Locale = {
   share: { title: "逆コンパイル", lines: ["ドラゴンクエストモンスターズ ジョーカー", "関数ごとに読む"] },
   skip: "本文へ移動",
   unpinned: "このリポジトリには構成図が登録されていないため、表示できる関数がありません。",
-  tally:
-    "この C に必要な構造体とプロトタイプは宣言済みです。ここに掲載している残りの {drafts} 個の関数は、逆コンパイラの下書きです。",
+  tally: {
+    drafts: "この C に必要な構造体とプロトタイプは宣言済みです。ここに掲載している残りの {drafts} 個の関数は、逆コンパイラの下書きです。",
+    complete: "この C に必要な構造体とプロトタイプは宣言済みです。",
+  },
   gauge: {
-    heading: "C で書かれた部分",
-    base: "ゲームの関数 {functions} 個のうち {written} 個、バイト数では {bytes} です。",
-    legend: { proven: "検証済み：{count} 個", written: "記述済み、未検証：{count} 個" },
+    written: { heading: "C で書かれた部分", base: "ゲームの関数 {functions} 個のうち {written} 個、バイト数では {bytes} です。" },
+    proven: {
+      heading: "C で書かれた部分（検証済み）",
+      some: "検証済みの関数は {proven} 個（C の関数 {written} 個、ゲーム全体 {functions} 個のうち）",
+      all: "C の関数 {proven} 個はすべて検証済み（ゲーム全体 {functions} 個のうち）",
+    },
+    legend: { proven: "元の関数との一致を検証した C", unproven: "未検証の C" },
   },
   nav: { label: "ページ", home: "構成図", progress: "進捗", guide: "使い方" },
   status: {

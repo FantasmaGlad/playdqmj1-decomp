@@ -44,4 +44,4 @@ const restated = (states: Readonly<Record<string, Code["state"]>>): Dated => {
   return dated(sampleAtlas(undefined, { names, code: new Map([...code, ...changed]) }), filesOf(written()));
 };
 const CONTENTS = [sample(), restated({ "0x021f0040": "written" }), restated({ "0x021f0040": "equal" }), restated({ "0x021f0000": "written", "0x021f0040": "equal" }), large()];
-export const CASES = CONTENTS.map((content) => ({ site: render(content), rows: rowsOf(content), game: rowsOf(content).filter(({ origin }) => origin === "game") }));
+export const CASES = CONTENTS.map((content) => ({ atlas: content.atlas, site: render(content), rows: rowsOf(content), game: rowsOf(content).filter(({ origin }) => origin === "game") }));
