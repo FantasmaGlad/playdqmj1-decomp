@@ -17,6 +17,7 @@ node "$root/src/build.ts" --dates "$work/dates.json" --output "$work/dist"
 mapfile -t files < <(cd "$work/dist" && {
   printf '%s\n' robots.txt sitemap.xml favicon.ico icon.png
   find .well-known share assets search data -type f 2> /dev/null || true
+  find progress -name '*.svg' -type f
   sed --quiet --regexp-extended "s#.*<loc>$SITEMAP/([^<]*)</loc>.*#\1index.html#p" sitemap.xml
 })
 [ "${#files[@]}" -gt 2 ]

@@ -8,6 +8,7 @@ import type { Atlas } from "../map/atlas.ts";
 import { STATUSES } from "../map/contract.ts";
 import { titleOf } from "../map/modules.ts";
 import { type Tally, tallyOf, totalOf } from "../record/tally.ts";
+import { gaugeSection } from "./gauge.ts";
 import { type Head, link, table } from "./html.ts";
 import type { Page } from "./page.ts";
 import { tallyNote } from "./tally.ts";
@@ -41,6 +42,7 @@ export function progressPage(locale: Locale, atlas: Atlas): Page {
   const { progress, unpinned } = locale;
   const full = atlas.modules.length > 0;
   const facts = [
+    gaugeSection(locale, atlas),
     tallyNote(locale, atlas),
     writtenByPart(locale, atlas),
     writtenByModule(locale, atlas),

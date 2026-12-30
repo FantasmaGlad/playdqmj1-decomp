@@ -27,6 +27,12 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License: MIT"></a>
 </p>
 
+<p align="center">
+  <a href="https://reverse.dqmj1.wiki/progress/"><picture><source media="(prefers-color-scheme: dark)"
+  srcset="https://reverse.dqmj1.wiki/progress/en-dark.svg"><img
+  src="https://reverse.dqmj1.wiki/progress/en.svg" alt="Share of the game written in C"></picture></a>
+</p>
+
 Apart from the cover art and the icon of the game, no data, text, image or sound of the game is in this repository.
 
 Works: the map of every function, the structures and the prototypes that the C needs, and a part of the game in C that a test bench compares with the original.<br>

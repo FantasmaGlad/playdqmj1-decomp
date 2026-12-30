@@ -175,14 +175,14 @@ test("every page names the holders of the rights and links the rest of the proje
   }
 });
 
-test("the home page and the progress say in each language how many functions are in C, with counts of the map", () => {
+test("the home page and the progress say in each language how many functions are drafts, with the count of the map", () => {
   const { c, raw } = briefly(tallyOf(LARGE.atlas.entries));
   assert.ok(c > 0 && raw > 0 && c !== raw);
   for (const locale of LOCALES) {
     for (const path of ["/", "/progress/"]) {
       const html = LARGE_SITE.get(`${pathOf(locale, path)}index.html`) ?? "";
       const [note = ""] = captures(html, /<p id="tally">([^<]+)<\/p>/g);
-      assert.deepEqual(note.match(/\d[\d,\u202f]*/g), [c, raw].map((count) => amount(locale, count)), `${locale.lang} ${path}`);
+      assert.deepEqual(note.match(/\d[\d,\u202f]*/g), [amount(locale, raw)], `${locale.lang} ${path}`);
     }
   }
 });
@@ -199,6 +199,7 @@ test("a page, a file and a site that weigh too much are refused", () => {
   assert.throws(() => weigh(new Map([["/a.html", dense]])), /\/a\.html: \d+ bytes once compressed, 102400 at most/);
   assert.throws(() => weigh(new Map([["/assets/a.json", dense + [...dense].reverse().join("")]])), /\/assets\/a\.json: \d+ bytes once compressed, 204800 at most/);
   assert.throws(() => weigh(new Map([["/search/a.json", dense + [...dense].reverse().join("")]])), /\/search\/a\.json: \d+ bytes once compressed/);
+  assert.throws(() => weigh(new Map([["/progress/a.svg", "a".repeat(BUDGET.image + 1)]])), /\/progress\/a\.svg: 2049 bytes, 2048 at most/);
   assert.throws(() => weigh(new Map([["/a.json", "a".repeat(BUDGET.file + 1)]])), /\/a\.json: 104857601 bytes, 104857600 at most/);
   const big = "a".repeat(BUDGET.file);
   assert.throws(() => weigh(new Map(["a", "b", "c", "d", "e"].map((name) => [`/${name}.json`, big]))), /the site weighs 524288000 bytes, 419430400 at most/);

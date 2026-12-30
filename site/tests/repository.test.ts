@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
-import { STYLE_GUIDE } from "../src/links.ts";
+import { SITE, STYLE_GUIDE } from "../src/links.ts";
 import { writeSite } from "../src/output.ts";
 import { PATHS } from "../src/project.ts";
 import { SAMPLE } from "./served.ts";
@@ -75,5 +75,16 @@ test("each README leaves the number of functions in C to the progress page of it
     const [state = "", ...others] = text.split("\n\n").filter((part) => part.includes(`(https://reverse.dqmj1.wiki${page})`));
     assert.equal(others.length, 0, name);
     assert.doesNotMatch(state.replaceAll(/\]\([^)]*\)/g, "]"), /\p{N}/u, name);
+  }
+});
+
+test("each README shows the image of its language, in both themes, and leads to the progress page", () => {
+  for (const [name, lang, page] of [["README.md", "en", "/progress/"], ["docs/README.fr.md", "fr", "/fr/progress/"], ["docs/README.ja.md", "ja", "/ja/progress/"]] as const) {
+    const [picture = "", ...others] = readFileSync(join(PATHS.root, name), "utf8").split("\n\n").filter((part) => part.includes(".svg") && part.includes(`${SITE}/progress/`));
+    assert.equal(others.length, 0, name);
+    const [, href, dark, light, alt = ""] = /<a href="([^"]+)"><picture><source media="\(prefers-color-scheme: dark\)"\s+srcset="([^"]+)"><img\s+src="([^"]+)" alt="([^"]+)"><\/picture><\/a>/.exec(picture) ?? [];
+    assert.deepEqual([href, dark, light], [page, `/progress/${lang}-dark.svg`, `/progress/${lang}.svg`].map((path) => SITE + path), name);
+    for (const address of [dark, light]) assert.ok(SAMPLE.has((address ?? "").slice(SITE.length)), address);
+    assert.doesNotMatch(alt, /\p{N}/u, name);
   }
 });

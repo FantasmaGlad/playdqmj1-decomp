@@ -14,6 +14,7 @@ export type Locale = {
   skip: string;
   unpinned: string;
   tally: string;
+  gauge: { heading: string; base: string; legend: { proven: string; written: string } };
   nav: { label: string; home: string; progress: string; guide: string };
   status: Record<Status, Meaning>;
   code: Record<CodeState, Meaning>;
@@ -28,7 +29,6 @@ export type Locale = {
     functions: string;
     parts: string;
     partsNote: string;
-    share: string;
     more: string;
   };
   table: { module: string; content: string; functions: string; status: string; code: string; written: string; origin: string; total: string };

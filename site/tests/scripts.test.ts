@@ -193,7 +193,7 @@ test("a page keeps its day from one publication to the next, and the published s
   const { "strict-transport-security": _, ...others } = HEADERS;
   assert.match((await compare(others))[1], /has no header strict-transport-security/);
   assert.match((await compare(HEADERS, 200))[1], /an absent address answers 200/);
-  for (const path of ["overlay1/index.html", "data/status.json", "robots.txt", ".well-known/security.txt", "share/ja.png"]) {
+  for (const path of ["overlay1/index.html", "data/status.json", "robots.txt", ".well-known/security.txt", "share/ja.png", "progress/fr-dark.svg"]) {
     const content = readFileSync(join(site, path));
     writeFileSync(join(site, path), Buffer.concat([content, Buffer.from(" ")]));
     assert.equal((await compare())[0], 1, path);
