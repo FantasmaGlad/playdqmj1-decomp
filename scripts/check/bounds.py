@@ -16,16 +16,19 @@ LOWEST, HIGHEST = -(1 << 31), (1 << 32) - 1
 LARGEST_BUFFER = 1024
 LARGEST_TABLE = 4 << 20
 INSTRUCTION = 4
+MOST_ENTRIES = 1024
 LONGEST_REASON = 300
 SEPARATOR = " : "
 REASON = re.compile(r"[\x20-\x21\x23-\x7e]+")
+PLACE = r"[\w.]+\+0x[0-9a-f]{1,8}"
+OUTCOME = rf"(?:(?:taken|passed|carry|no-carry)(?::{PLACE})?|zero|not-zero|negative|positive|entry-(?P<entries>\d{{1,4}}(?:[,-]\d{{1,4}})*))"
 EXPECTED = {
     "analyses.txt": "<gcc or clang> <source> <function> <warning> <count>",
     "calls.txt": "indirect <function> <calls of the object> [target ...]",
     "ranges.txt": "result <function> <min> <max>, parameter <name> <min> <max> or buffer <function> <rank> <bytes>",
     "domains.txt": "<function or *> <base or @pointer> <step> <count> <offset> <length> <maximum> [mask]",
     "infeasible.txt": "<function> 0x<address> <taken, passed or equal>",
-    "justified.txt": "result <function>, strict <function> <cell> 0x<call>, access <function> 0x<address> or mutant <function> <16 digits>",
+    "justified.txt": "result <function>, strict <function> <cell> 0x<call>, access <function> 0x<address>, mutant <function> <16 digits> or ours <function> <16 digits> <place> <outcome>",
 }
 FORMS = {
     "analyses.txt": (r"(?P<key>(?:gcc|clang) \S+ \w+ [\w.-]+) [1-9]\d{0,3}",),
@@ -42,6 +45,7 @@ FORMS = {
         r"(?P<key>strict (?P<function>\w+) \S+ (?P<inside>0x[0-9a-f]{8}))",
         r"(?P<key>access (?P<function>\w+) (?P<inside>0x[0-9a-f]{8}))",
         r"(?P<key>mutant (?P<function>\w+) (?P<mark>[0-9a-f]{16}))",
+        rf"(?P<key>ours (?P<function>\w+) (?P<program>[0-9a-f]{{16}}) {PLACE} {OUTCOME})",
     ),
 }
 DATA = re.compile(r"(?P<module>\S+) (?P<address>0x[0-9a-f]{8}) (?P<size>[1-9]\d*) (?P<name>\w+)(?P<pointers>(?: pointers :(?: 0x[0-9a-f]+)+)?)")
@@ -49,6 +53,16 @@ DATA = re.compile(r"(?P<module>\S+) (?P<address>0x[0-9a-f]{8}) (?P<size>[1-9]\d*
 
 def read_fact(name: str, fact: str) -> re.Match[str] | None:
     return next((found for form in FORMS[name] if (found := re.fullmatch(form, fact)) is not None), None)
+
+
+def are_sorted_ranks(entries: str) -> bool:
+    last = -1
+    for run in entries.split(","):
+        ranks = [int(rank) for rank in run.split("-")]
+        if len(ranks) > 2 or ranks[0] <= last or ranks != sorted(set(ranks)):
+            return False
+        last = ranks[-1]
+    return last < MOST_ENTRIES
 
 
 def facts_in(tree: Tree, name: str) -> Iterator[dict[str, str]]:
@@ -104,6 +118,8 @@ class Bounds:
             yield f"no prototype has an integer parameter named {found['parameter']}"
         if "low" in found and not LOWEST <= int(found["low"], 0) <= int(found["high"], 0) <= HIGHEST:
             yield "the bounds are not a range of 32 bits"
+        if found.get("entries") and not are_sorted_ranks(found["entries"]):
+            yield f"the entries are not sorted ranks under {MOST_ENTRIES}"
         if "rank" in found:
             yield from self._buffer(function, int(found["rank"]), int(found["bytes"]))
         if "base" in found:

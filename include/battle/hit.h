@@ -77,6 +77,7 @@ void critical_damage(void);
 s16 amount_at_stage(int stage, s16 amount);
 bool is_covered(int target);
 bool amend_damage(int target);
+bool amend_returned_damage(int slot);
 u8 skill_class_against_target(u32 skill);
 bool takes_hold(int target);
 bool roll_line_a(int target);

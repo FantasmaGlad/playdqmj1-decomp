@@ -14,6 +14,7 @@ from symbols import Symbol, Symbols
 from tree import Tree
 from walk import Prototype, is_aggregate, is_pointer
 
+OWN = {"inside", "mark", "program"}
 SYMBOL = re.compile(r"[A-Za-z_]\w*")
 LISTS = ("ranges.txt", "infeasible.txt", "justified.txt")
 
@@ -82,9 +83,9 @@ class Interfaces:
             function = row.get("function", "")
             if "parameter" in row:
                 yield from (f"parameter {place} {bounds_of(row)}" for place in self._holders(row["parameter"], used))
-            elif ("inside" in row or "mark" in row) and words[0] != "access" and function == symbol.name:
+            elif OWN & row.keys() and words[0] != "access" and function == symbol.name:
                 yield " ".join(self._placed(word) for word in words)
-            elif "inside" not in row and "mark" not in row and function in used:
+            elif not OWN & row.keys() and function in used:
                 bounds = bounds_of(row) if "low" in row else ""
                 yield " ".join([*(self._placed(word) for word in (words[:2] if bounds else words)), bounds])
 

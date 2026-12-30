@@ -93,6 +93,21 @@ LISTS: list[tuple[Files, str]] = [
     ({"rom/eur/justified.txt": "mutant draw_state aaaaaaaaaaaaaaaa : a\n"}, r"draw_state is not a function"),
     ({"rom/eur/justified.txt": "mutant draw_below aaaaaaaaaaaaaaaa : a\nmutant draw_below aaaaaaaaaaaaaaaa : b\n"}, r"mutant draw_below aaaaaaaaaaaaaaaa is already at"),
     ({"rom/eur/justified.txt": "mutant draw_below bbbbbbbbbbbbbbbb : a\nmutant draw_below aaaaaaaaaaaaaaaa : b\n"}, r"the lines are not sorted"),
+    ({"rom/eur/justified.txt": "ours draw_state aaaaaaaaaaaaaaaa draw_below+0x4 taken : a\n"}, r"draw_state is not a function"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaa draw_below+0x4 taken : short\n"}, r"justified\.txt:1: write result"),
+    ({"rom/eur/justified.txt": "ours draw_below AAAAAAAAAAAAAAAA draw_below+0x4 taken : a\n"}, r"justified\.txt:1: write result"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below taken : no place\n"}, r"justified\.txt:1: write result"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa 0x02000044 taken : a\n"}, r"justified\.txt:1: write result"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 equal : a\n"}, r"justified\.txt:1: write result"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 zero:draw_below+0x0 : a\n"}, r"justified\.txt:1: write result"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 entry- : a\n"}, r"justified\.txt:1: write result"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 entry-3,1 : a\n"}, r"the entries are not sorted ranks under 1024"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 entry-1-3,3 : a\n"}, r"the entries are not sorted ranks under 1024"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 entry-5-2 : a\n"}, r"the entries are not sorted ranks under 1024"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 entry-1024 : a\n"}, r"the entries are not sorted ranks under 1024"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 taken\n"}, r"no reason after the colon"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 taken : a\nours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 taken : b\n"}, r"draw_below\+0x4 taken is already at"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 taken : a\nours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 passed : b\n"}, r"the lines are not sorted"),
     (edit(RANGES, "parameter count 0 8", "parameter wheel 0 8"), r"no prototype has an integer parameter named wheel"),
     (edit(RANGES, "pick_slot -1 7", "pick_slot -2147483649 7"), r"the bounds are not a range of 32 bits"),
     (edit(RANGES, "pick_slot -1 7", "pick_slot -1 4294967296"), r"the bounds are not a range of 32 bits"),
@@ -142,6 +157,13 @@ class Evasions(SampleCase):
         excuses = "access draw_below 0x02000044 : a\nresult draw_below : b\nstrict draw_below draw_state 0x02000048 : c\n"
         impossible = "pick_slot 0x021f0044 equal : a\npick_slot 0x021f0048 passed : b\npick_slot 0x021f004c taken : c\n"
         with self.written({"rom/eur/justified.txt": excuses, "rom/eur/infeasible.txt": impossible, DOMAINS: "* @wheel_labels 40 256 0x8 28 4 7 : a\n"}, built=False):
+            self.assertEqual(self.refused("bounds"), "")
+
+    def test_a_list_admits_each_outcome_that_the_test_bench_names(self) -> None:
+        outcomes = ["taken", "passed", "carry", "no-carry", "zero", "not-zero", "negative", "positive", "taken:memcpy.part.0+0x1c", "no-carry:draw_below+0x0"]
+        outcomes += ["entry-0", "entry-1,3,17", "entry-0-4,7,9-1023"]
+        lines = sorted(f"ours draw_below 0123456789abcdef memcpy.part.0+0x4 {each} : a\n" for each in outcomes)
+        with self.written({"rom/eur/justified.txt": "".join(lines)}, built=False):
             self.assertEqual(self.refused("bounds"), "")
 
     def test_an_indirect_call_that_the_map_lacks_has_its_reason_and_its_count(self) -> None:

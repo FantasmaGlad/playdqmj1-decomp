@@ -1,4 +1,5 @@
 amend_damage 0x021be358 taken : an unsigned half-word never equals minus one
+amend_returned_damage 0x021be910 taken : an unsigned half-word never equals minus one
 learn_group_from_book 0x021cd660 equal : the value compared is one of seven codes and none of them is four
 pass_status_gate 0x021bd588 taken : stunned is not zero at 0x021bd54c and 0x0203589c only writes the text buffer
 power_of_skill 0x021876b0 taken : an unsigned half-word never equals minus one

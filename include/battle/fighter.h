@@ -111,7 +111,8 @@ struct fighter {
 	u8 critical : 1;
 	u8 ward_ready : 1;
 	u8 warded : 1;
-	u8 poisoned : 2;
+	u8 poisoned : 1;
+	u8 envenomed : 1;
 	u8 asleep : 1;
 	u8 sleep_turns : 4;
 	u8 paralysed : 1;

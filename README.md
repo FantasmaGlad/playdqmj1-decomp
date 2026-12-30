@@ -29,11 +29,9 @@
 
 Apart from the cover art and the icon of the game, no data, text, image or sound of the game is in this repository.
 
-Works: the map of every function, the structures and the prototypes that the C needs, and 30 functions of the game in C.<br>
-Not yet: the other functions of the game are drafts of a decompiler, and no result is proven.<br>
-Planned: the proof of each function against the original.
-
-This work is on pause: the engine that runs the game comes first.
+Works: the map of every function, the structures and the prototypes that the C needs, and a part of the game in C that a test bench compares with the original.<br>
+Not yet: the other functions of the game are drafts of a decompiler. The [progress page](https://reverse.dqmj1.wiki/progress/) counts both.<br>
+Planned: the whole game built from this C.
 
 The C keeps the [bugs of the original](docs/ORIGINAL_BUGS.md).
 

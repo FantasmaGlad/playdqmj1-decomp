@@ -36,4 +36,157 @@ typedef int (*condition_fn)(void);
 extern struct mind_tables mind_tables;
 extern const condition_fn conditions[CONDITION_COUNT];
 
+static inline bool some_foe(bool (*holds)(const struct fighter *))
+{
+	int side = side_against(battle.chooser);
+	int slot = battle.first_slot[side];
+	int end = slot + battle.count[side];
+
+	for (; slot < end; slot++) {
+		const struct fighter *foe = &fighters[slot];
+
+		if (foe->standing == STANDING_UP && holds(foe))
+			return true;
+	}
+	return false;
+}
+
+static inline bool every_foe(bool (*holds)(const struct fighter *))
+{
+	int side = side_against(battle.chooser);
+	int slot = battle.first_slot[side];
+	int end = slot + battle.count[side];
+
+	for (; slot < end; slot++) {
+		const struct fighter *foe = &fighters[slot];
+
+		if (foe->standing == STANDING_UP && !holds(foe))
+			return false;
+	}
+	return true;
+}
+
+static inline bool some_ally(bool (*holds)(const struct fighter *))
+{
+	int side = side_with(battle.chooser);
+	int slot = battle.first_slot[side];
+	int end = slot + battle.count[side];
+
+	for (; slot < end; slot++) {
+		const struct fighter *ally = &fighters[slot];
+
+		if (ally->standing == STANDING_UP && holds(ally))
+			return true;
+	}
+	return false;
+}
+
+static inline bool every_ally(bool (*holds)(const struct fighter *))
+{
+	int side = side_with(battle.chooser);
+	int slot = battle.first_slot[side];
+	int end = slot + battle.count[side];
+
+	for (; slot < end; slot++) {
+		const struct fighter *ally = &fighters[slot];
+
+		if (ally->standing == STANDING_UP && !holds(ally))
+			return false;
+	}
+	return true;
+}
+
+static inline bool every_ally_slot(bool (*holds)(const struct fighter *))
+{
+	int side = side_with(battle.chooser);
+	int slot = battle.first_slot[side];
+	int end = slot + battle.count[side];
+
+	for (; slot < end; slot++) {
+		const struct fighter *ally = &fighters[slot];
+
+		if (!holds(ally))
+			return false;
+	}
+	return true;
+}
+
+static inline u8 count_allies(bool (*holds)(const struct fighter *))
+{
+	int side = side_with(battle.chooser);
+	int slot = battle.first_slot[side];
+	int end = slot + battle.count[side];
+	u8 found = 0;
+
+	for (; slot < end; slot++) {
+		const struct fighter *ally = &fighters[slot];
+
+		if (ally->standing == STANDING_UP && holds(ally))
+			found++;
+	}
+	return found;
+}
+
+int ai_condition_75(void);
+int ai_condition_76(void);
+int ai_condition_77(void);
+int ai_condition_78(void);
+int ai_condition_79(void);
+int ai_condition_80(void);
+int ai_condition_81(void);
+int ai_condition_82(void);
+int ai_condition_83(void);
+int ai_condition_84(void);
+int ai_condition_85(void);
+int ai_condition_86(void);
+int ai_condition_87(void);
+int ai_condition_88(void);
+int ai_condition_89(void);
+int ai_condition_90(void);
+int ai_condition_91(void);
+int ai_condition_92(void);
+int ai_condition_93(void);
+int ai_condition_94(void);
+int ai_condition_95(void);
+int ai_condition_96(void);
+int ai_condition_97(void);
+int ai_condition_98(void);
+int ai_condition_99(void);
+int ai_condition_100(void);
+int ai_condition_101(void);
+int ai_condition_102(void);
+int ai_condition_103(void);
+int ai_condition_126(void);
+int ai_condition_127(void);
+int ai_condition_128(void);
+int ai_condition_129(void);
+int ai_condition_130(void);
+int ai_condition_131(void);
+int ai_condition_132(void);
+int ai_condition_133(void);
+int ai_condition_134(void);
+int ai_condition_135(void);
+int ai_condition_136(void);
+int ai_condition_137(void);
+int ai_condition_138(void);
+int ai_condition_139(void);
+int ai_condition_140(void);
+int ai_condition_141(void);
+int ai_condition_142(void);
+int ai_condition_143(void);
+int ai_condition_144(void);
+int ai_condition_145(void);
+int ai_condition_146(void);
+int ai_condition_147(void);
+int ai_condition_148(void);
+int ai_condition_149(void);
+int ai_condition_150(void);
+int ai_condition_151(void);
+int ai_condition_152(void);
+int ai_condition_153(void);
+int ai_condition_154(void);
+int ai_condition_155(void);
+int ai_condition_156(void);
+int ai_condition_157(void);
+
 #endif

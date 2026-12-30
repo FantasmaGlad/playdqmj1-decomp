@@ -1,10 +1,10 @@
+#include "battle/amend.h"
 #include "battle/battle.h"
 #include "battle/fighter.h"
 #include "battle/hit.h"
 #include "skill/skill.h"
 
 enum damage_skill {
-	SKILL_98 = 98,
 	SKILL_105 = 105,
 	SKILL_173 = 173,
 	SKILL_178 = 178,
@@ -76,31 +76,6 @@ static bool apply_bulwark(int target, bool coverable)
 	return true;
 }
 
-static bool shrink_on_metal(int target)
-{
-	s16 amount = hits[target].amount;
-
-	if (!fighters[target].traits.metal_body)
-		return false;
-	hits[target].amount = amount / 3 + (amount % 3 != 0);
-	return true;
-}
-
-static int metal_weapon_grade(u8 weapon)
-{
-	switch (weapon) {
-	case 0x5e:
-		return 3;
-	case 0x8d:
-		return 2;
-	case 0x56:
-	case 0x88:
-		return 1;
-	default:
-		return 0;
-	}
-}
-
 static bool apply_metal_weapon(int target)
 {
 	bool amended = false;
@@ -120,14 +95,6 @@ static bool apply_metal_weapon(int target)
 	return amended;
 }
 
-static bool apply_metal_skill(int target)
-{
-	if (battle.skill != SKILL_98 || !fighters[target].traits.metal_body)
-		return false;
-	hits[target].amount++;
-	return true;
-}
-
 static bool apply_metal_hunter(int target)
 {
 	if (!fighters[battle.caster].traits.metal_hunter ||
@@ -144,31 +111,19 @@ static bool apply_metal_body(int target)
 	if (!skill_flags(battle.skill).physical ||
 	    fighters[battle.caster].critical)
 		return false;
-	amended = shrink_on_metal(target);
+	amended = shrink_on_metal(target, target);
 	if (fighters[target].shrouded || fighters[target].warded)
 		return amended;
 	amended |= apply_metal_weapon(target);
-	amended |= apply_metal_skill(target);
+	amended |= apply_metal_skill(target, target);
 	amended |= apply_metal_hunter(target);
 	return amended;
 }
 
 static bool apply_target_tension(int target)
 {
-	if (!skill_flags(battle.skill).weakened_by_tension ||
-	    fighters[target].tension < 4)
-		return false;
-	hits[target].amount = hits[target].amount * 70 / 100;
-	return true;
-}
-
-static bool apply_ceiling(int target)
-{
-	(void)skill_limits(battle.skill);
-	if (skill_limits(battle.skill).ceiling >= hits[target].amount)
-		return false;
-	hits[target].amount = skill_limits(battle.skill).ceiling;
-	return true;
+	return skill_flags(battle.skill).weakened_by_tension &&
+	       shrink_on_tension(target, target);
 }
 
 bool amend_damage(int target)

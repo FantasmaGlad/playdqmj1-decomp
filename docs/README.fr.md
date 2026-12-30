@@ -29,11 +29,9 @@
 
 En dehors de la jaquette et de l'icône du jeu, ce dépôt ne contient ni donnée, ni texte, ni image, ni son du jeu.
 
-Marche : la carte de toutes les fonctions, les structures et les prototypes dont le C a besoin, et 30 fonctions du jeu en C.<br>
-Pas encore : les autres fonctions du jeu sont des brouillons d'un décompilateur, et aucun résultat n'est prouvé.<br>
-Prévu : la preuve de chaque fonction face à l'original.
-
-Ce travail est en pause : le moteur qui fait tourner le jeu passe devant.
+Marche : la carte de toutes les fonctions, les structures et les prototypes dont le C a besoin, et une partie du jeu en C qu'un banc d'essai compare à l'original.<br>
+Pas encore : les autres fonctions du jeu sont des brouillons d'un décompilateur. La [page d'avancement](https://reverse.dqmj1.wiki/fr/progress/) compte les unes et les autres.<br>
+Prévu : le jeu entier construit depuis ce C.
 
 Le C garde les [erreurs du jeu d'origine](ORIGINAL_BUGS.md) (page en anglais).
 

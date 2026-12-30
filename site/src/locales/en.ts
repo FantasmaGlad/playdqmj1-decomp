@@ -8,8 +8,8 @@ export const EN: Locale = {
   share: { title: "Decompilation", lines: ["Dragon Quest Monsters: Joker,", "function by function"] },
   skip: "Skip to the content",
   unpinned: "This repository pins no map: there is no function to show.",
-  pause:
-    "This work is on pause: the engine that runs the game comes first. {written} functions of the game are written in C, the structures and the prototypes they need are declared, and the {drafts} others published here are drafts of a decompiler.",
+  tally:
+    "{written} functions of the game are written in C, the structures and the prototypes they need are declared, and the {drafts} others published here are drafts of a decompiler.",
   nav: { label: "Pages", home: "Map", progress: "Progress", guide: "Guide" },
   status: {
     located: { name: "Located", meaning: "Its module, its address and its size are known." },
