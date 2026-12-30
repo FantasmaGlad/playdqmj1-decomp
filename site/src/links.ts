@@ -8,5 +8,8 @@ export const SOURCE = "https://github.com/FantasmaGlad/playdqmj1-decomp";
 export const COPY = "https://codeberg.org/FantasmaGlad/playdqmj1-decomp";
 export const CONTRIBUTING = `${SOURCE}/blob/main/docs/CONTRIBUTING.md`;
 export const STYLE_GUIDE = `${CONTRIBUTING}#c`;
+export const BUGS = `${SOURCE}/blob/main/docs/ORIGINAL_BUGS.md`;
+export const MERGED = `${SOURCE}/pulls?q=is%3Apr+is%3Amerged`;
 export const MAP = "https://github.com/FantasmaGlad/playdqmj1-reverse";
+export const SCENES = `${MAP}/tree/main/scenes/library`;
 export const CORE = "https://github.com/FantasmaGlad/playdqmj1-core";

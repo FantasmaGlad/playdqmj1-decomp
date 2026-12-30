@@ -5,6 +5,8 @@ import { type Origin, STATUSES, type Status } from "../map/contract.ts";
 export const CODE_STATES = [...WRITTEN_STATES, "raw", "none"] as const satisfies readonly CodeState[];
 export const ORIGINS = ["game", "sdk", "library", "unknown"] as const satisfies readonly Origin[];
 
+export const isWritten = ({ code }: Entry): boolean => code.state !== "raw" && code.state !== "none";
+
 export type Tally = {
   readonly status: Readonly<Record<Status, number>>;
   readonly code: Readonly<Record<CodeState, number>>;

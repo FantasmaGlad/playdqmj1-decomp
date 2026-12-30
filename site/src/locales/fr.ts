@@ -44,6 +44,22 @@ export const FR: Locale = {
     "arm7-wram": "Code que l’ARM7 copie dans sa propre mémoire",
     "arm7-main": "Programme de l’ARM7, copié en mémoire principale",
   },
+  parts: {
+    battle: "Combat",
+    monster: "Monstres",
+    skill: "Compétences",
+    item: "Objets",
+    text: "Textes",
+    graphics: "Graphismes",
+    sound: "Son",
+    field: "Exploration",
+    menu: "Menus",
+    script: "Scripts",
+    save: "Sauvegarde",
+    net: "Réseau",
+    system: "Système",
+    lib: "Fonctions communes",
+  },
   home: {
     title: "Décompilation de Dragon Quest Monsters: Joker | PlayDQMJ1",
     description:
@@ -53,6 +69,8 @@ export const FR: Locale = {
     functions: "Fonctions",
     parts: "Parties de la ROM",
     partsNote: "Les trois overlays occupent tour à tour les mêmes adresses : une adresse ne désigne rien sans son module.",
+    share: "{functions} des fonctions du jeu sont en C, et {bytes} de leurs octets.",
+    more: "Ce qui est fait, ce qui ne l’est pas, et comment c’est vérifié",
   },
   table: {
     module: "Module",
@@ -88,12 +106,53 @@ export const FR: Locale = {
   progress: {
     title: "Avancement de la décompilation | PlayDQMJ1",
     description:
-      "Combien de fonctions de Dragon Quest Monsters: Joker sont repérées, lues, écrites en Rust et prouvées, par partie de la ROM.",
+      "Combien de fonctions de Dragon Quest Monsters: Joker sont écrites en C, par partie du jeu et de la ROM, comment elles sont vérifiées et ce qui manque.",
     heading: "Avancement",
-    lead: "Ces nombres sont lus dans la carte que ce site épingle. Aucun n’est une estimation.",
+    lead: "Ces nombres sont lus dans la carte que ce site épingle et dans le C de son dépôt. Aucun n’est une estimation.",
     byStatus: "Par statut",
     byCode: "Par code",
     byOrigin: "Par origine",
+    byModule: {
+      heading: "Le jeu en C, par module",
+      text: "Le total compte les {game} fonctions dont la carte prouve qu’elles sont du jeu. L’origine de {unknown} autres n’est pas établie : leur code reste celui de la ROM du joueur, et rien n’en est écrit ici.",
+    },
+    byPart: {
+      heading: "Le jeu en C, par partie",
+      text: "La partie d’une fonction est connue une fois la fonction écrite. La taille d’une partie entière n’est pas encore connue : chaque part est donc celle de tout le code du jeu.",
+      part: "Partie du jeu",
+    },
+    heads: {
+      written: "Fonctions en C",
+      game: "Fonctions du jeu",
+      share: "Part des fonctions",
+      writtenBytes: "Octets en C",
+      gameBytes: "Octets du jeu",
+      byteShare: "Part des octets",
+      wholeShare: "Part des octets du jeu",
+    },
+    checks: {
+      heading: "Ce que veut dire une fonction en C",
+      text: "Une fonction en C n’est pas un brouillon rendu lisible. Voici par où elle passe.",
+      items: [
+        "Elle est réécrite depuis les instructions de l’original.",
+        "Une relecture séparée la compare à ces instructions, sur une copie où des fautes sont plantées : une relecture qui en manque une ne compte pas. Les premières fonctions écrites ont été relues sans fautes plantées.",
+        "Un banc d’essai l’exécute avec l’original sur les mêmes entrées, et compare ce que les deux rendent, écrivent et appellent.",
+        "Elle est remise dans une ROM, qui joue de courtes scènes du jeu et que l’on compare à l’original.",
+      ],
+      scenes: "Les scènes (en anglais)",
+    },
+    missing: {
+      heading: "Ce qui manque",
+      evidence: { name: "Preuves", text: "Les preuves sont publiées pour {proven} des {written} fonctions en C. La page de chacune des autres, en anglais, dit « Written »." },
+      console: { name: "Console", text: "Non validé sur une vraie console : les scènes sont jouées sur un ordinateur." },
+    },
+    follow: {
+      heading: "Suivre les changements",
+      changes: "Changements",
+      merged: "Demandes de fusion acceptées (en anglais)",
+      bugs: "Erreurs",
+      list: "Erreurs du jeu d’origine, gardées dans le C (en anglais)",
+    },
   },
   guide: {
     title: "Lire la carte de la ROM, mode d’emploi | PlayDQMJ1",
