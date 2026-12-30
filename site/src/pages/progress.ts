@@ -11,6 +11,7 @@ import { type Tally, tallyOf, totalOf } from "../record/tally.ts";
 import { type Head, link, table } from "./html.ts";
 import type { Page } from "./page.ts";
 import { tallyNote } from "./tally.ts";
+import { checksOfC, writtenByModule, writtenByPart } from "./written.ts";
 
 function headOf(names: Readonly<Record<string, Meaning>>, kind: string): Head {
   const name = names[kind]?.name ?? kind;
@@ -41,6 +42,9 @@ export function progressPage(locale: Locale, atlas: Atlas): Page {
   const full = atlas.modules.length > 0;
   const facts = [
     tallyNote(locale, atlas),
+    writtenByPart(locale, atlas),
+    writtenByModule(locale, atlas),
+    checksOfC(locale, atlas),
     counts(locale, atlas, progress.byStatus, "status", locale.status),
     counts(locale, atlas, progress.byCode, "code", locale.code),
     counts(locale, atlas, progress.byOrigin, "origin", locale.origin),

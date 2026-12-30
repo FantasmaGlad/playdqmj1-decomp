@@ -3,6 +3,7 @@ import type { Origin, Status } from "../src/map/contract.ts";
 import { digestOf, type Files } from "../src/map/lock.ts";
 import { hex, type ModuleId } from "../src/map/modules.ts";
 import type { Code } from "../src/code/library.ts";
+import { PARTS } from "../src/record/game.ts";
 import { type Dated, dated } from "./content.ts";
 import { REVISION } from "./fixture.ts";
 
@@ -59,7 +60,9 @@ function moduleFiles(shape: Shape, random: Random, arm9: readonly string[]): { f
     const origin: Origin = (["game", "game", "game", "sdk", "library"] as const)[random(5)] ?? "game";
     statuses.push({ module, address, value });
     const lines = Array.from({ length: 8 + random(60) }, (_, line) => `  iVar${line} = *(int *)(param_1 + 0x${line.toString(16)});`);
-    if (origin === "game") code.push([`${module}/${address}`, { state: random(4) === 0 ? "reviewed" : "raw", file: `code/${module}/${address}.c`, text: `void FUN_${address.slice(2)}(int param_1)\n\n{\n${lines.join("\n")}\n}\n` }]);
+    const state = origin === "game" && random(4) === 0 ? "reviewed" : "raw";
+    const file = state === "raw" ? `code/${module}/${address}.c` : `${PARTS[rank % PARTS.length]}/${module}_${rank}.c`;
+    if (origin === "game") code.push([`${module}/${address}`, { state, file, text: `void FUN_${address.slice(2)}(int param_1)\n\n{\n${lines.join("\n")}\n}\n` }]);
     const id = `${pick(WORDS)}_${pick(WORDS)}_${module.replace("-", "_")}_${rank}`;
     return [{ address, id, kind: "function", origin: { value: origin, evidence: `Uses the variable at 0x02099e04, as arm9 ${address} does, a function of the game.` }, summary: `Moves the ${pick(WORDS)} of the ${pick(WORDS)} to the ${pick(WORDS)}, then counts each ${pick(WORDS)} by its rank in the table ${rank}. ${pick(VERBS)} the ${pick(WORDS)} left.`, core: `crates/sample/src/${pick(WORDS)}.rs::rule_${random(300)}` }];
   });

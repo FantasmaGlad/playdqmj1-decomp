@@ -44,6 +44,22 @@ export const EN: Locale = {
     "arm7-wram": "Code that the ARM7 copies to its own memory",
     "arm7-main": "Program of the ARM7, copied to main memory",
   },
+  parts: {
+    battle: "Battle",
+    monster: "Monsters",
+    skill: "Skills",
+    item: "Items",
+    text: "Text",
+    graphics: "Graphics",
+    sound: "Sound",
+    field: "Exploration",
+    menu: "Menus",
+    script: "Scripts",
+    save: "Saved game",
+    net: "Network",
+    system: "System",
+    lib: "Common functions",
+  },
   home: {
     title: "Dragon Quest Monsters: Joker decompilation | PlayDQMJ1",
     description:
@@ -53,6 +69,8 @@ export const EN: Locale = {
     functions: "Functions",
     parts: "Parts of the ROM",
     partsNote: "The three overlays take turns at the same addresses: an address means nothing without its module.",
+    share: "{functions} of the functions of the game are in C, and {bytes} of their bytes.",
+    more: "What is done, what is not, and how it is checked",
   },
   table: {
     module: "Module",
@@ -87,12 +105,54 @@ export const EN: Locale = {
   },
   progress: {
     title: "Progress of the decompilation | PlayDQMJ1",
-    description: "How many functions of Dragon Quest Monsters: Joker are located, read, written in Rust and proven, by part of the ROM.",
+    description:
+      "How many functions of Dragon Quest Monsters: Joker are written in C, by part of the game and of the ROM, how each is checked, and what is missing.",
     heading: "Progress",
-    lead: "These counts are read from the map that this site pins. None is an estimate.",
+    lead: "These counts are read from the map that this site pins and from the C of its repository. None is an estimate.",
     byStatus: "By status",
     byCode: "By code",
     byOrigin: "By origin",
+    byModule: {
+      heading: "The game in C, by module",
+      text: "The total counts the {game} functions that the map proves to be of the game. The origin of {unknown} others is not established: their code stays that of the ROM of the player, and none of it is written here.",
+    },
+    byPart: {
+      heading: "The game in C, by part",
+      text: "The part of a function is known once it is written. The size of a whole part is not known yet, so each share is that of all the code of the game.",
+      part: "Part of the game",
+    },
+    heads: {
+      written: "Functions in C",
+      game: "Functions of the game",
+      share: "Share of the functions",
+      writtenBytes: "Bytes in C",
+      gameBytes: "Bytes of the game",
+      byteShare: "Share of the bytes",
+      wholeShare: "Share of the bytes of the game",
+    },
+    checks: {
+      heading: "What a function in C means",
+      text: "A function in C is not a draft made readable. This is what it goes through.",
+      items: [
+        "It is rewritten from the instructions of the original.",
+        "A separate review compares it with these instructions, on a copy where faults are planted: a review that misses one does not count. The first functions written were reviewed without planted faults.",
+        "A test bench runs it and the original on the same inputs, and compares what they return, write and call.",
+        "It is put back into a ROM, which plays short scenes of the game and is compared with the original.",
+      ],
+      scenes: "The scenes",
+    },
+    missing: {
+      heading: "What is missing",
+      evidence: { name: "Evidence", text: "The evidence is published for {proven} of the {written} functions in C. The page of a function without evidence says “Written”." },
+      console: { name: "Console", text: "Not validated on a real console: the scenes run on a computer." },
+    },
+    follow: {
+      heading: "Follow the changes",
+      changes: "Changes",
+      merged: "Merged pull requests",
+      bugs: "Bugs",
+      list: "Bugs of the original game, kept in the C",
+    },
   },
   guide: {
     title: "How to read the map of the ROM | PlayDQMJ1",

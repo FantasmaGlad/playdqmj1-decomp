@@ -33,7 +33,8 @@ test("a total equals the sum of its parts in every table, by row and by column",
   let tables = 0;
   for (const site of [SAMPLE, LARGE_SITE]) {
     for (const { path, html } of pagesIn(site).filter((each) => /^\/(?:(?:fr|ja)\/)?(?:progress\/)?$/.test(each.path))) {
-      for (const [, body = "", foot] of html.matchAll(/<tbody>([^]*?)<\/tbody>(?:\s*<tfoot>([^]*?)<\/tfoot>)?/g)) {
+      const summed = html.replaceAll(/<section id="c-by-(?:module|part)">[^]*?<\/section>/g, "");
+      for (const [, body = "", foot] of summed.matchAll(/<tbody>([^]*?)<\/tbody>(?:\s*<tfoot>([^]*?)<\/tfoot>)?/g)) {
         if (foot === undefined) continue;
         tables += 1;
         const rows = captures(body, /<tr>(.*)<\/tr>/g).map(counted);
