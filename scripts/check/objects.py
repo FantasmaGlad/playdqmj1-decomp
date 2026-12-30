@@ -112,6 +112,37 @@ def common_functions(objects: Iterable[Object]) -> frozenset[str]:
     return CALLED_BY_GCC & defined
 
 
+class Programs:
+    def __init__(self, objects: Iterable[Object]) -> None:
+        kept = list(objects)
+        self.owners = {name: each for each in kept for name in each.functions}
+        self.common = common_functions(kept)
+
+    def beside(self, body: Body) -> dict[str, Body]:
+        waiting = sorted((body.calls | body.taken) & self.common)
+        reached: dict[str, Body] = {}
+        while waiting:
+            name = waiting.pop()
+            if name not in reached:
+                reached[name] = self._body(name)
+                waiting.extend((reached[name].calls | reached[name].taken) & self.common)
+        return reached
+
+    def sizes(self, name: str) -> dict[str, int]:
+        if name not in self.owners:
+            return {}
+        body = self._body(name)
+        return {
+            symbol.name: symbol.size
+            for holder, held in ((name, body), *self.beside(body).items())
+            for symbol in self.owners[holder].elf.symbols
+            if symbol.kind == FUNCTION and symbol.section in held.sections
+        }
+
+    def _body(self, name: str) -> Body:
+        return self.owners[name].body(self.owners[name].functions[name])
+
+
 @dataclass(frozen=True)
 class Excuse:
     calls: int

@@ -63,5 +63,8 @@ test("each README leaves the number of functions in C to the progress page of it
     const text = readFileSync(join(PATHS.root, name), "utf8");
     assert.ok(text.includes(`(https://reverse.dqmj1.wiki${page})`), name);
     assert.doesNotMatch(text, count, name);
+    const [state = "", ...others] = text.split("\n\n").filter((part) => part.includes(`(https://reverse.dqmj1.wiki${page})`));
+    assert.equal(others.length, 0, name);
+    assert.doesNotMatch(state.replaceAll(/\]\([^)]*\)/g, "]"), /\p{N}/u, name);
   }
 });

@@ -105,6 +105,19 @@ LISTS: list[tuple[Files, str]] = [
     ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 entry-1-3,3 : a\n"}, r"the entries are not sorted ranks under 1024"),
     ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 entry-5-2 : a\n"}, r"the entries are not sorted ranks under 1024"),
     ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 entry-1024 : a\n"}, r"the entries are not sorted ranks under 1024"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 entry-1-2-3 : a\n"}, r"justified\.txt:1: write result"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 entry-01 : a\n"}, r"justified\.txt:1: write result"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x04 taken : a\n"}, r"justified\.txt:1: write result"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 taken:draw_below+0x00 : a\n"}, r"justified\.txt:1: write result"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 entry-5-5 : a\n"}, r"the entries are not sorted ranks under 1024"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 entry-1,2 : a\n"}, r"the entries are not sorted ranks under 1024"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 entry-1-3,4-5 : a\n"}, r"the entries are not sorted ranks under 1024"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa nowhere+0x4 taken : a\n"}, r"nowhere\+0x4 is not an instruction of the program of draw_below"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa pick_slot+0x4 taken : a\n"}, r"pick_slot\+0x4 is not an instruction of the program of draw_below"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0xffff0 taken : a\n"}, r"draw_below\+0xffff0 is not an instruction of the program of draw_below"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x6 taken : a\n"}, r"draw_below\+0x6 is not an instruction of the program of draw_below"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 taken:nowhere+0x0 : a\n"}, r"nowhere\+0x0 is not an instruction of the program of draw_below"),
+    ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 carry:draw_below+0xffff0 : a\n"}, r"draw_below\+0xffff0 is not an instruction of the program of draw_below"),
     ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 taken\n"}, r"no reason after the colon"),
     ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 taken : a\nours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 taken : b\n"}, r"draw_below\+0x4 taken is already at"),
     ({"rom/eur/justified.txt": "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 taken : a\nours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 passed : b\n"}, r"the lines are not sorted"),
@@ -115,7 +128,7 @@ LISTS: list[tuple[Files, str]] = [
     (edit(RANGES, "parameter count 0 8 : a wheel has eight slots\n", "parameter count 0 8 : a wheel has eight slots\nparameter count 0 9 : other\n"), r"parameter count is already at"),
     (edit(RANGES, "pick_slot 0 16", "pick_slot 7 16"), r"the parameter 7 of pick_slot is not a pointer"),
     (edit(RANGES, "pick_slot 0 16", "pick_slot 1 16"), r"the parameter 1 of pick_slot is not a pointer"),
-    (edit(RANGES, "pick_slot 0 16", "pick_slot 0 1025"), r"a buffer holds 1024 bytes at most"),
+    (edit(RANGES, "pick_slot 0 16", "pick_slot 0 12289"), r"a buffer holds 12288 bytes at most"),
     (edit(RANGES, "pick_slot -1 7", "pick_slot -1 " + "9" * 5000), r"ranges\.txt:3: write result"),
     (edit(RANGES, "a slot or none", "a" * 301), r"300 characters at most"),
     (edit(DOMAINS, "4 8 0 1 3", "-4 8 0 1 3"), r"the field is not inside its table"),
@@ -160,10 +173,35 @@ class Evasions(SampleCase):
             self.assertEqual(self.refused("bounds"), "")
 
     def test_a_list_admits_each_outcome_that_the_test_bench_names(self) -> None:
-        outcomes = ["taken", "passed", "carry", "no-carry", "zero", "not-zero", "negative", "positive", "taken:memcpy.part.0+0x1c", "no-carry:draw_below+0x0"]
+        outcomes = ["taken", "passed", "carry", "no-carry", "zero", "not-zero", "negative", "positive", "taken:weigh.part.0+0x1c", "no-carry:pick_slot+0x0"]
         outcomes += ["entry-0", "entry-1,3,17", "entry-0-4,7,9-1023"]
-        lines = sorted(f"ours draw_below 0123456789abcdef memcpy.part.0+0x4 {each} : a\n" for each in outcomes)
-        with self.written({"rom/eur/justified.txt": "".join(lines)}, built=False):
+        lines = sorted(f"ours pick_slot 0123456789abcdef weigh.part.0+0x4 {each} : a\n" for each in outcomes)
+        signature = "static u32 weigh(const struct wheel *wheel, u32 count)"
+        part = edit(WHEEL, signature, f'{signature} __asm__("weigh.part.0");\n\n{signature}')
+        with self.written({"rom/eur/justified.txt": "".join(lines)} | part):
+            self.assertEqual(self.refused("bounds"), "")
+
+    def test_a_place_is_inside_a_function_of_the_program(self) -> None:
+        shared = {path: (REPOSITORY / path).read_text(encoding="ascii") for path in ("lib/string.c", "include/lib/string.h")}
+        used = edit(WHEEL, '#include "lib/random.h"\n', '#include "lib/random.h"\n#include "lib/string.h"\n', RESET, "\tmemcpy(wheel->weights, &draw_state, 4);\n")
+        with self.written(shared | used):
+            sizes = {symbol.name: symbol.size for each in self.sample.session().objects for symbol in each.elf.symbols if symbol.size}
+            for function, helper, admitted in (
+                ("restart_wheel", "restart_wheel", True),
+                ("restart_wheel", "memcpy", True),
+                ("restart_wheel", "memset", False),
+                ("restart_wheel", "pick_slot", False),
+                ("pick_slot", "weigh", True),
+                ("pick_slot", "memcpy", False),
+            ):
+                for past, is_inside in ((sizes[helper] - 4, True), (sizes[helper], False)):
+                    with self.subTest(function=function, helper=helper, past=past):
+                        self.sample.write("rom/eur/justified.txt", f"ours {function} 0123456789abcdef {helper}+{past:#x} taken : a\n")
+                        self.assertEqual(self.refused("bounds") == "", admitted and is_inside)
+            self.sample.write("rom/eur/justified.txt", WRITTEN["rom/eur/justified.txt"])
+
+    def test_a_buffer_is_as_large_as_the_test_bench_admits(self) -> None:
+        with self.written(edit(RANGES, "pick_slot 0 16", "pick_slot 0 12288"), built=False):
             self.assertEqual(self.refused("bounds"), "")
 
     def test_an_indirect_call_that_the_map_lacks_has_its_reason_and_its_count(self) -> None:
