@@ -65,6 +65,8 @@ def check_evidence(tree: Tree, symbols: Symbols, prints: list[Fingerprint]) -> I
     listed = Listed(tree)
     for name in sorted(listed.mutants.keys() - known.keys()):
         yield Refusal(JUSTIFIED, 0, f"no object holds {name}, whose mutants are justified")
+    for name in sorted(listed.outcomes - known.keys()):
+        yield Refusal(JUSTIFIED, 0, f"no object holds {name}, whose outcomes are justified")
     for path in (name for name in tree.files if name.startswith("proof/") and name != RULES):
         module = path.removeprefix("proof/").removesuffix(".json")
         if module not in MODULES or not path.endswith(".json"):
@@ -96,7 +98,9 @@ class Listed:
             raise Refused(RULES, 1, "write the number of the rules of the test bench, alone")
         self.rules = int(text)
         self.infeasible = Counter(row["function"] for row in facts_in(tree, "infeasible.txt"))
-        self.mutants = Counter(row["function"] for row in facts_in(tree, "justified.txt") if "mark" in row)
+        justified = list(facts_in(tree, "justified.txt"))
+        self.mutants = Counter(row["function"] for row in justified if "mark" in row)
+        self.outcomes = {row["function"] for row in justified if "program" in row}
 
 
 def causes_of(entry: dict[str, Any], module: str, symbols: Symbols, known: Fingerprint | None, listed: Listed) -> Iterator[str]:

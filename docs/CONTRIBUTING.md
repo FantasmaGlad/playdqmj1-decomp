@@ -62,7 +62,7 @@ The order of reads, writes, calls and random draws is that of the original, and 
 | `ranges.txt` | `result <function> <min> <max> : <reason>`, `parameter <name> <min> <max> : <reason>` or `buffer <function> <rank> <bytes> : <reason>` |
 | `domains.txt` | `<function or *> <base or @pointer> <step> <count> <offset> <length> <maximum> [mask] : <reason>` |
 | `infeasible.txt` | `<function> 0x<address> <taken, passed or equal> : <reason>`, `equal` at the instruction that compares |
-| `justified.txt` | `result <function> : <reason>`, `strict <function> <cell> 0x<call> : <reason>`, `access <function> 0x<address> : <reason>` or `mutant <function> <16 hexadecimal digits> : <reason>` |
+| `justified.txt` | `result <function> : <reason>`, `strict <function> <cell> 0x<call> : <reason>`, `access <function> 0x<address> : <reason>`, `mutant <function> <16 hexadecimal digits> : <reason>` or `ours <function> <16 hexadecimal digits> <helper>+0x<offset> <outcome> : <reason>`, for an outcome of the compiled C that no case can reach |
 | `calls.txt` | `indirect <function> <calls of the object> [target ...] : <reason>`, with the functions that a pointer reaches when the original calls them by name |
 | `analyses.txt` | `<gcc or clang> <source> <function> <warning> <count> : <reason>` |
 | `data.txt` | `<module> 0x<address> <bytes> <symbol> [pointers : 0x<offset> ...]`, written by a program |

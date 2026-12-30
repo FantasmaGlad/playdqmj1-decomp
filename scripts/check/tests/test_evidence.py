@@ -108,6 +108,17 @@ class Evidence(SampleCase):
         self.sample.write(path, WRITTEN[path])
         self.sample.prove(*WRITTEN_FUNCTIONS)
 
+    def test_an_outcome_of_the_c_said_impossible_has_its_object(self) -> None:
+        path = "rom/eur/justified.txt"
+        line = "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 taken : a\n"
+        self.sample.write(path, line + WRITTEN[path])
+        self.sample.prove(*WRITTEN_FUNCTIONS)
+        self.assertEqual(self.refused("evidence"), "")
+        self.sample.write(path, line.replace("ours draw_below", "ours spin_wheel"))
+        self.assertRegex(self.refused("evidence"), r"justified\.txt: no object holds spin_wheel, whose outcomes are justified")
+        self.sample.write(path, WRITTEN[path])
+        self.sample.prove(*WRITTEN_FUNCTIONS)
+
     def test_the_rules_are_one_number(self) -> None:
         for text in ("", "0\n", "1", "one\n", "1\n2\n"):
             self.sample.write("proof/rules.txt", text)

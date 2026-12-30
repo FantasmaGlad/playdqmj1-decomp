@@ -28,6 +28,7 @@ CHANGES: list[tuple[str, Files, set[str]]] = [
     ("the size of a structure", edit(HEADER, "u8 unknown_0d[3];", "u8 unknown_0d[7];", "0x10)", "0x14)"), BOTH),
     ("the name of a parameter without a bound", edit(HEADER, "restart_wheel(struct wheel *wheel)", "restart_wheel(struct wheel *round)"), set()),
     ("a mutant said equivalent", {JUSTIFIED: "mutant draw_below aaaaaaaaaaaaaaaa : a\nresult draw_below : b\n"}, {"draw_below"}),
+    ("an outcome of the c said impossible", {JUSTIFIED: "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 taken : a\nresult draw_below : the remainder fits in the declared width\n"}, {"draw_below"}),
     ("a pointer that has the name of a bound", edit(HEADER, "restart_wheel(struct wheel *wheel)", "restart_wheel(struct wheel *count)"), set()),
     ("a constant parameter", edit(HEADER, "restart_wheel(struct wheel *wheel)", "restart_wheel(struct wheel *const wheel)"), set()),
     ("a pointer to what does not change", edit(HEADER, "s32 pick_slot(struct", "s32 pick_slot(const struct") | edit(WHEEL, "s32 pick_slot(struct", "s32 pick_slot(const struct"), BOTH),
