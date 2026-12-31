@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "a30ad71d82e657d83852792d6679ae5932ee66a9",
+  "revision": "542ac0a279dbd5bfbf30998d448bd249b8b8a497",
   "files": {
     "map/arm7-main/facts.json": "7f9999a47f51b5fa5b17c216409af058b75bbc2828f94e6d8299f11e9938f5c1",
     "map/arm7-main/notes.json": "b3d8a97740b6958fd9d07b416108a6b0bb254d34c161de49e5809213edaf8d77",
@@ -16,7 +16,7 @@
     "map/arm9/accesses.json": "cfb530157a00bf7f91c18625d35b48e0645f44389699571f3a76fc17b0d14955",
     "map/arm9/facts.json": "22684dfb05f0d60b665e92e02f93818fb798be9ba9edf95dfc29c25803046f2d",
     "map/arm9/flow.json": "b5ac3b12bd566d9b00c8bfccd608cc0d108a5659b7116d19e56e47d72e4382ff",
-    "map/arm9/notes.json": "41c388a9bacad5d803f06aba998041df7d5b5639b851910b535ed02bf85d5086",
+    "map/arm9/notes.json": "cf205d68484852642c8e72d005231c45d6e33fe7d57d0e04c3e455b9d68b3592",
     "map/overlay0/accesses.json": "b451db18783e981f0b48a1178271c52e361f7011dfd73605c8d1b1608c62dcc8",
     "map/overlay0/facts.json": "585b3555f769888790aeca65e41b5229d85d467210f98d04bf4b27872a21c1cf",
     "map/overlay0/flow.json": "f9a1643c72774b95113fb7882fed1a39a447634f7ec8b71d5694fee6b2aa3adf",
@@ -29,6 +29,6 @@
     "map/overlay2/facts.json": "6d15944b34b8abea1fa01e9b28dad58e85e1c9094ec05aab277f2f2535fc8c63",
     "map/overlay2/flow.json": "8998ff7ab9332d99a10ab37b4805ff356ae1ac37e93a4ded2640b661b6e0a206",
     "map/overlay2/notes.json": "7e00a0369232e1e31a41fbdfc56d4bf6defa0588fde1dd5bb4992c6296705001",
-    "map/status.json": "ea199bf1d79881dd35a54359316fd3a6c14793874855580b3656807b73c78dfc"
+    "map/status.json": "7cae38c62d1c88328aa5cd6f1bbdb534553b9ee578ec98869678fb2778bbeb4b"
   }
 }
