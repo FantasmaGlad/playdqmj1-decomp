@@ -1,3 +1,7 @@
+access fighter_from_monster 0x021c0780 : the two parents are copied whole, by half-words since the structure is aligned on them
+access fighter_from_monster 0x021c0784 : the two parents are copied whole, by half-words since the structure is aligned on them
+access fighter_from_monster 0x021c07b0 : the two parents are copied whole, by half-words since the structure is aligned on them
+access fighter_from_monster 0x021c07b4 : the two parents are copied whole, by half-words since the structure is aligned on them
 mutant ai_condition_108 97828a8c1ab5afbf : a battle holds eight fighters, so the count never reaches the sign bit of a byte
 mutant ai_condition_116 54955df85addc430 : adding or taking away four flips the same bit, the only one that the mask keeps
 mutant ai_condition_156 4d8f4949bd22f0a9 : adding or taking away four flips the same bit, the only one that the mask keeps
@@ -38,6 +42,7 @@ ours overlay1_02198900 e3169edd6294761d overlay1_02198900+0xc4 taken : the kind 
 ours overlay1_021db888 cd57f06bfa5d6cee cast_blows+0x38 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
 ours overlay1_021ddb18 916c0b9f0f9197cd cast_blows+0x38 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
 ours overlay1_021dfb54 2d59574513e4843e overlay1_021dfb54+0x24 bit-30 : a number above 87 has already gone, so the rank counted from 58 is 29 at most
+ours overlay1_021e05f4 7f0dbde0ae302d19 overlay1_021e05f4+0x3c taken : only the skills 107 to 174 come here, so the rank counted from 107 is 67 at most
 ours overlay1_02211554 92252b8c7bb6b7a5 count_foes_felled_by_low_blow+0x30 taken : one standing fighter was found on this side, so its first place is below its end
 ours overlay1_02211740 3c4976e38bcfed22 overlay1_02211740+0x24 taken : the two comparisons before it leave only the skills from 32 to 41, which the table covers
 ours returned_formula_0 5b0afad8f9181c37 returned_formula_0+0x48 taken : the kind has just been set to damage, and the functions called in between write no hit
@@ -444,6 +449,8 @@ result load_sub_map_3 : both paths end with a copy, at 0x02004d94 and 0x02004da8
 result orbit_fighter_of_moment : it is reached through the table of the camera scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_02184b40 : the word of the table of the scenes that holds this address belongs to a scene of the overlay 2, and the only direct call, at 0x021df3bc, discards the register
 result overlay1_0219663c : only functions of the table of the applied results call it, and hand its register back through apply_skill_result and apply_item_result, whose three callers write the register right after, at 0x021afb84, 0x021b58a8 and 0x021bc5f8
+result overlay1_021a60b4 : it always leaves one, the calls through the tables of formulas at 0x02188bc8 and 0x021890b8 are followed by a write of the register, and the one at 0x02198804 gives it back to a caller, at 0x021b7420, that does not read it
+result overlay1_021a6314 : only formulas of a returned skill call it, and the only reader of their table, through 0x021b7420, does not read the register
 result overlay1_021ca0d8 : only overlay1_021c7fb0 calls through the table of the caster scripts, and it does not read the register that comes back
 result overlay1_021ca0ec : only overlay1_021c7fb0 calls through the table of the caster scripts, and it does not read the register that comes back
 result overlay1_021ca118 : only overlay1_021c7fb0 calls through the table of the caster scripts, and it does not read the register that comes back

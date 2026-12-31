@@ -5,6 +5,9 @@ aim_at_afflicted 0x02202ccc passed : only a fighter with one of the five ailment
 aim_by_skill 0x02203bd8 passed : the aim of a skill is at most three
 amend_damage 0x021be358 taken : an unsigned half-word never equals minus one
 amend_returned_damage 0x021be910 taken : an unsigned half-word never equals minus one
+draw_amounts 0x021c9a40 taken : the count is not zero at 0x021c9a30, and no writer takes it below zero, so one less is not negative
+draw_amounts 0x021c9a44 taken : the count is not zero at 0x021c9a30, and no writer takes it below zero, so one less is not negative
+draw_battle_menu 0x022153dc taken : the rank of a panel starts at zero and the loop leaves at eight, so it is never negative
 estimate_high_physical 0x021879cc passed : a number above zero has no sign bit
 estimate_high_physical 0x021879e8 passed : the halved gap is above zero, so the attack is above half the defence
 estimate_high_physical 0x02187e94 taken : an unsigned half-word never equals minus one
@@ -200,6 +203,12 @@ formula_60 0x0218e1c4 passed : the kind has just been set to damage, with only t
 formula_60 0x0218e1c8 passed : the kind has just been set to damage, with only the draw called in between, which writes no hit
 formula_60 0x0218e1cc passed : the kind has just been set to damage, with only the draw called in between, which writes no hit
 learn_group_from_book 0x021cd660 equal : the value compared is one of seven codes and none of them is four
+load_enemy 0x021e1014 taken : the loop before it always leaves with six, below thirty
+load_teams 0x021c0914 taken : an unsigned byte is never below zero
+load_teams 0x021c0924 passed : the byte is two at most and neither zero nor one, so it is two
+load_teams 0x021c0a0c passed : the byte is 64 or 65 after the two comparisons above
+load_teams 0x021c0e8c taken : the count just drawn is one, two or three
+load_teams 0x021c11d4 taken : the count just written is one, so the end is one past the first place
 move_battle_camera 0x021c3e84 equal : the step was just set to one, and overlay1_021c5c30 never clears it
 move_battle_camera 0x021c3e88 taken : the step was just set to one, and overlay1_021c5c30 never clears it
 move_battle_camera 0x021c3e8c taken : the step was just set to one, and overlay1_021c5c30 never clears it
@@ -237,6 +246,7 @@ overlay1_021c5954 0x021c5a44 passed : After the two comparisons before it leave 
 overlay1_021c5954 0x021c5af4 passed : After the two comparisons before it leave only 82 and 83, and 82 has already branched away.
 overlay1_021db888 0x021dbb70 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
 overlay1_021ddb18 0x021dde04 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
+overlay1_021e084c 0x021e0894 passed : the skill is 29 to 31 at 0x021e0888, and 29 and 30 have left just before, so only 31 comes here
 overlay1_02211554 0x02211624 equal : one standing fighter was found on this side, so its first place is below its end
 overlay1_02211554 0x02211628 taken : one standing fighter was found on this side, so its first place is below its end
 pass_status_gate 0x021bd588 taken : stunned is not zero at 0x021bd54c and 0x0203589c only writes the text buffer
@@ -543,6 +553,7 @@ run_loading 0x021c01b8 passed : the byte is above 64 and 65 at most, so it is 65
 run_loading 0x021c02cc taken : an unsigned byte is never below zero
 run_loading 0x021c02e0 passed : the byte is two at most and neither zero nor one, so it is two
 run_loading 0x021c0314 passed : the byte is above 64 and 65 at most, so it is 65
+run_menu_button 0x022185c8 taken : the instruction before it returns on the same flags
 score_skill 0x02204da0 equal : fifty over the cost, less twice the cost, plus fifty is zero for no cost, and the division gives back fifty when the cost is zero
 sort_candidates 0x02204ac8 equal : the outer loop goes on only below its bound, and nothing changes the rank between its test and this one
 sort_candidates 0x02204acc taken : the outer loop goes on only below its bound, and nothing changes the rank between its test and this one
