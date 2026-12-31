@@ -128,7 +128,7 @@ class Programs:
                 waiting.extend((reached[name].calls | reached[name].taken) & self.common)
         return reached
 
-    def sizes(self, name: str) -> dict[str, int]:
+    def sizes(self, name: str, kind: int) -> dict[str, int]:
         if name not in self.owners:
             return {}
         body = self._body(name)
@@ -136,7 +136,7 @@ class Programs:
             symbol.name: symbol.size
             for holder, held in ((name, body), *self.beside(body).items())
             for symbol in self.owners[holder].elf.symbols
-            if symbol.kind == FUNCTION and symbol.section in held.sections
+            if symbol.kind == kind and symbol.section in held.sections
         }
 
     def _body(self, name: str) -> Body:

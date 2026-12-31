@@ -4,8 +4,10 @@ import re
 from collections.abc import Callable, Iterator
 
 from arguments import returns_through_memory
+from elf import FUNCTION, OBJECT
 from gamemap import GameMap
 from layout import Kind
+from outcomes import BYTE, ORIGINAL_RANK, ORIGINAL_SIDE, OUTCOME, PLACE, causes_of_ranks, last_of
 from report import Refusal
 from symbols import FOLDER, Symbols, path_of, rows_of
 from tree import MODULES, Tree
@@ -16,20 +18,15 @@ LOWEST, HIGHEST = -(1 << 31), (1 << 32) - 1
 LARGEST_BUFFER = 0x3000
 LARGEST_TABLE = 4 << 20
 INSTRUCTION = 4
-MOST_ENTRIES = 1024
 LONGEST_REASON = 300
 SEPARATOR = " : "
 REASON = re.compile(r"[\x20-\x21\x23-\x7e]+")
-PLACE = r"[\w.]+\+0x(?:0|[1-9a-f][0-9a-f]{0,7})"
-RANK = r"(?:0|[1-9]\d{0,3})"
-RANKS = rf"{RANK}(?:-{RANK})?"
-OUTCOME = rf"(?:(?:taken|passed|carry|no-carry)(?::(?P<setter>{PLACE}))?|zero|not-zero|negative|positive|entry-(?P<entries>{RANKS}(?:,{RANKS})*))"
 EXPECTED = {
     "analyses.txt": "<gcc or clang> <source> <function> <warning> <count>",
     "calls.txt": "indirect <function> <calls of the object> [target ...]",
     "ranges.txt": "result <function> <min> <max>, parameter <name> <min> <max> or buffer <function> <rank> <bytes>",
     "domains.txt": "<function or *> <base or @pointer> <step> <count> <offset> <length> <maximum> [mask]",
-    "infeasible.txt": "<function> 0x<address> <taken, passed or equal>",
+    "infeasible.txt": "<function> 0x<address> <taken, passed, equal, bit-rank or above-rank>",
     "justified.txt": "result <function>, strict <function> <cell> 0x<call>, access <function> 0x<address>, mutant <function> <16 digits> or ours <function> <16 digits> <place> <outcome>",
 }
 FORMS = {
@@ -41,7 +38,10 @@ FORMS = {
         r"(?P<key>buffer (?P<function>\w+) (?P<rank>\d{1,2})) (?P<bytes>[1-9]\d{0,4})",
     ),
     "domains.txt": (rf"(?P<key>(?P<every>\w+|\*) @?(?P<base>\w+)(?P<field>(?: {NUMBER}){{4}}))(?P<top>(?: {NUMBER}){{1,2}})",),
-    "infeasible.txt": (r"(?P<key>(?P<function>\w+) (?P<inside>0x[0-9a-f]{8})) (?:taken|passed|equal)",),
+    "infeasible.txt": (
+        rf"(?P<key>(?P<function>\w+) (?P<inside>0x[0-9a-f]{{8}})) {ORIGINAL_SIDE}",
+        rf"(?P<key>(?P<function>\w+) (?P<inside>0x[0-9a-f]{{8}}) {ORIGINAL_RANK})",
+    ),
     "justified.txt": (
         r"(?P<key>result (?P<function>\w+))",
         r"(?P<key>strict (?P<function>\w+) \S+ (?P<inside>0x[0-9a-f]{8}))",
@@ -57,16 +57,6 @@ def read_fact(name: str, fact: str) -> re.Match[str] | None:
     return next((found for form in FORMS[name] if (found := re.fullmatch(form, fact)) is not None), None)
 
 
-def are_sorted_ranks(entries: str) -> bool:
-    last = -2
-    for run in entries.split(","):
-        ranks = [int(rank) for rank in run.split("-")]
-        if ranks[0] <= last + 1 or ranks != sorted(set(ranks)):
-            return False
-        last = ranks[-1]
-    return last < MOST_ENTRIES
-
-
 def facts_in(tree: Tree, name: str) -> Iterator[dict[str, str]]:
     for _, row in rows_of(tree, f"{FOLDER}/{name}"):
         found = read_fact(name, row.partition(SEPARATOR)[0])
@@ -75,7 +65,7 @@ def facts_in(tree: Tree, name: str) -> Iterator[dict[str, str]]:
 
 
 class Bounds:
-    def __init__(self, tree: Tree, game: GameMap, symbols: Symbols, prototypes: tuple[Prototype, ...], types: dict[str, Kind], sizes: Callable[[str], dict[str, int]]) -> None:
+    def __init__(self, tree: Tree, game: GameMap, symbols: Symbols, prototypes: tuple[Prototype, ...], types: dict[str, Kind], sizes: Callable[[str, int], dict[str, int]]) -> None:
         self.tree, self.game, self.symbols, self.types, self.sizes = tree, game, symbols, types, sizes
         self.prototypes = {each.name: each for each in prototypes}
         self.parameters = {name for each in prototypes for name, kind in each.parameters if not is_pointer(kind) and not is_aggregate(kind)}
@@ -120,9 +110,11 @@ class Bounds:
             yield f"no prototype has an integer parameter named {found['parameter']}"
         if "low" in found and not LOWEST <= int(found["low"], 0) <= int(found["high"], 0) <= HIGHEST:
             yield "the bounds are not a range of 32 bits"
-        if found.get("entries") and not are_sorted_ranks(found["entries"]):
-            yield f"the entries are not sorted ranks under {MOST_ENTRIES}, neighbours joined by a hyphen"
-        if "program" in found:
+        if found.get("ranks"):
+            yield from causes_of_ranks(found["kind"], found["ranks"])
+        if "program" in found and found["kind"] == BYTE:
+            yield from self._table(function, found["place"], last_of(found["ranks"]))
+        elif "program" in found:
             yield from self._places(function, [place for place in (found["place"], found["setter"]) if place])
         if "rank" in found:
             yield from self._buffer(function, int(found["rank"]), int(found["bytes"]))
@@ -135,11 +127,19 @@ class Bounds:
                 yield f"{found['inside']} is not an instruction of {function}"
 
     def _places(self, function: str, places: list[str]) -> Iterator[str]:
-        sizes = self.sizes(function)
+        sizes = self.sizes(function, FUNCTION)
         for place in places:
             name, _, past = place.partition("+")
             if int(past, 16) >= sizes.get(name, 0) or int(past, 16) % INSTRUCTION:
                 yield f"{place} is not an instruction of the program of {function}"
+
+    def _table(self, function: str, place: str, last: int) -> Iterator[str]:
+        name, _, past = place.partition("+")
+        size = self.sizes(function, OBJECT).get(name, 0)
+        if int(past, 16) or not size:
+            yield f"{place} is not a table of the program of {function}"
+        elif last >= size:
+            yield f"the table {place} holds {size} bytes"
 
     def _buffer(self, function: str, rank: int, size: int) -> Iterator[str]:
         if size > LARGEST_BUFFER:

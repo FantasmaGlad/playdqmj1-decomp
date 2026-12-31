@@ -61,13 +61,29 @@ The order of reads, writes, calls and random draws is that of the original, and 
 | `<module>.sym` | `<name> 0x<address>`, sorted by address |
 | `ranges.txt` | `result <function> <min> <max> : <reason>`, `parameter <name> <min> <max> : <reason>` or `buffer <function> <rank> <bytes> : <reason>` |
 | `domains.txt` | `<function or *> <base or @pointer> <step> <count> <offset> <length> <maximum> [mask] : <reason>` |
-| `infeasible.txt` | `<function> 0x<address> <taken, passed or equal> : <reason>`, `equal` at the instruction that compares |
+| `infeasible.txt` | `<function> 0x<address> <outcome> : <reason>`, for an outcome of the original that no case can reach |
 | `justified.txt` | `result <function> : <reason>`, `strict <function> <cell> 0x<call> : <reason>`, `access <function> 0x<address> : <reason>`, `mutant <function> <16 hexadecimal digits> : <reason>` or `ours <function> <16 hexadecimal digits> <helper>+0x<offset> <outcome> : <reason>`, for an outcome of the compiled C that no case can reach |
 | `calls.txt` | `indirect <function> <calls of the object> [target ...] : <reason>`, with the functions that a pointer reaches when the original calls them by name |
 | `analyses.txt` | `<gcc or clang> <source> <function> <warning> <count> : <reason>` |
 | `data.txt` | `<module> 0x<address> <bytes> <symbol> [pointers : 0x<offset> ...]`, written by a program |
 
-In a line `ours`, `<helper>` is `<function>` itself or another function of its compiled program. `<outcome>` is `taken`, `passed`, `carry` or `no-carry`, each followed by `:<helper>+0x<offset>` when several instructions may have set the flags, or `zero`, `not-zero`, `negative`, `positive`, or `entry-` and the sorted ranks of a table, as in `entry-1,3,7-9`.
+In a line `ours`, `<helper>` is `<function>` itself, another function of its compiled program or, for `byte`, a table of that program, at `+0x0`. The test bench gives each outcome its name, and each list admits these:
+
+| Outcome | Lists | What it names |
+| :--- | :--- | :--- |
+| `taken`, `passed` | both | a side of a condition |
+| `carry`, `no-carry` | `justified.txt` | the carry that an instruction reads |
+| `equal` | both | the equality, at the instruction that compares |
+| `zero`, `not-zero`, `negative`, `positive` | `justified.txt` | a value that is tested without a comparison |
+| `bit-<rank>` | both | a rank from 0 to 31 of a constant that a register shifts |
+| `above-<rank>` | both | a lost bit above a value that is cut, from 0 to 31: two ranks for each cut, the odd one for the other side of a test of bits |
+| `mask-<rank>` | `justified.txt` | a bit from 0 to 31 that a mask of eight bits at most picks alone |
+| `same-<rank>` | `justified.txt` | a mix, from 0 to 7, of the bits that a wider mask leaves out, or beyond three bits its two ends, as 0 and 15 |
+| `entry-<rank>` | `justified.txt` | an entry of a table, under 1024 |
+| `byte-<rank>` | `justified.txt` | a byte of a table that nothing reads |
+| `stack-index` | `justified.txt` | an access to the stack that is not followed |
+
+In `justified.txt`, the first two rows are followed by `:<helper>+0x<offset>` when several instructions may have set the flags, and a `<rank>` is a sorted list, as in `entry-1,3,7-9`. In `infeasible.txt`, each rank has its line.
 
 `proof/<module>.json` is written by the test bench of playdqmj1-reverse and follows [its schema](../schema/proof.schema.json). `make --silent fingerprints` prints in JSON the two fingerprints that tie the evidence to each function, and `make check` refuses evidence that has others. `object` covers the bytes of its sections, those of its private functions and tables, those of the functions of `lib/` that GCC calls by itself, and the module and the address of each symbol they use. `interface` covers its prototype and those of the functions it calls, with the size and the sign of each type, and the lines of `rom/eur/` that bear on them. A table of `domains.txt` that is given for every function bears on those that reach it, themselves or through a call, as far as the map knows. A new name changes no fingerprint. `proof/rules.txt` holds the number of the rules of the test bench: evidence of other rules is refused.
 
