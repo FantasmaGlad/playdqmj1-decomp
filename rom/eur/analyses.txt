@@ -1,3 +1,6 @@
+clang battle/battle_menu.c await_sheet_end core.FixedAddressDereference 1 : the control register of the sub screen has a fixed address on the console
+clang battle/battle_sprite.c overlay1_022118bc core.FixedAddressDereference 1 : the console holds the control of the main screen at this fixed address
+clang battle/fighter_sheet.c overlay1_02211b50 core.FixedAddressDereference 1 : the registers of the sub screen have a fixed address on the console
 clang battle/ground.c set_scene_edges core.FixedAddressDereference 2 : the render control register has a fixed address on the console
 clang battle/ground.c set_scene_fog core.FixedAddressDereference 1 : the fog color register has a fixed address on the console
 clang battle/mind/averages.c unsigned_quotient core.DivideZero 1 : a side with no counted fighter gives the division of the original a count of zero

@@ -62,6 +62,15 @@ apply_function_0 battle 0x188 1 0x48 1 7 : condition and not a proof, a side tha
 apply_function_30 battle 0x188 1 0x46 1 7 : condition and not a proof, a side that intercepts holds the place of one of the eight as its guard, but not every writer of that field was read
 apply_function_30 battle 0x188 1 0x48 1 7 : condition and not a proof, a side that intercepts holds the place of one of the eight as its guard, but not every writer of that field was read
 apply_item_result @0x0221ba50 8 160 1 1 33 : every record of the table of the items was read in a state of the battle and holds an effect of the thirty-four
+draw_amounts amount_display 0xb0 1 0x2c 1 3 : a condition and not a proof, a number is queued only when one of three places is free, but another field of the same words may be written over a listed place
+draw_amounts amount_display 0xb0 1 0x2d 3 0 : a condition and not a proof, a number is queued only when one of three places is free, but another field of the same words may be written over a listed place
+draw_amounts amount_display 4 3 0 1 2 : a condition and not a proof, each place written in the list is one of three, but another field of the same words may be written over a listed place
+draw_amounts amount_display 4 3 1 3 0 : a condition and not a proof, each place written in the list is one of three, but another field of the same words may be written over a listed place
+draw_battle_menu battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
+draw_battle_menu battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then reaches past the last fighter
+draw_own_points battle 0x188 1 4 2 4 : a condition and not a proof, the function walks the first side alone, and all that the game computes gives it four fighters at most, but a save copied without a check may give more, and the original then reaches past the last fighter
+draw_status_panels battle 0x188 1 4 2 3 : a condition and not a proof, the party of the first side and the table of foes of the second stop at three, but the exchange of a network battle counts up to four on either side, and past three on one of them the original reads a register that nothing has set
+fighter_from_monster @0x0216b764 0x88 352 0x56 1 16 : the 352 records of the species table were read and hold sixteen at most, past which the original reads its own frame
 formula_10 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then hands the power a place that no fighter has
 formula_11 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then hands the power a place that no fighter has
 formula_119 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then hands the power a place that no fighter has
@@ -137,8 +146,15 @@ load_battle_ground forced_ground 4 1 0 1 1 : a condition and not a proof, no wri
 load_battle_ground forced_ground 4 1 1 1 0 : a condition and not a proof, no writer of the forced ground was found, and past the table the original reads its own frame
 load_battle_ground forced_ground 4 1 2 1 54 : a condition and not a proof, no writer of the forced ground was found, and past the table the original reads its own frame
 load_battle_ground forced_ground 4 1 3 1 0 : a condition and not a proof, no writer of the forced ground was found, and past the table the original reads its own frame
+load_enemy @0x0221ea30 0x58 880 0x32 1 3 : the 880 records of the encounter file were read and hold three at most, past which the original reads its own frame
+load_teams @0x0216b764 0x88 352 0x56 1 16 : the 352 records of the species table were read and hold sixteen at most, past which the original reads its own frame
+load_teams forced_teams 0x10 1 0xc 1 4 : a condition and not a proof, a side holds four fighters, and with more the original writes past its fighters too
+load_teams forced_teams 0x10 1 0xe 1 4 : a condition and not a proof, a side holds four fighters, and with more the original writes past its fighters too
+load_teams player 0x4e4 1 0x12c 1 4 : a condition and not a proof, the game never puts more than four fighters on a side, but a save copied without a check may give more, and the original then writes past its fighters too
 move_battle_camera battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
 move_battle_camera battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then writes the visibility of an actor that no fighter has
+overlay1_021c1f7c battle 0x188 1 4 2 3 : a condition and not a proof, the table of headings at 0x02219d48 has a row for each count from one to three, and with the four that a save copied without a check or an exchanged side may give, the original reads its saved registers
+overlay1_021c2214 battle 0x188 1 5 1 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the names then write past their tiles
 overlay1_021c48c8 @0x0216b764 0x88 352 0x5 1 4 0xf : the 352 records of the species table were read and hold sizes of four at most, past which the original reads its own frame
 overlay1_021c4d58 @0x0216b764 0x88 352 0x5 1 4 0xf : the 352 records of the species table were read and hold sizes of four at most, past which the original reads its own frame
 overlay1_021ca8c0 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then hands is_covered a place that no fighter has

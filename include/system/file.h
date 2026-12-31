@@ -12,5 +12,6 @@ bool start_reading(struct file_request *request, const u8 *path, void *to,
 		   u32 size);
 bool is_reading_done(struct file_request *request);
 bool finish_reading(struct file_request *request);
+void *arm9_02050938(const void *file, int part);
 
 #endif
