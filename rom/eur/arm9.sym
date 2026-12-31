@@ -353,6 +353,7 @@ monster_checksum 0x0203d878
 refresh_monster 0x0203da88
 attack_with_weapon 0x0203dc18
 arm9_0203dce0 0x0203dce0
+arm9_0203dd80 0x0203dd80
 arm9_0203ddf4 0x0203ddf4
 arm9_0203e5b0 0x0203e5b0
 arm9_0203e5c0 0x0203e5c0
@@ -496,6 +497,8 @@ arm9_020474e8 0x020474e8
 load_species 0x02047d9c
 species_of 0x02047dd8
 level_bracket 0x02047df0
+arm9_02047e18 0x02047e18
+arm9_020483e4 0x020483e4
 weapon_suits 0x020484ec
 load_skills 0x020486a4
 skill_icon 0x020486d4
@@ -524,6 +527,7 @@ skill_class_against_target 0x02048b08
 load_skill_words 0x02048b4c
 skill_article 0x02048b94
 skill_gender 0x02048bc4
+arm9_02048be4 0x02048be4
 arm9_02048cfc 0x02048cfc
 load_skill_groups 0x02049280
 unload_skill_groups 0x020492bc
@@ -567,6 +571,7 @@ arm9_02052e50 0x02052e50
 arm9_02053114 0x02053114
 arm9_02053458 0x02053458
 arm9_020534e8 0x020534e8
+arm9_020534f8 0x020534f8
 arm9_02053508 0x02053508
 arm9_02053674 0x02053674
 arm9_020537ec 0x020537ec

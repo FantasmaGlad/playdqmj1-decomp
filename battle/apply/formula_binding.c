@@ -100,6 +100,34 @@ void formula_157(void)
 	overlay1_021a6540();
 }
 
+void formula_158(void)
+{
+	volatile int last;
+	int slot = battle.target & 4;
+	int end = slot + battle.count[slot != battle.first_slot[0]];
+	int freed = 0;
+
+	for (; slot < end; slot++) {
+		hits[slot].kind = HIT_EFFECT;
+		if (fighters[slot].standing == STANDING_FALLEN ||
+		    !has_hindrance((u8)slot))
+			continue;
+		hits[slot].landed = true;
+		clear_hindrances((u8)slot);
+		last = (u8)slot;
+		freed++;
+	}
+	frame_returned_messages();
+	if (freed > 1) {
+		battle.messages[0].number = 184;
+		name_fighter_in_message(1, battle.target);
+	} else {
+		battle.messages[0].number = 183;
+		name_fighter_in_message(0, last);
+	}
+	battle.messages[1].number = 25;
+}
+
 void formula_159(void)
 {
 	hits[battle.target].kind = HIT_EFFECT;

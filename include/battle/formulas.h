@@ -12,6 +12,7 @@ void formula_154(void);
 void formula_155(void);
 void formula_156(void);
 void formula_157(void);
+void formula_158(void);
 void formula_159(void);
 void formula_160(void);
 void formula_161(void);

@@ -122,6 +122,7 @@ void target_function_87(int slot);
 void target_function_88(int slot);
 void target_function_89(int slot);
 void target_function_90(int slot);
+void target_function_91(int slot);
 void target_function_92(int slot);
 void target_function_93(int slot);
 void target_function_94(int slot);

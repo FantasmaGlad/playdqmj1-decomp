@@ -164,6 +164,7 @@ void returned_formula_154(void);
 void returned_formula_155(void);
 void returned_formula_156(void);
 void returned_formula_157(void);
+void returned_formula_158(void);
 void returned_formula_159(void);
 void returned_formula_160(void);
 void returned_formula_161(void);

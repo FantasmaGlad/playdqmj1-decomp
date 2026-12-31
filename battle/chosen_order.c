@@ -124,7 +124,7 @@ void forget_master_item(void)
 	battle.item_rank = NOTHING;
 }
 
-void select_ordered_fighter(u8 slot)
+void select_ordered_fighter(u8 place)
 {
-	ordered_fighter = &fighters[slot];
+	ordered_fighter = &fighters[place];
 }

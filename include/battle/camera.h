@@ -86,6 +86,7 @@ SIZE_IS(struct by_size, 0x14);
 
 extern struct battle_camera battle_camera;
 extern struct camera_move camera_move;
+extern const u8 camera_path_file_format[];
 extern const s32 size_eye_heights[];
 extern const struct by_size size_eye_depths;
 extern const struct vector first_path_shift;

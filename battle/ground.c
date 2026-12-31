@@ -5,10 +5,13 @@
 #include "graphics/model.h"
 #include "nintendo/geometry.h"
 #include "nintendo/memory.h"
+#include "nintendo/string.h"
 #include "system/hardware.h"
 #include "system/heap.h"
 
 #define SCENE_MAGIC 0x4e4353
+#define PATH_SIZE 32
+#define WHITE 0x7fff
 
 bool overlay1_021dfb54(void)
 {
@@ -105,6 +108,21 @@ void overlay1_021dfe60(struct drawing_state *state)
 	ground = state->object->value;
 	material->diffuse_ambient = (material->diffuse_ambient & 0xffff0000) |
 				    ground->color | 0x8000;
+}
+
+bool overlay1_021dfe9c(const u8 *name)
+{
+	u8 path[PATH_SIZE];
+
+	print_text(path, ground_model_format, name);
+	if (!arm9_02038f00(&battle_ground.file, path, 1))
+		return false;
+	if (!start_model(&ground_model, &battle_ground.file, 0))
+		return false;
+	set_model_handler(&ground_model, 4, 2, overlay1_021dfe60,
+			  &battle_ground);
+	battle_ground.color = WHITE;
+	return true;
 }
 
 bool overlay1_021dff38(void)

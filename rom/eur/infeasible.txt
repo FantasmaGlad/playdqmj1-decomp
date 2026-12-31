@@ -270,6 +270,11 @@ overlay1_021ddb18 0x021dde04 passed : the maximum is an unsigned half-word, so a
 overlay1_021e084c 0x021e0894 passed : the skill is 29 to 31 at 0x021e0888, and 29 and 30 have left just before, so only 31 comes here
 overlay1_02211554 0x02211624 equal : one standing fighter was found on this side, so its first place is below its end
 overlay1_02211554 0x02211628 taken : one standing fighter was found on this side, so its first place is below its end
+overlay1_02217ce4 0x02217e20 above-2 : the rank of a panel is cut to a byte and never goes past eight, so no bit is lost
+overlay1_02217ce4 0x02217f4c above-2 : the cursor is a signed byte that moves by one, so only a step past its last value loses a bit, and the place compared is never there
+overlay1_02217ce4 0x02218098 above-2 : the rank of a panel is cut to a byte and never goes past eight, so no bit is lost
+overlay1_02217ce4 0x02218164 above-2 : the cursor is a signed byte that moves by one, so only a step past its last value loses a bit, and the place compared is never there
+overlay1_02217ce4 0x022182d4 passed : the tests before leave a single number, the one compared here
 pass_status_gate 0x021bd588 taken : stunned is not zero at 0x021bd54c and 0x0203589c only writes the text buffer
 physical_damage 0x02187370 passed : a number above zero has no sign bit
 physical_damage 0x02187390 passed : the halved gap is above zero, so the attack is above half the defence
@@ -686,6 +691,18 @@ target_function_75 0x021f1650 taken : the hit points left to a fighter that a bl
 target_function_87 0x021f4850 passed : this walk is reached only when no fighter was counted, and the division by zero leaves a remainder of zero, so the first one standing is taken
 target_function_87 0x021f4854 passed : this walk is reached only when no fighter was counted, and the division by zero leaves a remainder of zero, so the first one standing is taken
 target_function_87 0x021f4858 passed : this walk is reached only when no fighter was counted, and the division by zero leaves a remainder of zero, so the first one standing is taken
+target_function_91 0x021f6114 above-0 : the bit that is lost has just been tested at 0x021f60d0 and is clear
+target_function_91 0x021f61a0 above-4 : the place kept is cut to a byte and no place is above seven, so no bit is lost
+target_function_91 0x021f6230 above-4 : the place kept is cut to a byte and no place is above seven, so no bit is lost
+target_function_91 0x021f6364 above-0 : the place kept is cut to a byte and no place is above seven, so no bit is lost
+target_function_91 0x021f6364 above-6 : the place kept is cut to a byte and no place is above seven, so no bit is lost
+target_function_91 0x021f636c last-0 : only a case that has read the word of 0x021f6368, which nothing writes, goes that far
+target_function_91 0x021f636c last-1 : only a case that has read the word of 0x021f6368, which nothing writes, goes that far
+target_function_91 0x021f6374 last-0 : only a case that has read the word of 0x021f6368, which nothing writes, goes that far
+target_function_91 0x021f6374 last-1 : only a case that has read the word of 0x021f6368, which nothing writes, goes that far
+target_function_91 0x021f637c last-0 : only a case that has read the word of 0x021f6368, which nothing writes, goes that far
+target_function_91 0x021f637c last-1 : only a case that has read the word of 0x021f6368, which nothing writes, goes that far
+target_function_91 0x021f6384 above-0 : only a case that has read the word of 0x021f6368, which nothing writes, goes that far
 target_must_change 0x021bf764 passed : the byte is from 39 to 41 and neither 39 nor 40, so it is 41
 tense_power 0x021a95b0 taken : an unsigned half-word never equals minus one
 use_item 0x021bc6a8 equal : a hit of that side landed, so the side has a first place before its end, and the call in between writes nothing

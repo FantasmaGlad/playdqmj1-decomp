@@ -6,5 +6,6 @@
 #define LANGUAGES 5
 
 s8 arm9_0203dce0(void);
+s8 arm9_0203dd80(int language);
 
 #endif

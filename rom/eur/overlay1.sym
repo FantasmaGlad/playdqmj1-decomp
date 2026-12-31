@@ -221,6 +221,7 @@ formula_154 0x021939e8
 formula_155 0x02193a5c
 formula_156 0x02193b3c
 formula_157 0x02193c18
+formula_158 0x02193d64
 formula_159 0x02193e70
 formula_160 0x02193f04
 formula_161 0x02193fdc
@@ -468,6 +469,7 @@ returned_formula_154 0x021a2cc4
 returned_formula_155 0x021a2d38
 returned_formula_156 0x021a2e38
 returned_formula_157 0x021a2f34
+returned_formula_158 0x021a30b0
 returned_formula_159 0x021a31dc
 returned_formula_160 0x021a328c
 returned_formula_161 0x021a3384
@@ -1176,6 +1178,7 @@ target_function_87 0x021f4624
 target_function_88 0x021f4898
 target_function_89 0x021f4fe4
 target_function_90 0x021f5938
+target_function_91 0x021f5fa0
 target_function_92 0x021f68ec
 target_function_93 0x021f68f8
 target_function_94 0x021f6904
@@ -1755,12 +1758,14 @@ panel_shifts 0x0221af18
 damage_table_path 0x0221af40
 item_damage_table_path 0x0221af50
 shared_ground 0x0221b514
+camera_path_file_format 0x0221b51c
 sweep_points 0x0221b528
 overlay1_0221b54c 0x0221b54c
 overlay1_0221b55c 0x0221b55c
 overlay1_0221b56c 0x0221b56c
 overlay1_0221b580 0x0221b580
 battle_scene_path 0x0221b594
+ground_model_format 0x0221b5a0
 overlay1_0221b5ac 0x0221b5ac
 foe_encounter_path 0x0221b5b8
 trainer_path 0x0221b5c8
@@ -1774,6 +1779,7 @@ mind_groups_path 0x0221b960
 mind_scores_path 0x0221b974
 known_conditions_path 0x0221b988
 battle_sprite_path 0x0221b998
+menu_file_path 0x0221b9a8
 battle_lights 0x0221b9c0
 sent_orders 0x0221ba10
 initiatives 0x0221ba3c
@@ -1863,6 +1869,7 @@ slot_panels 0x02220a14
 overlay1_02220bd4 0x02220bd4
 highlighted_answer 0x02220bd8
 overlay1_02220bdc 0x02220bdc
+overlay1_02220be0 0x02220be0
 may_scout 0x02220be4
 overlay1_02220be8 0x02220be8
 marked_panel 0x02220bec
@@ -1871,6 +1878,7 @@ battle_menu_step 0x02220bee
 aims_at_foes 0x02220bf1
 target_cursor 0x02220bf2
 overlay1_02220bf3 0x02220bf3
+overlay1_02220bf4 0x02220bf4
 ordering_member 0x02220bf5
 command_cursor 0x02220bf6
 hindrance_sprites 0x02220bf8
