@@ -46,7 +46,7 @@ A function of the game is written in C, in the folder of its part of the game, a
 
 1. The style is that of the Linux kernel: tabs of 8 columns, 80 columns, functions of 50 lines and three levels at most, no `goto`. There is no comment: a fact about the original belongs to its note in the map.
 2. Types, prototypes and variables are declared once, in `include/<part>/`. A structure, nested or not, has its size frozen by `SIZE_IS`. A union does not mix a pointer with another type, and a structure behind a pointer has a tag. A field that is not understood is named by its offset in hexadecimal: `unknown_1c`.
-3. A function calls what the original calls, no more and no less. It has as many indirect calls, or a line of `calls.txt` that says why not. Its prototype has every argument that the original reads, and a parameter that the original never reads is named `unused`.
+3. A function calls what the original calls, no more and no less. It has as many indirect calls, or a line of `calls.txt` that says why not. A call to a library that the compiler replaces, as a division by a power of two that becomes a product, has its line there too: a call to the game or to the kit never has one. Its prototype has every argument that the original reads, and a parameter that the original never reads is named `unused`.
 4. No cast and no union turns a pointer into an address, and the address of a pointer is not given as that of another type, `void` included. No address becomes a pointer outside `include/system/hardware.h`.
 5. No string, no character constant, and no table of more than eight values, nor more than 32 bytes of tables in a function: they stay in the ROM, and the C declares them `extern`. The constants of an enumeration rise. No variable is `static`, unless it is `const`.
 6. `lib` and `system` depend on nothing else. Then come `graphics`, `sound` and `text`, then `monster`, `skill`, `item`, `save` and `script`, then `battle`, `field`, `menu` and `net`. A part includes headers of its own row or of a row before.
@@ -61,13 +61,29 @@ The order of reads, writes, calls and random draws is that of the original, and 
 | `<module>.sym` | `<name> 0x<address>`, sorted by address |
 | `ranges.txt` | `result <function> <min> <max> : <reason>`, `parameter <name> <min> <max> : <reason>` or `buffer <function> <rank> <bytes> : <reason>` |
 | `domains.txt` | `<function or *> <base or @pointer> <step> <count> <offset> <length> <maximum> [mask] : <reason>` |
-| `infeasible.txt` | `<function> 0x<address> <taken, passed or equal> : <reason>`, `equal` at the instruction that compares |
+| `infeasible.txt` | `<function> 0x<address> <outcome> : <reason>`, for an outcome of the original that no case can reach |
 | `justified.txt` | `result <function> : <reason>`, `strict <function> <cell> 0x<call> : <reason>`, `access <function> 0x<address> : <reason>`, `mutant <function> <16 hexadecimal digits> : <reason>` or `ours <function> <16 hexadecimal digits> <helper>+0x<offset> <outcome> : <reason>`, for an outcome of the compiled C that no case can reach |
-| `calls.txt` | `indirect <function> <calls of the object> [target ...] : <reason>`, with the functions that a pointer reaches when the original calls them by name |
+| `calls.txt` | `indirect <function> <calls of the object> [target ...] : <reason>`, with the functions that a pointer reaches when the original calls them by name, or `replaced <function> <module> 0x<address> : <reason>`, for a function that the map calls and says `library`, and that the object does not call |
 | `analyses.txt` | `<gcc or clang> <source> <function> <warning> <count> : <reason>` |
 | `data.txt` | `<module> 0x<address> <bytes> <symbol> [pointers : 0x<offset> ...]`, written by a program |
 
-In a line `ours`, `<helper>` is `<function>` itself or another function of its compiled program. `<outcome>` is `taken`, `passed`, `carry` or `no-carry`, each followed by `:<helper>+0x<offset>` when several instructions may have set the flags, or `zero`, `not-zero`, `negative`, `positive`, or `entry-` and the sorted ranks of a table, as in `entry-1,3,7-9`.
+In a line `ours`, `<helper>` is `<function>` itself, another function of its compiled program or, for `byte`, a table of that program, at `+0x0`. The test bench gives each outcome its name, and each list admits these:
+
+| Outcome | Lists | What it names |
+| :--- | :--- | :--- |
+| `taken`, `passed` | both | a side of a condition |
+| `carry`, `no-carry` | `justified.txt` | the carry that an instruction reads |
+| `equal` | both | the equality, at the instruction that compares |
+| `zero`, `not-zero`, `negative`, `positive` | `justified.txt` | a value that is tested without a comparison |
+| `bit-<rank>` | both | a rank from 0 to 31 of a constant that a register shifts |
+| `above-<rank>` | both | a lost bit above a value that is cut, from 0 to 31: two ranks for each cut, the odd one for the other side of a test of bits |
+| `mask-<rank>` | `justified.txt` | a bit from 0 to 31 that a mask of eight bits at most picks alone |
+| `same-<rank>` | `justified.txt` | a mix, from 0 to 7, of the bits that a wider mask leaves out, or beyond three bits its two ends, as 0 and 15 |
+| `entry-<rank>` | `justified.txt` | an entry of a table, under 1024 |
+| `byte-<rank>` | `justified.txt` | a byte of a table that nothing reads |
+| `stack-index` | `justified.txt` | an access to the stack that is not followed |
+
+In `justified.txt`, the first two rows are followed by `:<helper>+0x<offset>` when several instructions may have set the flags, and a `<rank>` is a sorted list, as in `entry-1,3,7-9`. In `infeasible.txt`, each rank has its line.
 
 `proof/<module>.json` is written by the test bench of playdqmj1-reverse and follows [its schema](../schema/proof.schema.json). `make --silent fingerprints` prints in JSON the two fingerprints that tie the evidence to each function, and `make check` refuses evidence that has others. `object` covers the bytes of its sections, those of its private functions and tables, those of the functions of `lib/` that GCC calls by itself, and the module and the address of each symbol they use. `interface` covers its prototype and those of the functions it calls, with the size and the sign of each type, and the lines of `rom/eur/` that bear on them. A table of `domains.txt` that is given for every function bears on those that reach it, themselves or through a call, as far as the map knows. A new name changes no fingerprint. `proof/rules.txt` holds the number of the rules of the test bench: evidence of other rules is refused.
 

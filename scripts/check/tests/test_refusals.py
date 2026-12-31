@@ -69,7 +69,7 @@ LISTS: list[Case] = [
     ("bounds", "rom/eur/domains.txt", "wheel_labels", "wheel_label", r"wheel_label is neither a symbol nor an address"),
     ("bounds", "rom/eur/domains.txt", "wheel_labels", "@0x09000000", r"0x09000000 is neither"),
     ("bounds", "rom/eur/infeasible.txt", f"{PICK + 4:#010x}", f"{SPARE:#010x}", r"0x021f00c0 is not an instruction of pick_slot"),
-    ("bounds", "rom/eur/infeasible.txt", "taken", "True", r"write <function> 0x<address> <taken, passed or equal>"),
+    ("bounds", "rom/eur/infeasible.txt", "taken", "True", r"write <function> 0x<address> <taken, passed, equal, bit-rank or above-rank>"),
     ("bounds", "rom/eur/justified.txt", "result draw_below", "result draw_state", r"draw_state is not a function"),
     ("bounds", "rom/eur/data.txt", "0x021f0180 32", "0x021f0180 9999", r"goes past the end of overlay1"),
     ("bounds", "rom/eur/data.txt", "0x0 0x4", "0x0 0x6", r"not sorted words"),

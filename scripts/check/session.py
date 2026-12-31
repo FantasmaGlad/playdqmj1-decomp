@@ -38,7 +38,7 @@ class Session:
             "format": self._format,
             "layers": lambda: check_layers(self.tree, self.sources),
             "symbols": lambda: check_symbols(self.symbols),
-            "bounds": lambda: Bounds(self.tree, self.game, self.symbols, self.declared.prototypes, self.types, lambda name: self.programs.sizes(name)).check(),
+            "bounds": lambda: Bounds(self.tree, self.game, self.symbols, self.declared.prototypes, self.types, lambda name, kind: self.programs.sizes(name, kind)).check(),
             "syntax": lambda: check_units(self.units),
             "variables": lambda: check_variables(self.symbols, self.declared.variables),
             "records": self._records,
