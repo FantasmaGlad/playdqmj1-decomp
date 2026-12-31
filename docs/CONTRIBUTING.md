@@ -26,6 +26,8 @@ make ROM=<file> rom
 make ROM=<file> scenes
 ```
 
+`rom` counts the runs of as many functions as the fast memory holds. `scenes` builds `build/scenes.nds`, which counts those that the scenes must reach.
+
 The site needs Node.js 24, pnpm, curl and jq. It is in `site/`, where these commands run:
 
 ```bash

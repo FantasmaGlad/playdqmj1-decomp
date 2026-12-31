@@ -46,7 +46,7 @@ FORMER := $(filter-out $(TYPED),$(if $(wildcard $(DEBUG)),$(shell find $(DEBUG) 
 
 .DELETE_ON_ERROR:
 .SUFFIXES:
-.PHONY: all analyses check clean fingerprints flags force format lock map prove rom scenes test types
+.PHONY: all analyses check clean fingerprints flags force format lock map prove rom scene-rom scenes test types
 
 all: $(OBJECTS)
 	@$(if $(STALE),rm -f $(STALE))
@@ -121,15 +121,24 @@ prove: all
 	fi
 	$(PYTHON) -B '$(REVERSE)/proof/run.py' prove --rom '$(ROM)' --tree .
 
+define hybrid
+	cargo run --quiet --release --locked --manifest-path '$(REVERSE)/Cargo.toml' \
+		--package dqmj1-link -- hybrid '$(ROM)' . $(1) --map '$(REVERSE)/map' $(2)
+endef
+
 rom: all
 	$(call require,crates/dqmj1-link/Cargo.toml)
-	cargo run --quiet --release --locked --manifest-path '$(REVERSE)/Cargo.toml' \
-		--package dqmj1-link -- hybrid '$(ROM)' . $(BUILD)/hybrid.nds --map '$(REVERSE)/map' --witness
+	$(call hybrid,$(BUILD)/hybrid.nds,--witness)
 
-scenes: rom
-	$(call require,scenes/run.py)
+scene-rom: all
+	$(call require,crates/dqmj1-link/Cargo.toml)
+	$(call tool,scenes/run.py)
+	@$(CHECK) --reached $(SCENES) > $(BUILD)/reached.txt
+	$(call hybrid,$(BUILD)/scenes.nds,--witness=@$(BUILD)/reached.txt)
+
+scenes: scene-rom
 	@set -e; for scene in $(SCENES); do \
-		$(PYTHON) -B '$(REVERSE)/scenes/run.py' compare "$$scene" --rom '$(ROM)' --built $(BUILD)/hybrid.nds; \
+		$(PYTHON) -B '$(REVERSE)/scenes/run.py' compare "$$scene" --rom '$(ROM)' --built $(BUILD)/scenes.nds; \
 	done
 
 fingerprints: all
