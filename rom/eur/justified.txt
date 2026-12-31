@@ -37,6 +37,7 @@ ours master_item_helps 3236f84be8fed3d3 needs_item+0x24 entry-8 : the item 9 has
 ours overlay1_02198900 e3169edd6294761d overlay1_02198900+0xc4 taken : the kind has just been set to damage, and the functions called in between write no hit
 ours overlay1_021db888 cd57f06bfa5d6cee cast_blows+0x38 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
 ours overlay1_021ddb18 916c0b9f0f9197cd cast_blows+0x38 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
+ours overlay1_021dfb54 2d59574513e4843e overlay1_021dfb54+0x24 bit-30 : a number above 87 has already gone, so the rank counted from 58 is 29 at most
 ours overlay1_02211554 92252b8c7bb6b7a5 count_foes_felled_by_low_blow+0x30 taken : one standing fighter was found on this side, so its first place is below its end
 ours overlay1_02211740 3c4976e38bcfed22 overlay1_02211740+0x24 taken : the two comparisons before it leave only the skills from 32 to 41, which the table covers
 ours returned_formula_0 5b0afad8f9181c37 returned_formula_0+0x48 taken : the kind has just been set to damage, and the functions called in between write no hit
@@ -169,6 +170,7 @@ result aim_at_most_damaged : two functions call through the table, pick_target a
 result aim_at_most_drained : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result aim_at_paralysed : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result aim_by_skill : it is reached by jumps from the table of the aims, whose readers discard the register
+result amount_at_stage : the amount received is a half-word and is given back untouched or cut to a half-word
 result angle_of : the returns that compute an angle sign-extend its low half and the others load a constant that already fits a signed half
 result apply_function_0 : two functions call through the table, at 0x02196218 and 0x02196250, and neither reads the register that it returns
 result apply_function_1 : two functions call through the table, at 0x02196218 and 0x02196250, and neither reads the register that it returns
@@ -205,12 +207,24 @@ result apply_function_7 : two functions call through the table, at 0x02196218 an
 result apply_function_8 : two functions call through the table, at 0x02196218 and 0x02196250, and neither reads the register that it returns
 result apply_function_9 : two functions call through the table, at 0x02196218 and 0x02196250, and neither reads the register that it returns
 result apply_result_to_fighter : only functions of the table of the applied results call it, and hand its register back through apply_skill_result and apply_item_result, whose three callers write the register right after, at 0x021afb84, 0x021b58a8 and 0x021bc5f8
+result approach_caster : it is reached through the table of the camera scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result arm9_0203636c : no caller by name reads the register it returns; formula_60, returned_formula_28 and 152, and the 34 returned formulas that end with overlay1_021a6314 are reached through tables, whose callers do not read it either, at 0x02188bc8, 0x021890b8 and 0x021b7420
+result arm9_02043cd4 : it ends in a jump to a function whose last call is a fill of the kit, which keeps the value that it received, so it returns nothing
+result arm9_02051108 : it is declared without a result, and the register only holds what its last callee leaves
+result arm9_020523f4 : it is declared without a result, and the register only holds what its last callee leaves
+result arm9_020528d4 : it is declared without a result, and the register only holds what its last callee leaves
+result arm9_02052b24 : it is declared without a result, and the register only holds what its last callee leaves
+result arm9_02052e50 : it is declared without a result, and the register only holds what its last callee leaves
+result arm9_02053114 : it is declared without a result, and the register only holds what its last callee leaves
+result arm9_02053458 : it is declared without a result, and the register only holds what its last callee leaves
+result back_away_from_caster : it is reached through the table of the camera scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result change_target_hp : only returned_apply_function_0 calls it, which returns through apply_returned_result to a caller, at 0x021b7a10, that writes the register before any read
 result change_target_mp : only returned_apply_function_1 calls it, which returns through apply_returned_result to a caller, at 0x021b7a10, that writes the register before any read
+result close_in_on_target : the reader of the table of the camera scripts and every direct call load another value into the register after the call
 result copy_bytes : the function returns with its source pointer moved on, or with the last half-word written when the size is odd, so the register carries no result
 result copy_halfwords : the routine leaves in the register the source that it received, and the word that holds its address serves a jump at 0x020042c4 and no table
 result copy_words : the loop of the kit leaves in the register the source moved past the words that it copied, so it carries no result
+result draw_window_text : no direct caller reads the register, which keeps what the last test of the function left
 result estimate_high_physical : the only word is the result of amount_at_stage, at 0x02187bd8, which gives back its half-word untouched or cut to a half-word
 result estimate_high_power : the only word is the half-word of overlay1_021a9d98 shifted right by the barrier, at 0x02188778, which still fits a half-word
 result estimate_low_physical : the only word is the result of amount_at_stage, at 0x02188168, which gives back its half-word untouched or cut to a half-word
@@ -218,6 +232,7 @@ result estimate_low_power : the only word is the half-word of overlay1_021a9d98 
 result fill_blocks : The routine writes memory and leaves in r0 the value that it received, so it returns nothing.
 result fill_bytes : the fill of the kit computes no value for its caller
 result fill_words : the routine of the kit is a loop of stores that never writes the register, so it returns nothing of its own
+result finish_window_text : it is declared without a result, and the register only holds what its last callee leaves
 result formula_1 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
 result formula_10 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
 result formula_100 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
@@ -421,7 +436,42 @@ result formula_96 : run_skill_formula and run_item_formula call through the tabl
 result formula_97 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
 result formula_98 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
 result formula_99 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result load_main_object_tiles : both paths end with a copy, at 0x02004a3c and 0x02004a50, which leaves its moved source or a control word in the register, so it carries no result
+result load_sub_map_0 : both paths end with a copy, at 0x02004b54 and 0x02004b68, and no result of its own is ever set before the return
+result load_sub_map_1 : both paths end with a copy, at 0x02004c14 and 0x02004c28, and no result of its own is ever set before the return
+result load_sub_map_2 : both paths end with a copy, at 0x02004cd4 and 0x02004ce8, and no result of its own is ever set before the return
+result load_sub_map_3 : both paths end with a copy, at 0x02004d94 and 0x02004da8, and no result of its own is ever set before the return
+result orbit_fighter_of_moment : it is reached through the table of the camera scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_02184b40 : the word of the table of the scenes that holds this address belongs to a scene of the overlay 2, and the only direct call, at 0x021df3bc, discards the register
 result overlay1_0219663c : only functions of the table of the applied results call it, and hand its register back through apply_skill_result and apply_item_result, whose three callers write the register right after, at 0x021afb84, 0x021b58a8 and 0x021bc5f8
+result overlay1_021ca0d8 : only overlay1_021c7fb0 calls through the table of the caster scripts, and it does not read the register that comes back
+result overlay1_021ca0ec : only overlay1_021c7fb0 calls through the table of the caster scripts, and it does not read the register that comes back
+result overlay1_021ca118 : only overlay1_021c7fb0 calls through the table of the caster scripts, and it does not read the register that comes back
+result overlay1_021ca2a8 : only overlay1_021c7fb0 calls through the table of the caster scripts, and it does not read the register that comes back
+result overlay1_021ca2d4 : only overlay1_021c7fb0 calls through the table of the caster scripts, and it does not read the register that comes back
+result overlay1_021ca450 : only overlay1_021c7fb0 calls through the table of the caster scripts, and it does not read the register that comes back
+result overlay1_021ca5cc : only overlay1_021c7fb0 calls through the table of the caster scripts, and it does not read the register that comes back
+result overlay1_021ca748 : only overlay1_021c7fb0 calls through the table of the caster scripts, and it does not read the register that comes back
+result overlay1_021ca8c0 : it is reached through the table of the caster scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cab20 : it is reached through the table of the caster scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cab4c : it is reached through the table of the caster scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cac68 : it is reached through the table of the caster scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cad94 : it is reached through the table of the caster scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cadc0 : it is reached through the table of the caster scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021caee8 : it is reached through the table of the caster scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cb054 : it is reached through the table of the target scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cb0b8 : it is reached through the table of the target scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cb11c : it is reached through the table of the target scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cb1a8 : it is reached through the table of the target scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cb24c : it is reached through the table of the target scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cb360 : it is reached through the table of the target scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cb4a4 : it is reached through the table of the target scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cb5d4 : it is reached through the table of the target scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cb71c : it is reached through the table of the target scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cb7ec : it is reached through the table of the target scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cb904 : it is reached through the table of the target scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cb9d8 : it is reached through the table of the target scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cbaf4 : it is reached through the table of the target scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_021cbaf8 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and each direct caller writes it at the instruction that follows
 result overlay1_021cbc80 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_021cbcf4 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021cbc80, returns to that reader
@@ -448,6 +498,27 @@ result overlay1_021cce4c : the only reader of the table of the effect scripts, o
 result overlay1_021ccf98 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_021cd00c : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021ccf98, returns to that reader
 result overlay1_021cd158 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cd1cc : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021cd158, returns to that reader
+result overlay1_021cd324 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cd4d0 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cd61c : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cd690 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021cd61c, returns to that reader
+result overlay1_021cd7dc : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cd850 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021cd7dc, returns to that reader
+result overlay1_021cd99c : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cda10 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021cd99c, returns to that reader
+result overlay1_021cdb68 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cdbdc : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021cdb68, returns to that reader
+result overlay1_021cdd34 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cdda8 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021cdd34, returns to that reader
+result overlay1_021cdf00 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021cdf74 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021cdf00, returns to that reader
+result overlay1_021ce0cc : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021ce214, returns to that reader
+result overlay1_021ce214 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021ce220 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021ce294 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021ce220, returns to that reader
+result overlay1_021ce3e0 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021ce528 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021da270, returns to that reader
 result overlay1_021ce670 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the two direct callers, overlay1_021cf498 and overlay1_021da270, return to that reader
 result overlay1_021ce7b8 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_021ce930 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021da114, writes it at the instruction that follows
@@ -543,10 +614,52 @@ result overlay1_021d4c34 : it is reached through the table of the effect scripts
 result overlay1_021d4da0 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_021d4f0c : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_021d5078 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d51d0 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d5350 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d54d0 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d5628 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d57a8 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d5928 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d5a80 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d5c00 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d5d80 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d5f04 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d6084 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d6204 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_021d6388 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d6524 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d66a4 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d6828 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d69a8 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d6b28 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_021d6cac : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d6e34 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d6fb4 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d710c : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d728c : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_021d740c : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_021d7544 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d75b8 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021d7544, returns to that reader
+result overlay1_021d7710 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d7784 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021d7710, returns to that reader
+result overlay1_021d78dc : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d7950 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021d78dc, returns to that reader
+result overlay1_021d7aa8 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d7b1c : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021d7aa8, returns to that reader
+result overlay1_021d7c74 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d7dbc : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d7f34 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d80ac : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d80e0 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021d80ac, returns to that reader
+result overlay1_021d822c : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d8260 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021d822c, returns to that reader
+result overlay1_021d83ac : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d83e0 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021d83ac, returns to that reader
+result overlay1_021d852c : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d8560 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021d852c, returns to that reader
+result overlay1_021d86ac : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021d86e0 : the only reader of the table of the effect scripts, overlay1_021c7fb0, loads another value into the register after the call, and the only direct caller, overlay1_021d86ac, returns to that reader
+result overlay1_021d882c : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_021d89a8 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_021d8b38 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_021d8cac : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
@@ -593,6 +706,9 @@ result overlay1_021dd670 : the only reader of the table of the effect scripts, o
 result overlay1_021ddb18 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_021de4d8 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_021de620 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021dea9c : it is reached through the table of the camera scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021decac : it is reached through the table of the camera scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021dfe60 : it is reached through the handler of a drawing command of the kit, called at 0x0202a824, 0x0202ab14 and 0x0202ac00, and the register is written again before any read of it
 result overlay1_022025a8 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result overlay1_022025b4 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result overlay1_022025c0 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
@@ -629,7 +745,9 @@ result overlay1_022037cc : two functions call through the table, pick_target and
 result overlay1_022037d8 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result overlay1_022037e4 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result overlay1_02211740 : the only word is the result of estimate_high_power, at 0x022117d8 and 0x02211834, which fits a half-word, and every other path cuts to a half-word or gives zero
+result pan_over_target_side : the reader of the table of the camera scripts and every direct call load another value into the register after the call
 result plain_attack : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result restore_agility : 0x02197ff0 and 0x021a5c10 may return it through the tables called at 0x02196218, 0x02196250 and 0x021a3f7c, whose callers do not read it, and the other callers go on without reading it
 result returned_apply_function_0 : apply_returned_result returns the register of its call through the table, and its only caller, at 0x021b7a10, writes it before any read
 result returned_apply_function_1 : apply_returned_result returns the register of its call through the table, and its only caller, at 0x021b7a10, writes it before any read
 result returned_apply_function_10 : apply_returned_result returns the register of its call through the table, and its only caller, at 0x021b7a10, writes it before any read
@@ -834,6 +952,8 @@ result returned_formula_96 : the function at 0x021987e0 returns the register of 
 result returned_formula_97 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
 result returned_formula_98 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
 result returned_formula_99 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result set_sprite_animation : the function never writes the register, which still holds the sprite that it received
+result start_battle_scene : it is reached through the table of the scenes, whose only reader, arm9 0x0203e218, loads another value into the register after each of its two calls
 result strike_target : its callers by name write the register before any read or hand it back through the table of the formulas, whose two callers write it before any read
 result target_function_0 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result target_function_1 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
@@ -983,6 +1103,13 @@ result target_function_96 : two functions call through the table, pick_target an
 result target_function_97 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result target_function_98 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result target_function_99 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result view_caster : it is reached through the table of the camera scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result view_caster_side : it is reached through the table of the camera scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result view_fighter_of_moment : it is reached through the table of the camera scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result view_memorizer : it is reached through the table of the camera scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result view_side_of_moment : it is reached through the table of the camera scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result view_target : the reader of the table of the camera scripts and every direct call load another value into the register after the call
+result view_target_side : the reader of the table of the camera scripts and every direct call load another value into the register after the call
 strict announce_refusal battle+0xa 0x021bd968 : the side goes to the text buffer, never to the battle
 strict announce_refusal battle+0xa 0x021bd974 : the name goes to the text buffer, never to the battle
 strict announce_refusal battle+0xa 0x021bd97c : the number of the skill goes to the text buffer, never to the battle

@@ -76,6 +76,8 @@ FIELD_AT(struct screen_registers, brightness, 0x6c);
 
 #define MAIN_PALETTES ((void *)0x05000000)
 #define MAIN_BACKGROUND_MEMORY ((void *)0x06000000)
+#define MAIN_MAP_1 ((void *)0x06000800)
+#define MAIN_MAP_2 ((void *)0x06001000)
 #define SUB_BACKGROUND_MEMORY ((void *)0x06200000)
 #define MAIN_OBJECT_MEMORY ((void *)0x06400000)
 #define SUB_OBJECT_MEMORY ((void *)0x06600000)

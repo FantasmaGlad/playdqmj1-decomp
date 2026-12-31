@@ -537,6 +537,12 @@ returned_formula_98 0x0219f60c taken : the kind has just been set to damage, and
 returned_formula_99 0x0219f73c equal : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_99 0x0219f740 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_99 0x0219f744 passed : the kind has just been set to damage, and the functions called in between write no death
+run_loading 0x021c0178 taken : an unsigned byte is never below zero
+run_loading 0x021c0184 passed : the byte is two at most and neither zero nor one, so it is two
+run_loading 0x021c01b8 passed : the byte is above 64 and 65 at most, so it is 65
+run_loading 0x021c02cc taken : an unsigned byte is never below zero
+run_loading 0x021c02e0 passed : the byte is two at most and neither zero nor one, so it is two
+run_loading 0x021c0314 passed : the byte is above 64 and 65 at most, so it is 65
 score_skill 0x02204da0 equal : fifty over the cost, less twice the cost, plus fifty is zero for no cost, and the division gives back fifty when the cost is zero
 sort_candidates 0x02204ac8 equal : the outer loop goes on only below its bound, and nothing changes the rank between its test and this one
 sort_candidates 0x02204acc taken : the outer loop goes on only below its bound, and nothing changes the rank between its test and this one
