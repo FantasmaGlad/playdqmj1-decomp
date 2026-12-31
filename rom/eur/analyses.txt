@@ -1,3 +1,5 @@
+clang battle/ground.c set_scene_edges core.FixedAddressDereference 2 : the render control register has a fixed address on the console
+clang battle/ground.c set_scene_fog core.FixedAddressDereference 1 : the fog color register has a fixed address on the console
 clang battle/mind/averages.c unsigned_quotient core.DivideZero 1 : a side with no counted fighter gives the division of the original a count of zero
 clang battle/mind/balance.c ai_condition_248 core.DivideZero 2 : nobody standing on one side divides by zero, as at 0x0220f35c and 0x0220f388 of the original
 clang battle/mind/foe_skills.c mean_of core.DivideZero 1 : the original divides by the count without a test, at 0x0220cf08 and 0x0220d218
@@ -5,6 +7,8 @@ clang battle/mind/resistances.c ai_condition_112 core.DivideZero 1 : the origina
 clang battle/mind/resistances.c mean_of core.DivideZero 1 : a side with no counted foe gives the division of the original a count of zero
 clang battle/mind/resistances.c mean_over_standing core.DivideZero 1 : a side with no standing fighter gives the division of the original a count of zero
 clang battle/mind/strength.c overpowers core.DivideZero 2 : the original divides by both counts without a test, at 0x02208e1c, 0x02208e2c, 0x02208e3c, 0x0220b5d4, 0x0220b5e4 and 0x0220b5f4
+clang battle/scene_start.c clear_main_screen core.FixedAddressDereference 1 : the registers of the main screen have a fixed address on the console
+clang battle/scene_start.c place_backgrounds core.FixedAddressDereference 1 : the registers of the main screen have a fixed address on the console
 clang battle/target/ailing.c target_function_30 core.DivideZero 1 : nobody standing on the side divides by zero, as at 0x021e6e7c of the original
 clang battle/target/brisk.c target_function_52 core.DivideZero 1 : nobody standing on the other side divides by zero, as at 0x021eae7c of the original
 clang battle/target/hardiest.c target_function_144 core.DivideZero 1 : nobody standing on the other side divides by zero, as at 0x02201520 of the original
