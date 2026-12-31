@@ -34,7 +34,7 @@ export const EN: Locale = {
     unreached: { name: "Not reached", meaning: "Equal and reviewed. No scene played so far runs it." },
     reviewed: { name: "Reviewed", meaning: "Equal, then compared with the original instructions in a separate review." },
     equal: { name: "Equal", meaning: "The test bench finds no difference between this C and the original." },
-    written: { name: "Written", meaning: "Written in C. It makes the calls of the original. Its results are not proven yet." },
+    written: { name: "Written", meaning: "Written in C, then read again against the original instructions. Eight scenes play the same with a ROM that holds it. Its results are not proven yet." },
     raw: { name: "Draft", meaning: "Output of a decompiler, to be rewritten in C. It can be wrong." },
     none: { name: "None", meaning: "No code is published." },
   },

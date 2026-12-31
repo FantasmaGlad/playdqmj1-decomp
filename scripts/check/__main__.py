@@ -8,6 +8,7 @@ from pathlib import Path
 
 from clang import Options
 from lock import PATH, check_same_code, write_lock
+from reached import reached_by
 from report import Refused
 from session import Session
 
@@ -19,6 +20,7 @@ def arguments() -> argparse.Namespace:
     parser.add_argument("checks", nargs="*", metavar="check", help="the checks to run, all of them by default")
     parser.add_argument("--list", action="store_true", help="name the checks")
     parser.add_argument("--fingerprints", action="store_true", help="print the fingerprints of each function in JSON, as proof/ holds them")
+    parser.add_argument("--reached", nargs="+", type=Path, metavar="scene", help="name the written functions that these scenes of playdqmj1-reverse reach")
     parser.add_argument("--write-lock", action="store_true", help=f"write the digests of the objects to {PATH}")
     parser.add_argument("--same-code", metavar="folder", help="refuse the objects of this folder whose machine code is not that of build/")
     parser.add_argument("--json", action="store_true", help="answer in JSON")
@@ -50,6 +52,10 @@ def main() -> int:
         if choice.write_lock:
             count = write_lock(session.tree, session.objects)
             show({"objects": count}, [f"{PATH}: {count} objects"], choice.json)
+            return 0
+        if choice.reached:
+            names = reached_by(choice.reached, session.symbols, session.objects)
+            show({"functions": names}, names, choice.json)
             return 0
         if choice.fingerprints:
             rows = ",".join(f"\n  {json.dumps(vars(each))}" for each in session.fingerprints)

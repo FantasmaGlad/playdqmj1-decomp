@@ -11,7 +11,7 @@ import sys
 
 from elf import read_elf
 from report import Refused
-from tests.sample import PICK, REPOSITORY, RESTART, WRITTEN, SampleCase
+from tests.sample import PICK, REPOSITORY, RESTART, SPARE, WRITTEN, SampleCase
 
 WHEEL, HEADER, RANDOM, SYMBOLS = "battle/wheel.c", "include/battle/wheel.h", "lib/random.c", "rom/eur/overlay1.sym"
 BROKEN = 400
@@ -198,6 +198,58 @@ class Build(SampleCase):
             missing = self.command("ROM=Makefile", "REVERSE=absent", targets=(target,))
             self.assertIn(f"absent/{tool} is missing", missing.stderr)
             self.assertNotEqual(missing.returncode, 0)
+
+    def scene(self, name: str, *reached: tuple[str, int]) -> str:
+        rows = [{"module": module, "address": f"{address:#010x}"} for module, address in reached]
+        self.sample.write(name, json.dumps({"reaches": rows}))
+        self.addCleanup((self.sample.root / name).unlink)
+        return str(self.sample.root / name)
+
+    def test_the_functions_that_the_scenes_reach_are_named(self) -> None:
+        one = self.scene("one.json", ("overlay1", PICK), ("arm9", SPARE), ("overlay0", RESTART))
+        two = self.scene("two.json", ("overlay1", RESTART), ("overlay1", PICK))
+        told = self.check("--reached", one)
+        self.assertEqual(told.stdout, "pick_slot\n")
+        self.assertIn("2 functions that the scenes reach are not written", told.stderr)
+        for seed in ("0", "1", "2", "3"):
+            command = ["env", f"PYTHONHASHSEED={seed}", sys.executable, "-B", str(REPOSITORY / "scripts/check"), f"--root={self.sample.root}", *self.compilers()]
+            done = subprocess.run([*command, "--reached", one, two], capture_output=True, text=True, check=True)
+            self.assertEqual(done.stdout.split(), ["pick_slot", "restart_wheel"], seed)
+        self.sample.write("empty.json", "{}")
+        self.addCleanup((self.sample.root / "empty.json").unlink)
+        self.assertEqual(self.check("--reached", one, str(self.sample.root / "empty.json")).returncode, 1)
+        for scene, cause in ((self.scene("three.json", ("overlay1", SPARE)), "they reach no function that is written"), ("absent.json", "no list of the functions")):
+            refused = self.check("--reached", scene)
+            self.assertEqual((refused.returncode, refused.stdout), (1, ""))
+            self.assertIn(cause, refused.stderr)
+
+    def test_the_rom_of_the_scenes_counts_what_they_reach(self) -> None:
+        reverse = self.sample.root / "reverse"
+        for path in ("crates/dqmj1-link/Cargo.toml", "scenes/run.py"):
+            self.sample.write(f"reverse/{path}", "import sys\nprint(*sys.argv[1:])\n")
+        self.addCleanup(shutil.rmtree, reverse)
+        (reverse / "cargo").write_text('#!/bin/sh\necho "$@"\n')
+        (reverse / "cargo").chmod(0o755)
+        scene = self.scene("one.json", ("overlay1", PICK))
+        path = f"PATH={reverse}:{os.environ['PATH']}"
+        done = self.command("ROM=Makefile", f"REVERSE={reverse}", f"SCENES={scene}", f"CHECK={self.checker()}", path, targets=("scenes",))
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("build/scenes.nds --map", done.stdout)
+        self.assertIn("--witness=@build/reached.txt", done.stdout)
+        self.assertIn(f"compare {scene} --rom Makefile --built build/scenes.nds", done.stdout)
+        self.assertEqual((self.sample.root / "build/reached.txt").read_text(), "pick_slot\n")
+        given = "ROM=Makefile", f"REVERSE={reverse}", f"CHECK={self.checker()}", path
+        whole = self.command(*given, targets=("rom",))
+        self.assertRegex(whole.stdout, r"build/hybrid\.nds .*--witness\n")
+        with self.changed(RANDOM, "* 5", "* 7", built=False):
+            self.assertIn("compile lib/random.c", self.command(*given, f"SCENES={scene}", targets=("scene-rom",)).stderr)
+        self.sample.make("all", "analyses")
+        refused = self.command(*given, "SCENES=absent.json", targets=("scene-rom",))
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertNotIn("build/scenes.nds", refused.stdout)
+        (reverse / "scenes/run.py").unlink()
+        lacking = self.command(*given, f"SCENES={scene}", targets=("scene-rom",))
+        self.assertIn("scenes/run.py is missing", lacking.stderr)
 
     def test_the_fingerprints_are_alone_on_the_output(self) -> None:
         with self.changed(RANDOM, "* 5", "* 7", built=False):
