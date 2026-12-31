@@ -102,7 +102,7 @@ type Field = Record<"root" | "field" | "input" | "outcome" | "results", Element>
 function searchField(): Field {
   const parts = { field: element("div", { hidden: true }), input: element("input", { value: "" }), outcome: element("p"), results: element("ul") };
   const root = element("search");
-  Object.assign(root.dataset, { none: "none", found: "{count} found", more: "{shown} shown", failed: "failed" });
+  Object.assign(root.dataset, { none: "none", found: "{count} found", more: "{shown} shown", failed: "failed", states: '{"done":"Done"}' });
   for (const [selector, part] of [[".field", parts.field], ["input", parts.input], [".outcome", parts.outcome], [".results", parts.results]] as const) root.found.set(selector, part);
   return { root, ...parts };
 }
@@ -128,12 +128,15 @@ test("the search answers by name, by word and by address, and reads only what it
     assert.deepEqual(await ask(text), []);
     assert.equal(outcome["textContent"], "", text);
   }
+  assert.deepEqual(await ask("pick_weighted_slot"), [pick]);
+  const where = ((results.children[0] as Element).children[2] as Element)["textContent"];
+  assert.equal(where, "overlay1 0x021f0040 Done");
   assert.equal(new Set(asked).size, asked.length);
   assert.ok(asked.length <= 10, String(asked));
 });
 
 test("the search shows the first fifty results and says how many there are", async () => {
-  const rows = Array.from({ length: 51 }, (_, rank) => [`/arm9/0x${rank}/`, `amber_${rank}`, ""]);
+  const rows = Array.from({ length: 51 }, (_, rank) => [`/arm9/0x${rank}/`, `amber_${rank}`, "", "raw"]);
   const amber = [["amber", rows.map((_, rank) => Math.min(rank, 1))]];
   const { root, input, outcome, results } = searchField();
   run("search", root, answering({ "index.json": { keys: ["50", "amb"], common: [], rows: 40 }, "50.json": [["50", [50]]], "amb.json": amber, "rows-0.json": rows.slice(0, 40), "rows-1.json": rows.slice(40) }));
@@ -179,12 +182,10 @@ test("the exact name of a function finds it, whatever its words", async () => {
     if (note === undefined || routine === undefined) assert.fail("sample");
     map.arm9.data = [];
     map.arm9.unattributed = [{ address: "0x02000080", size: map.arm9.image.size - 0x80 }];
-    map.status.entries = map.status.entries.filter(({ module }) => module !== "arm9");
     names.forEach((id, rank) => {
       const address = `0x020000${(rank * 0x10).toString(16).padStart(2, "0")}`;
       map.arm9.functions.push({ ...routine, address, size: 0x10, calls: [], indirect_calls: [], reads: [], writes: [], regions: {} });
       map.arm9Notes.entries.push({ ...note, address, id, summary: "Described." });
-      map.status.entries.splice(rank, 0, { module: "arm9", address, value: "located" });
     });
   }, EMPTY_LIBRARY);
   const content = Object.fromEntries([...searchIndex(atlas).files].map(([path, text]) => [path.split("/").at(-1) ?? "", JSON.parse(text) as unknown]));
@@ -200,7 +201,7 @@ test("the exact name of a function finds it, whatever its words", async () => {
 
 test("a late answer never replaces the answer to a newer question", async () => {
   const { root, input, outcome } = searchField();
-  const rows = ["slow", "fast", "faster"].map((name) => [`/arm9/${name}/`, name, ""]);
+  const rows = ["slow", "fast", "faster"].map((name) => [`/arm9/${name}/`, name, "", "raw"]);
   const waiting = new Map<string, () => void>();
   const content: Record<string, unknown> = { "index.json": { keys: ["slo", "fas"], common: [], rows: 3 }, "slo.json": [["slow", [0]]], "fas.json": [["fast", [1]], ["faster", [2]]], "rows-0.json": rows };
   run("search", root, async (path) => {
@@ -240,7 +241,7 @@ test("the plan opens the function under the pointer and moves from one to the ne
   assert.equal(slider["max"], "2");
   slider["value"] = "1";
   slider.listeners.get("input")?.({});
-  assert.equal(slider.getAttribute("aria-valuetext"), "pick_weighted_slot, proven, 128 bytes");
+  assert.equal(slider.getAttribute("aria-valuetext"), "pick_weighted_slot, done, 128 bytes");
   const open = (x: number): unknown => {
     canvas.listeners.get("click")?.({ clientX: x, clientY: 5 });
     return went.at(-1);
@@ -260,8 +261,8 @@ test("the plan finds a function on the second line of a strip, and leaves the dr
   const root = element("section");
   Object.assign(root.dataset, { choose: "{module}", scale: "{bytes}", size: "{bytes}" });
   root.found.set(".strips", holder);
-  const parts = [[640 * 16, 0], [64, 1, "below"], [64, 5]];
-  const { went } = run("plan", root, async () => ({ ok: true, status: 200, json: async () => ({ kinds: ["located", "read", "traced", "written", "proven", "data"], modules: [{ id: "arm9", title: "ARM9", start: 0x02000000, parts }] }) }));
+  const parts = [[640 * 16, 0], [64, 0, "below"], [64, 1]];
+  const { went } = run("plan", root, async () => ({ ok: true, status: 200, json: async () => ({ kinds: ["raw", "data"], modules: [{ id: "arm9", title: "ARM9", start: 0x02000000, parts }] }) }));
   await settle();
   const canvas = ((holder.children[1] as Element).children[1] ?? assert.fail()) as Element;
   assert.equal(canvas["ariaHidden"], "true");

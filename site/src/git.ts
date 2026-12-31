@@ -11,4 +11,9 @@ export function git(folder: string, ...command: string[]): string {
   });
 }
 
-export const dayOfCommit = (folder: string): string => git(folder, "show", "--no-patch", "--format=%cd", "--date=format-local:%F", "HEAD").trim();
+export type Head = { readonly commit: string; readonly day: string };
+
+export function headOf(folder: string): Head {
+  const [commit = "", day = ""] = git(folder, "show", "--no-patch", "--format=%H %cd", "--date=format-local:%F", "HEAD").trim().split(" ");
+  return { commit, day };
+}

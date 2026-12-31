@@ -1,7 +1,7 @@
 import type { ModuleId } from "../map/modules.ts";
-import type { Origin, Status } from "../map/contract.ts";
-import type { CodeState } from "../map/atlas.ts";
+import type { Origin } from "../map/contract.ts";
 import type { Part } from "../record/game.ts";
+import type { State } from "../record/tally.ts";
 
 export type Meaning = { name: string; meaning: string };
 
@@ -20,8 +20,7 @@ export type Locale = {
     legend: { proven: string; unproven: string };
   };
   nav: { label: string; home: string; progress: string; guide: string };
-  status: Record<Status, Meaning>;
-  code: Record<CodeState, Meaning>;
+  state: Record<State, Meaning>;
   origin: Record<Origin, Meaning>;
   modules: Record<ModuleId, string>;
   parts: Record<Part, string>;
@@ -35,7 +34,7 @@ export type Locale = {
     partsNote: string;
     more: string;
   };
-  table: { module: string; content: string; functions: string; status: string; code: string; written: string; origin: string; total: string };
+  table: { module: string; content: string; functions: string; state: string; meaning: string; bytes: string; total: string };
   search: { heading: string; label: string; hint: string; absent: string; none: string; found: string; more: string; failed: string };
   plan: {
     heading: string;
@@ -53,8 +52,7 @@ export type Locale = {
     description: string;
     heading: string;
     lead: string;
-    byStatus: string;
-    byCode: string;
+    byState: string;
     byOrigin: string;
     byModule: { heading: string; text: string };
     byPart: { heading: string; text: string; part: string };
@@ -69,10 +67,9 @@ export type Locale = {
     heading: string;
     lead: string;
     page: { heading: string; text: string };
-    status: { heading: string; text: string };
-    code: { heading: string; text: string };
+    state: { heading: string; text: string };
     origin: { heading: string; text: string };
-    downloads: { heading: string; text: string; facts: string; notes: string; status: string; symbols: string; schemas: string };
+    downloads: { heading: string; text: string; facts: string; notes: string; progress: string; symbols: string; schemas: string };
     contribute: { heading: string; text: string; style: string; rules: string };
   };
   footer: {

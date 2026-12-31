@@ -1,5 +1,6 @@
 import { renderSite } from "../src/site.ts";
 import { type Dated, emptyContent, sample } from "./content.ts";
+import { HEAD } from "./fixture.ts";
 
 export const SITE = "https://reverse.dqmj1.wiki";
 
@@ -9,7 +10,7 @@ export function pagesIn(site: ReadonlyMap<string, string>): Served[] {
   return [...site].filter(([path]) => path.endsWith("/index.html")).map(([path, html]) => ({ path: path.replace(/index\.html$/, ""), html }));
 }
 
-export const render = (content: Dated): Map<string, string> => renderSite(content, content.dates);
+export const render = (content: Dated): Map<string, string> => renderSite(content, content.dates, HEAD);
 export const SAMPLE = render(sample());
 export const EMPTY = render(emptyContent());
 export const PAGES = pagesIn(SAMPLE);

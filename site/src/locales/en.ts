@@ -22,21 +22,16 @@ export const EN: Locale = {
     legend: { proven: "C proven equal to the original", unproven: "C written, not proven yet" },
   },
   nav: { label: "Pages", home: "Map", progress: "Progress", guide: "Guide" },
-  status: {
-    located: { name: "Located", meaning: "Its module, its address and its size are known." },
-    read: { name: "Read", meaning: "Its inputs, its outputs and its random draws are described." },
-    traced: { name: "Traced", meaning: "A test bench runs the original function and records its results." },
-    written: { name: "Written", meaning: "A Rust function reproduces it, tested against results of the original." },
-    proven: { name: "Proven", meaning: "The bench finds no difference between the Rust function and the original." },
-  },
-  code: {
+  state: {
     done: { name: "Done", meaning: "Equal, reviewed, and run without a difference by a scene of the game." },
     unreached: { name: "Not reached", meaning: "Equal and reviewed. No scene played so far runs it." },
-    reviewed: { name: "Reviewed", meaning: "Equal, then compared with the original instructions in a separate review." },
+    reviewed: { name: "Reviewed", meaning: "Equal, and compared with the original instructions in a separate review." },
     equal: { name: "Equal", meaning: "The test bench finds no difference between this C and the original." },
     written: { name: "Written", meaning: "Written in C, then read again against the original instructions. Eight scenes play the same with a ROM that holds it. Its results are not proven yet." },
     raw: { name: "Draft", meaning: "Output of a decompiler, to be rewritten in C. It can be wrong." },
-    none: { name: "None", meaning: "No code is published." },
+    none: { name: "No code", meaning: "A function of the game whose code is not published." },
+    outside: { name: "Not the game", meaning: "Part of the Nintendo kit or of a library. Its code stays that of the ROM." },
+    unknown: { name: "Not classified", meaning: "Its origin is not established. No code is published." },
   },
   origin: {
     game: { name: "Game", meaning: "Written for this game. Its code can be published." },
@@ -74,22 +69,21 @@ export const EN: Locale = {
   home: {
     title: "Dragon Quest Monsters: Joker decompilation | PlayDQMJ1",
     description:
-      "Map of the European ROM of Dragon Quest Monsters: Joker: each located function, its status, its code, and the functions that call it.",
+      "Map of the European ROM of Dragon Quest Monsters: Joker: each located function, its state, its code, and the functions that call it.",
     heading: "Dragon Quest Monsters: Joker, function by function",
-    lead: "Each located function of the European ROM has a page: its address, its status, what it calls, what calls it, and its code when it is published.",
+    lead: "Each located function of the European ROM has a page: its address, its state, what it calls, what calls it, and its code when it is published.",
     functions: "Functions",
     parts: "Parts of the ROM",
-    partsNote: "The three overlays take turns at the same addresses: an address means nothing without its module.",
+    partsNote: "The three overlays take turns at the same addresses: an address means nothing without its module. What is not the game is counted apart: it is not work left to do.",
     more: "What is done, what is not, and how it is checked",
   },
   table: {
     module: "Module",
     content: "Content",
     functions: "Functions",
-    status: "Status",
-    code: "Code",
-    written: "C",
-    origin: "Origin",
+    state: "State",
+    meaning: "Meaning",
+    bytes: "Bytes",
     total: "Total",
   },
   search: {
@@ -119,8 +113,7 @@ export const EN: Locale = {
       "How many functions of Dragon Quest Monsters: Joker are written in C, by part of the game and of the ROM, how each is checked, and what is missing.",
     heading: "Progress",
     lead: "These counts are read from the map that this site pins and from the C of its repository. None is an estimate.",
-    byStatus: "By status",
-    byCode: "By code",
+    byState: "By state",
     byOrigin: "By origin",
     byModule: {
       heading: "The game in C, by module",
@@ -142,19 +135,19 @@ export const EN: Locale = {
     },
     checks: {
       heading: "What a function in C means",
-      text: "A function in C is not a draft made readable. This is what it goes through.",
+      text: "A function in C is not a draft made readable. The first three steps come before it is published. The last one proves it.",
       items: [
         "It is rewritten from the instructions of the original.",
         "A separate review compares it with these instructions.",
-        "A test bench runs it and the original on the same inputs, and compares what they return, write and call.",
         "It is put back into a ROM, which plays short scenes of the game and is compared with the original.",
+        "A test bench runs it and the original on the same inputs, and compares what they return, write and call.",
       ],
       scenes: "The scenes",
     },
     missing: {
       heading: "What is missing",
       evidence: { name: "Evidence", text: "The evidence is published for {proven} of the {written} functions in C. The page of a function without evidence says “Written”." },
-      console: { name: "Console", text: "Not validated on a real console: the scenes run on a computer." },
+      console: { name: "Console", text: "A ROM with the battle in C, all but nine of its functions, was played on a real console, in several battles, and nothing wrong was seen. Not every function ran there, and nothing was measured. The scenes run on a computer." },
     },
     follow: {
       heading: "Follow the changes",
@@ -164,20 +157,16 @@ export const EN: Locale = {
   },
   guide: {
     title: "How to read the map of the ROM | PlayDQMJ1",
-    description: "What the statuses, the origins and the code of this site mean, which files can be downloaded, and how to propose a function.",
+    description: "What the states and the origins of this site mean, which files can be downloaded, and how to propose a function.",
     heading: "Guide",
     lead: "What each word of this site means, and where its facts come from.",
     page: {
       heading: "Address of a page",
       text: "A function is known by its module and its address in the European ROM. A name can change, the address of its page does not. A function without a note is named after both.",
     },
-    status: {
-      heading: "Status",
-      text: "The status is computed from evidence in the repository of the map. This site only shows it. Each status includes the ones before it.",
-    },
-    code: {
-      heading: "Code",
-      text: "A function is shown in C once it is written, and as a draft before. Its state is computed from the evidence that the repository holds. Text, tables, names, images and sounds of the game are left out.",
+    state: {
+      heading: "State",
+      text: "A function is shown in C once it is written, and as a draft before. Its state is computed from the C and from the evidence that the repository holds. Text, tables, names, images and sounds of the game are left out.",
     },
     origin: {
       heading: "Origin",
@@ -185,10 +174,10 @@ export const EN: Locale = {
     },
     downloads: {
       heading: "Files",
-      text: "The JSON files are the ones this site was made from, unchanged, and follow the schemas. The symbols are drawn from them.",
+      text: "The facts and the notes are the files of the map, unchanged. The symbols and the progress are computed from them and from the C. The JSON files follow the schemas.",
       facts: "Facts, read from the ROM by a program",
       notes: "Notes: names, descriptions, origins",
-      status: "Status of each function",
+      progress: "Progress of the game in C: counts, commit, date",
       symbols: "Symbols, one per line: name, kind, instruction set, size, address",
       schemas: "Schemas",
     },

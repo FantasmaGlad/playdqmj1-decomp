@@ -5,29 +5,31 @@ import { pathOf } from "../locales/index.ts";
 import type { Locale, Meaning } from "../locales/text.ts";
 import { amount } from "../locales/words.ts";
 import type { Atlas } from "../map/atlas.ts";
-import { titleOf } from "../map/modules.ts";
-import { BRIEF_STATES, briefly, tallyOf, totalOf } from "../record/tally.ts";
+import { type ModuleId, titleOf } from "../map/modules.ts";
+import { presentIn, STATES, sumBy, tallyOf, totalOf } from "../record/tally.ts";
 import { gaugeSection } from "./gauge.ts";
 import { link, table, terms } from "./html.ts";
 import type { Page } from "./page.ts";
 import { tallyNote } from "./tally.ts";
 
-export const kindOf = (locale: Locale, kind: PartKind): Meaning =>
-  kind === "data" || kind === "unattributed" ? locale.plan[kind] : locale.status[kind];
+type Bytes = Readonly<Record<PartKind, number>>;
+type ModuleBytes = { readonly module: ModuleId; readonly bytes: Bytes };
 
-const headOf = ({ table: { code, written }, code: names }: Locale, state: (typeof BRIEF_STATES)[number]): string =>
-  `${code} (${state === "c" ? written : names[state].name})`;
+const kindOf = (locale: Locale, kind: PartKind): Meaning =>
+  kind === "data" || kind === "unattributed" ? locale.plan[kind] : locale.state[kind];
 
 function summary(locale: Locale, atlas: Atlas): string {
-  const code = briefly(tallyOf(atlas.entries));
+  const { functions } = tallyOf(atlas.entries);
   return `<div class="figures">\n${terms([
-    [locale.home.functions, amount(locale, totalOf(code))],
-    [headOf(locale, "none"), amount(locale, code.none)],
+    [locale.home.functions, amount(locale, totalOf(functions))],
+    [locale.state.outside.name, amount(locale, functions.outside)],
+    [locale.state.unknown.name, amount(locale, functions.unknown)],
   ])}\n</div>`;
 }
 
-function search({ search: text }: Locale): string {
-  const labels = [["none", text.none], ["found", text.found], ["more", text.more], ["failed", text.failed]]
+function search({ search: text, state }: Locale): string {
+  const names = JSON.stringify(Object.fromEntries(STATES.map((each) => [each, state[each].name])));
+  const labels = [["none", text.none], ["found", text.found], ["more", text.more], ["failed", text.failed], ["states", names]]
     .map(([name, label = ""]) => `data-${name}="${escape(label)}"`)
     .join(" ");
   return `<search id="search" ${labels}>
@@ -43,9 +45,9 @@ function search({ search: text }: Locale): string {
 </search>`;
 }
 
-function plan(locale: Locale): string {
+function plan(locale: Locale, kinds: readonly PartKind[]): string {
   const { plan: text } = locale;
-  const legend = PART_KINDS.map((kind) => {
+  const legend = kinds.map((kind) => {
     const { name, meaning } = kindOf(locale, kind);
     return `<li data-kind="${kind}">${swatch(kind)}<span><b>${escape(name)}</b> ${escape(meaning)}</span></li>`;
   });
@@ -65,40 +67,36 @@ ${legend.join("\n")}
 
 function parts(locale: Locale, atlas: Atlas): string {
   const { table: heads, home } = locale;
+  const states = presentIn(STATES, tallyOf(atlas.entries).functions);
   const rows = atlas.modules.map(({ module, entries }) => {
-    const tally = briefly(tallyOf(entries));
+    const { functions } = tallyOf(entries);
     return [
       link(`/${module}/`, titleOf(module)),
       escape(locale.modules[module]),
       { number: amount(locale, entries.length) },
-      ...BRIEF_STATES.map((state) => ({ number: amount(locale, tally[state]) })),
+      ...states.map((state) => ({ number: amount(locale, functions[state]) })),
     ];
   });
-  const states = BRIEF_STATES.map((state) => headOf(locale, state));
-  return table(home.parts, [heads.module, heads.content, heads.functions, ...states], rows);
+  return table(home.parts, [heads.module, heads.content, heads.functions, ...states.map((state) => locale.state[state].name)], rows);
 }
 
-function bytes(locale: Locale, atlas: Atlas): string {
+function bytes(locale: Locale, modules: readonly ModuleBytes[], whole: Bytes, kinds: readonly PartKind[]): string {
   const { table: heads, plan: text } = locale;
-  const counts = atlas.modules.map((each) => ({ module: each.module, bytes: bytesByKind(each) }));
-  const cells = (row: Record<PartKind, number>): { number: string }[] => [
-    ...PART_KINDS.map((kind) => ({ number: amount(locale, row[kind]) })),
-    { number: amount(locale, totalOf(row)) },
-  ];
-  const sum = Object.fromEntries(
-    PART_KINDS.map((kind) => [kind, counts.reduce((total, row) => total + row.bytes[kind], 0)]),
-  ) as Record<PartKind, number>;
+  const cells = (row: Bytes): { number: string }[] => [...kinds.map((kind) => row[kind]), totalOf(row)].map((value) => ({ number: amount(locale, value) }));
   return table(
     text.heading,
-    [heads.module, ...PART_KINDS.map((kind) => kindOf(locale, kind).name), heads.total],
-    counts.map((row) => [link(`/${row.module}/`, titleOf(row.module)), ...cells(row.bytes)]),
-    [escape(heads.total), ...cells(sum)],
+    [heads.module, ...kinds.map((kind) => kindOf(locale, kind).name), heads.total],
+    modules.map((row) => [link(`/${row.module}/`, titleOf(row.module)), ...cells(row.bytes)]),
+    [escape(heads.total), ...cells(whole)],
   );
 }
 
 export function homePage(locale: Locale, atlas: Atlas): Page {
   const { home, unpinned } = locale;
   const full = atlas.modules.length > 0;
+  const modules = atlas.modules.map((each) => ({ module: each.module, bytes: bytesByKind(each) }));
+  const whole = sumBy(PART_KINDS, modules.flatMap((each) => PART_KINDS.map((kind) => [kind, each.bytes[kind]] as const)));
+  const kinds = presentIn(PART_KINDS, whole);
   const facts = [
     gaugeSection(locale, atlas),
     tallyNote(locale, atlas),
@@ -106,8 +104,8 @@ export function homePage(locale: Locale, atlas: Atlas): Page {
     summary(locale, atlas),
     search(locale),
     `<section>\n<h2>${escape(home.parts)}</h2>\n<p>${escape(home.partsNote)}</p>\n${parts(locale, atlas)}\n</section>`,
-    plan(locale),
-    bytes(locale, atlas),
+    plan(locale, kinds),
+    bytes(locale, modules, whole, kinds),
   ];
   return {
     path: pathOf(locale),

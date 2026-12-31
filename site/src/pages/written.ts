@@ -4,7 +4,7 @@ import type { Locale } from "../locales/text.ts";
 import { amount, fill } from "../locales/words.ts";
 import type { Atlas } from "../map/atlas.ts";
 import { titleOf } from "../map/modules.ts";
-import { byPart, percent, type Progress, progressOf, provenIn } from "../record/game.ts";
+import { byPart, percent, type Progress, progressOf } from "../record/game.ts";
 import { tallyOf } from "../record/tally.ts";
 import { type Cell, link, table, terms } from "./html.ts";
 
@@ -54,7 +54,8 @@ export function writtenByPart(locale: Locale, atlas: Atlas): string {
 
 export function checksOfC(locale: Locale, atlas: Atlas): string {
   const { checks, missing, follow } = locale.progress;
-  const values = { proven: amount(locale, provenIn(atlas.entries)), written: amount(locale, progressOf(atlas.entries).written) };
+  const { proven, written } = progressOf(atlas.entries);
+  const values = { proven: amount(locale, proven), written: amount(locale, written) };
   return [
     section("checks", checks.heading, [
       `<p>${escape(checks.text)}</p>`,

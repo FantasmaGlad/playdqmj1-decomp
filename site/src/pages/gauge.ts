@@ -5,11 +5,10 @@ import { LOCALES } from "../locales/index.ts";
 import type { Locale } from "../locales/text.ts";
 import { amount, fill } from "../locales/words.ts";
 import type { Atlas } from "../map/atlas.ts";
-import { percent, progressOf, provenIn } from "../record/game.ts";
+import { percent, progressOf } from "../record/game.ts";
 
 export function gaugeOf(locale: Locale, atlas: Atlas): Gauge {
-  const { functions, bytes, written, writtenBytes } = progressOf(atlas.entries);
-  const proven = provenIn(atlas.entries);
+  const { functions, bytes, written, writtenBytes, proven } = progressOf(atlas.entries);
   const { written: inC, proven: checked, legend } = locale.gauge;
   const shares = { proven, written, whole: functions };
   const values = { proven: amount(locale, proven), written: amount(locale, written), functions: amount(locale, functions), bytes: percent(locale, writtenBytes, bytes) };

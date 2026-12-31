@@ -3,14 +3,17 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { escape } from "../src/escape.ts";
+import { progressFile } from "../src/data/progress.ts";
 import { MAP, MERGED, SCENES, SOURCE } from "../src/links.ts";
 import { LOCALES, pathOf } from "../src/locales/index.ts";
 import { amount, fill } from "../src/locales/words.ts";
 import { MODULES, titleOf } from "../src/map/modules.ts";
 import { PATHS } from "../src/project.ts";
 import { PARTS, partOf, percent } from "../src/record/game.ts";
+import { validate } from "../src/map/schema.ts";
+import { HEAD, sampleAtlas } from "./fixture.ts";
 import { CASES, type Counts, countsOf, pageOf, paragraph, tableIn } from "./counts.ts";
-import { captures } from "./served.ts";
+import { captures, EMPTY } from "./served.ts";
 
 test("the progress counts the C of each module against the functions that the map gives to the game", () => {
   for (const { site, game } of CASES) {
@@ -85,4 +88,17 @@ test("a share is never rounded up, and C outside the parts of the game is refuse
   assert.equal(percent(fr, 1, 1000).replaceAll(/\s/g, " "), "0,1 %");
   assert.equal(partOf("battle/mind/walk.c"), "battle");
   assert.throws(() => partOf("misc/walk.c"), /misc\/walk\.c: misc is not a part of the game/);
+});
+
+test("the progress file gives the counts of the map, its commit and its day, and follows the schema that the site serves", () => {
+  for (const { site, game } of CASES) {
+    const progress = JSON.parse(site.get("/progress.json") ?? assert.fail("progress.json")) as never;
+    const { all, bytes, c, cBytes } = countsOf(game);
+    const proven = countsOf(game.filter((row) => row.proven));
+    assert.deepEqual(progress, { schema: 1, commit: HEAD.commit, date: HEAD.day, game: { functions: all, bytes }, in_c: { functions: c, bytes: cBytes }, proven: { functions: proven.all, bytes: proven.bytes } });
+    validate(JSON.parse(site.get("/data/schema/progress.schema.json") ?? assert.fail("schema")) as Record<string, unknown>, progress, "progress.json");
+  }
+  assert.ok(!EMPTY.has("/progress.json"));
+  assert.throws(() => progressFile(sampleAtlas(), { ...HEAD, commit: "main" }), /progress\.json\.commit: "main" does not match/);
+  assert.throws(() => progressFile(sampleAtlas(), { ...HEAD, day: "2026-02-30" }), /"2026-02-30" is not a day/);
 });

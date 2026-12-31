@@ -1,11 +1,11 @@
 import type { Locale } from "../locales/text.ts";
 import type { Entry } from "../map/atlas.ts";
 import { refuse } from "../map/refusal.ts";
-import { isWritten } from "./tally.ts";
+import { isProven, isWritten } from "./tally.ts";
 
 export const PARTS = ["battle", "monster", "skill", "item", "text", "graphics", "sound", "field", "menu", "script", "save", "net", "system", "lib"] as const;
 export type Part = (typeof PARTS)[number];
-export type Progress = { readonly functions: number; readonly bytes: number; readonly written: number; readonly writtenBytes: number };
+export type Progress = Readonly<Record<"functions" | "bytes" | "written" | "writtenBytes" | "proven" | "provenBytes", number>>;
 
 export function partOf(file: string): Part {
   const [folder = ""] = file.split("/");
@@ -19,16 +19,21 @@ export const ofGame = (entries: readonly Entry[]): Entry[] => entries.filter(({ 
 export function progressOf(entries: readonly Entry[]): Progress {
   const game = ofGame(entries);
   const written = game.filter(isWritten);
-  return { functions: game.length, bytes: bytesOf(game), written: written.length, writtenBytes: bytesOf(written) };
+  const proven = written.filter(isProven);
+  return {
+    functions: game.length,
+    bytes: bytesOf(game),
+    written: written.length,
+    writtenBytes: bytesOf(written),
+    proven: proven.length,
+    provenBytes: bytesOf(proven),
+  };
 }
 
 export function byPart(entries: readonly Entry[]): Map<Part, Progress> {
   const written = ofGame(entries).filter(isWritten).map((entry) => ({ entry, part: partOf(entry.code.file ?? "") }));
   return new Map(PARTS.map((part) => [part, progressOf(written.filter((each) => each.part === part).map(({ entry }) => entry))]));
 }
-
-export const provenIn = (entries: readonly Entry[]): number =>
-  ofGame(entries).filter((entry) => isWritten(entry) && entry.code.state !== "written").length;
 
 export const percent = ({ lang }: Locale, part: number, whole: number): string =>
   new Intl.NumberFormat(lang, { style: "percent", maximumSignificantDigits: 2, roundingMode: "trunc" }).format(whole === 0 ? 0 : part / whole);

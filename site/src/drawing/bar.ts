@@ -7,7 +7,7 @@ export function bar(counts: Readonly<Record<string, number>>): string {
   let left = 0;
   const parts = Object.entries(counts).map(([kind, value]) => {
     const width = total === 0 ? 0 : (value / total) * WIDTH;
-    const part = value === 0 ? "" : `<rect class="fill-${kind}" x="${left.toFixed(1)}" width="${width.toFixed(1)}" height="12"/>`;
+    const part = value === 0 ? "" : `<rect class="mark-${kind}" x="${left.toFixed(1)}" width="${width.toFixed(1)}" height="12"/>`;
     left += width;
     return part;
   });

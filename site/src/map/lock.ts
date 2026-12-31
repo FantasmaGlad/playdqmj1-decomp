@@ -14,7 +14,7 @@ export function isMapFile(path: string): boolean {
   return FILE.test(path);
 }
 
-export const shown = (files: Files): Files => new Map([...files].filter(([path]) => !/\/(?:flow|accesses)\.json$/.test(path)));
+export const shown = (files: Files): Files => new Map([...files].filter(([path]) => !/\/(?:status|flow|accesses)\.json$/.test(path)));
 
 export function readLock(text: string): Lock {
   const lock = JSON.parse(text) as { schema?: unknown; revision?: unknown; files?: unknown };

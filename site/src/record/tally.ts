@@ -1,38 +1,37 @@
 import { WRITTEN_STATES } from "../code/proof.ts";
-import type { CodeState, Entry } from "../map/atlas.ts";
-import { type Origin, STATUSES, type Status } from "../map/contract.ts";
+import type { Entry } from "../map/atlas.ts";
+import type { Origin } from "../map/contract.ts";
 
-export const CODE_STATES = [...WRITTEN_STATES, "raw", "none"] as const satisfies readonly CodeState[];
+export const STATES = [...WRITTEN_STATES, "raw", "none", "outside", "unknown"] as const;
+export type State = (typeof STATES)[number];
 export const ORIGINS = ["game", "sdk", "library", "unknown"] as const satisfies readonly Origin[];
 
-export const isWritten = ({ code }: Entry): boolean => WRITTEN_STATES.some((state) => state === code.state);
+export function standingOf({ origin, code }: Entry): State {
+  if (origin === "game") return code.state;
+  return origin === "unknown" ? "unknown" : "outside";
+}
 
-export type Tally = {
-  readonly status: Readonly<Record<Status, number>>;
-  readonly code: Readonly<Record<CodeState, number>>;
-  readonly origin: Readonly<Record<Origin, number>>;
-};
+export const isWritten = (entry: Entry): boolean => WRITTEN_STATES.some((state) => state === standingOf(entry));
+export const isProven = (entry: Entry): boolean => isWritten(entry) && standingOf(entry) !== "written";
 
-function count<K extends string>(kinds: readonly K[], values: readonly K[]): Record<K, number> {
-  const counts = Object.fromEntries(kinds.map((kind) => [kind, 0])) as Record<K, number>;
-  for (const value of values) counts[value] += 1;
-  return counts;
+type Counts<K extends string> = Readonly<Record<K, number>>;
+export type Tally = { readonly functions: Counts<State>; readonly bytes: Counts<State>; readonly origin: Counts<Origin> };
+
+export function sumBy<K extends string>(kinds: readonly K[], values: readonly (readonly [kind: K, amount: number])[]): Record<K, number> {
+  const sums = Object.fromEntries(kinds.map((kind) => [kind, 0])) as Record<K, number>;
+  for (const [kind, amount] of values) sums[kind] += amount;
+  return sums;
 }
 
 export function tallyOf(entries: readonly Entry[]): Tally {
   return {
-    status: count(STATUSES, entries.map(({ status }) => status)),
-    code: count(CODE_STATES, entries.map(({ code }) => code.state)),
-    origin: count(ORIGINS, entries.map(({ origin }) => origin)),
+    functions: sumBy(STATES, entries.map((entry) => [standingOf(entry), 1])),
+    bytes: sumBy(STATES, entries.map((entry) => [standingOf(entry), entry.facts.size])),
+    origin: sumBy(ORIGINS, entries.map(({ origin }) => [origin, 1])),
   };
 }
 
-export const BRIEF_STATES = ["c", "raw", "none"] as const;
-export const briefly = ({ code }: Tally): Record<(typeof BRIEF_STATES)[number], number> => ({
-  c: WRITTEN_STATES.reduce((total, state) => total + code[state], 0),
-  raw: code.raw,
-  none: code.none,
-});
+export const presentIn = <K extends string>(kinds: readonly K[], counts: Counts<K>): K[] => kinds.filter((kind) => counts[kind] > 0);
 
 export const totalOf = (counts: Readonly<Record<string, number>>): number =>
   Object.values(counts).reduce((total, value) => total + value, 0);
