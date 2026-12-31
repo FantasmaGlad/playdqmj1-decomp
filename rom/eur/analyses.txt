@@ -1,3 +1,5 @@
+clang battle/mind/averages.c unsigned_quotient core.DivideZero 1 : a side with no counted fighter gives the division of the original a count of zero
+clang battle/mind/balance.c ai_condition_248 core.DivideZero 2 : nobody standing on one side divides by zero, as at 0x0220f35c and 0x0220f388 of the original
 clang battle/mind/foe_skills.c mean_of core.DivideZero 1 : the original divides by the count without a test, at 0x0220cf08 and 0x0220d218
 clang battle/mind/resistances.c ai_condition_112 core.DivideZero 1 : the original divides by the count without a test, at 0x02209494
 clang battle/mind/resistances.c mean_of core.DivideZero 1 : a side with no counted foe gives the division of the original a count of zero
@@ -7,8 +9,11 @@ clang battle/target/ailing.c target_function_30 core.DivideZero 1 : nobody stand
 clang battle/target/brisk.c target_function_52 core.DivideZero 1 : nobody standing on the other side divides by zero, as at 0x021eae7c of the original
 clang battle/target/hardiest.c target_function_144 core.DivideZero 1 : nobody standing on the other side divides by zero, as at 0x02201520 of the original
 clang battle/target/least_resistant.c target_function_66 core.DivideZero 1 : nobody standing on the side divides by zero, as at 0x021ee640 of the original
+clang battle/target/poison.c draw_standing core.DivideZero 1 : nobody standing on the side divides by zero, as at 0x021e6c54 of the original
 clang battle/target/random.c aim_at_random core.DivideZero 1 : nobody standing on the side divides by zero, as at 0x021e2b98 and 0x021e2c48 of the original
 clang battle/target/resistance.c target_function_40 core.DivideZero 1 : nobody standing on the other side divides by zero, as at 0x021e885c of the original
 clang battle/target/skill.c aim_at_one_of core.DivideZero 1 : the original divides by the number of fighters counted, which nothing keeps above zero
 gcc battle/target/ailing.c is_worse analyzer-out-of-bounds 1 : no target yet and 9999 HP read past the eight fighters, as at 0x021e6e04 of the original
+gcc battle/target/healing.c breaks_healing_tie analyzer-out-of-bounds 3 : the original reads past the fighters when a ratio equals the first one before any choice, as at 0x021e5de0
+gcc battle/target/poison.c weigh_for_curing analyzer-out-of-bounds 1 : the original reads past the fighters when a ratio equals the first one before any choice, as at 0x021e6bdc
 gcc item/growth.c use_growth_item analyzer-null-dereference 1 : a kind outside 12 to 18 gives the address 0, which the original reads and writes at 0x021cd34c and 0x021cd35c

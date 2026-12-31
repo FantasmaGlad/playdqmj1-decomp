@@ -5,8 +5,11 @@
 #include "battle/fighter.h"
 #include "graphics/model.h"
 #include "lib/vector.h"
+#include "nintendo/geometry.h"
 
 #define ACTOR_MARKS 4
+#define NO_MARK (-0x1000)
+#define MODELS_BEFORE_SPECIES 37
 
 enum motion {
 	MOTION_IDLE = 0,
@@ -58,6 +61,10 @@ struct actor {
 	u8 unknown_268[4];
 };
 
+struct formation_row {
+	s32 slots[FIGHTER_SLOTS];
+};
+
 struct mark_frames {
 	s32 motion_1;
 	s32 motion_3;
@@ -66,6 +73,7 @@ struct mark_frames {
 
 SIZE_IS(struct actor, 0x26c);
 SIZE_IS(struct mark_frames, 0xc);
+SIZE_IS(struct formation_row, 0x20);
 FIELD_AT(struct actor, number, 0x2);
 FIELD_AT(struct actor, marks_reached, 0x4);
 FIELD_AT(struct actor, loaded, 0x14);
@@ -100,6 +108,45 @@ FIELD_AT(struct actor, last_position, 0x25c);
 extern struct actor actors[FIGHTER_SLOTS];
 extern const s32 facings[FIGHTER_SLOTS];
 extern const struct vector stands[FIGHTER_SLOTS];
-extern const struct mark_frames *mark_frames;
+extern const struct formation_row formation_headings[3];
+extern const struct formation_row formation_distances;
+extern const struct vector formation_focuses[2];
+extern const struct vector formation_origin;
+extern struct mark_frames *mark_frames;
+extern const struct resource_name overlay1_0221a290;
+
+static inline s32 end_of_motion(const struct actor *actor)
+{
+	return (actor->model.animation->animation->frames << FIXED_SHIFT) - 1;
+}
+
+static inline bool motion_is_over(const struct model *model)
+{
+	const struct animation_state *state = model->animation;
+
+	return state->frame >= (state->animation->frames << FIXED_SHIFT) - 1;
+}
+
+bool overlay1_021c65ac(int heap);
+bool overlay1_021c6588(const u8 *path, int heap);
+void overlay1_021c65e0(void);
+void start_motion(int slot, int motion);
+void overlay1_021c6f04(int slot, int pose);
+void start_turn(int slot, s32 angle, s32 frames);
+void overlay1_021c6600(int slot, u16 number, struct vector at, s32 angle);
+void overlay1_021c68bc(void);
+void overlay1_021c6914(void);
+void overlay1_021c6b1c(int slot);
+void overlay1_021c6fb0(int slot);
+void overlay1_021c7008(int slot);
+void overlay1_021c71f0(int slot);
+void overlay1_021c7310(int slot);
+bool overlay1_021c736c(int slot);
+bool overlay1_021c7520(void);
+bool overlay1_021c7530(int number);
+void overlay1_021c755c(struct model *model);
+bool overlay1_021c7628(struct model *model, int number);
+bool overlay1_021c76b8(struct model *model, int number);
+void overlay1_021c7708(struct model *model);
 
 #endif

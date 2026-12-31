@@ -3,11 +3,17 @@
 
 #include "types.h"
 
-struct resource_names;
 struct texture_block;
 
 struct resource_name {
 	u32 letters[4];
+};
+
+struct resource_names {
+	u8 unknown_0;
+	u8 count;
+	u8 unknown_2[4];
+	u16 offset;
 };
 
 struct memory_bounds {
@@ -25,13 +31,14 @@ struct command_buffer {
 };
 
 SIZE_IS(struct resource_name, 0x10);
+SIZE_IS(struct resource_names, 8);
 SIZE_IS(struct command_buffer, 4);
 SIZE_IS(struct memory_bounds, 8);
 SIZE_IS(struct texture_memory, 0x28);
 
 void reset_geometry(void);
 void reset_matrix_stacks(void);
-void set_fog(int enabled, int alpha_only, int shift, u16 offset);
+void set_fog(int enabled, int alpha_only, int shift, int offset);
 void load_edge_colors(const u16 *colors);
 void load_fog_table(const u8 *densities);
 void set_command_buffer(struct command_buffer *buffer);
