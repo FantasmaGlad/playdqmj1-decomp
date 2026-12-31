@@ -134,7 +134,9 @@ ours returned_formula_99 72e1c1532f140354 strike_by_level_of_target+0xa0 passed 
 ours run_text_tag 528965338853f42e insert+0x20 taken : the tag is between 8 and 198 after the two comparisons above
 ours run_text_tag 528965338853f42e insert+0x24 entry-1,3,17,20,33,36,43,47,50,53,59,62,66,75,79,82,85,93,97,112,115,184,187 : choose_by_fighter and choose_by_thing answer these tags and never pass them on
 ours score_skill c5047155139c1876 apply_rule+0x148 equal : fifty over the cost, less twice the cost, plus fifty is zero for no cost, and the division gives back fifty when the cost is zero
+ours settle_battle 3d76223f15be226a settle_arena+0x1d8 taken : the block is reached only when one of the two sides has given up, and the two names copied since by copy_fighter_name, itself or through copy_table_text, are stored at 0x02035900, 0x0203597c, 0x0203598c, 0x02035994 and 0x02043d70, all in the message window and not in the battle
 ours skill_limits f234fd9ac0946a38 memcpy+0x4 taken : the size of the structure copied is a constant
+ours step_experience 26d5f77ba63df93e note_points_to_spend+0x6c stack-index : the place of a fighter is zero to three, and the array on the stack has four marks
 ours target_function_12 7039a13e05ca0b5d target_function_12+0x178 stack-index : the read is of the first place of one of the two sides, in the battle and not on the stack
 ours target_function_12 7039a13e05ca0b5d target_function_12+0x1f0 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
 ours target_function_12 7039a13e05ca0b5d target_function_12+0x1f8 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
@@ -458,6 +460,7 @@ result overlay1_02184b40 : the word of the table of the scenes that holds this a
 result overlay1_0219663c : only functions of the table of the applied results call it, and hand its register back through apply_skill_result and apply_item_result, whose three callers write the register right after, at 0x021afb84, 0x021b58a8 and 0x021bc5f8
 result overlay1_021a60b4 : it always leaves one, the calls through the tables of formulas at 0x02188bc8 and 0x021890b8 are followed by a write of the register, and the one at 0x02198804 gives it back to a caller, at 0x021b7420, that does not read it
 result overlay1_021a6314 : only formulas of a returned skill call it, and the only reader of their table, through 0x021b7420, does not read the register
+result overlay1_021a6540 : the formulas that end with its call hand the register to readers of their table that write it unread, and its other two callers write it before any read
 result overlay1_021ca0d8 : only overlay1_021c7fb0 calls through the table of the caster scripts, and it does not read the register that comes back
 result overlay1_021ca0ec : only overlay1_021c7fb0 calls through the table of the caster scripts, and it does not read the register that comes back
 result overlay1_021ca118 : only overlay1_021c7fb0 calls through the table of the caster scripts, and it does not read the register that comes back
@@ -722,6 +725,7 @@ result overlay1_021de4d8 : it is reached through the table of the effect scripts
 result overlay1_021de620 : it is reached through the table of the effect scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_021dea9c : it is reached through the table of the camera scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
 result overlay1_021decac : it is reached through the table of the camera scripts, whose only reader, overlay1_021c7fb0, loads another value into the register after the call
+result overlay1_021df7cc : it is reached through the table of the scenes, whose only reader writes the register at the instruction that follows each of its two calls, 0x0203e290 and 0x0203e31c
 result overlay1_021dfe60 : it is reached through the handler of a drawing command of the kit, called at 0x0202a824, 0x0202ab14 and 0x0202ac00, and the register is written again before any read of it
 result overlay1_022025a8 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result overlay1_022025b4 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
@@ -761,6 +765,7 @@ result overlay1_022037e4 : two functions call through the table, pick_target and
 result overlay1_02211740 : the only word is the result of estimate_high_power, at 0x022117d8 and 0x02211834, which fits a half-word, and every other path cuts to a half-word or gives zero
 result pan_over_target_side : the reader of the table of the camera scripts and every direct call load another value into the register after the call
 result plain_attack : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result reset_console : it restarts the console, so nothing comes back to its caller
 result restore_agility : 0x02197ff0 and 0x021a5c10 may return it through the tables called at 0x02196218, 0x02196250 and 0x021a3f7c, whose callers do not read it, and the other callers go on without reading it
 result returned_apply_function_0 : apply_returned_result returns the register of its call through the table, and its only caller, at 0x021b7a10, writes it before any read
 result returned_apply_function_1 : apply_returned_result returns the register of its call through the table, and its only caller, at 0x021b7a10, writes it before any read
@@ -969,6 +974,7 @@ result returned_formula_99 : the function at 0x021987e0 returns the register of 
 result set_sprite_animation : the function never writes the register, which still holds the sprite that it received
 result skip_formula : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
 result start_battle_scene : it is reached through the table of the scenes, whose only reader, arm9 0x0203e218, loads another value into the register after each of its two calls
+result stop_forever : its loop has no way out, so it never returns
 result strike_target : its callers by name write the register before any read or hand it back through the table of the formulas, whose two callers write it before any read
 result target_function_0 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result target_function_1 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns

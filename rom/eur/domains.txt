@@ -2,6 +2,8 @@
 * battle 0x188 1 8 2 7 : a battle holds eight fighters
 * fighters 0x1f8 8 0x1f4 1 4 7 : the only writers of the tension stop at four
 * fighters 0x1f8 8 0x63 28 7 : a resistance tier is one of eight
+add_choice battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
+add_choice ordering_member 1 1 0 1 3 : a condition and not a proof, a side holds four fighters, but the search for the next member may leave minus one or the count here, and the original then reads outside the fighters
 ai_condition_11 battle 0x188 1 0x6a 1 7 : a condition and not a proof, the chooser is the place of a fighter but not all its writers were read, and past the last place the original reads outside the fighters
 ai_condition_12 battle 0x188 1 0x6a 1 7 : a condition and not a proof, the chooser is the place of a fighter but not all its writers were read, and past the last place the original reads outside the fighters
 ai_condition_13 battle 0x188 1 0x6a 1 7 : a condition and not a proof, the chooser is the place of a fighter but not all its writers were read, and past the last place the original reads outside the fighters
@@ -72,6 +74,8 @@ apply_item_result @0x0221ba50 8 160 1 1 33 : every record of the table of the it
 begin_action battle 0x188 1 0x30 1 7 : a condition and not a proof, the count of actions stops at eight, but a save copied without a check may give more, and the original then reads past the order
 begin_action battle 0x188 1 0x32 8 7 : a condition and not a proof, the only writer that was read records the place of a fighter, but not every writer was read, and the original then reads past its fighters
 begin_action battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
+close_battle battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
+close_battle battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then restores a place that no fighter has
 draw_amounts amount_display 0xb0 1 0x2c 1 3 : a condition and not a proof, a number is queued only when one of three places is free, but another field of the same words may be written over a listed place
 draw_amounts amount_display 0xb0 1 0x2d 3 0 : a condition and not a proof, a number is queued only when one of three places is free, but another field of the same words may be written over a listed place
 draw_amounts amount_display 4 3 0 1 2 : a condition and not a proof, each place written in the list is one of three, but another field of the same words may be written over a listed place
@@ -154,6 +158,8 @@ formula_8 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game 
 formula_9 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then hands the power a place that no fighter has
 formula_97 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then reaches past the last fighter
 formula_99 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then hands the power a place that no fighter has
+give_order battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
+give_order ordering_member 1 1 0 1 3 : a condition and not a proof, a side holds four fighters, but the search for the next member may leave minus one or the count here, and the original then reads outside the fighters
 insert_child player 0x4e4 1 0x12d 1 99 : a condition and not a proof, the game adds a child only after it has removed a parent, but a save copied without a check may count more monsters than the box holds, and the original then writes past it
 load_battle_ground forced_ground 4 1 0 1 1 : a condition and not a proof, no writer of the forced ground was found, and past the table the original reads its own frame
 load_battle_ground forced_ground 4 1 1 1 0 : a condition and not a proof, no writer of the forced ground was found, and past the table the original reads its own frame
@@ -166,13 +172,18 @@ load_teams forced_teams 0x10 1 0xe 1 4 : a condition and not a proof, a side hol
 load_teams player 0x4e4 1 0x12c 1 4 : a condition and not a proof, the game never puts more than four fighters on a side, but a save copied without a check may give more, and the original then writes past its fighters too
 move_battle_camera battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
 move_battle_camera battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then writes the visibility of an actor that no fighter has
+open_choices battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
+open_choices ordering_member 1 1 0 1 3 : a condition and not a proof, a side holds four fighters, but the search for the next member may leave minus one or the count here, and the original then reads outside the fighters
 overlay1_021c1f7c battle 0x188 1 4 2 3 : a condition and not a proof, the table of headings at 0x02219d48 has a row for each count from one to three, and with the four that a save copied without a check or an exchanged side may give, the original reads its saved registers
 overlay1_021c2214 battle 0x188 1 5 1 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the names then write past their tiles
+overlay1_021c2680 fighters 0x1f8 8 0x86 1 99 : a condition and not a proof, no level of the game passes this one, but a save copied without a check may give more, and the original then only counts further
 overlay1_021c48c8 @0x0216b764 0x88 352 0x5 1 4 0xf : the 352 records of the species table were read and hold sizes of four at most, past which the original reads its own frame
 overlay1_021c4d58 @0x0216b764 0x88 352 0x5 1 4 0xf : the 352 records of the species table were read and hold sizes of four at most, past which the original reads its own frame
 overlay1_021ca8c0 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then hands is_covered a place that no fighter has
 overlay1_021db888 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then goes past the last fighter
 overlay1_021ddb18 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then goes past the last fighter
+overlay1_021df8a4 battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
+overlay1_021df8a4 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then reads past the fighters
 overlay1_02211554 battle 0x188 1 0x6a 1 7 : a condition and not a proof, the chooser is the place of a fighter but not all its writers were read, and past the last place the original reads outside the fighters
 overlay1_02211554 battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
 overlay1_02211554 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then hands the estimate a place that no fighter has
@@ -222,6 +233,20 @@ returned_formula_99 battle 0x188 1 4 2 4 : a condition and not a proof, all that
 run_flight battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
 run_flight battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then restores a place that no fighter has
 score_skill battle 0x188 1 0x6a 1 7 : a condition and not a proof, the chooser is the place of a fighter but not all its writers were read, and past the last place the original reads outside the fighters
+settle_battle battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
+settle_battle battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then reads past the last fighter
+step_choice_window choice_count 1 1 0 1 33 : a condition and not a proof, the list that opens the window holds 33 choices at most, but the list of known skills adds to the count without clearing it, and past 48 the original writes outside the frames of the choices
+step_experience battle 0x188 1 0xf4 3 7 : the only writer lists the places of the fighters of a side, and a battle holds eight
+step_experience battle 0x188 1 2 1 0 : an experience prize is counted only when the console does not play both sides, and the setup of such a battle gives zero
+step_experience battle 0x188 1 4 1 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then overwrites its own frame
+step_scouting battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
+step_scouting battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then changes fighters past the last one
+step_turn battle 0x188 1 0x10a 2 7 : a condition and not a proof, the target of a scouting is the place of a fighter, but not every writer of that field was read, and past the last place the original changes memory outside the fighters
+step_turn battle 0x188 1 0x31 1 8 : a condition and not a proof, the count of actions stops at eight, but a save copied without a check may give more, and the original then reads past the order
+step_turn battle 0x188 1 0x32 8 7 : a condition and not a proof, the only writer that was read records the place of a fighter, but not every writer was read, and the original then reads past its fighters
+step_turn battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
+step_turn battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then changes fighters past the last one
+step_turn network_battle_rules 3 1 0 1 3 : a condition and not a proof, the game sets zero or three, but the rules also come from the other machine without a check, and past the last limit the original reads its own frame
 target_function_10 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then overflows its array too
 target_function_11 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then overflows its array too
 target_function_12 battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
