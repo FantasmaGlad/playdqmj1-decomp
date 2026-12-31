@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -21,6 +22,9 @@ def reached_by(scenes: Iterable[Path], symbols: Symbols, objects: Iterable[Objec
     places = set[tuple[str, int]]().union(*map(_places, scenes))
     written = {name for each in objects for name in each.functions}
     found = sorted(name for name in written if name in symbols.by_name and symbols.by_name[name].place in places)
+    left = places - {symbols.by_name[name].place for name in found}
+    if left:
+        print(f"{len(left)} functions that the scenes reach are not written", file=sys.stderr)
     if not found:
         raise Refused("scenes", 0, "they reach no function that is written")
     return found

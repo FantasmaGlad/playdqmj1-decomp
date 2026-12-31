@@ -34,7 +34,7 @@ export const FR: Locale = {
     unreached: { name: "Non atteinte", meaning: "Égale et relue. Aucune scène jouée jusqu’ici ne l’exécute." },
     reviewed: { name: "Relue", meaning: "Égale, puis comparée aux instructions d’origine lors d’une relecture séparée." },
     equal: { name: "Égale", meaning: "Le banc d’essai ne trouve aucun écart entre ce C et l’original." },
-    written: { name: "Écrite", meaning: "Écrite en C, puis relue contre les instructions d’origine. Huit scènes jouent sans écart une ROM qui la contient. Ses résultats ne sont pas encore prouvés." },
+    written: { name: "Écrite", meaning: "Écrite en C, puis relue contre les instructions d’origine. Huit scènes se jouent à l’identique avec une ROM qui la contient. Ses résultats ne sont pas encore prouvés." },
     raw: { name: "Brouillon", meaning: "Sortie d’un décompilateur, à réécrire en C. Il peut être faux." },
     none: { name: "Aucun", meaning: "Aucun code n’est publié." },
   },
