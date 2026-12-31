@@ -3,11 +3,11 @@ from __future__ import annotations
 import hashlib
 import struct
 from collections.abc import Iterable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from bounds import facts_in
 from elf import ALLOC, EXECUTE, FUNCTION, NOBITS, UNDEFINED, WRITE, Elf, ElfSymbol, Section, read_elf
-from gamemap import GameMap, Place
+from gamemap import GameMap, Mapped, Place
 from report import Refusal, Refused
 from symbols import FOLDER, Symbols
 from tree import BUILD, Tree, object_of
@@ -21,6 +21,7 @@ COMMON = "lib/"
 CALLED_BY_GCC = frozenset({"memcmp", "memcpy", "memmove", "memset"})
 CALLS_LIST = "calls.txt"
 EXCUSED = f"{FOLDER}/{CALLS_LIST}"
+LIBRARY = "library"
 PLAIN = ".plain"
 INSTRUCTIONS = struct.Struct("<I")
 BRANCH_MASK, BRANCH, BRANCH_AND_LINK = 0x0FFFFFF0, 0x012FFF10, 0x012FFF30
@@ -145,12 +146,21 @@ class Programs:
 
 @dataclass(frozen=True)
 class Excuse:
-    calls: int
-    targets: frozenset[str]
+    calls: int | None = None
+    targets: frozenset[str] = frozenset()
+    replaced: frozenset[Place] = frozenset()
 
 
 def excused_calls(tree: Tree) -> dict[str, Excuse]:
-    return {row["function"]: Excuse(int(row["calls"]), frozenset(row["targets"].split())) for row in facts_in(tree, CALLS_LIST)}
+    found: dict[str, Excuse] = {}
+    for row in facts_in(tree, CALLS_LIST):
+        before = found.get(row["function"], Excuse())
+        if "callee" in row:
+            after = replace(before, replaced=before.replaced | {(row["module"], int(row["callee"], 16))})
+        else:
+            after = replace(before, calls=int(row["calls"]), targets=frozenset(row["targets"].split()))
+        found[row["function"]] = after
+    return found
 
 
 def check_tables(tree: Tree, symbols: Symbols) -> Iterator[Refusal]:
@@ -179,7 +189,7 @@ def check_objects(tree: Tree, objects: list[Object], game: GameMap) -> Iterator[
             if name in owners:
                 yield Refusal(each.source, 0, f"{name} is also in {owners[name]}")
             owners[name] = each.source
-            yield from (Refusal(each.source, 0, f"{name}: {cause}") for cause in causes_of(each, function, common, game, excused.get(name)))
+            yield from (Refusal(each.source, 0, f"{name}: {cause}") for cause in causes_of(each, function, common, game, excused.get(name, Excuse())))
     yield from (Refusal(EXCUSED, 0, f"no object holds {name}") for name in sorted(excused.keys() - owners.keys()))
 
 
@@ -204,7 +214,7 @@ def contents_of(each: Object, common: frozenset[str]) -> Iterator[str]:
             yield f"{section.name} can be written: a variable of the game is declared extern"
 
 
-def causes_of(each: Object, function: ElfSymbol, common: frozenset[str], game: GameMap, excuse: Excuse | None) -> Iterator[str]:
+def causes_of(each: Object, function: ElfSymbol, common: frozenset[str], game: GameMap, excuse: Excuse) -> Iterator[str]:
     holders = [symbol for symbol in each.elf.symbols if symbol.kind == FUNCTION and symbol.section == function.section]
     if len(holders) != 1 or function.value or each.section(function.section).name != f".text.{function.name}":
         yield f"it is not alone in a section named .text.{function.name}"
@@ -220,19 +230,34 @@ def causes_of(each: Object, function: ElfSymbol, common: frozenset[str], game: G
     if mapped.origin != "game":
         yield f"its origin in the map is {mapped.origin}, not game"
     body = each.body(function)
+    yield from indirect_causes(body, mapped, excuse)
     direct = {place for _, place in placed(each.symbols, body.calls)}
-    targets = frozenset() if excuse is None else excuse.targets
-    if targets and mapped.indirect:
+    targets = frozenset() if mapped.indirect else excuse.targets & body.taken
+    written = direct | {place for is_function, place in placed(each.symbols, targets) if is_function}
+    faults = {place: replacement_fault(place, written, mapped, game) for place in sorted(excuse.replaced)}
+    yield from (f"{EXCUSED} replaces {address:#010x} of {module}, {fault}" for (module, address), fault in faults.items() if fault)
+    yield from differences(written, mapped.calls - {place for place, fault in faults.items() if not fault})
+
+
+def indirect_causes(body: Body, mapped: Mapped, excuse: Excuse) -> Iterator[str]:
+    if excuse.targets and mapped.indirect:
         yield f"{EXCUSED} names targets, and the map has {mapped.indirect} indirect calls"
-        targets = frozenset()
-    for name in sorted(targets - body.taken):
-        yield f"{EXCUSED} names {name}, whose address the object does not take"
-    aimed = {place for is_function, place in placed(each.symbols, targets & body.taken) if is_function}
-    yield from differences(direct | aimed, mapped.calls)
-    if excuse is not None and excuse.calls == mapped.indirect:
+    else:
+        for name in sorted(excuse.targets - body.taken):
+            yield f"{EXCUSED} names {name}, whose address the object does not take"
+    if excuse.calls == mapped.indirect:
         yield f"{EXCUSED} excuses nothing: the map has {excuse.calls} indirect calls too"
-    if body.indirect != (mapped.indirect if excuse is None else excuse.calls):
-        yield f"{body.indirect} indirect calls in the object, {mapped.indirect} in the map{'' if excuse is None else f', {excuse.calls} in {EXCUSED}'}"
+    if body.indirect != (mapped.indirect if excuse.calls is None else excuse.calls):
+        yield f"{body.indirect} indirect calls in the object, {mapped.indirect} in the map{'' if excuse.calls is None else f', {excuse.calls} in {EXCUSED}'}"
+
+
+def replacement_fault(place: Place, written: set[Place], mapped: Mapped, game: GameMap) -> str:
+    if place not in mapped.calls:
+        return "which the map does not call"
+    known = game.functions.get(place)
+    if known is None or known.origin != LIBRARY:
+        return f"whose origin in the map is {'unknown' if known is None else known.origin}, not {LIBRARY}"
+    return "which the object calls too" if place in written else ""
 
 
 def placed(symbols: Symbols, names: Iterable[str]) -> Iterator[tuple[bool, Place]]:

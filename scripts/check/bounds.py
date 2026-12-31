@@ -23,7 +23,7 @@ SEPARATOR = " : "
 REASON = re.compile(r"[\x20-\x21\x23-\x7e]+")
 EXPECTED = {
     "analyses.txt": "<gcc or clang> <source> <function> <warning> <count>",
-    "calls.txt": "indirect <function> <calls of the object> [target ...]",
+    "calls.txt": "indirect <function> <calls of the object> [target ...] or replaced <function> <module> 0x<address>",
     "ranges.txt": "result <function> <min> <max>, parameter <name> <min> <max> or buffer <function> <rank> <bytes>",
     "domains.txt": "<function or *> <base or @pointer> <step> <count> <offset> <length> <maximum> [mask]",
     "infeasible.txt": "<function> 0x<address> <taken, passed, equal, bit-rank or above-rank>",
@@ -31,7 +31,10 @@ EXPECTED = {
 }
 FORMS = {
     "analyses.txt": (r"(?P<key>(?:gcc|clang) \S+ \w+ [\w.-]+) [1-9]\d{0,3}",),
-    "calls.txt": (r"(?P<key>indirect (?P<function>\w+)) (?P<calls>\d{1,3})(?P<targets>(?: \w+)*)",),
+    "calls.txt": (
+        r"(?P<key>indirect (?P<function>\w+)) (?P<calls>\d{1,3})(?P<targets>(?: \w+)*)",
+        r"(?P<key>replaced (?P<function>\w+) (?P<module>[\w-]+) (?P<callee>0x[0-9a-f]{8}))",
+    ),
     "ranges.txt": (
         rf"(?P<key>result (?P<function>\w+)) (?P<low>{NUMBER}) (?P<high>{NUMBER})",
         rf"(?P<key>parameter (?P<parameter>\w+)) (?P<low>{NUMBER}) (?P<high>{NUMBER})",
