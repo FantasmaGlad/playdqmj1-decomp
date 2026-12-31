@@ -1,15 +1,12 @@
 #include "battle/amend.h"
 #include "battle/battle.h"
+#include "battle/cover.h"
 #include "battle/fighter.h"
 #include "battle/hit.h"
+#include "battle/power.h"
 #include "skill/skill.h"
 
-enum damage_skill {
-	SKILL_105 = 105,
-	SKILL_173 = 173,
-	SKILL_178 = 178,
-	SKILL_180 = 180,
-};
+#define SKILL_105 105
 
 static bool apply_critical(void)
 {
@@ -43,12 +40,6 @@ static bool apply_attack_stage(int target)
 	hits[target].amount =
 		amount_at_stage(caster->attack_stage, hits[target].amount);
 	return true;
-}
-
-static bool may_be_covered(void)
-{
-	return skill_flags(battle.skill).breath && battle.skill != SKILL_180 &&
-	       battle.skill != SKILL_178 && battle.skill != SKILL_173;
 }
 
 static const struct fighter *struck_fighter(int target, bool coverable)
@@ -136,7 +127,7 @@ bool amend_damage(int target)
 	amended = apply_critical();
 	amended |= apply_breath_barrier(target);
 	amended |= apply_attack_stage(target);
-	coverable = may_be_covered();
+	coverable = breath_can_be_stopped();
 	amended |= apply_guard(target, coverable);
 	amended |= apply_bulwark(target, coverable);
 	amended |= apply_metal_body(target);

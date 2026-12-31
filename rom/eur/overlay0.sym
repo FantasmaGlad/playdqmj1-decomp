@@ -13,6 +13,7 @@ apply_edges 0x021b10c0
 overlay0_021b1278 0x021b1278
 find_chunk 0x021b4640
 find_wall_hit 0x021b4680
+ground_chunk_at 0x021b54c8
 overlay0_021b9294 0x021b9294
 overlay0_021bd81c 0x021bd81c
 current_camera_position 0x021bee34
@@ -24,4 +25,5 @@ learn_group_from_book 0x021cd594
 item_choice 0x021e1168
 parent_refusal 0x021e2ce8
 collision_map 0x02201734
+ground_map 0x02201738
 item_screen 0x0220f25c

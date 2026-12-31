@@ -1,6 +1,7 @@
 #include "battle/battle.h"
 #include "battle/fighter.h"
-#include "battle/hit.h"
+#include "battle/power.h"
+#include "battle/sides.h"
 #include "lib/random.h"
 #include "skill/skill.h"
 
@@ -18,19 +19,6 @@ static struct power_bounds bounds_of_power(void)
 	};
 }
 
-static s16 power_for_wisdom(struct power_bounds power, s16 low, s16 high)
-{
-	int wisdom = fighters[battle.caster].wisdom;
-	s16 percent;
-
-	if (low > wisdom)
-		return power.min;
-	if (high < wisdom)
-		return power.max;
-	percent = (s16)(wisdom - low) * 100 / (high - low);
-	return power.min + percent * (power.max - power.min) / 100;
-}
-
 s16 power_of_skill(int target)
 {
 	s16 low = skill_wisdom_low(battle.skill);
@@ -43,7 +31,8 @@ s16 power_of_skill(int target)
 		power = bounds.min +
 			draw_for_battle() % (u32)(bounds.max - bounds.min + 1);
 	else
-		power = power_for_wisdom(bounds, low, high);
+		power = power_for_wisdom(fighters[battle.caster].wisdom, bounds,
+					 low, high);
 	power += draw_for_battle() % (u32)(variance * 2 + 1) - variance;
 	if (power < 0)
 		power = 0;

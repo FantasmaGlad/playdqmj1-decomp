@@ -52,7 +52,9 @@ struct weapon_flags {
 	u16 hurts_family : 1;
 	u16 hurts_metal : 1;
 	u16 uses_weapon : 1;
-	u16 unknown_5 : 11;
+	u16 unknown_5 : 3;
+	u16 drains_hp : 1;
+	u16 unknown_9 : 7;
 };
 
 struct skill_conditions {

@@ -1,6 +1,9 @@
 #include "battle/battle.h"
 #include "battle/fighter.h"
 #include "battle/mind.h"
+#include "battle/mind_conditions.h"
+#include "battle/mind_sides.h"
+#include "battle/sides.h"
 #include "save/player.h"
 #include "skill/skill.h"
 
@@ -20,24 +23,34 @@ static bool is_known_paralyser(const struct fighter *foe)
 	       foe->traits.paralysis_attack;
 }
 
+static bool is_evasive(const struct fighter *foe)
+{
+	return foe->traits.evasive;
+}
+
+static bool is_known_critical_adept(const struct fighter *foe)
+{
+	return is_species_defeated(foe->species) && foe->traits.critical_adept;
+}
+
 static bool is_metal_and_not_lowered(const struct fighter *foe)
 {
 	return foe->traits.metal_body && !foe->resistance_lowered;
 }
 
-static bool chooses_by_wit(void)
+static bool acts_first(const struct fighter *foe)
 {
-	return plays_both_sides() ||
-	       first_slot_of(battle.chooser) == battle.first_slot[0];
+	return foe->traits.acts_first;
 }
 
-static bool chooser_has_none(void)
+int ai_condition_249(void)
 {
-	const struct fighter *self = &fighters[battle.chooser];
+	return some_foe(is_evasive);
+}
 
-	if (chooses_by_wit())
-		return !self->wit;
-	return !self->instinct;
+int ai_condition_252(void)
+{
+	return some_foe(is_known_critical_adept);
 }
 
 int ai_condition_253(void)
@@ -116,9 +129,30 @@ int ai_condition_277(void)
 
 int ai_condition_280(void)
 {
-	bool found = some_foe(is_metal_and_not_lowered);
+	return is_noticed(some_foe(is_metal_and_not_lowered));
+}
 
-	if (found && chooser_has_none() && draw_for_battle() % 100 < 10)
-		return false;
-	return found;
+int ai_condition_282(void)
+{
+	int side = side_against(battle.chooser);
+	int slot = battle.first_slot[side];
+	int end = slot + battle.count[side];
+	int found = 0;
+
+	for (; slot < end; slot++) {
+		if (fighters[slot].standing == STANDING_UP &&
+		    is_metal_and_not_lowered(&fighters[slot]))
+			found++;
+	}
+	return is_noticed(found > 1);
+}
+
+int ai_condition_283(void)
+{
+	return is_noticed(every_foe(is_metal_and_not_lowered));
+}
+
+int ai_condition_292(void)
+{
+	return some_foe(acts_first);
 }

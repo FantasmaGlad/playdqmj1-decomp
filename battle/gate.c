@@ -1,4 +1,7 @@
 #include "battle/battle.h"
+#include "battle/battle_messages.h"
+#include "battle/battle_states.h"
+#include "battle/battle_steps.h"
 #include "battle/fighter.h"
 #include "skill/skill.h"
 

@@ -1,8 +1,224 @@
 amend_damage 0x021be358 taken : an unsigned half-word never equals minus one
 amend_returned_damage 0x021be910 taken : an unsigned half-word never equals minus one
+estimate_high_physical 0x021879cc passed : a number above zero has no sign bit
+estimate_high_physical 0x021879e8 passed : the halved gap is above zero, so the attack is above half the defence
+estimate_high_physical 0x02187e94 taken : an unsigned half-word never equals minus one
+estimate_high_power 0x021887a8 taken : an unsigned half-word never equals minus one
+estimate_low_physical 0x02187f64 passed : a number above zero has no sign bit
+estimate_low_physical 0x02187f7c passed : the halved gap is above zero, so the attack is above half the defence
+estimate_low_physical 0x02188424 taken : an unsigned half-word never equals minus one
+estimate_low_power 0x02188b20 taken : an unsigned half-word never equals minus one
+formula_130 0x021910e4 equal : an unsigned half-word never equals minus one
+formula_130 0x021910e8 taken : an unsigned half-word never equals minus one
+formula_131 0x02191384 equal : an unsigned half-word never equals minus one
+formula_131 0x02191388 taken : an unsigned half-word never equals minus one
+formula_132 0x02191604 equal : an unsigned half-word never equals minus one
+formula_132 0x02191608 taken : an unsigned half-word never equals minus one
+formula_133 0x02191848 equal : an unsigned half-word never equals minus one
+formula_133 0x0219184c taken : an unsigned half-word never equals minus one
+formula_134 0x02191ae8 equal : an unsigned half-word never equals minus one
+formula_134 0x02191aec taken : an unsigned half-word never equals minus one
+formula_135 0x02191d68 equal : an unsigned half-word never equals minus one
+formula_135 0x02191d6c taken : an unsigned half-word never equals minus one
+formula_136 0x02191fac equal : an unsigned half-word never equals minus one
+formula_136 0x02191fb0 taken : an unsigned half-word never equals minus one
+formula_137 0x0219224c equal : an unsigned half-word never equals minus one
+formula_137 0x02192250 taken : an unsigned half-word never equals minus one
+formula_138 0x021924cc equal : an unsigned half-word never equals minus one
+formula_138 0x021924d0 taken : an unsigned half-word never equals minus one
+formula_139 0x02192710 equal : an unsigned half-word never equals minus one
+formula_139 0x02192714 taken : an unsigned half-word never equals minus one
+formula_140 0x021929b0 equal : an unsigned half-word never equals minus one
+formula_140 0x021929b4 taken : an unsigned half-word never equals minus one
+formula_141 0x02192c30 equal : an unsigned half-word never equals minus one
+formula_141 0x02192c34 taken : an unsigned half-word never equals minus one
 learn_group_from_book 0x021cd660 equal : the value compared is one of seven codes and none of them is four
+normal_physical_damage 0x0218715c passed : a number above zero has no sign bit
+normal_physical_damage 0x0218717c passed : the halved gap is above zero, so the attack is above half the defence
+normal_physical_damage 0x021872ac taken : an unsigned half-word never equals minus one
+overlay1_02198900 0x02198a90 passed : the kind has just been set to damage, and the functions called in between write no hit
+overlay1_02198900 0x02198a94 passed : the kind has just been set to damage, and the functions called in between write no hit
+overlay1_02198900 0x02198a98 passed : the kind has just been set to damage, and the functions called in between write no hit
 pass_status_gate 0x021bd588 taken : stunned is not zero at 0x021bd54c and 0x0203589c only writes the text buffer
+physical_damage 0x02187370 passed : a number above zero has no sign bit
+physical_damage 0x02187390 passed : the halved gap is above zero, so the attack is above half the defence
+physical_damage 0x02187444 taken : an unsigned half-word never equals minus one
+power_between 0x021878c4 taken : an unsigned half-word never equals minus one
 power_of_skill 0x021876b0 taken : an unsigned half-word never equals minus one
+returned_formula_0 0x02198874 taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_0 0x021988cc passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_0 0x021988d0 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_10 0x021992b4 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_10 0x021992b8 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_11 0x021993a8 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_11 0x021993ac passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_118 0x0219fb48 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_118 0x0219fb4c taken : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_119 0x0219fc34 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_119 0x0219fc38 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_119 0x0219fc3c passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_12 0x0219949c passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_12 0x021994a0 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_120 0x0219fd28 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_120 0x0219fd2c passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_120 0x0219fd30 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_121 0x0219fdf8 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_121 0x0219fdfc taken : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_122 0x0219fee4 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_122 0x0219fee8 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_122 0x0219feec passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_123 0x0219ffd8 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_123 0x0219ffdc passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_123 0x0219ffe0 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_124 0x021a00a8 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_124 0x021a00ac taken : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_125 0x021a0194 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_125 0x021a0198 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_125 0x021a019c passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_126 0x021a0288 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_126 0x021a028c passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_126 0x021a0290 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_127 0x021a0358 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_127 0x021a035c taken : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_128 0x021a0444 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_128 0x021a0448 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_128 0x021a044c passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_129 0x021a0538 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_129 0x021a053c passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_129 0x021a0540 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_13 0x02199590 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_13 0x02199594 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_130 0x021a06b0 equal : an unsigned half-word never equals minus one
+returned_formula_130 0x021a06b4 taken : an unsigned half-word never equals minus one
+returned_formula_130 0x021a0760 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_130 0x021a0764 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_130 0x021a0768 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_130 0x021a076c passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_131 0x021a08f4 equal : an unsigned half-word never equals minus one
+returned_formula_131 0x021a08f8 taken : an unsigned half-word never equals minus one
+returned_formula_131 0x021a097c equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_131 0x021a0980 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_131 0x021a0984 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_131 0x021a0988 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_132 0x021a0b18 equal : an unsigned half-word never equals minus one
+returned_formula_132 0x021a0b1c taken : an unsigned half-word never equals minus one
+returned_formula_132 0x021a0ba0 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_132 0x021a0ba4 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_132 0x021a0ba8 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_132 0x021a0bac passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_133 0x021a0d28 equal : an unsigned half-word never equals minus one
+returned_formula_133 0x021a0d2c taken : an unsigned half-word never equals minus one
+returned_formula_133 0x021a0dd8 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_133 0x021a0ddc passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_133 0x021a0de0 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_133 0x021a0de4 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_134 0x021a0f6c equal : an unsigned half-word never equals minus one
+returned_formula_134 0x021a0f70 taken : an unsigned half-word never equals minus one
+returned_formula_134 0x021a0ff4 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_134 0x021a0ff8 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_134 0x021a0ffc passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_134 0x021a1000 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_135 0x021a1190 equal : an unsigned half-word never equals minus one
+returned_formula_135 0x021a1194 taken : an unsigned half-word never equals minus one
+returned_formula_135 0x021a1218 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_135 0x021a121c passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_135 0x021a1220 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_135 0x021a1224 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_136 0x021a13a0 equal : an unsigned half-word never equals minus one
+returned_formula_136 0x021a13a4 taken : an unsigned half-word never equals minus one
+returned_formula_136 0x021a1450 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_136 0x021a1454 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_136 0x021a1458 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_136 0x021a145c passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_137 0x021a15e4 equal : an unsigned half-word never equals minus one
+returned_formula_137 0x021a15e8 taken : an unsigned half-word never equals minus one
+returned_formula_137 0x021a166c equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_137 0x021a1670 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_137 0x021a1674 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_137 0x021a1678 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_138 0x021a1808 equal : an unsigned half-word never equals minus one
+returned_formula_138 0x021a180c taken : an unsigned half-word never equals minus one
+returned_formula_138 0x021a1890 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_138 0x021a1894 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_138 0x021a1898 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_138 0x021a189c passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_139 0x021a1a18 equal : an unsigned half-word never equals minus one
+returned_formula_139 0x021a1a1c taken : an unsigned half-word never equals minus one
+returned_formula_139 0x021a1ac8 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_139 0x021a1acc passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_139 0x021a1ad0 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_139 0x021a1ad4 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_14 0x02199660 taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_140 0x021a1c5c equal : an unsigned half-word never equals minus one
+returned_formula_140 0x021a1c60 taken : an unsigned half-word never equals minus one
+returned_formula_140 0x021a1ce4 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_140 0x021a1ce8 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_140 0x021a1cec passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_140 0x021a1cf0 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_141 0x021a1e80 equal : an unsigned half-word never equals minus one
+returned_formula_141 0x021a1e84 taken : an unsigned half-word never equals minus one
+returned_formula_141 0x021a1f08 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_141 0x021a1f0c passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_141 0x021a1f10 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_141 0x021a1f14 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_15 0x0219974c passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_15 0x02199750 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_16 0x02199840 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_16 0x02199844 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_17 0x02199934 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_17 0x02199938 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_18 0x02199a04 taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_19 0x02199acc taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_2 0x02198ba0 taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_20 0x02199b94 taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_21 0x02199c5c taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_22 0x02199d24 taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_23 0x02199dec taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_24 0x02199eb4 taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_25 0x02199f7c taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_3 0x02198c68 taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_4 0x02198d30 taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_5 0x02198df8 taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_6 0x02198ee4 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_6 0x02198ee8 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_69 0x0219e424 equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_69 0x0219e428 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_69 0x0219e42c passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_7 0x02198fd8 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_7 0x02198fdc passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_70 0x0219e534 equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_70 0x0219e538 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_70 0x0219e53c passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_71 0x0219e644 equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_71 0x0219e648 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_71 0x0219e64c passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_72 0x0219e754 equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_72 0x0219e758 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_72 0x0219e75c passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_73 0x0219e864 equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_73 0x0219e868 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_73 0x0219e86c passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_74 0x0219e974 equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_74 0x0219e978 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_74 0x0219e97c passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_75 0x0219ea84 equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_75 0x0219ea88 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_75 0x0219ea8c passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_76 0x0219eb94 equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_76 0x0219eb98 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_76 0x0219eb9c passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_77 0x0219ec9c equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_77 0x0219eca0 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_77 0x0219eca4 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_8 0x021990cc passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_8 0x021990d0 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_9 0x021991c0 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_9 0x021991c4 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_98 0x0219f608 equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_98 0x0219f60c taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_99 0x0219f73c equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_99 0x0219f740 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_99 0x0219f744 passed : the kind has just been set to damage, and the functions called in between write no death
 takes_hold 0x021a7a70 passed : shift only takes 0, 1 or 2
 takes_hold 0x021a7ab0 passed : shift only takes 0, 1 or 2
 takes_hold 0x021a7af0 passed : shift only takes 0, 1 or 2

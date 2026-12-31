@@ -46,7 +46,7 @@ struct item_words {
 
 struct item {
 	u8 kind;
-	u8 unknown_01;
+	u8 spent_odds;
 	u8 unknown_02_0 : 1;
 	u8 unsellable : 1;
 	u8 unknown_02_2 : 6;
@@ -90,14 +90,17 @@ struct item_choice {
 };
 
 struct item_screen {
-	u8 unknown_00;
-	u8 unknown_01;
-	u8 unknown_02;
+	u8 pocket_order;
+	u8 state;
+	u8 bag_order;
 	u8 unknown_03;
 	s32 gained;
 	u32 unknown_08;
 	u32 unknown_0c;
-	u8 unknown_10[4];
+	u8 unknown_10;
+	u8 unknown_11;
+	u8 unknown_12;
+	u8 discard_step;
 	u16 unknown_14;
 	u8 unknown_16[10];
 };
@@ -119,6 +122,7 @@ FIELD_AT(struct item_words, articles, 0x1);
 FIELD_AT(struct item_words, keeps_singular, 0x5);
 FIELD_AT(struct item_words, order, 0x6);
 FIELD_AT(struct item, kind, 0x0);
+FIELD_AT(struct item, spent_odds, 0x1);
 FIELD_AT(struct item, effect, 0x3);
 FIELD_AT(struct item, least, 0x5);
 FIELD_AT(struct item, most, 0x6);
@@ -134,7 +138,11 @@ FIELD_AT(struct item, messages, 0x2c);
 FIELD_AT(struct item, words, 0x38);
 FIELD_AT(struct item_table, items, 0x4);
 FIELD_AT(struct item_choice, item, 0x2);
+FIELD_AT(struct item_screen, state, 0x1);
+FIELD_AT(struct item_screen, bag_order, 0x2);
 FIELD_AT(struct item_screen, gained, 0x4);
+FIELD_AT(struct item_screen, unknown_0c, 0xc);
+FIELD_AT(struct item_screen, discard_step, 0x13);
 
 extern struct item_table item_table;
 extern struct item_choice item_choice;

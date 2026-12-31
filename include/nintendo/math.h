@@ -11,6 +11,8 @@ struct rotation {
 
 SIZE_IS(struct rotation, 0x24);
 
+extern const s16 sine_table[];
+
 void set_identity(struct rotation *rotation);
 void rotate_vector(const struct vector *from, const struct rotation *by,
 		   struct vector *to);

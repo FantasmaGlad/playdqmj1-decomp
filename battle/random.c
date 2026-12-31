@@ -1,4 +1,5 @@
 #include "battle/battle.h"
+#include "battle/battle_states.h"
 #include "lib/random.h"
 
 u32 draw_for_battle(void)

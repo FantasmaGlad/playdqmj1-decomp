@@ -1,6 +1,9 @@
 #include "battle/battle.h"
+#include "battle/battle_states.h"
 #include "battle/fighter.h"
-#include "battle/mind.h"
+#include "battle/mind_conditions.h"
+#include "battle/mind_sides.h"
+#include "battle/sides.h"
 
 static bool has_critical_ward(const struct fighter *foe)
 {
@@ -35,6 +38,41 @@ static bool has_raised_resistance(const struct fighter *ally)
 static bool has_tension(const struct fighter *ally)
 {
 	return ally->tension;
+}
+
+static bool has_high_tension(const struct fighter *fighter)
+{
+	return fighter->tension > 3;
+}
+
+static bool is_regenerating(const struct fighter *ally)
+{
+	return ally->regenerating;
+}
+
+static bool has_tension_of_1(const struct fighter *foe)
+{
+	return foe->tension == 1;
+}
+
+static bool has_tension_over_1(const struct fighter *foe)
+{
+	return foe->tension > 1;
+}
+
+static bool is_dodging(const struct fighter *foe)
+{
+	return foe->dodging;
+}
+
+int ai_condition_21(void)
+{
+	return has_tension(&fighters[battle.chooser]);
+}
+
+int ai_condition_22(void)
+{
+	return has_high_tension(&fighters[battle.chooser]);
 }
 
 int ai_condition_80(void)
@@ -107,7 +145,37 @@ int ai_condition_157(void)
 	return some_foe(has_deep_breath);
 }
 
+int ai_condition_235(void)
+{
+	return count_allies(is_regenerating) != 0;
+}
+
+int ai_condition_245(void)
+{
+	return every_foe(has_tension);
+}
+
+int ai_condition_246(void)
+{
+	return some_foe(has_tension_of_1);
+}
+
+int ai_condition_247(void)
+{
+	return some_foe(has_tension_over_1);
+}
+
 int ai_condition_271(void)
 {
 	return some_ally(has_lowered_resistance);
+}
+
+int ai_condition_294(void)
+{
+	return some_foe(is_dodging);
+}
+
+int ai_condition_295(void)
+{
+	return every_foe(is_dodging);
 }

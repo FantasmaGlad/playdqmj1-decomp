@@ -1,6 +1,6 @@
-#include "battle/battle.h"
 #include "battle/fighter.h"
-#include "battle/mind.h"
+#include "battle/mind_conditions.h"
+#include "battle/mind_sides.h"
 
 static bool has_ward_ready(const struct fighter *fighter)
 {
@@ -31,6 +31,11 @@ static bool is_protected(const struct fighter *foe)
 {
 	return foe->shrouded || foe->countering || foe->ward_ready ||
 	       foe->mirroring;
+}
+
+int ai_condition_24(void)
+{
+	return every_one_of_other_allies(is_shrouded);
 }
 
 int ai_condition_78(void)

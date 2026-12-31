@@ -1,4 +1,6 @@
 #include "battle/battle.h"
+#include "battle/battle_states.h"
+#include "battle/battle_steps.h"
 #include "battle/fighter.h"
 
 static int count_standing(int first, int count)

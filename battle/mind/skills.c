@@ -1,6 +1,9 @@
 #include "battle/battle.h"
 #include "battle/fighter.h"
-#include "battle/mind.h"
+#include "battle/mind_conditions.h"
+#include "battle/mind_fighters.h"
+#include "battle/mind_sides.h"
+#include "battle/sides.h"
 
 static bool knows_39_or_40(int slot)
 {

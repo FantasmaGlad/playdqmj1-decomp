@@ -37,8 +37,10 @@ SIZE_IS(struct triangle, 0x44);
 SIZE_IS(struct ray, 0x1c);
 
 extern const struct chunk_file *collision_map;
+extern const struct chunk_file *ground_map;
 
 int find_chunk(const struct chunk_file *file, u32 name);
+u8 ground_chunk_at(const struct vector *position);
 bool find_wall_hit(const struct vector *target, const struct vector *eye,
 		   struct vector *hit);
 

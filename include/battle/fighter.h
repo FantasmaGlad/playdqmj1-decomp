@@ -6,6 +6,7 @@
 #include "monster/monster.h"
 #include "monster/traits.h"
 
+#define HIGHEST_STATISTIC 999
 #define FIGHTER_SLOTS 8
 #define SLOTS_PER_SIDE 4
 #define NO_SLOT 0xff
@@ -26,6 +27,21 @@ enum turn_state {
 	TURN_DONE = 3,
 };
 
+#define STRENGTHENING_KINDS 16
+
+struct strengthening_shares {
+	s8 max_hp;
+	s8 max_mp;
+	s8 attack;
+	s8 defence;
+	s8 agility;
+	s8 wisdom;
+};
+
+struct strengthening_table {
+	struct strengthening_shares kinds[STRENGTHENING_KINDS];
+};
+
 struct fighter {
 	u8 name[0x20];
 	u16 species;
@@ -43,7 +59,7 @@ struct fighter {
 	u8 max_level;
 	u8 unknown_087;
 	struct statistics base;
-	u16 unknown_094;
+	u16 hp_before_turn;
 	u16 hp;
 	u16 max_hp;
 	u16 mp;
@@ -101,7 +117,7 @@ struct fighter {
 	u8 unscathed;
 	u8 step_sound;
 	u8 unknown_1d1[3];
-	u32 unknown_1d4;
+	u32 attack_views;
 	u8 scouting_rate;
 	u8 unknown_1d9;
 	u16 scouting_hp;
@@ -190,6 +206,8 @@ struct fighter {
 	u8 unknown_1f5[3];
 };
 
+SIZE_IS(struct strengthening_shares, 6);
+SIZE_IS(struct strengthening_table, 0x60);
 SIZE_IS(struct fighter, 0x1f8);
 FIELD_AT(struct fighter, name, 0x0);
 FIELD_AT(struct fighter, species, 0x20);
@@ -206,6 +224,7 @@ FIELD_AT(struct fighter, without_spoils, 0x84);
 FIELD_AT(struct fighter, level, 0x85);
 FIELD_AT(struct fighter, max_level, 0x86);
 FIELD_AT(struct fighter, base, 0x88);
+FIELD_AT(struct fighter, hp_before_turn, 0x94);
 FIELD_AT(struct fighter, hp, 0x96);
 FIELD_AT(struct fighter, max_hp, 0x98);
 FIELD_AT(struct fighter, mp, 0x9a);
@@ -252,6 +271,7 @@ FIELD_AT(struct fighter, item_uses, 0x1ac);
 FIELD_AT(struct fighter, candidates, 0x1ae);
 FIELD_AT(struct fighter, unscathed, 0x1cf);
 FIELD_AT(struct fighter, step_sound, 0x1d0);
+FIELD_AT(struct fighter, attack_views, 0x1d4);
 FIELD_AT(struct fighter, scouting_rate, 0x1d8);
 FIELD_AT(struct fighter, scouting_hp, 0x1da);
 FIELD_AT(struct fighter, memorized_skill, 0x1dc);
@@ -260,6 +280,7 @@ extern struct fighter fighters[FIGHTER_SLOTS];
 extern struct statistics base_stats[FIGHTER_SLOTS];
 extern struct fighter *panel_fighter;
 extern struct fighter *ordered_fighter;
+extern const struct strengthening_table strengthening_table;
 
 static inline int side_of(int slot)
 {
@@ -271,14 +292,21 @@ static inline int first_slot_of(int slot)
 	return slot & SLOTS_PER_SIDE;
 }
 
+void strengthen_second_side(void);
+void overlay1_021c2624(u16 slot);
 void fighter_from_monster(int slot, const struct monster *monster);
 bool knows_skill(int slot, int value);
 void restore_attack(int slot);
 void restore_defence(int slot);
-int restore_agility(int slot);
+void restore_agility(int slot);
 void restore_wisdom(int slot);
 u16 apply_stage(int stage, u16 base);
+u16 overlay1_021a6ae4(int stage, u16 base);
+bool has_dispellable_effect(u8 slot);
+void dispel_effects(u8 slot);
 void clear_effects(int slot);
+bool has_hindrance(int slot);
+void clear_hindrances(int slot);
 void clear_fallen(int slot);
 void clear_turn_protections(int slot);
 s16 mp_cost_for(u32 skill, int slot);

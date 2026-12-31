@@ -1,6 +1,9 @@
 #include "battle/battle.h"
 #include "battle/fighter.h"
 #include "battle/hit.h"
+#include "battle/resistance.h"
+#include "battle/sides.h"
+#include "battle/takes_hold.h"
 #include "lib/random.h"
 #include "skill/skill.h"
 
@@ -19,20 +22,54 @@ int lasting_turns(int unused, int kind, u8 shortest)
 	return turns;
 }
 
-bool roll_line_b(int target)
+static bool roll_by_tier(const struct tier_line *line, int target)
 {
 	u8 tier = fighters[target].resistances[skill_element(battle.skill)];
 
-	if (tiers_immune[tier] || tiers_mirrored[tier])
+	if (line->drained[tier] || line->mirrored[tier])
 		return false;
-	return draw_for_battle() % 100 < line_b_chances[tier];
+	return draw_for_battle() % 100 < line->percents[tier];
 }
 
-enum shift {
-	SHIFT_RAISED = 0,
-	SHIFT_NONE = 1,
-	SHIFT_LOWERED = 2,
-};
+bool roll_line_a(int target)
+{
+	return roll_by_tier(&roll_tiers_a, target);
+}
+
+bool roll_line_b(int target)
+{
+	return roll_by_tier(&roll_tiers_b, target);
+}
+
+bool roll_line_c(int target)
+{
+	return roll_by_tier(&roll_tiers_c, target);
+}
+
+bool roll_line_d(int target)
+{
+	return roll_by_tier(&roll_tiers_d, target);
+}
+
+bool roll_line_e(int target)
+{
+	return roll_by_tier(&roll_tiers_e, target);
+}
+
+bool roll_line_f(int target)
+{
+	return roll_by_tier(&roll_tiers_f, target);
+}
+
+bool roll_line_g(int target)
+{
+	return roll_by_tier(&roll_tiers_g, target);
+}
+
+bool roll_line_h(int target)
+{
+	return roll_by_tier(&roll_tiers_h, target);
+}
 
 static bool roll_shifted(int target, s16 shift, bool (*raised)(int),
 			 bool (*plain)(int), bool (*lowered)(int))
@@ -50,12 +87,8 @@ static bool roll_shifted(int target, s16 shift, bool (*raised)(int),
 bool takes_hold(int target)
 {
 	const struct fighter *fighter = &fighters[target];
-	s16 shift = SHIFT_NONE;
+	s16 shift = resistance_shift(fighter);
 
-	if (fighter->resistance_raised)
-		shift--;
-	if (fighter->resistance_lowered)
-		shift++;
 	switch (skill_class_against_target(battle.skill)) {
 	case 1:
 		return roll_shifted(target, shift, roll_line_b, roll_line_a,

@@ -2,6 +2,7 @@
 #include "battle/battle.h"
 #include "battle/fighter.h"
 #include "battle/hit.h"
+#include "battle/power.h"
 #include "skill/skill.h"
 
 static bool apply_breath_barrier(int slot)

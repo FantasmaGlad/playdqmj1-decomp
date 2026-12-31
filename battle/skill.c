@@ -1,6 +1,7 @@
 #include "battle/battle.h"
 #include "battle/fighter.h"
 #include "battle/hit.h"
+#include "battle/sides.h"
 #include "skill/skill.h"
 
 enum healing_skill {

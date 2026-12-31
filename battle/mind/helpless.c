@@ -1,11 +1,7 @@
-#include "battle/battle.h"
 #include "battle/fighter.h"
-#include "battle/mind.h"
-
-static bool is_paralysed(const struct fighter *foe)
-{
-	return foe->paralysed;
-}
+#include "battle/mind_conditions.h"
+#include "battle/mind_fighters.h"
+#include "battle/mind_sides.h"
 
 static bool is_asleep(const struct fighter *foe)
 {
@@ -53,6 +49,16 @@ static bool is_awake(const struct fighter *ally)
 	return !ally->asleep;
 }
 
+static bool is_neither_paralysed_nor_asleep(const struct fighter *ally)
+{
+	return !ally->paralysed && !ally->asleep;
+}
+
+int ai_condition_23(void)
+{
+	return every_one_of_other_allies(has_paralysis);
+}
+
 int ai_condition_95(void)
 {
 	return every_ally(is_not_paralysed);
@@ -65,7 +71,7 @@ int ai_condition_96(void)
 
 int ai_condition_131(void)
 {
-	return every_foe(is_paralysed);
+	return every_foe(has_paralysis);
 }
 
 int ai_condition_132(void)
@@ -106,4 +112,9 @@ int ai_condition_138(void)
 int ai_condition_139(void)
 {
 	return some_foe(is_hindered);
+}
+
+int ai_condition_244(void)
+{
+	return every_ally(is_neither_paralysed_nor_asleep);
 }

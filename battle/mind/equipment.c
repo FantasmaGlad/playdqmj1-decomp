@@ -1,10 +1,23 @@
 #include "battle/battle.h"
 #include "battle/fighter.h"
-#include "battle/mind.h"
+#include "battle/mind_conditions.h"
+#include "battle/mind_sides.h"
+#include "battle/sides.h"
 
 static bool has_weapon_from_125_to_134(const struct fighter *ally)
 {
 	return ally->weapon >= 125 && ally->weapon <= 134;
+}
+
+int ai_condition_25(void)
+{
+	return has_weapon_from_125_to_134(&fighters[battle.chooser]);
+}
+
+int ai_condition_26(void)
+{
+	return count_standing_of(side_against(battle.chooser)) >= 2 &&
+	       has_weapon_from_125_to_134(&fighters[battle.chooser]);
 }
 
 int ai_condition_113(void)
