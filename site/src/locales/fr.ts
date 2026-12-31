@@ -8,12 +8,18 @@ export const FR: Locale = {
   share: { title: "Décompilation", lines: ["Dragon Quest Monsters: Joker,", "fonction par fonction"] },
   skip: "Aller au contenu",
   unpinned: "Ce dépôt n’épingle aucune carte : il n’y a pas de fonction à montrer.",
-  tally:
-    "Les structures et les prototypes dont ce C a besoin sont déclarés. Les {drafts} autres fonctions publiées ici sont des brouillons d’un décompilateur.",
+  tally: {
+    drafts: "Les structures et les prototypes dont ce C a besoin sont déclarés. Les {drafts} autres fonctions publiées ici sont des brouillons d’un décompilateur.",
+    complete: "Les structures et les prototypes dont ce C a besoin sont déclarés.",
+  },
   gauge: {
-    heading: "Le jeu en C",
-    base: "{written} des {functions} fonctions du jeu, et {bytes} de leurs octets.",
-    legend: { proven: "Prouvées : {count}", written: "Écrites, pas encore prouvées : {count}" },
+    written: { heading: "Le jeu en C", base: "{written} des {functions} fonctions du jeu, et {bytes} de leurs octets." },
+    proven: {
+      heading: "Le jeu en C, prouvé",
+      some: "Fonctions prouvées : {proven}, sur {written} en C et {functions} dans le jeu.",
+      all: "Fonctions prouvées : {proven}, tout le C, sur {functions} dans le jeu.",
+    },
+    legend: { proven: "C prouvé égal à l’original", unproven: "C écrit, pas encore prouvé" },
   },
   nav: { label: "Pages", home: "Carte", progress: "Avancement", guide: "Mode d’emploi" },
   status: {

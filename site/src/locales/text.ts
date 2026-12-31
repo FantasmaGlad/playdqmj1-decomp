@@ -13,8 +13,12 @@ export type Locale = {
   share: { title: string; lines: readonly string[] };
   skip: string;
   unpinned: string;
-  tally: string;
-  gauge: { heading: string; base: string; legend: { proven: string; written: string } };
+  tally: { drafts: string; complete: string };
+  gauge: {
+    written: { heading: string; base: string };
+    proven: { heading: string; some: string; all: string };
+    legend: { proven: string; unproven: string };
+  };
   nav: { label: string; home: string; progress: string; guide: string };
   status: Record<Status, Meaning>;
   code: Record<CodeState, Meaning>;

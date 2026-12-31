@@ -22,7 +22,7 @@ function summary(locale: Locale, atlas: Atlas): string {
   const code = briefly(tallyOf(atlas.entries));
   return `<div class="figures">\n${terms([
     [locale.home.functions, amount(locale, totalOf(code))],
-    ...BRIEF_STATES.map((state): [string, string] => [headOf(locale, state), amount(locale, code[state])]),
+    [headOf(locale, "none"), amount(locale, code.none)],
   ])}\n</div>`;
 }
 
@@ -74,15 +74,8 @@ function parts(locale: Locale, atlas: Atlas): string {
       ...BRIEF_STATES.map((state) => ({ number: amount(locale, tally[state]) })),
     ];
   });
-  const all = briefly(tallyOf(atlas.entries));
-  const total = [
-    escape(heads.total),
-    "",
-    { number: amount(locale, atlas.entries.length) },
-    ...BRIEF_STATES.map((state) => ({ number: amount(locale, all[state]) })),
-  ];
   const states = BRIEF_STATES.map((state) => headOf(locale, state));
-  return table(home.parts, [heads.module, heads.content, heads.functions, ...states], rows, total);
+  return table(home.parts, [heads.module, heads.content, heads.functions, ...states], rows);
 }
 
 function bytes(locale: Locale, atlas: Atlas): string {

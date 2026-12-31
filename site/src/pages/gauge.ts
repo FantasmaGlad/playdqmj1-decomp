@@ -1,6 +1,5 @@
-import { type Gauge, gaugeBar, gaugeImage } from "../drawing/gauge.ts";
+import { type Gauge, gaugeBar, gaugeImage, patch } from "../drawing/gauge.ts";
 import { readThemes } from "../drawing/palette.ts";
-import { swatch } from "../drawing/textures.ts";
 import { escape } from "../escape.ts";
 import { LOCALES } from "../locales/index.ts";
 import type { Locale } from "../locales/text.ts";
@@ -11,24 +10,23 @@ import { percent, progressOf, provenIn } from "../record/game.ts";
 export function gaugeOf(locale: Locale, atlas: Atlas): Gauge {
   const { functions, bytes, written, writtenBytes } = progressOf(atlas.entries);
   const proven = provenIn(atlas.entries);
-  const { heading, base, legend } = locale.gauge;
-  const values = { written: amount(locale, written), functions: amount(locale, functions), bytes: percent(locale, writtenBytes, bytes) };
+  const { written: inC, proven: checked, legend } = locale.gauge;
+  const shares = { proven, written, whole: functions };
+  const values = { proven: amount(locale, proven), written: amount(locale, written), functions: amount(locale, functions), bytes: percent(locale, writtenBytes, bytes) };
+  if (proven === 0) return { lang: locale.lang, heading: inC.heading, share: percent(locale, written, functions), base: fill(inC.base, values), legend: [], shares };
   return {
     lang: locale.lang,
-    heading,
-    share: percent(locale, written, functions),
-    base: fill(base, values),
-    legend: proven === 0 ? [] : [
-      ["proven", fill(legend.proven, { count: amount(locale, proven) })],
-      ["written", fill(legend.written, { count: amount(locale, written - proven) })],
-    ],
-    shares: { proven, written, whole: functions },
+    heading: checked.heading,
+    share: percent(locale, proven, functions),
+    base: fill(proven === written ? checked.all : checked.some, values),
+    legend: [["proven", legend.proven], ...(proven === written ? [] : [["unproven", legend.unproven] as const])],
+    shares,
   };
 }
 
 export function gaugeSection(locale: Locale, atlas: Atlas): string {
   const { heading, share, base, legend, shares } = gaugeOf(locale, atlas);
-  const lines = legend.map(([kind, text]) => `<li>${swatch(kind)}${escape(text)}</li>`);
+  const lines = legend.map(([kind, text]) => `<li>${patch(kind)}${escape(text)}</li>`);
   return `<section id="in-c">
 <h2>${escape(heading)}</h2>
 <p class="share">${escape(share)}</p>

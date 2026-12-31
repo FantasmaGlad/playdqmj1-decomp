@@ -4,6 +4,8 @@ import { BUDGET, weigh } from "../src/budget.ts";
 import { LOCALES, pathOf } from "../src/locales/index.ts";
 import { amount, fill } from "../src/locales/words.ts";
 import { digestOf } from "../src/map/lock.ts";
+import { escape } from "../src/escape.ts";
+import { tallyNote } from "../src/pages/tally.ts";
 import { briefly, tallyOf } from "../src/record/tally.ts";
 import { dated } from "./content.ts";
 import { filesOf, sampleAtlas, sampleLibrary, type Written, written } from "./fixture.ts";
@@ -30,25 +32,27 @@ test("each function, each module and each translated page has its address", () =
 test("a total equals the sum of its parts in every table, by row and by column", () => {
   const counted = (row: string): number[] => captures(row, /<td class="number">([^<]*)<\/td>/g).map((text) => Number(text.replaceAll(/[^\d]/g, "")));
   const sum = (values: readonly number[]): number => values.reduce((total, value) => total + value, 0);
-  let tables = 0;
+  let [tables, summarized] = [0, 0];
   for (const site of [SAMPLE, LARGE_SITE]) {
     for (const { path, html } of pagesIn(site).filter((each) => /^\/(?:(?:fr|ja)\/)?(?:progress\/)?$/.test(each.path))) {
       const summed = html.replaceAll(/<section id="c-by-(?:module|part)">[^]*?<\/section>/g, "");
       for (const [, body = "", foot] of summed.matchAll(/<tbody>([^]*?)<\/tbody>(?:\s*<tfoot>([^]*?)<\/tfoot>)?/g)) {
-        if (foot === undefined) continue;
-        tables += 1;
         const rows = captures(body, /<tr>(.*)<\/tr>/g).map(counted);
+        if (foot === undefined) {
+          const figures = captures(html, /<dd>([^<]+)<\/dd>/g).slice(0, 2).map((text) => Number(text.replaceAll(/[^\d]/g, "")));
+          assert.deepEqual([0, 3].map((column) => sum(rows.map((row) => row[column] ?? 0))), figures, path);
+          for (const [whole, ...parts] of rows) assert.equal(whole, sum(parts), path);
+          summarized += 1;
+          continue;
+        }
+        tables += 1;
         const total = counted(foot);
         total.forEach((value, column) => assert.equal(value, sum(rows.map((row) => row[column] ?? 0)), `${path} column ${column}`));
-        const totalFirst = !path.includes("progress") && total.length === 4;
-        for (const row of [...rows, total]) {
-          const [whole, parts] = totalFirst ? [row[0], row.slice(1)] : [row.at(-1), row.slice(0, -1)];
-          assert.equal(whole, sum(parts), path);
-        }
+        for (const row of [...rows, total]) assert.equal(row.at(-1), sum(row.slice(0, -1)), path);
       }
     }
   }
-  assert.equal(tables, 2 * 3 * 5);
+  assert.deepEqual([tables, summarized], [2 * 3 * 4, 2 * 3]);
 });
 
 test("a function page says what the map says", () => {
@@ -184,6 +188,25 @@ test("the home page and the progress say in each language how many functions are
       const [note = ""] = captures(html, /<p id="tally">([^<]+)<\/p>/g);
       assert.deepEqual(note.match(/\d[\d,\u202f]*/g), [amount(locale, raw)], `${locale.lang} ${path}`);
     }
+  }
+});
+
+test("the home page says once how many functions are in C and how many are drafts", () => {
+  const { c, raw } = briefly(tallyOf(LARGE.atlas.entries));
+  for (const locale of LOCALES) {
+    const main = (LARGE_SITE.get(`${pathOf(locale)}index.html`) ?? "").split("<main")[1]?.split("</main>")[0] ?? "";
+    const numbers = captures(main, />([^<>]+)</g).flatMap((text) => text.match(/\d+(?:[,.\u202f]\d+)*/g) ?? []);
+    for (const count of [c, raw]) assert.equal(numbers.filter((number) => number === amount(locale, count)).length, 1, `${locale.lang} ${count}`);
+  }
+});
+
+test("without a draft, no sentence counts the drafts", () => {
+  const { atlas } = LARGE;
+  const finished = { ...atlas, entries: atlas.entries.filter(({ code }) => code.state !== "raw") };
+  for (const locale of LOCALES) {
+    const { complete, drafts } = locale.tally;
+    assert.ok(drafts.startsWith(complete) && drafts.length > complete.length, locale.lang);
+    assert.equal(tallyNote(locale, finished), `<p id="tally">${escape(complete)}</p>`);
   }
 });
 

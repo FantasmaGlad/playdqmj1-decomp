@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { refuse } from "../map/refusal.ts";
 
-const COLORS = ["ink", "muted", "line", "ground", "written", "proven"] as const;
+const COLORS = ["ink", "muted", "line", "ground", "written", "unproven", "proven"] as const;
 export type Theme = Readonly<Record<(typeof COLORS)[number], string>>;
 
 export function themesOf(css: string): Readonly<Record<"light" | "dark", Theme>> {

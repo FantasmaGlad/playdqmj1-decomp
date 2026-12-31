@@ -30,7 +30,7 @@
 <p align="center">
   <a href="https://reverse.dqmj1.wiki/fr/progress/"><picture><source media="(prefers-color-scheme: dark)"
   srcset="https://reverse.dqmj1.wiki/progress/fr-dark.svg"><img
-  src="https://reverse.dqmj1.wiki/progress/fr.svg" alt="Part du jeu écrite en C"></picture></a>
+  src="https://reverse.dqmj1.wiki/progress/fr.svg" alt="Avancement du jeu en C"></picture></a>
 </p>
 
 En dehors de la jaquette et de l'icône du jeu, ce dépôt ne contient ni donnée, ni texte, ni image, ni son du jeu.

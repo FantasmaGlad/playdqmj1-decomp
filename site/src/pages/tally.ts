@@ -6,5 +6,6 @@ import { briefly, tallyOf } from "../record/tally.ts";
 
 export function tallyNote(locale: Locale, atlas: Atlas): string {
   const { raw } = briefly(tallyOf(atlas.entries));
-  return `<p id="tally">${escape(fill(locale.tally, { drafts: amount(locale, raw) }))}</p>`;
+  const { drafts, complete } = locale.tally;
+  return `<p id="tally">${escape(raw === 0 ? complete : fill(drafts, { drafts: amount(locale, raw) }))}</p>`;
 }
