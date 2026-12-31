@@ -81,13 +81,13 @@ test("each README leaves the number of functions in C to the progress page of it
 });
 
 test("each README shows the image of its language, in both themes, and leads to the progress page", () => {
-  for (const [name, lang, page] of [["README.md", "en", "/progress/"], ["docs/README.fr.md", "fr", "/fr/progress/"], ["docs/README.ja.md", "ja", "/ja/progress/"]] as const) {
+  for (const [name, lang, page, title] of [["README.md", "en", "/progress/", "Progress of the game in C"], ["docs/README.fr.md", "fr", "/fr/progress/", "Avancement du jeu en C"], ["docs/README.ja.md", "ja", "/ja/progress/", "ゲームの C 化の進み具合"]] as const) {
     const [picture = "", ...others] = readFileSync(join(PATHS.root, name), "utf8").split("\n\n").filter((part) => part.includes(".svg") && part.includes(`${SITE}/progress/`));
     assert.equal(others.length, 0, name);
     const [, href, dark, light, alt = ""] = /<a href="([^"]+)"><picture><source media="\(prefers-color-scheme: dark\)"\s+srcset="([^"]+)"><img\s+src="([^"]+)" alt="([^"]+)"><\/picture><\/a>/.exec(picture) ?? [];
     assert.deepEqual([href, dark, light], [page, `/progress/${lang}-dark.svg`, `/progress/${lang}.svg`].map((path) => SITE + path), name);
     for (const address of [dark, light]) assert.ok(SAMPLE.has((address ?? "").slice(SITE.length)), address);
-    assert.doesNotMatch(alt, /\p{N}/u, name);
+    assert.equal(alt, title, name);
   }
 });
 

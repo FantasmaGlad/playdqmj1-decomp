@@ -30,7 +30,7 @@
 <p align="center">
   <a href="https://reverse.dqmj1.wiki/progress/"><picture><source media="(prefers-color-scheme: dark)"
   srcset="https://reverse.dqmj1.wiki/progress/en-dark.svg"><img
-  src="https://reverse.dqmj1.wiki/progress/en.svg" alt="Share of the game written in C"></picture></a>
+  src="https://reverse.dqmj1.wiki/progress/en.svg" alt="Progress of the game in C"></picture></a>
 </p>
 
 Apart from the cover art and the icon of the game, no data, text, image or sound of the game is in this repository.

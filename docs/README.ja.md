@@ -30,7 +30,7 @@
 <p align="center">
   <a href="https://reverse.dqmj1.wiki/ja/progress/"><picture><source media="(prefers-color-scheme: dark)"
   srcset="https://reverse.dqmj1.wiki/progress/ja-dark.svg"><img
-  src="https://reverse.dqmj1.wiki/progress/ja.svg" alt="C で書かれたゲームの割合"></picture></a>
+  src="https://reverse.dqmj1.wiki/progress/ja.svg" alt="ゲームの C 化の進み具合"></picture></a>
 </p>
 
 パッケージ画像とゲームのアイコンを除き、このリポジトリにゲームのデータ、テキスト、画像、音声は一切含まれていません。

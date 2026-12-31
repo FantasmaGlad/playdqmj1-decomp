@@ -194,6 +194,11 @@ test("a page keeps its day from one publication to the next, and the published s
     assert.notEqual(cut, 0, `${refused} ${told}`);
     assert.doesNotMatch(told, /published files are those/, refused);
   }
+  write(folder, [["bin/find", `#!/usr/bin/env bash\nexec /usr/bin/find "$@"\n`], ["bin/sed", `#!/usr/bin/env bash\n[[ "$*" == *"<loc>"* ]] || exec /usr/bin/sed "$@"\n`]]);
+  chmodSync(join(folder, "bin/sed"), 0o755);
+  const [none, why] = await compare(HEADERS, 404, `PATH=${join(folder, "bin")}:${process.env["PATH"]}`);
+  assert.equal(none, 1, why);
+  assert.match(why, /sitemap\.xml names no page of https:/);
   const [weak, cause] = await compare({ ...HEADERS, "content-security-policy": "default-src *" });
   assert.equal(weak, 1);
   assert.match(cause, /has no header content-security-policy/);
