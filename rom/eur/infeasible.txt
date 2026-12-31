@@ -211,13 +211,19 @@ formula_60 0x0218e1c4 passed : the kind has just been set to damage, with only t
 formula_60 0x0218e1c8 passed : the kind has just been set to damage, with only the draw called in between, which writes no hit
 formula_60 0x0218e1cc passed : the kind has just been set to damage, with only the draw called in between, which writes no hit
 gamble_critical 0x02186dbc passed : the draw keeps three bits and the table has eight entries
+give_order 0x022173d0 passed : the number is between 39 and 41 here and the three tests before name each of them
 learn_group_from_book 0x021cd660 equal : the value compared is one of seven codes and none of them is four
+list_choices 0x02216d08 passed : the number is between 39 and 41 here and the three tests before name each of them
 load_enemy 0x021e1014 taken : the loop before it always leaves with six, below thirty
 load_teams 0x021c0914 taken : an unsigned byte is never below zero
 load_teams 0x021c0924 passed : the byte is two at most and neither zero nor one, so it is two
 load_teams 0x021c0a0c passed : the byte is 64 or 65 after the two comparisons above
 load_teams 0x021c0e8c taken : the count just drawn is one, two or three
 load_teams 0x021c11d4 taken : the count just written is one, so the end is one past the first place
+make_scouted_monster 0x021ae65c taken : an unsigned byte is never below zero
+make_scouted_monster 0x021ae670 passed : an unsigned byte that is neither above two at 0x021ae654, nor zero at 0x021ae660, nor one at 0x021ae668 is two
+make_scouted_monster 0x021ae674 passed : an unsigned byte that is neither above two at 0x021ae654, nor zero at 0x021ae660, nor one at 0x021ae668 is two
+make_scouted_monster 0x021ae6a8 passed : an unsigned byte that is above 64 at 0x021ae68c and not above 65 at 0x021ae6a4 is 65
 move_battle_camera 0x021c3e84 equal : the step was just set to one, and overlay1_021c5c30 never clears it
 move_battle_camera 0x021c3e88 taken : the step was just set to one, and overlay1_021c5c30 never clears it
 move_battle_camera 0x021c3e8c taken : the step was just set to one, and overlay1_021c5c30 never clears it
@@ -248,6 +254,8 @@ move_battle_camera 0x021c4300 taken : the step was just set to one and the trave
 normal_physical_damage 0x0218715c passed : a number above zero has no sign bit
 normal_physical_damage 0x0218717c passed : the halved gap is above zero, so the attack is above half the defence
 normal_physical_damage 0x021872ac taken : an unsigned half-word never equals minus one
+open_choices 0x02217008 equal : the count was already tested and nothing between the two tests writes it
+open_choices 0x0221700c passed : the count was already tested and nothing between the two tests writes it
 overlay1_02198900 0x02198a90 passed : the kind has just been set to damage, and the functions called in between write no hit
 overlay1_02198900 0x02198a94 passed : the kind has just been set to damage, and the functions called in between write no hit
 overlay1_02198900 0x02198a98 passed : the kind has just been set to damage, and the functions called in between write no hit
@@ -592,6 +600,22 @@ run_menu_button 0x022185c8 taken : the instruction before it returns on the same
 run_skill_formula 0x02188d9c taken : an unsigned half-word never equals minus one
 run_skill_formula 0x02188fe4 taken : an unsigned half-word never equals minus one
 score_skill 0x02204da0 equal : fifty over the cost, less twice the cost, plus fifty is zero for no cost, and the division gives back fifty when the cost is zero
+settle_battle 0x021ab834 taken : the block is reached only when one of the two sides has forfeited, the first one has not, and nothing is written between the two reads of the second
+settle_battle 0x021abaa8 taken : the two counts are neither below nor above each other, so they are equal
+settle_battle 0x021abaac taken : the two counts are neither below nor above each other, so they are equal
+settle_battle 0x021abe58 taken : the block is reached only when one of the two sides has given up, and the two names copied since by copy_fighter_name, itself or through copy_table_text, are stored at 0x02035900, 0x0203597c, 0x0203598c, 0x02035994 and 0x02043d70, all in the message window and not in the battle
+settle_battle 0x021abea0 taken : the block is reached only when one of the two sides has given up, and the two names copied since by copy_fighter_name, itself or through copy_table_text, are stored at 0x02035900, 0x0203597c, 0x0203598c, 0x02035994 and 0x02043d70, all in the message window and not in the battle
+settle_battle 0x021abea4 taken : the block is reached only when one of the two sides has given up, and the two names copied since by copy_fighter_name, itself or through copy_table_text, are stored at 0x02035900, 0x0203597c, 0x0203598c, 0x02035994 and 0x02043d70, all in the message window and not in the battle
+settle_battle 0x021abebc taken : the first side has given up and the second one was read as having done so too, with nothing written since
+settle_battle 0x021abec0 taken : the first side has given up and the second one was read as having done so too, with nothing written since
+settle_battle 0x021ac030 taken : the two counts are neither below nor above each other, so they are equal
+settle_battle 0x021ac034 taken : the two counts are neither below nor above each other, so they are equal
+settle_battle 0x021ac29c taken : the block is reached only when one of the two sides has forfeited, the first one has not, and nothing is written between the two reads of the second
+settle_battle 0x021ac2a0 taken : the block is reached only when one of the two sides has forfeited, the first one has not, and nothing is written between the two reads of the second
+settle_battle 0x021ac484 taken : the two counts are neither below nor above each other, so they are equal
+settle_battle 0x021ac488 taken : the two counts are neither below nor above each other, so they are equal
+settle_battle 0x021ac4f4 taken : the branch that leads here is taken only when the wear of the first side is not above that of the second
+settle_battle 0x021ac4f8 taken : the branch that leads here is taken only when the wear of the first side is not above that of the second
 sort_candidates 0x02204ac8 equal : the outer loop goes on only below its bound, and nothing changes the rank between its test and this one
 sort_candidates 0x02204acc taken : the outer loop goes on only below its bound, and nothing changes the rank between its test and this one
 sort_slots_down 0x022039bc taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
@@ -609,6 +633,28 @@ start_target_side_effect 0x021dee18 passed : the script of the effect is the con
 start_target_side_effect 0x021dee1c passed : the script of the effect is the constant written at 0x021ded88, so the staging always runs, and the two other scripts were just cleared
 start_target_side_effect 0x021dee4c passed : the number was set at 0x021dedc0 or 0x021dedc4 to the one that means no sound
 start_target_side_effect 0x021dee60 passed : the number was set at 0x021dedc0 or 0x021dedc4 to the one that means no sound
+step_experience 0x021acf70 equal : the byte was found different from zero just above, at 0x021acf6c
+step_experience 0x021acf74 taken : the byte was found different from zero just above, at 0x021acf6c, and an unsigned byte is never below zero
+step_scouting 0x021bed80 equal : both ways that lead here have just loaded one in the register
+step_scouting 0x021bed84 taken : both ways that lead here have just loaded one in the register
+step_turn 0x021af800 passed : the number is over 151 and at most 152 here, so it is 152
+step_turn 0x021b0dd0 equal : the kind has just been set to damage in the same register, with no call in between
+step_turn 0x021b0dd4 taken : the kind has just been set to damage in the same register, with no call in between
+step_turn 0x021b1208 passed : the field has two bits, zero, one and two have left before, so three alone remains
+step_turn 0x021b1b84 taken : the amount is over one here, so its half is one at least
+step_turn 0x021b1b88 taken : the amount is over one here, so its half is one at least
+step_turn 0x021b1b8c taken : the amount is over one here, so its half is one at least
+step_turn 0x021b1c70 taken : the points held were under the ceiling and the share was cut to the difference, so their sum never passes it
+step_turn 0x021b1f18 taken : the points held were under the ceiling and the share was cut to the difference, so their sum never passes it
+step_turn 0x021b2b50 equal : the count is zero, so the first place still holds the value that says none
+step_turn 0x021b2b54 taken : the count is zero, so the first place still holds the value that says none
+step_turn 0x021b2f3c equal : the count is zero, so the first place still holds the value that says none
+step_turn 0x021b2f40 taken : the count is zero, so the first place still holds the value that says none
+step_turn 0x021b3164 passed : the two comparisons before keep the numbers from 39 to 41, and each of the three is tested
+take_exchanged_monster 0x021aeca4 taken : an unsigned byte is never below zero
+take_exchanged_monster 0x021aecb8 passed : an unsigned byte that is neither above two at 0x021aec98, nor zero at 0x021aeca0, nor one at 0x021aecac is two
+take_exchanged_monster 0x021aecbc passed : an unsigned byte that is neither above two at 0x021aec98, nor zero at 0x021aeca0, nor one at 0x021aecac is two
+take_exchanged_monster 0x021aecf0 passed : an unsigned byte that is above 64 at 0x021aecd0 and not above 65 at 0x021aece8 is 65
 takes_hold 0x021a7a70 passed : shift only takes 0, 1 or 2
 takes_hold 0x021a7ab0 passed : shift only takes 0, 1 or 2
 takes_hold 0x021a7af0 passed : shift only takes 0, 1 or 2
