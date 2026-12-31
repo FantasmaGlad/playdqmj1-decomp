@@ -8,6 +8,8 @@ estimate_low_physical 0x02187f64 passed : a number above zero has no sign bit
 estimate_low_physical 0x02187f7c passed : the halved gap is above zero, so the attack is above half the defence
 estimate_low_physical 0x02188424 taken : an unsigned half-word never equals minus one
 estimate_low_power 0x02188b20 taken : an unsigned half-word never equals minus one
+formula_101 0x0219032c passed : the remainder of a division by six is below six, which the table covers
+formula_102 0x021903b4 passed : the draw keeps three bits and the table has eight entries
 formula_130 0x021910e4 equal : an unsigned half-word never equals minus one
 formula_130 0x021910e8 taken : an unsigned half-word never equals minus one
 formula_131 0x02191384 equal : an unsigned half-word never equals minus one
@@ -32,6 +34,166 @@ formula_140 0x021929b0 equal : an unsigned half-word never equals minus one
 formula_140 0x021929b4 taken : an unsigned half-word never equals minus one
 formula_141 0x02192c30 equal : an unsigned half-word never equals minus one
 formula_141 0x02192c34 taken : an unsigned half-word never equals minus one
+formula_152 0x021937dc equal : the kind has just been set to damage, and only the random draw is called in between, which writes no hit
+formula_152 0x021937e0 passed : the kind has just been set to damage, and only the random draw is called in between, which writes no hit
+formula_152 0x021937e4 passed : the kind has just been set to damage, and only the random draw is called in between, which writes no hit
+formula_152 0x021937e8 passed : the kind has just been set to damage, and only the random draw is called in between, which writes no hit
+formula_177 0x02194b48 passed : the tension is four at most
+formula_178 0x02194ca8 passed : the tension is four at most
+formula_179 0x02194df8 passed : the tension is four at most
+formula_190 0x021951e8 equal : the kind has just been set to healing, and the calls in between write no hit
+formula_190 0x021951ec passed : the kind has just been set to healing, and the calls in between write no hit
+formula_190 0x021951f0 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_190 0x021951f4 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_192 0x02195374 equal : the kind has just been set to healing, and the calls in between write no hit
+formula_192 0x02195378 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_192 0x0219537c passed : the kind has just been set to healing, and the calls in between write no hit
+formula_192 0x02195380 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_193 0x02195484 equal : the kind has just been set to healing, and the calls in between write no hit
+formula_193 0x02195488 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_193 0x0219548c passed : the kind has just been set to healing, and the calls in between write no hit
+formula_193 0x02195490 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_194 0x02195594 equal : the kind has just been set to healing, and the calls in between write no hit
+formula_194 0x02195598 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_194 0x0219559c passed : the kind has just been set to healing, and the calls in between write no hit
+formula_194 0x021955a0 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_195 0x021956a8 equal : the kind has just been set to healing, and the calls in between write no hit
+formula_195 0x021956ac passed : the kind has just been set to healing, and the calls in between write no hit
+formula_195 0x021956b0 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_195 0x021956b4 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_196 0x021957ec equal : the kind has just been set to healing, and the calls in between write no hit
+formula_196 0x021957f0 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_196 0x021957f4 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_196 0x021957f8 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_197 0x0219592c equal : the kind has just been set to healing, and the calls in between write no hit
+formula_197 0x02195930 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_197 0x02195934 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_197 0x02195938 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_198 0x02195a3c equal : the kind has just been set to healing, and the calls in between write no hit
+formula_198 0x02195a40 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_198 0x02195a44 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_198 0x02195a48 passed : the kind has just been set to healing, and the calls in between write no hit
+formula_199 0x02195b20 equal : the kind has just been set to healing, and no call comes in between
+formula_199 0x02195b24 passed : the kind has just been set to healing, and no call comes in between
+formula_199 0x02195b28 passed : the kind has just been set to healing, and no call comes in between
+formula_28 0x0218a7ec equal : the kind has just been set to damage, and no call comes in between
+formula_28 0x0218a7f0 passed : the kind has just been set to damage, and no call comes in between
+formula_28 0x0218a7f8 passed : the kind has just been set to damage, and no call comes in between
+formula_28 0x0218a7fc passed : the kind has just been set to damage, and no call comes in between
+formula_28 0x0218a800 taken : the amount has just been raised to one at least, and no call comes in between
+formula_29 0x0218aa48 equal : the kind has just been set to healing, and the only function called in between writes no hit
+formula_29 0x0218aa4c passed : the kind has just been set to healing, and the only function called in between writes no hit
+formula_29 0x0218aa50 passed : the kind has just been set to healing, and the only function called in between writes no hit
+formula_29 0x0218aa54 passed : the kind has just been set to healing, and the only function called in between writes no hit
+formula_30 0x0218ab50 equal : the kind has just been set to healing, and the only function called in between writes no hit
+formula_30 0x0218ab54 passed : the kind has just been set to healing, and the only function called in between writes no hit
+formula_30 0x0218ab58 passed : the kind has just been set to healing, and the only function called in between writes no hit
+formula_30 0x0218ab5c passed : the kind has just been set to healing, and the only function called in between writes no hit
+formula_31 0x0218acc0 equal : the kind has just been set to healing, and the functions called in between write no hit
+formula_31 0x0218acc4 passed : the kind has just been set to healing, and the functions called in between write no hit
+formula_31 0x0218acc8 passed : the kind has just been set to healing, and the functions called in between write no hit
+formula_31 0x0218accc passed : the kind has just been set to healing, and the functions called in between write no hit
+formula_32 0x0218add4 equal : the kind has just been set to healing, and the only function called in between writes no hit
+formula_32 0x0218add8 passed : the kind has just been set to healing, and the only function called in between writes no hit
+formula_32 0x0218addc passed : the kind has just been set to healing, and the only function called in between writes no hit
+formula_32 0x0218ade0 passed : the kind has just been set to healing, and the only function called in between writes no hit
+formula_33 0x0218af7c equal : the kind has just been set to healing, and the functions called in between write no hit
+formula_33 0x0218af80 passed : the kind has just been set to healing, and the functions called in between write no hit
+formula_33 0x0218af84 passed : the kind has just been set to healing, and the functions called in between write no hit
+formula_33 0x0218af88 passed : the kind has just been set to healing, and the functions called in between write no hit
+formula_34 0x0218b0b4 equal : the kind has just been set to healing, and no call comes in between
+formula_34 0x0218b0b8 passed : the kind has just been set to healing, and no call comes in between
+formula_34 0x0218b0bc passed : the kind has just been set to healing, and no call comes in between
+formula_34 0x0218b0c0 passed : the kind has just been set to healing, and no call comes in between
+formula_35 0x0218b1b8 equal : the kind has just been set to healing, and no call comes in between
+formula_35 0x0218b1bc passed : the kind has just been set to healing, and no call comes in between
+formula_35 0x0218b1c0 passed : the kind has just been set to healing, and no call comes in between
+formula_35 0x0218b1c4 passed : the kind has just been set to healing, and no call comes in between
+formula_38 0x0218b614 equal : the kind has just been set to healing, and no call comes in between
+formula_38 0x0218b618 passed : the kind has just been set to healing, and no call comes in between
+formula_38 0x0218b61c passed : the kind has just been set to healing, and no call comes in between
+formula_41 0x0218b8c8 equal : the kind has just been set to an effect, and no call comes in between
+formula_41 0x0218b8cc passed : the kind has just been set to an effect, and no call comes in between
+formula_41 0x0218b8d0 passed : the kind has just been set to an effect, and no call comes in between
+formula_41 0x0218b8d4 taken : the amount has just been set to one or two stages, which is not nought, and no call comes in between
+formula_42 0x0218ba88 equal : the kind has just been set to an effect, and no call comes in between
+formula_42 0x0218ba8c passed : the kind has just been set to an effect, and no call comes in between
+formula_42 0x0218ba90 passed : the kind has just been set to an effect, and no call comes in between
+formula_42 0x0218ba94 taken : the amount has just been set to one or two stages, which is not nought, and no call comes in between
+formula_43 0x0218bc90 equal : the kind has just been set to an effect, and no call comes in between
+formula_43 0x0218bc94 passed : the kind has just been set to an effect, and no call comes in between
+formula_43 0x0218bc98 passed : the kind has just been set to an effect, and no call comes in between
+formula_43 0x0218bc9c taken : the amount has just been set to one or two stages lost, which is not nought, and no call comes in between
+formula_44 0x0218bf04 equal : the kind has just been set to an effect, and no call comes in between
+formula_44 0x0218bf08 passed : the kind has just been set to an effect, and no call comes in between
+formula_44 0x0218bf0c passed : the kind has just been set to an effect, and no call comes in between
+formula_44 0x0218bf10 taken : the amount has just been set to one or two stages lost, which is not nought, and no call comes in between
+formula_45 0x0218c15c equal : the kind has just been set to an effect, and no call comes in between
+formula_45 0x0218c160 passed : the kind has just been set to an effect, and no call comes in between
+formula_45 0x0218c164 passed : the kind has just been set to an effect, and no call comes in between
+formula_45 0x0218c168 taken : the amount has just been set to one or two stages, which is not nought, and no call comes in between
+formula_45 0x0218c27c equal : the defence was found under its limit just before, and only messages are written in between
+formula_45 0x0218c280 taken : the defence was found under its limit just before, and only messages are written in between
+formula_46 0x0218c384 equal : the kind has just been set to an effect, and no call comes in between
+formula_46 0x0218c388 passed : the kind has just been set to an effect, and no call comes in between
+formula_46 0x0218c38c passed : the kind has just been set to an effect, and no call comes in between
+formula_46 0x0218c390 taken : the amount has just been set to one or two stages, which is not nought, and no call comes in between
+formula_46 0x0218c474 equal : the defence was found under its limit just before, and only messages are written in between
+formula_46 0x0218c478 taken : the defence was found under its limit just before, and only messages are written in between
+formula_47 0x0218c5f8 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_47 0x0218c5fc passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_47 0x0218c600 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_47 0x0218c604 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_48 0x0218c8e8 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_48 0x0218c8ec passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_48 0x0218c8f0 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_48 0x0218c8f4 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_48 0x0218ca50 equal : the defence was found above its floor just before, and only messages are written in between
+formula_48 0x0218ca54 taken : the defence was found above its floor just before, and only messages are written in between
+formula_49 0x0218cb74 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_49 0x0218cb78 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_49 0x0218cb7c passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_49 0x0218cb80 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_49 0x0218cc94 equal : the agility was found under its limit just before, and only messages are written in between
+formula_49 0x0218cc98 taken : the agility was found under its limit just before, and only messages are written in between
+formula_50 0x0218cd88 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_50 0x0218cd8c passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_50 0x0218cd90 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_50 0x0218cd94 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_50 0x0218ce78 equal : the agility was found under its limit just before, and only messages are written in between
+formula_50 0x0218ce7c taken : the agility was found under its limit just before, and only messages are written in between
+formula_51 0x0218cfec equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_51 0x0218cff0 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_51 0x0218cff4 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_51 0x0218cff8 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_52 0x0218d2d0 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_52 0x0218d2d4 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_52 0x0218d2d8 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_52 0x0218d2dc taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_53 0x0218d560 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_53 0x0218d564 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_53 0x0218d568 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_53 0x0218d56c taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_53 0x0218d680 equal : the wisdom was below the ceiling at the earlier test, and only the naming of a fighter is called in between, which writes no statistic
+formula_53 0x0218d684 taken : the wisdom was below the ceiling at the earlier test, and only the naming of a fighter is called in between, which writes no statistic
+formula_54 0x0218d774 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_54 0x0218d778 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_54 0x0218d77c passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_54 0x0218d780 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_54 0x0218d864 equal : the wisdom was below the ceiling at the earlier test, and only the naming of a fighter is called in between, which writes no statistic
+formula_54 0x0218d868 taken : the wisdom was below the ceiling at the earlier test, and only the naming of a fighter is called in between, which writes no statistic
+formula_55 0x0218d9d8 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_55 0x0218d9dc passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_55 0x0218d9e0 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_55 0x0218d9e4 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_56 0x0218dcc0 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_56 0x0218dcc4 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_56 0x0218dcc8 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_56 0x0218dccc taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+formula_60 0x0218e1c0 equal : the kind has just been set to damage, with only the draw called in between, which writes no hit
+formula_60 0x0218e1c4 passed : the kind has just been set to damage, with only the draw called in between, which writes no hit
+formula_60 0x0218e1c8 passed : the kind has just been set to damage, with only the draw called in between, which writes no hit
+formula_60 0x0218e1cc passed : the kind has just been set to damage, with only the draw called in between, which writes no hit
 learn_group_from_book 0x021cd660 equal : the value compared is one of seven codes and none of them is four
 normal_physical_damage 0x0218715c passed : a number above zero has no sign bit
 normal_physical_damage 0x0218717c passed : the halved gap is above zero, so the attack is above half the defence
@@ -50,6 +212,8 @@ returned_formula_0 0x021988cc passed : the kind has just been set to damage, and
 returned_formula_0 0x021988d0 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_10 0x021992b4 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_10 0x021992b8 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_101 0x0219f824 passed : the remainder of the draw never exceeds the last case of the table
+returned_formula_102 0x0219f8c0 passed : the remainder of the draw never exceeds the last case of the table
 returned_formula_11 0x021993a8 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_11 0x021993ac passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_118 0x0219fb48 equal : the kind has just been set to damage, and the functions called in between write no death
@@ -163,10 +327,17 @@ returned_formula_141 0x021a1f10 passed : the kind has just been set to damage, a
 returned_formula_141 0x021a1f14 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_15 0x0219974c passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_15 0x02199750 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_152 0x021a2a8c equal : the kind has just been set to damage, and only the random draw is called in between, which writes no hit
+returned_formula_152 0x021a2a90 passed : the kind has just been set to damage, and only the random draw is called in between, which writes no hit
+returned_formula_152 0x021a2a94 passed : the kind has just been set to damage, and only the random draw is called in between, which writes no hit
+returned_formula_152 0x021a2a98 passed : the kind has just been set to damage, and only the random draw is called in between, which writes no hit
 returned_formula_16 0x02199840 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_16 0x02199844 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_17 0x02199934 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_17 0x02199938 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_174 0x021a3ed8 passed : the kind has just been set to healing, and the only function called in between writes nothing
+returned_formula_174 0x021a3edc passed : the kind has just been set to healing, and the only function called in between writes nothing
+returned_formula_174 0x021a3ee0 passed : the kind has just been set to healing, and the only function called in between writes nothing
 returned_formula_18 0x02199a04 taken : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_19 0x02199acc taken : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_2 0x02198ba0 taken : the kind has just been set to damage, and the functions called in between write no hit
@@ -176,9 +347,117 @@ returned_formula_22 0x02199d24 taken : the kind has just been set to damage, and
 returned_formula_23 0x02199dec taken : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_24 0x02199eb4 taken : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_25 0x02199f7c taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_28 0x0219a140 equal : the kind has just been set to damage and the amount is at least one, with no call in between
+returned_formula_28 0x0219a144 passed : the kind has just been set to damage and the amount is at least one, with no call in between
+returned_formula_28 0x0219a14c passed : the kind has just been set to damage and the amount is at least one, with no call in between
+returned_formula_28 0x0219a150 passed : the kind has just been set to damage and the amount is at least one, with no call in between
+returned_formula_28 0x0219a154 taken : the kind has just been set to damage and the amount is at least one, with no call in between
+returned_formula_29 0x0219a3e0 passed : the kind has just been set to healing, and the only function called in between writes no hit
+returned_formula_29 0x0219a3e4 passed : the kind has just been set to healing, and the only function called in between writes no hit
+returned_formula_29 0x0219a3e8 passed : the kind has just been set to healing, and the only function called in between writes no hit
 returned_formula_3 0x02198c68 taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_30 0x0219a504 passed : the kind has just been set to healing, and the only function called in between writes no hit
+returned_formula_30 0x0219a508 passed : the kind has just been set to healing, and the only function called in between writes no hit
+returned_formula_30 0x0219a50c passed : the kind has just been set to healing, and the only function called in between writes no hit
+returned_formula_31 0x0219a68c passed : the kind has just been set to healing, and the only function called in between writes no hit
+returned_formula_31 0x0219a690 passed : the kind has just been set to healing, and the only function called in between writes no hit
+returned_formula_31 0x0219a694 passed : the kind has just been set to healing, and the only function called in between writes no hit
+returned_formula_32 0x0219a7c0 passed : the kind has just been set to healing, and the only function called in between writes no hit
+returned_formula_32 0x0219a7c4 passed : the kind has just been set to healing, and the only function called in between writes no hit
+returned_formula_32 0x0219a7c8 passed : the kind has just been set to healing, and the only function called in between writes no hit
+returned_formula_33 0x0219a968 equal : the kind has just been set to healing, and no function called in between writes a hit
+returned_formula_33 0x0219a96c passed : the kind has just been set to healing, and no function called in between writes a hit
+returned_formula_33 0x0219a970 passed : the kind has just been set to healing, and no function called in between writes a hit
+returned_formula_33 0x0219a974 passed : the kind has just been set to healing, and no function called in between writes a hit
+returned_formula_34 0x0219aa88 equal : the kind has just been set to healing, with no call in between
+returned_formula_34 0x0219aa8c passed : the kind has just been set to healing, with no call in between
+returned_formula_34 0x0219aa90 passed : the kind has just been set to healing, with no call in between
+returned_formula_34 0x0219aa94 passed : the kind has just been set to healing, with no call in between
+returned_formula_35 0x0219aba0 equal : the kind has just been set to healing, with no call in between
+returned_formula_35 0x0219aba4 passed : the kind has just been set to healing, with no call in between
+returned_formula_35 0x0219aba8 passed : the kind has just been set to healing, with no call in between
+returned_formula_35 0x0219abac passed : the kind has just been set to healing, with no call in between
 returned_formula_4 0x02198d30 taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_41 0x0219b194 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_41 0x0219b198 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_41 0x0219b19c passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_41 0x0219b1a0 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_42 0x0219b36c equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_42 0x0219b370 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_42 0x0219b374 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_42 0x0219b378 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_43 0x0219b598 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_43 0x0219b59c passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_43 0x0219b5a0 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_43 0x0219b5a4 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_44 0x0219b860 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_44 0x0219b864 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_44 0x0219b868 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_44 0x0219b86c taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_45 0x0219bad8 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_45 0x0219badc passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_45 0x0219bae0 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_45 0x0219bae4 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_45 0x0219bc00 equal : the defence was found under its limit just before, and only messages are written in between
+returned_formula_45 0x0219bc04 taken : the defence was found under its limit just before, and only messages are written in between
+returned_formula_46 0x0219bd2c equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_46 0x0219bd30 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_46 0x0219bd34 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_46 0x0219bd38 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_46 0x0219be20 equal : the defence was found under its limit just before, and only messages are written in between
+returned_formula_46 0x0219be24 taken : the defence was found under its limit just before, and only messages are written in between
+returned_formula_47 0x0219bfc4 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_47 0x0219bfc8 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_47 0x0219bfcc passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_47 0x0219bfd0 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_47 0x0219c178 equal : the defence was found above its floor just before, and only messages are written in between
+returned_formula_48 0x0219c2e0 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_48 0x0219c2e4 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_48 0x0219c2e8 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_48 0x0219c2ec taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_48 0x0219c44c equal : the defence was found above its floor just before, and only messages are written in between
+returned_formula_48 0x0219c450 taken : the defence was found above its floor just before, and only messages are written in between
+returned_formula_49 0x0219c58c equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_49 0x0219c590 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_49 0x0219c594 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_49 0x0219c598 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_49 0x0219c6b4 equal : the agility was found under its limit just before, and only messages are written in between
+returned_formula_49 0x0219c6b8 taken : the agility was found under its limit just before, and only messages are written in between
 returned_formula_5 0x02198df8 taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_50 0x0219c7cc equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_50 0x0219c7d0 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_50 0x0219c7d4 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_50 0x0219c7d8 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_50 0x0219c8c0 equal : the agility was found under its limit just before, and only messages are written in between
+returned_formula_50 0x0219c8c4 taken : the agility was found under its limit just before, and only messages are written in between
+returned_formula_51 0x0219ca54 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_51 0x0219ca58 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_51 0x0219ca5c passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_51 0x0219ca60 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_52 0x0219cd64 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_52 0x0219cd68 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_52 0x0219cd6c passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_52 0x0219cd70 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_53 0x0219d014 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_53 0x0219d018 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_53 0x0219d01c passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_53 0x0219d020 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_53 0x0219d13c equal : the wisdom was below the ceiling at the earlier test, and only the naming of a fighter is called in between, which writes no statistic
+returned_formula_53 0x0219d140 taken : the wisdom was below the ceiling at the earlier test, and only the naming of a fighter is called in between, which writes no statistic
+returned_formula_54 0x0219d254 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_54 0x0219d258 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_54 0x0219d25c passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_54 0x0219d260 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_54 0x0219d348 equal : the wisdom was below the ceiling at the earlier test, and only the naming of a fighter is called in between, which writes no statistic
+returned_formula_54 0x0219d34c taken : the wisdom was below the ceiling at the earlier test, and only the naming of a fighter is called in between, which writes no statistic
+returned_formula_55 0x0219d4dc equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_55 0x0219d4e0 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_55 0x0219d4e4 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_55 0x0219d4e8 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_56 0x0219d7f0 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_56 0x0219d7f4 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_56 0x0219d7f8 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_56 0x0219d7fc taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
 returned_formula_6 0x02198ee4 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_6 0x02198ee8 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_69 0x0219e424 equal : the kind has just been set to damage, and the functions called in between write no hit
