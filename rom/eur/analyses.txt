@@ -3,4 +3,12 @@ clang battle/mind/resistances.c ai_condition_112 core.DivideZero 1 : the origina
 clang battle/mind/resistances.c mean_of core.DivideZero 1 : a side with no counted foe gives the division of the original a count of zero
 clang battle/mind/resistances.c mean_over_standing core.DivideZero 1 : a side with no standing fighter gives the division of the original a count of zero
 clang battle/mind/strength.c overpowers core.DivideZero 2 : the original divides by both counts without a test, at 0x02208e1c, 0x02208e2c, 0x02208e3c, 0x0220b5d4, 0x0220b5e4 and 0x0220b5f4
+clang battle/target/ailing.c target_function_30 core.DivideZero 1 : nobody standing on the side divides by zero, as at 0x021e6e7c of the original
+clang battle/target/brisk.c target_function_52 core.DivideZero 1 : nobody standing on the other side divides by zero, as at 0x021eae7c of the original
+clang battle/target/hardiest.c target_function_144 core.DivideZero 1 : nobody standing on the other side divides by zero, as at 0x02201520 of the original
+clang battle/target/least_resistant.c target_function_66 core.DivideZero 1 : nobody standing on the side divides by zero, as at 0x021ee640 of the original
+clang battle/target/random.c aim_at_random core.DivideZero 1 : nobody standing on the side divides by zero, as at 0x021e2b98 and 0x021e2c48 of the original
+clang battle/target/resistance.c target_function_40 core.DivideZero 1 : nobody standing on the other side divides by zero, as at 0x021e885c of the original
+clang battle/target/skill.c aim_at_one_of core.DivideZero 1 : the original divides by the number of fighters counted, which nothing keeps above zero
+gcc battle/target/ailing.c is_worse analyzer-out-of-bounds 1 : no target yet and 9999 HP read past the eight fighters, as at 0x021e6e04 of the original
 gcc item/growth.c use_growth_item analyzer-null-dereference 1 : a kind outside 12 to 18 gives the address 0, which the original reads and writes at 0x021cd34c and 0x021cd35c
