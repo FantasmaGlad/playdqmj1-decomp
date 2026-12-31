@@ -1,3 +1,4 @@
+aim_by_skill 0x02203bd8 passed : the aim of a skill is at most three
 amend_damage 0x021be358 taken : an unsigned half-word never equals minus one
 amend_returned_damage 0x021be910 taken : an unsigned half-word never equals minus one
 estimate_high_physical 0x021879cc passed : a number above zero has no sign bit
@@ -498,6 +499,12 @@ returned_formula_98 0x0219f60c taken : the kind has just been set to damage, and
 returned_formula_99 0x0219f73c equal : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_99 0x0219f740 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_99 0x0219f744 passed : the kind has just been set to damage, and the functions called in between write no death
+sort_slots_down 0x022039bc taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
+sort_slots_down_then_up 0x022038a8 taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
+sort_slots_down_then_up 0x02203934 taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
+sort_slots_up 0x02203814 taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
+sort_slots_up_then_down 0x02203a50 taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
+sort_slots_up_then_down 0x02203adc taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
 takes_hold 0x021a7a70 passed : shift only takes 0, 1 or 2
 takes_hold 0x021a7ab0 passed : shift only takes 0, 1 or 2
 takes_hold 0x021a7af0 passed : shift only takes 0, 1 or 2
@@ -506,3 +513,20 @@ takes_hold 0x021a7b90 passed : shift only takes 0, 1 or 2
 takes_hold 0x021a7bd0 passed : shift only takes 0, 1 or 2
 takes_hold 0x021a7c10 passed : shift only takes 0, 1 or 2
 takes_hold 0x021a7c50 passed : shift only takes 0, 1 or 2
+target_function_129 0x02200b2c passed : the walk before asks the same two things of the same fighters, so one that passes both has already been taken there
+target_function_13 0x021e338c equal : a standing fighter that does not counter has already been taken by the second walk, or by the third when it is shrouded, so all those that this walk meets counter
+target_function_13 0x021e3390 taken : a standing fighter that does not counter has already been taken by the second walk, or by the third when it is shrouded, so all those that this walk meets counter
+target_function_142 0x02200ff4 passed : a fighter without any item has left before, so without a first item it has a second one
+target_function_142 0x022011d8 passed : a fighter without any item has left before, so without a first item it has a second one
+target_function_148 0x02202384 passed : a fighter without any item has left before, so without a first item it has a second one
+target_function_75 0x021f1310 taken : the hit points left to a fighter that a blow kills are brought to zero, and only such fighters are compared once one was kept, so the two sides of the comparison are zero
+target_function_75 0x021f1314 taken : the hit points left to a fighter that a blow kills are brought to zero, and only such fighters are compared once one was kept, so the two sides of the comparison are zero
+target_function_75 0x021f1358 taken : the hit points left to a fighter that a blow kills are brought to zero, and only such fighters are compared once one was kept, so the two sides of the comparison are zero
+target_function_75 0x021f135c taken : the hit points left to a fighter that a blow kills are brought to zero, and only such fighters are compared once one was kept, so the two sides of the comparison are zero
+target_function_75 0x021f1604 taken : the hit points left to a fighter that a blow kills are brought to zero, and only such fighters are compared once one was kept, so the two sides of the comparison are zero
+target_function_75 0x021f1608 taken : the hit points left to a fighter that a blow kills are brought to zero, and only such fighters are compared once one was kept, so the two sides of the comparison are zero
+target_function_75 0x021f164c taken : the hit points left to a fighter that a blow kills are brought to zero, and only such fighters are compared once one was kept, so the two sides of the comparison are zero
+target_function_75 0x021f1650 taken : the hit points left to a fighter that a blow kills are brought to zero, and only such fighters are compared once one was kept, so the two sides of the comparison are zero
+target_function_87 0x021f4850 passed : this walk is reached only when no fighter was counted, and the division by zero leaves a remainder of zero, so the first one standing is taken
+target_function_87 0x021f4854 passed : this walk is reached only when no fighter was counted, and the division by zero leaves a remainder of zero, so the first one standing is taken
+target_function_87 0x021f4858 passed : this walk is reached only when no fighter was counted, and the division by zero leaves a remainder of zero, so the first one standing is taken

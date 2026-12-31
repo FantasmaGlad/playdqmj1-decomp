@@ -10,7 +10,18 @@ buffer rotate_vector 0 12 : the function reads the three words of a vector
 buffer rotate_vector 1 36 : the function reads the nine words of a rotation
 buffer rotate_vector 2 12 : the function writes the three words of a vector
 buffer set_identity 0 36 : the function writes the nine words of a rotation
+buffer sort_slots_down 0 8 : the arrays that the callers pass from their stack hold eight entries
+buffer sort_slots_down 1 16 : the arrays that the callers pass from their stack hold eight entries
+buffer sort_slots_down_then_up 0 8 : the arrays that the callers pass from their stack hold eight entries
+buffer sort_slots_down_then_up 1 16 : the arrays that the callers pass from their stack hold eight entries
+buffer sort_slots_down_then_up 2 8 : the arrays that the callers pass from their stack hold eight entries
+buffer sort_slots_up 0 8 : the arrays that the callers pass from their stack hold eight entries
+buffer sort_slots_up 1 16 : the arrays that the callers pass from their stack hold eight entries
+buffer sort_slots_up_then_down 0 8 : the arrays that the callers pass from their stack hold eight entries
+buffer sort_slots_up_then_down 1 16 : the arrays that the callers pass from their stack hold eight entries
+buffer sort_slots_up_then_down 2 16 : the arrays that the callers pass from their stack hold eight entries
 parameter caster 0 7 : a battle holds eight fighters, every caller passes one of their places
+parameter listed 0 8 : condition, the original swaps past the arrays of eight entries of its callers with a larger number, and only the four sorts have this parameter
 parameter receiver 0 7 : condition and not a proof, the two callers pass one of the eight places or the guard of a side, not every writer of which was read, past them the original writes beyond its fighters, and only apply_result_to_fighter has this parameter
 parameter slot 0 7 : a battle holds eight fighters, and formula_158 and returned_formula_158 may pass a register never set
 parameter target 0 7 : a battle holds eight fighters, every caller passes one of their places

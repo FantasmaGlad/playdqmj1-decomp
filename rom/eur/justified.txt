@@ -118,6 +118,47 @@ ours returned_formula_99 72e1c1532f140354 strike_by_level_of_target+0xa0 passed 
 ours run_text_tag 528965338853f42e insert+0x20 taken : the tag is between 8 and 198 after the two comparisons above
 ours run_text_tag 528965338853f42e insert+0x24 entry-1,3,17,20,33,36,43,47,50,53,59,62,66,75,79,82,85,93,97,112,115,184,187 : choose_by_fighter and choose_by_thing answer these tags and never pass them on
 ours skill_limits f234fd9ac0946a38 memcpy+0x4 taken : the size of the structure copied is a constant
+ours target_function_12 7039a13e05ca0b5d target_function_12+0x178 stack-index : the read is of the first place of one of the two sides, in the battle and not on the stack
+ours target_function_12 7039a13e05ca0b5d target_function_12+0x1f0 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_12 7039a13e05ca0b5d target_function_12+0x1f8 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_12 7039a13e05ca0b5d target_function_12+0x2a0 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_12 7039a13e05ca0b5d target_function_12+0x2a8 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_12 7039a13e05ca0b5d target_function_12+0xb4 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_12 7039a13e05ca0b5d target_function_12+0xbc stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_123 da05c2d8013d63b9 target_function_123+0x350 taken : this walk is reached only when one before it took no fighter, and an empty range leaves at the first walk, so its range holds a slot
+ours target_function_123 da05c2d8013d63b9 target_function_123+0x4d8 taken : this walk is reached only when one before it took no fighter, and an empty range leaves at the first walk, so its range holds a slot
+ours target_function_123 da05c2d8013d63b9 target_function_123+0x558 taken : this walk is reached only when one before it took no fighter, and an empty range leaves at the first walk, so its range holds a slot
+ours target_function_123 da05c2d8013d63b9 target_function_123+0x5e8 taken : this walk is reached only when one before it took no fighter, and an empty range leaves at the first walk, so its range holds a slot
+ours target_function_127 8aa801365b70f9ce target_function_127+0xfc taken : this walk is reached only when one before it took no fighter, and an empty range leaves at the first walk, so its range holds a slot
+ours target_function_128 e0a650e1879f7d09 target_function_128+0x130 taken : this walk is reached only when one before it took no fighter, and an empty range leaves at the first walk, so its range holds a slot
+ours target_function_128 e0a650e1879f7d09 target_function_128+0x1c8 taken : this walk is reached only when one before it took no fighter, and an empty range leaves at the first walk, so its range holds a slot
+ours target_function_128 e0a650e1879f7d09 target_function_128+0x230 taken : this walk is reached only when one before it took no fighter, and an empty range leaves at the first walk, so its range holds a slot
+ours target_function_129 6a5fc8bc00de2e89 target_function_129+0x17c taken : this walk is reached only when one before it took no fighter, and an empty range leaves at the first walk, so its range holds a slot
+ours target_function_129 6a5fc8bc00de2e89 target_function_129+0x234 taken : this walk is reached only when one before it took no fighter, and an empty range leaves at the first walk, so its range holds a slot
+ours target_function_129 6a5fc8bc00de2e89 target_function_129+0x298 taken : this walk is reached only when one before it took no fighter, and an empty range leaves at the first walk, so its range holds a slot
+ours target_function_129 6a5fc8bc00de2e89 target_function_129+0x2c0 passed : the walk before asks the same two things of the same fighters, so one that passes both has already been taken there
+ours target_function_13 ceeb460c7d4c1a40 target_function_13+0x374 taken : a standing fighter that does not counter has already been taken by the second walk, or by the third when it is shrouded, so all those that this walk meets counter
+ours target_function_137 81fd308081d18994 target_function_137+0x58 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_137 81fd308081d18994 target_function_137+0x94 stack-index : the rank drawn is under the count of the fighters kept, four at most, and the array on the stack has eight entries
+ours target_function_137 81fd308081d18994 target_function_137+0xb8 stack-index : when nobody stands on the side, the place of the caster is written at the first entry of the array and read back from there
+ours target_function_144 d9d5d42f08f6f7a9 target_function_144+0x100 stack-index : with an opponent standing, the rank drawn is under the count of the fighters kept, four at most, and the array on the stack has eight entries; with none, the original divides by zero too, at 0x02201520
+ours target_function_144 d9d5d42f08f6f7a9 target_function_144+0x148 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_144 d9d5d42f08f6f7a9 target_function_144+0x90 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_145 d6396fe71544ea6d target_function_145+0x194 equal : an empty side leaves at the first walk, so the range of the second holds a place
+ours target_function_145 d6396fe71544ea6d target_function_145+0x1d4 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_145 d6396fe71544ea6d target_function_145+0x1dc stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_145 d6396fe71544ea6d target_function_145+0xe8 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_145 d6396fe71544ea6d target_function_145+0xf0 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_44 cfd7ba66b1a634ac target_function_44+0x140 passed : the second walk is reached only when the first took no fighter and drew nothing, so its range is the one already found to hold a slot
+ours target_function_87 9af0b9435350a4c7 target_function_87+0x1e4 equal : this walk is reached only when no fighter was counted, and the division by zero leaves a remainder of zero, so the first one standing is taken
+ours target_function_87 9af0b9435350a4c7 target_function_87+0x1e8 passed : this walk is reached only when no fighter was counted, and the division by zero leaves a remainder of zero, so the first one standing is taken
+result aim_at_attacker : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result aim_at_caster : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result aim_at_hurt_unraised : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result aim_at_hurt_unshielded : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result aim_at_most_damaged : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result aim_at_most_drained : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result aim_by_skill : it is reached by jumps from the table of the aims, whose readers discard the register
 result angle_of : the returns that compute an angle sign-extend its low half and the others load a constant that already fits a signed half
 result apply_function_0 : two functions call through the table, at 0x02196218 and 0x02196250, and neither reads the register that it returns
 result apply_function_1 : two functions call through the table, at 0x02196218 and 0x02196250, and neither reads the register that it returns
@@ -365,6 +406,41 @@ result formula_97 : run_skill_formula and run_item_formula call through the tabl
 result formula_98 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
 result formula_99 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
 result overlay1_0219663c : only functions of the table of the applied results call it, and hand its register back through apply_skill_result and apply_item_result, whose three callers write the register right after, at 0x021afb84, 0x021b58a8 and 0x021bc5f8
+result overlay1_022025a8 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_022025b4 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_022025c0 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_022025cc : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_022025d8 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_022025e4 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_022025f0 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_022025fc : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_02202608 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_02202614 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_02202620 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_022036d0 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_022036dc : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_022036e8 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_022036f4 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_02203700 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_0220370c : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_02203718 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_02203724 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_02203730 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_0220373c : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_02203748 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_02203754 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_02203760 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_0220376c : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_02203778 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_02203784 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_02203790 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_0220379c : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_022037a8 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_022037b4 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_022037c0 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_022037cc : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_022037d8 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result overlay1_022037e4 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result plain_attack : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
 result returned_apply_function_0 : apply_returned_result returns the register of its call through the table, and its only caller, at 0x021b7a10, writes it before any read
 result returned_apply_function_1 : apply_returned_result returns the register of its call through the table, and its only caller, at 0x021b7a10, writes it before any read
@@ -571,6 +647,143 @@ result returned_formula_97 : the function at 0x021987e0 returns the register of 
 result returned_formula_98 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
 result returned_formula_99 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
 result strike_target : its callers by name write the register before any read or hand it back through the table of the formulas, whose two callers write it before any read
+result target_function_0 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_1 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_10 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_100 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_101 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_102 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_103 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_104 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_105 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_106 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_107 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_108 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_109 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_11 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_110 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_111 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_112 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_113 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_114 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_115 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_116 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_117 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_118 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_119 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_12 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_120 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_121 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_122 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_123 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_124 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_125 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_126 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_127 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_128 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_129 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_13 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_130 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_131 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_132 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_133 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_134 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_135 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_136 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_137 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_138 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_139 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_14 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_140 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_141 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_142 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_143 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_144 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_145 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_146 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_147 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_148 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_15 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_16 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_17 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_18 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_19 : pick_target and aim_master_item call it through the table without reading the register, and target_function_57 only forwards to it
+result target_function_2 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_3 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_30 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_31 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_32 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_33 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_34 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_35 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_36 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_37 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_38 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_39 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_4 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_40 : pick_target and aim_master_item call it through the table without reading the register, and target_function_119 only forwards to it
+result target_function_41 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_42 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_43 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_44 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_45 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_46 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_47 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_48 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_49 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_5 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_50 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_51 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_52 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_53 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_54 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_55 : pick_target and aim_master_item call it through the table without reading the register, and target_function_106 and target_function_116 only forward to it
+result target_function_56 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_57 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_58 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_59 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_6 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_60 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_61 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_62 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_63 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_64 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_65 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_66 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_67 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_68 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_69 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_7 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_70 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_71 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_72 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_73 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_74 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_75 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_76 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_77 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_78 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_79 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_8 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_80 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_81 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_82 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_83 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_84 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_85 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_86 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_87 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_88 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_89 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_9 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_92 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_93 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_94 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_95 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_96 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_97 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_98 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_99 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 strict announce_refusal battle+0xa 0x021bd968 : the side goes to the text buffer, never to the battle
 strict announce_refusal battle+0xa 0x021bd974 : the name goes to the text buffer, never to the battle
 strict announce_refusal battle+0xa 0x021bd97c : the number of the skill goes to the text buffer, never to the battle
@@ -593,3 +806,15 @@ strict pass_status_gate battle+0x8 0x021bd554 : the name goes to the text buffer
 strict pass_status_gate battle+0x9 0x021bd4f8 : the stage is a pure computation, nothing is written
 strict pass_status_gate fighters[]+0x1ec 0x021bd554 : the name goes to the text buffer, never to the battle
 strict pay_mp battle+0x8 0x021bdad8 : the cost of a skill is computed from two tables and nothing is written
+strict roll_line_e roll_tiers_e+0x0 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
+strict roll_line_e roll_tiers_e+0x1c 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
+strict roll_line_e roll_tiers_e+0x20 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
+strict roll_line_e roll_tiers_e+0x24 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
+strict roll_line_e roll_tiers_e+0x38 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
+strict roll_line_e roll_tiers_e+0x4 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
+strict roll_line_e roll_tiers_e+0x40 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
+strict roll_line_e roll_tiers_e+0x40 0x021a7678 : the element is read from a table and nothing is written, and no code writes this constant table
+strict roll_line_e roll_tiers_e+0x42 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
+strict roll_line_e roll_tiers_e+0x42 0x021a7678 : the element is read from a table and nothing is written, and no code writes this constant table
+strict target_function_72 fighters[]+0xbf 0x021f02e8 : the draw writes the words of its generator only, never a fighter
+strict target_function_72 fighters[]+0xbf 0x021f049c : the draw writes the words of its generator only, never a fighter
