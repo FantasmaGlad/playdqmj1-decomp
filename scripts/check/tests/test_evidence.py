@@ -18,6 +18,8 @@ WEAKER: list[tuple[dict, str]] = [
     ({"verdict": "EQUAL"}, r"\.verdict has an unexpected value"),
     ({"seconds": 12}, r"\.seconds is not known"),
     ({"interface": "d" * 64}, r"the evidence is that of other prototypes or other bounds"),
+    ({"undefined": -1}, r"\.undefined is below 0"),
+    ({"endless": -1}, r"\.endless is below 0"),
     ({"infeasible": 6}, r"6 impossible outcomes, 0 in infeasible\.txt"),
     ({"simulated": {"cases": 40000, "reached": 5, "outcomes": 6}}, r"an outcome that is not reached"),
     ({"simulated": {"cases": 40000, "reached": 7, "outcomes": 6}}, r"more outcomes reached than there are in simulated"),
@@ -43,6 +45,8 @@ class Evidence(SampleCase):
                 self.assertRegex(self.refused("evidence"), cause)
         self.sample.prove("draw_below", mutants={"planted": 3, "refused": 2, "equivalent": 1, "justified": 0, "sites": 3})
         self.assertEqual(self.refused("evidence"), "")
+        self.sample.prove("draw_below", undefined=8, endless=4)
+        self.assertEqual(self.refused("evidence"), "")
         self.sample.prove("draw_below", verdict="PARTIAL", simulated={"cases": 1, "reached": 0, "outcomes": 6}, reviewed=None)
         self.assertEqual(self.refused("evidence"), "")
         self.sample.prove(*WRITTEN_FUNCTIONS)
@@ -56,8 +60,9 @@ class Evidence(SampleCase):
             (json.dumps(content | {"entries": entries[::-1]}), r"not sorted by address"),
             (json.dumps(content | {"entries": entries + entries[-1:]}), r"or one is given twice"),
             (json.dumps(content | {"module": "overlay0"}), r"it names the module overlay0"),
-            (json.dumps(content | {"schema": 2}), r"\$\.schema has an unexpected value"),
-            (json.dumps({"schema": 1, "module": "overlay1"}), r"\$\.entries is missing"),
+            (json.dumps(content | {"entries": [{key: each for key, each in entry.items() if key != "endless"} for entry in entries]}), r"\.endless is missing"),
+            (json.dumps(content | {"schema": 1}), r"\$\.schema has an unexpected value"),
+            (json.dumps({"schema": 2, "module": "overlay1"}), r"\$\.entries is missing"),
             (json.dumps([]), r"\$ is not of type object"),
             (kept[:-9], r"not JSON"),
             ("[" * 200000, r"not JSON"),

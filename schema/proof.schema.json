@@ -5,7 +5,7 @@
   "additionalProperties": false,
   "required": ["schema", "module", "entries"],
   "properties": {
-    "schema": { "const": 1 },
+    "schema": { "const": 2 },
     "module": { "enum": ["arm9", "arm9-itcm", "overlay0", "overlay1", "overlay2"] },
     "entries": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
   },
@@ -46,7 +46,7 @@
     "entry": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["address", "name", "key", "rules", "verdict", "simulated", "real", "infeasible", "bounds", "mutants", "object", "interface", "reviewed", "scenes"],
+      "required": ["address", "name", "key", "rules", "verdict", "simulated", "real", "infeasible", "undefined", "endless", "bounds", "mutants", "object", "interface", "reviewed", "scenes"],
       "properties": {
         "address": { "type": "string", "pattern": "^0x[0-9a-f]{8}$" },
         "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
@@ -56,6 +56,8 @@
         "simulated": { "$ref": "#/$defs/mode" },
         "real": { "$ref": "#/$defs/mode" },
         "infeasible": { "$ref": "#/$defs/count" },
+        "undefined": { "$ref": "#/$defs/count" },
+        "endless": { "$ref": "#/$defs/count" },
         "bounds": { "$ref": "#/$defs/count" },
         "mutants": { "$ref": "#/$defs/mutants" },
         "object": { "$ref": "#/$defs/digest" },
