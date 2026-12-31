@@ -9,6 +9,7 @@ from bounds import facts_in
 from elf import ALLOC, EXECUTE, FUNCTION, NOBITS, UNDEFINED, WRITE, Elf, ElfSymbol, Section, read_elf
 from gamemap import GameMap, Mapped, Place
 from report import Refusal, Refused
+from routines import PRODUCTS, ROUTINES
 from symbols import FOLDER, Symbols
 from tree import BUILD, Tree, object_of
 
@@ -236,7 +237,8 @@ def causes_of(each: Object, function: ElfSymbol, common: frozenset[str], game: G
     written = direct | {place for is_function, place in placed(each.symbols, targets) if is_function}
     faults = {place: replacement_fault(place, written, mapped, game) for place in sorted(excuse.replaced)}
     yield from (f"{EXCUSED} replaces {address:#010x} of {module}, {fault}" for (module, address), fault in faults.items() if fault)
-    yield from differences(written, mapped.calls - {place for place, fault in faults.items() if not fault})
+    gone = {place for place, fault in faults.items() if not fault}
+    yield from differences(written - products_of(gone, mapped), mapped.calls - gone)
 
 
 def indirect_causes(body: Body, mapped: Mapped, excuse: Excuse) -> Iterator[str]:
@@ -257,7 +259,14 @@ def replacement_fault(place: Place, written: set[Place], mapped: Mapped, game: G
     known = game.functions.get(place)
     if known is None or known.origin != LIBRARY:
         return f"whose origin in the map is {'unknown' if known is None else known.origin}, not {LIBRARY}"
+    if place not in ROUTINES:
+        return "which the compiler does not call by itself"
     return "which the object calls too" if place in written else ""
+
+
+def products_of(gone: set[Place], mapped: Mapped) -> set[Place]:
+    called = {address for _, address in mapped.calls}
+    return {PRODUCTS[place] for place in gone & PRODUCTS.keys() if PRODUCTS[place][1] not in called}
 
 
 def placed(symbols: Symbols, names: Iterable[str]) -> Iterator[tuple[bool, Place]]:

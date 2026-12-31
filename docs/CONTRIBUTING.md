@@ -46,7 +46,7 @@ A function of the game is written in C, in the folder of its part of the game, a
 
 1. The style is that of the Linux kernel: tabs of 8 columns, 80 columns, functions of 50 lines and three levels at most, no `goto`. There is no comment: a fact about the original belongs to its note in the map.
 2. Types, prototypes and variables are declared once, in `include/<part>/`. A structure, nested or not, has its size frozen by `SIZE_IS`. A union does not mix a pointer with another type, and a structure behind a pointer has a tag. A field that is not understood is named by its offset in hexadecimal: `unknown_1c`.
-3. A function calls what the original calls, no more and no less. It has as many indirect calls, or a line of `calls.txt` that says why not. A call to a library that the compiler replaces, as a division by a power of two that becomes a product, has its line there too: a call to the game or to the kit never has one. Its prototype has every argument that the original reads, and a parameter that the original never reads is named `unused`.
+3. A function calls what the original calls, no more and no less. It has as many indirect calls, or a line of `calls.txt` that says why not. A call to a routine of the compiler, listed in [routines.py](../scripts/check/routines.py), that the compiler replaces has its line there too: no other call ever has one. When that line names a division in `float` or `double`, the object may also call the multiplication of the same width, as for a division by a power of two. Its prototype has every argument that the original reads, and a parameter that the original never reads is named `unused`.
 4. No cast and no union turns a pointer into an address, and the address of a pointer is not given as that of another type, `void` included. No address becomes a pointer outside `include/system/hardware.h`.
 5. No string, no character constant, and no table of more than eight values, nor more than 32 bytes of tables in a function: they stay in the ROM, and the C declares them `extern`. The constants of an enumeration rise. No variable is `static`, unless it is `const`.
 6. `lib` and `system` depend on nothing else. Then come `graphics`, `sound` and `text`, then `monster`, `skill`, `item`, `save` and `script`, then `battle`, `field`, `menu` and `net`. A part includes headers of its own row or of a row before.
@@ -63,7 +63,7 @@ The order of reads, writes, calls and random draws is that of the original, and 
 | `domains.txt` | `<function or *> <base or @pointer> <step> <count> <offset> <length> <maximum> [mask] : <reason>` |
 | `infeasible.txt` | `<function> 0x<address> <outcome> : <reason>`, for an outcome of the original that no case can reach |
 | `justified.txt` | `result <function> : <reason>`, `strict <function> <cell> 0x<call> : <reason>`, `access <function> 0x<address> : <reason>`, `mutant <function> <16 hexadecimal digits> : <reason>` or `ours <function> <16 hexadecimal digits> <helper>+0x<offset> <outcome> : <reason>`, for an outcome of the compiled C that no case can reach |
-| `calls.txt` | `indirect <function> <calls of the object> [target ...] : <reason>`, with the functions that a pointer reaches when the original calls them by name, or `replaced <function> <module> 0x<address> : <reason>`, for a function that the map calls and says `library`, and that the object does not call |
+| `calls.txt` | `indirect <function> <calls of the object> [target ...] : <reason>`, with the functions that a pointer reaches when the original calls them by name, or `replaced <function> <module> 0x<address> : <reason>`, for a routine of the compiler that the map calls and that the object does not call |
 | `analyses.txt` | `<gcc or clang> <source> <function> <warning> <count> : <reason>` |
 | `data.txt` | `<module> 0x<address> <bytes> <symbol> [pointers : 0x<offset> ...]`, written by a program |
 
@@ -80,7 +80,9 @@ In a line `ours`, `<helper>` is `<function>` itself, another function of its com
 | `mask-<rank>` | `justified.txt` | a bit from 0 to 31 that a mask of eight bits at most picks alone |
 | `same-<rank>` | `justified.txt` | a mix, from 0 to 7, of the bits that a wider mask leaves out, or beyond three bits its two ends, as 0 and 15 |
 | `entry-<rank>` | `justified.txt` | an entry of a table, under 1024 |
-| `byte-<rank>` | `justified.txt` | a byte of a table that nothing reads |
+| `byte-<rank>` | `justified.txt` | a byte of a table that nothing reads, six digits at most |
+| `last-<rank>` | both | a side of a condition in the last turn of a loop: two digits at most in `infeasible.txt`, six in `justified.txt` |
+| `row-<rank>` | both | an address where an instruction loads a constant to compare: five digits at most in `infeasible.txt`, six in `justified.txt` |
 | `stack-index` | `justified.txt` | an access to the stack that is not followed |
 
 In `justified.txt`, the first two rows are followed by `:<helper>+0x<offset>` when several instructions may have set the flags, and a `<rank>` is a sorted list, as in `entry-1,3,7-9`. In `infeasible.txt`, each rank has its line.
