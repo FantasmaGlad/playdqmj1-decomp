@@ -8,6 +8,7 @@ ORIGINAL, COMPILED = "infeasible.txt", "justified.txt"
 BOTH, OURS = frozenset((ORIGINAL, COMPILED)), frozenset((COMPILED,))
 BYTE, PICKED, MIXED = "byte", "mask", "same"
 MOST_PICKED, ALL_MIXES, MOST_HOLES = 8, 8, 16
+SIX_DIGITS = 10**6
 PLACE = r"[\w.]+\+0x(?:0|[1-9a-f][0-9a-f]{0,7})"
 RANK = r"(?:0|[1-9]\d{0,6})"
 RUN = rf"{RANK}(?:-{RANK})?"
@@ -20,6 +21,10 @@ class Shape:
     is_fed: bool = False
     ranks: str = ""
     below: int = 0
+    below_original: int = 0
+
+    def limit(self, is_ours: bool) -> int:
+        return self.below if is_ours else self.below_original or self.below
 
 
 SHAPES = (
@@ -38,7 +43,9 @@ SHAPES = (
     Shape(PICKED, OURS, ranks="bits", below=32),
     Shape(MIXED, OURS, ranks="mixes", below=1 << MOST_HOLES),
     Shape("entry", OURS, ranks="entries", below=1024),
-    Shape(BYTE, OURS, ranks="bytes", below=1 << 20),
+    Shape(BYTE, OURS, ranks="bytes", below=SIX_DIGITS),
+    Shape("last", BOTH, ranks="sides", below=SIX_DIGITS, below_original=10**2),
+    Shape("row", BOTH, ranks="rows", below=SIX_DIGITS, below_original=10**5),
 )
 RANKED = {each.name: each for each in SHAPES if each.below}
 
@@ -64,10 +71,11 @@ def last_of(ranks: str) -> int:
     return runs_of(ranks)[-1][1]
 
 
-def causes_of_ranks(kind: str, ranks: str) -> Iterator[str]:
+def causes_of_ranks(kind: str, ranks: str, is_ours: bool) -> Iterator[str]:
     shape, runs = RANKED[kind], runs_of(ranks)
-    if not _are_sorted(ranks, runs) or runs[-1][1] >= shape.below:
-        yield f"the {shape.ranks} are not sorted ranks under {shape.below}, neighbours joined by a hyphen"
+    limit = shape.limit(is_ours)
+    if not _are_sorted(ranks, runs) or runs[-1][1] >= limit:
+        yield f"the {shape.ranks} are not sorted ranks under {limit}, neighbours joined by a hyphen"
     elif kind == PICKED and sum(high - low + 1 for low, high in runs) > MOST_PICKED:
         yield f"a mask picks {MOST_PICKED} bits at most, one by one"
     elif kind == MIXED and not _are_mixes(runs):

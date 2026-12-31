@@ -26,7 +26,7 @@ EXPECTED = {
     "calls.txt": "indirect <function> <calls of the object> [target ...] or replaced <function> <module> 0x<address>",
     "ranges.txt": "result <function> <min> <max>, parameter <name> <min> <max> or buffer <function> <rank> <bytes>",
     "domains.txt": "<function or *> <base or @pointer> <step> <count> <offset> <length> <maximum> [mask]",
-    "infeasible.txt": "<function> 0x<address> <taken, passed, equal, bit-rank or above-rank>",
+    "infeasible.txt": "<function> 0x<address> <taken, passed, equal, bit-rank, above-rank, last-rank or row-rank>",
     "justified.txt": "result <function>, strict <function> <cell> 0x<call>, access <function> 0x<address>, mutant <function> <16 digits> or ours <function> <16 digits> <place> <outcome>",
 }
 FORMS = {
@@ -114,7 +114,7 @@ class Bounds:
         if "low" in found and not LOWEST <= int(found["low"], 0) <= int(found["high"], 0) <= HIGHEST:
             yield "the bounds are not a range of 32 bits"
         if found.get("ranks"):
-            yield from causes_of_ranks(found["kind"], found["ranks"])
+            yield from causes_of_ranks(found["kind"], found["ranks"], "program" in found)
         if "program" in found and found["kind"] == BYTE:
             yield from self._table(function, found["place"], last_of(found["ranks"]))
         elif "program" in found:

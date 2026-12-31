@@ -24,6 +24,7 @@ CFLAGS := -mcpu=arm946e-s -marm -mfloat-abi=soft -mabi=aapcs -mthumb-interwork \
 	-Iinclude
 CLANGFLAGS := --target=armv5te-none-eabi -mfloat-abi=soft -fshort-enums -std=gnu11 \
 	-ffreestanding -nostdinc -fno-builtin -fwrapv -Iinclude
+ANALYSIS := --analyze --analyzer-output plist-multi-file
 
 CHECK := $(PYTHON) -B scripts/check --gcc '$(CC) $(CFLAGS)' --clang '$(CLANG) $(CLANGFLAGS)' \
 	--clang-format '$(CLANG_FORMAT)'
@@ -51,7 +52,7 @@ all: $(OBJECTS)
 	@$(if $(STALE),rm -f $(STALE))
 
 $(BUILD)/compiler: OPTIONS = $(CC) $(CFLAGS)
-$(BUILD)/analyzer: OPTIONS = $(CLANG) $(CLANGFLAGS)
+$(BUILD)/analyzer: OPTIONS = $(CLANG) $(CLANGFLAGS) $(ANALYSIS)
 $(BUILD)/compiler $(BUILD)/analyzer: force
 	@mkdir -p $(@D)
 	@{ $(firstword $(OPTIONS)) --version && echo '$(OPTIONS)'; } > $@.new
@@ -68,7 +69,7 @@ $(SARIFS): $(BUILD)/%.sarif: %.c $(BUILD)/%.o
 
 $(PLISTS): $(BUILD)/%.plist: %.c $(BUILD)/%.o $(BUILD)/analyzer
 	@echo 'analyse $< with clang' >&2
-	@$(CLANG) $(CLANGFLAGS) --analyze --analyzer-output plist $< -o $@
+	@$(CLANG) $(CLANGFLAGS) $(ANALYSIS) $< -o $@
 
 $(TYPED): $(DEBUG)/%.o: %.c $(BUILD)/%.o
 	@mkdir -p $(@D)

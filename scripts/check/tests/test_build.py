@@ -90,6 +90,29 @@ class Build(SampleCase):
         self.sample.make("clean")
         self.sample.make("all", "analyses")
 
+    def test_an_analysis_follows_a_helper_of_a_header(self) -> None:
+        path, reset = "include/lib/random.h", "\twheel->turns = 0;\n"
+        divides = "static inline u32 share_of(u32 whole, u32 count)\n{\n\treturn whole / count;\n}\n\n#endif\n"
+        gives = "static inline u32 none_of(u32 count)\n{\n\treturn count ? 0 : 0;\n}\n\n#endif\n"
+        for helper, code, function, place, fault in (
+            (divides, "\tif (!wheel->turns)\n\t\twheel->turns = share_of(8, wheel->turns);\n", "share_of", path, "whole / count"),
+            (gives, "\twheel->turns = 8 / none_of(wheel->turns);\n", "restart_wheel", WHEEL, "8 / none_of"),
+        ):
+            files = {path: WRITTEN[path].replace("#endif\n", helper), WHEEL: WRITTEN[WHEEL].replace(reset, code)}
+            line = files[place][: files[place].index(fault)].count("\n") + 1
+            source = "" if place == WHEEL else f", from {WHEEL}"
+            with self.subTest(function), self.written(files):
+                self.assertEqual(self.sample.refusals("analyses"), [f"{place}:{line}: clang, {function}, core.DivideZero: Division by zero{source}"])
+                with self.written({"rom/eur/analyses.txt": f"clang {WHEEL} {function} core.DivideZero 1 : a\n"}, built=False):
+                    self.assertEqual(self.sample.refusals("analyses"), [])
+
+    def test_another_form_of_report_makes_the_analysis_again(self) -> None:
+        makefile = (REPOSITORY / "Makefile").read_text(encoding="utf-8")
+        self.assertIn("plist-multi-file", makefile)
+        with self.written({"Makefile": makefile.replace("plist-multi-file", "plist")}, built=False):
+            self.assertIn("analyse battle/wheel.c with clang", self.sample.make("analyses"))
+        self.assertIn("analyse battle/wheel.c with clang", self.sample.make("analyses"))
+
     def test_a_fingerprint_holds_through_a_new_name_and_falls_with_the_code(self) -> None:
         before = self.fingerprints()
         with self.changed(SYMBOLS, "pick_slot", "choose_slot"):
