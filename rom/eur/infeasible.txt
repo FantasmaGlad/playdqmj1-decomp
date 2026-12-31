@@ -1,3 +1,7 @@
+ai_condition_161 0x0220b1d8 equal : one standing fighter was counted on this side, so its first place is below its end
+ai_condition_161 0x0220b1dc taken : one standing fighter was counted on this side, so its first place is below its end
+aim_at_afflicted 0x02202c78 passed : the fighter held was taken among those that carry one of the five ailments, so the last one tested is there when the others are not
+aim_at_afflicted 0x02202ccc passed : only a fighter with one of the five ailments is weighed, so the last one tested is there when the others are not
 aim_by_skill 0x02203bd8 passed : the aim of a skill is at most three
 amend_damage 0x021be358 taken : an unsigned half-word never equals minus one
 amend_returned_damage 0x021be910 taken : an unsigned half-word never equals minus one
@@ -196,16 +200,50 @@ formula_60 0x0218e1c4 passed : the kind has just been set to damage, with only t
 formula_60 0x0218e1c8 passed : the kind has just been set to damage, with only the draw called in between, which writes no hit
 formula_60 0x0218e1cc passed : the kind has just been set to damage, with only the draw called in between, which writes no hit
 learn_group_from_book 0x021cd660 equal : the value compared is one of seven codes and none of them is four
+move_battle_camera 0x021c3e84 equal : the step was just set to one, and overlay1_021c5c30 never clears it
+move_battle_camera 0x021c3e88 taken : the step was just set to one, and overlay1_021c5c30 never clears it
+move_battle_camera 0x021c3e8c taken : the step was just set to one, and overlay1_021c5c30 never clears it
+move_battle_camera 0x021c3eb4 equal : the step was just set to one, and overlay1_021c5d78 never clears it
+move_battle_camera 0x021c3eb8 taken : the step was just set to one, and overlay1_021c5d78 never clears it
+move_battle_camera 0x021c3ebc taken : the step was just set to one, and overlay1_021c5d78 never clears it
+move_battle_camera 0x021c3efc equal : the step was just set to one, and overlay1_021c5e84 never clears it
+move_battle_camera 0x021c3f00 taken : the step was just set to one, and overlay1_021c5e84 never clears it
+move_battle_camera 0x021c3f04 taken : the step was just set to one, and overlay1_021c5e84 never clears it
+move_battle_camera 0x021c3f48 equal : the step was just set to one, and overlay1_021c5e84 never clears it
+move_battle_camera 0x021c3f4c taken : the step was just set to one, and overlay1_021c5e84 never clears it
+move_battle_camera 0x021c3f50 taken : the step was just set to one, and overlay1_021c5e84 never clears it
+move_battle_camera 0x021c4120 equal : the step was just set to one, and overlay1_021c5388 never clears it
+move_battle_camera 0x021c4124 taken : the step was just set to one, and overlay1_021c5388 never clears it
+move_battle_camera 0x021c4128 taken : the step was just set to one, and overlay1_021c5388 never clears it
+move_battle_camera 0x021c4158 equal : the step was just set to one, and overlay1_021c547c never clears it
+move_battle_camera 0x021c415c taken : the step was just set to one, and overlay1_021c547c never clears it
+move_battle_camera 0x021c4160 taken : the step was just set to one, and overlay1_021c547c never clears it
+move_battle_camera 0x021c41a0 equal : the step was just set to one, and overlay1_021c5674 never clears it
+move_battle_camera 0x021c41a4 taken : the step was just set to one, and overlay1_021c5674 never clears it
+move_battle_camera 0x021c41a8 taken : the step was just set to one, and overlay1_021c5674 never clears it
+move_battle_camera 0x021c42bc equal : the step was just set to one, and overlay1_021c5f58 never clears it
+move_battle_camera 0x021c42c0 taken : the step was just set to one, and overlay1_021c5f58 never clears it
+move_battle_camera 0x021c42c4 taken : the step was just set to one, and overlay1_021c5f58 never clears it
+move_battle_camera 0x021c42f8 equal : the step was just set to one and the travel to zero, and overlay1_021c60ec clears the step only past the end of the travel
+move_battle_camera 0x021c42fc taken : the step was just set to one and the travel to zero, and overlay1_021c60ec clears the step only past the end of the travel
+move_battle_camera 0x021c4300 taken : the step was just set to one and the travel to zero, and overlay1_021c60ec clears the step only past the end of the travel
 normal_physical_damage 0x0218715c passed : a number above zero has no sign bit
 normal_physical_damage 0x0218717c passed : the halved gap is above zero, so the attack is above half the defence
 normal_physical_damage 0x021872ac taken : an unsigned half-word never equals minus one
 overlay1_02198900 0x02198a90 passed : the kind has just been set to damage, and the functions called in between write no hit
 overlay1_02198900 0x02198a94 passed : the kind has just been set to damage, and the functions called in between write no hit
 overlay1_02198900 0x02198a98 passed : the kind has just been set to damage, and the functions called in between write no hit
+overlay1_021c5954 0x021c5a44 passed : After the two comparisons before it leave only 82 and 83, and 82 has already branched away.
+overlay1_021c5954 0x021c5af4 passed : After the two comparisons before it leave only 82 and 83, and 82 has already branched away.
+overlay1_021db888 0x021dbb70 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
+overlay1_021ddb18 0x021dde04 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
+overlay1_02211554 0x02211624 equal : one standing fighter was found on this side, so its first place is below its end
+overlay1_02211554 0x02211628 taken : one standing fighter was found on this side, so its first place is below its end
 pass_status_gate 0x021bd588 taken : stunned is not zero at 0x021bd54c and 0x0203589c only writes the text buffer
 physical_damage 0x02187370 passed : a number above zero has no sign bit
 physical_damage 0x02187390 passed : the halved gap is above zero, so the attack is above half the defence
 physical_damage 0x02187444 taken : an unsigned half-word never equals minus one
+pick_scouting_target 0x021e2270 taken : an unsigned half-word that is not above zero at 0x021e2268 is zero
 power_between 0x021878c4 taken : an unsigned half-word never equals minus one
 power_of_skill 0x021876b0 taken : an unsigned half-word never equals minus one
 returned_formula_0 0x02198874 taken : the kind has just been set to damage, and the functions called in between write no hit
@@ -499,6 +537,9 @@ returned_formula_98 0x0219f60c taken : the kind has just been set to damage, and
 returned_formula_99 0x0219f73c equal : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_99 0x0219f740 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_99 0x0219f744 passed : the kind has just been set to damage, and the functions called in between write no death
+score_skill 0x02204da0 equal : fifty over the cost, less twice the cost, plus fifty is zero for no cost, and the division gives back fifty when the cost is zero
+sort_candidates 0x02204ac8 equal : the outer loop goes on only below its bound, and nothing changes the rank between its test and this one
+sort_candidates 0x02204acc taken : the outer loop goes on only below its bound, and nothing changes the rank between its test and this one
 sort_slots_down 0x022039bc taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
 sort_slots_down_then_up 0x022038a8 taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
 sort_slots_down_then_up 0x02203934 taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
@@ -519,6 +560,12 @@ target_function_13 0x021e3390 taken : a standing fighter that does not counter h
 target_function_142 0x02200ff4 passed : a fighter without any item has left before, so without a first item it has a second one
 target_function_142 0x022011d8 passed : a fighter without any item has left before, so without a first item it has a second one
 target_function_148 0x02202384 passed : a fighter without any item has left before, so without a first item it has a second one
+target_function_23 0x021e6310 equal : the list holds at least the caster after the fallback, so the count is never zero here
+target_function_23 0x021e6318 taken : the list holds at least the caster after the fallback, so the count is never zero here
+target_function_24 0x021e64a4 equal : the list holds at least the caster after the fallback, so the count is never zero here
+target_function_24 0x021e64ac taken : the list holds at least the caster after the fallback, so the count is never zero here
+target_function_25 0x021e6720 equal : the list holds at least the caster after the fallback, so the count is never zero here
+target_function_25 0x021e6728 taken : the list holds at least the caster after the fallback, so the count is never zero here
 target_function_75 0x021f1310 taken : the hit points left to a fighter that a blow kills are brought to zero, and only such fighters are compared once one was kept, so the two sides of the comparison are zero
 target_function_75 0x021f1314 taken : the hit points left to a fighter that a blow kills are brought to zero, and only such fighters are compared once one was kept, so the two sides of the comparison are zero
 target_function_75 0x021f1358 taken : the hit points left to a fighter that a blow kills are brought to zero, and only such fighters are compared once one was kept, so the two sides of the comparison are zero

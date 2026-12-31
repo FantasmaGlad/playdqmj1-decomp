@@ -68,6 +68,9 @@ void move_camera_target(struct camera *camera, s32 x, s32 y, s32 z);
 struct vector *camera_position(struct camera *camera, struct vector *to);
 struct vector *camera_target(struct camera *camera, struct vector *to);
 int arm9_0203f7d0(struct camera *camera, u8 value);
+bool arm9_02036488(const u8 *name, struct camera_path *path);
+bool arm9_020364ec(struct camera_path *path);
+int arm9_0203654c(struct camera_path *path);
 void draw_camera(struct draw_queue *queue, struct camera *camera, int place);
 
 #endif
