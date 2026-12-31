@@ -109,6 +109,7 @@ FIELD_AT(struct encounter, strengthening, 0x50);
 FIELD_AT(struct encounter, groups, 0x54);
 FIELD_AT(struct encounter_table, encounters, 0x4);
 
+extern const u8 encounter_path[];
 extern struct encounter_table encounter_table;
 
 bool load_encounters(void);

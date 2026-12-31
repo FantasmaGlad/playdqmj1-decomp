@@ -163,5 +163,6 @@ u32 known_group_rank(u16 group);
 int join_reserve(s16 index);
 void leave_reserve(int index);
 void leave_party(int rank);
+bool arm9_02063fb8(s16 index);
 
 #endif

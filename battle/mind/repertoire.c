@@ -1,6 +1,8 @@
 #include "battle/battle.h"
 #include "battle/fighter.h"
-#include "battle/mind.h"
+#include "battle/mind_conditions.h"
+#include "battle/mind_fighters.h"
+#include "battle/sides.h"
 #include "skill/skill.h"
 
 static bool knows_one_of_condition_110(int slot)
@@ -72,6 +74,17 @@ static bool some_healthier_foe_is_weak(void)
 			found = true;
 	}
 	return found;
+}
+
+int ai_condition_59(void)
+{
+	int skill;
+
+	for (skill = 72; skill <= 79; skill++) {
+		if (knows_skill(battle.chooser, (u8)skill))
+			return false;
+	}
+	return true;
 }
 
 int ai_condition_108(void)

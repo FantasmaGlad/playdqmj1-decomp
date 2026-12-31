@@ -1,6 +1,9 @@
 #include "battle/battle.h"
 #include "battle/fighter.h"
-#include "battle/mind.h"
+#include "battle/mind_conditions.h"
+#include "battle/mind_fighters.h"
+#include "battle/mind_sides.h"
+#include "battle/sides.h"
 
 #define LOW_MP 20
 
@@ -160,4 +163,9 @@ int ai_condition_75(void)
 int ai_condition_76(void)
 {
 	return some_other_ally(can_breathe_low_with_158_to_164);
+}
+
+int ai_condition_243(void)
+{
+	return fighters[battle.chooser].mp <= 5;
 }

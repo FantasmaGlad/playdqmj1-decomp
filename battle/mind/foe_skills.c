@@ -1,6 +1,9 @@
 #include "battle/battle.h"
 #include "battle/fighter.h"
-#include "battle/mind.h"
+#include "battle/mind_conditions.h"
+#include "battle/mind_fighters.h"
+#include "battle/mind_sides.h"
+#include "battle/sides.h"
 
 static bool knows_blow(int slot)
 {
@@ -68,12 +71,21 @@ static bool may_breathe(int slot)
 	return !fighters[slot].breath_sealed && knows_breath(slot);
 }
 
-static inline void ask_skills_between(int slot, int first, int last)
+static bool may_breathe_from_72_to_79(int slot)
 {
-	int skill;
+	return !fighters[slot].breath_sealed &&
+	       knows_breath_from_72_to_79(slot);
+}
 
-	for (skill = first; skill <= last; skill++)
-		knows_skill((u8)slot, skill);
+static bool knows_skill_from_158_to_164(int slot)
+{
+	return knows_skill_between(slot, 158, 164);
+}
+
+static bool may_use_skill_from_158_to_164(int slot)
+{
+	return !fighters[slot].dance_sealed &&
+	       knows_skill_from_158_to_164(slot);
 }
 
 static bool is_unsealed_without_late_spell(int slot)
@@ -174,4 +186,19 @@ int ai_condition_195(void)
 int ai_condition_196(void)
 {
 	return !some_foe_slot(knows_breath_from_72_to_79);
+}
+
+int ai_condition_197(void)
+{
+	return !some_foe_slot(may_breathe_from_72_to_79);
+}
+
+int ai_condition_199(void)
+{
+	return !some_foe_slot(knows_skill_from_158_to_164);
+}
+
+int ai_condition_200(void)
+{
+	return !some_foe_slot(may_use_skill_from_158_to_164);
 }

@@ -1,6 +1,8 @@
 #include "battle/battle.h"
+#include "battle/battle_states.h"
 #include "battle/fighter.h"
-#include "battle/mind.h"
+#include "battle/mind_conditions.h"
+#include "battle/mind_sides.h"
 
 static bool is_side_touched(int slot)
 {

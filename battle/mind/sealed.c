@@ -1,6 +1,6 @@
-#include "battle/battle.h"
 #include "battle/fighter.h"
-#include "battle/mind.h"
+#include "battle/mind_conditions.h"
+#include "battle/mind_sides.h"
 
 static bool is_spell_sealed(const struct fighter *foe)
 {

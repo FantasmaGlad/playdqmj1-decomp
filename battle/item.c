@@ -1,4 +1,8 @@
+#include "battle/aim_tables.h"
+#include "battle/aims.h"
 #include "battle/battle.h"
+#include "battle/battle_states.h"
+#include "battle/battle_steps.h"
 #include "battle/fighter.h"
 
 void aim_master_item(int slot)

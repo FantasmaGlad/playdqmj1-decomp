@@ -1,20 +1,11 @@
-#include "battle/battle.h"
 #include "battle/fighter.h"
-#include "battle/mind.h"
-
-static bool is_of_family_2(const struct fighter *foe)
-{
-	return foe->family == 2;
-}
+#include "battle/mind_conditions.h"
+#include "battle/mind_fighters.h"
+#include "battle/mind_sides.h"
 
 static bool is_of_family_8(const struct fighter *foe)
 {
 	return foe->family == 8;
-}
-
-static bool has_metal_body(const struct fighter *foe)
-{
-	return foe->traits.metal_body;
 }
 
 int ai_condition_181(void)

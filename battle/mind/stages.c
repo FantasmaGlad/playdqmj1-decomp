@@ -1,8 +1,6 @@
-#include "battle/battle.h"
 #include "battle/fighter.h"
-#include "battle/mind.h"
-
-#define HIGHEST_STATISTIC 999
+#include "battle/mind_conditions.h"
+#include "battle/mind_sides.h"
 
 static bool has_raised_attack(const struct fighter *fighter)
 {
@@ -77,6 +75,26 @@ static bool has_floored_agility(const struct fighter *ally)
 static bool has_floored_wisdom(const struct fighter *ally)
 {
 	return ally->wisdom_stage <= -1 && ally->wisdom <= 1;
+}
+
+static bool has_least_attack(const struct fighter *foe)
+{
+	return foe->attack_stage <= -2;
+}
+
+static bool has_least_defence(const struct fighter *foe)
+{
+	return foe->defence_stage <= -2 || foe->defence <= 1;
+}
+
+static bool has_least_agility(const struct fighter *foe)
+{
+	return foe->agility_stage <= -2 || foe->agility == 0;
+}
+
+static bool has_least_wisdom(const struct fighter *foe)
+{
+	return foe->wisdom_stage <= -2 || foe->wisdom == 0;
 }
 
 int ai_condition_85(void)
@@ -157,4 +175,24 @@ int ai_condition_154(void)
 int ai_condition_155(void)
 {
 	return some_foe(cannot_lower_wisdom);
+}
+
+int ai_condition_285(void)
+{
+	return every_foe(has_least_attack);
+}
+
+int ai_condition_286(void)
+{
+	return every_foe(has_least_defence);
+}
+
+int ai_condition_287(void)
+{
+	return every_foe(has_least_agility);
+}
+
+int ai_condition_288(void)
+{
+	return every_foe(has_least_wisdom);
 }

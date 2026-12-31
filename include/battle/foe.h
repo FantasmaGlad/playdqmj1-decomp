@@ -26,9 +26,9 @@ struct trainer {
 };
 
 struct foe_tables {
-	const void *encounter_file;
+	void *encounter_file;
 	const struct encounter *encounters;
-	const void *trainer_file;
+	void *trainer_file;
 	const struct trainer *trainers;
 };
 
@@ -50,5 +50,14 @@ FIELD_AT(struct foe_tables, trainers, 0xc);
 extern struct foe_tables foe_tables;
 extern u16 foe_species[4];
 extern u8 foe_name_suffixes[4];
+extern const u8 foe_encounter_path[];
+extern const u8 trainer_path[];
+extern const u32 ailment_odds[4];
+
+bool foes_share_species(void);
+bool load_foe_encounters(void);
+bool unload_foe_encounters(void);
+bool load_trainers(void);
+bool unload_trainers(void);
 
 #endif

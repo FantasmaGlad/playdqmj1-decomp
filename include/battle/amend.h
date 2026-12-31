@@ -9,6 +9,9 @@
 
 #define SKILL_98 98
 
+bool amend_damage(int target);
+bool amend_returned_damage(int slot);
+
 static inline bool shrink_on_metal(int receiver, int struck)
 {
 	s16 amount = hits[receiver].amount;
@@ -57,6 +60,18 @@ static inline bool apply_ceiling(int receiver)
 		return false;
 	hits[receiver].amount = skill_limits(battle.skill).ceiling;
 	return true;
+}
+
+static inline u32 scatter(int base, u32 range)
+{
+	return base * (draw_for_battle() % range) / 100;
+}
+
+static inline void settle_level_strike(int slot)
+{
+	apply_ceiling(slot);
+	if (hits[slot].amount < 0)
+		hits[slot].amount = 0;
 }
 
 #endif

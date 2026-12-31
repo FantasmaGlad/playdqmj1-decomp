@@ -1,6 +1,11 @@
 #include "battle/battle.h"
+#include "battle/battle_messages.h"
+#include "battle/battle_states.h"
+#include "battle/battle_steps.h"
 #include "battle/fighter.h"
-#include "battle/hit.h"
+#include "battle/power.h"
+#include "battle/sides.h"
+#include "battle/takes_hold.h"
 #include "lib/random.h"
 #include "skill/skill.h"
 
@@ -98,12 +103,12 @@ void clear_turn_protections(int slot)
 	drop_turn_protections(&fighters[slot]);
 }
 
-void announce_action(int skill, int caster, int target)
+void announce_action(int skill, int caster, int aimed)
 {
 	arm9_020677e8(fighters[caster].name, fighters[caster].species, 0);
 	(void)arm9_020677a0(first_slot_of(caster) != battle.first_slot[0]);
 	start_message();
-	battle.messages[0].number = overlay1_021dffa4(skill, caster, target);
+	battle.messages[0].number = overlay1_021dffa4(skill, caster, aimed);
 	if (battle.scouting[side_of(caster)] == SCOUTING_UNDER_WAY)
 		battle.messages[0].number = 0x1cc;
 	(void)arm9_02067994(skill);

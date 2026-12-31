@@ -1,14 +1,272 @@
-access fighter_from_monster 0x021c0780 : the two parents are copied whole, by half-words since the structure is aligned on them
-access fighter_from_monster 0x021c0784 : the two parents are copied whole, by half-words since the structure is aligned on them
-access fighter_from_monster 0x021c07b0 : the two parents are copied whole, by half-words since the structure is aligned on them
-access fighter_from_monster 0x021c07b4 : the two parents are copied whole, by half-words since the structure is aligned on them
 mutant ai_condition_108 97828a8c1ab5afbf : a battle holds eight fighters, so the count never reaches the sign bit of a byte
 mutant ai_condition_116 54955df85addc430 : adding or taking away four flips the same bit, the only one that the mask keeps
 mutant ai_condition_156 4d8f4949bd22f0a9 : adding or taking away four flips the same bit, the only one that the mask keeps
+ours estimate_high_power 3d42d752cb433e3b with_spread+0x14 negative : the level is a byte, so the power is 20 to 630 and its product with the percentage is never below zero
+ours estimate_low_power 9b23b085651dc966 with_spread+0x14 negative : the level is a byte, so the power is 20 to 630 and its product with the percentage is never below zero
+ours overlay1_02198900 e3169edd6294761d overlay1_02198900+0xc4 taken : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_0 5b0afad8f9181c37 returned_formula_0+0x48 taken : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_0 5b0afad8f9181c37 returned_formula_0+0x8c passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_10 015f0a90535ce98a returned_formula_10+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_11 015f0a90535ce98a returned_formula_11+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_118 914d44da21125bda returned_formula_118+0x68 taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_119 e25f6892147ababb returned_formula_119+0xb8 passed : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_12 015f0a90535ce98a returned_formula_12+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_120 e25f6892147ababb returned_formula_120+0xb8 passed : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_121 914d44da21125bda returned_formula_121+0x68 taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_122 e25f6892147ababb returned_formula_122+0xb8 passed : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_123 e25f6892147ababb returned_formula_123+0xb8 passed : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_124 914d44da21125bda returned_formula_124+0x68 taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_125 e25f6892147ababb returned_formula_125+0xb8 passed : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_126 e25f6892147ababb returned_formula_126+0xb8 passed : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_127 914d44da21125bda returned_formula_127+0x68 taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_128 e25f6892147ababb returned_formula_128+0xb8 passed : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_129 e25f6892147ababb returned_formula_129+0xb8 passed : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_13 015f0a90535ce98a returned_formula_13+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_130 9a8ac3e7d7c52b85 strike_caster_by_level+0x150 taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_131 1963ad60b61ba5cb strike_slot_by_level+0xec taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_132 c9c0ec7631ff6eee strike_slot_by_level+0xec taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_133 9a8ac3e7d7c52b85 strike_caster_by_level+0x150 taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_134 1963ad60b61ba5cb strike_slot_by_level+0xec taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_135 c9c0ec7631ff6eee strike_slot_by_level+0xec taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_136 9a8ac3e7d7c52b85 strike_caster_by_level+0x150 taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_137 1963ad60b61ba5cb strike_slot_by_level+0xec taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_138 c9c0ec7631ff6eee strike_slot_by_level+0xec taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_139 9a8ac3e7d7c52b85 strike_caster_by_level+0x150 taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_14 c183017481faae37 returned_formula_14+0x68 taken : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_140 1963ad60b61ba5cb strike_slot_by_level+0xec taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_141 c9c0ec7631ff6eee strike_slot_by_level+0xec taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_15 015f0a90535ce98a returned_formula_15+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_16 015f0a90535ce98a returned_formula_16+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_17 015f0a90535ce98a returned_formula_17+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_18 c183017481faae37 returned_formula_18+0x68 taken : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_19 c183017481faae37 returned_formula_19+0x68 taken : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_2 c183017481faae37 returned_formula_2+0x68 taken : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_20 c183017481faae37 returned_formula_20+0x68 taken : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_21 c183017481faae37 returned_formula_21+0x68 taken : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_22 c183017481faae37 returned_formula_22+0x68 taken : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_23 c183017481faae37 returned_formula_23+0x68 taken : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_24 c183017481faae37 returned_formula_24+0x68 taken : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_25 c183017481faae37 returned_formula_25+0x68 taken : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_3 c183017481faae37 returned_formula_3+0x68 taken : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_4 c183017481faae37 returned_formula_4+0x68 taken : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_5 c183017481faae37 returned_formula_5+0x68 taken : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_6 41458571b28f7c26 returned_formula_6+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_69 5463a266b1bfa2d7 breathe_on_slot+0x74 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_7 015f0a90535ce98a returned_formula_7+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_70 5463a266b1bfa2d7 breathe_on_slot+0x74 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_71 5463a266b1bfa2d7 breathe_on_slot+0x74 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_72 5463a266b1bfa2d7 breathe_on_slot+0x74 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_73 5463a266b1bfa2d7 breathe_on_slot+0x74 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_74 5463a266b1bfa2d7 breathe_on_slot+0x74 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_75 5463a266b1bfa2d7 breathe_on_slot+0x74 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_76 5463a266b1bfa2d7 breathe_on_slot+0x74 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_77 971c99eeaf9265cd spend_on_slot+0x70 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_8 015f0a90535ce98a returned_formula_8+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_9 015f0a90535ce98a returned_formula_9+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_98 047cf4215c5e50b0 returned_formula_98+0xb4 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_99 72e1c1532f140354 strike_by_level_of_target+0xa0 passed : the kind has just been set to damage, and the functions called in between write no death
 ours run_text_tag 528965338853f42e insert+0x20 taken : the tag is between 8 and 198 after the two comparisons above
 ours run_text_tag 528965338853f42e insert+0x24 entry-1,3,17,20,33,36,43,47,50,53,59,62,66,75,79,82,85,93,97,112,115,184,187 : choose_by_fighter and choose_by_thing answer these tags and never pass them on
 ours skill_limits f234fd9ac0946a38 memcpy+0x4 taken : the size of the structure copied is a constant
-result amount_at_stage : the amount received is a half-word and is given back untouched or cut to a half-word
+result angle_of : the returns that compute an angle sign-extend its low half and the others load a constant that already fits a signed half
+result arm9_0203636c : no caller by name reads the register it returns; formula_60, returned_formula_28 and 152, and the 34 returned formulas that end with overlay1_021a6314 are reached through tables, whose callers do not read it either, at 0x02188bc8, 0x021890b8 and 0x021b7420
+result estimate_high_physical : the only word is the result of amount_at_stage, at 0x02187bd8, which gives back its half-word untouched or cut to a half-word
+result estimate_high_power : the only word is the half-word of overlay1_021a9d98 shifted right by the barrier, at 0x02188778, which still fits a half-word
+result estimate_low_physical : the only word is the result of amount_at_stage, at 0x02188168, which gives back its half-word untouched or cut to a half-word
+result estimate_low_power : the only word is the half-word of overlay1_021a9d98 shifted right by the barrier, at 0x02188af0, which still fits a half-word
+result formula_10 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_100 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_103 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_104 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_105 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_106 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_107 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_108 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_109 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_11 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_110 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_111 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_112 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_113 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_114 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_115 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_116 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_117 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_118 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_119 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_12 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_120 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_121 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_122 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_123 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_124 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_125 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_126 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_127 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_128 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_129 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_13 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_130 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_131 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_132 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_133 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_134 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_135 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_136 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_137 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_138 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_139 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_14 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_140 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_141 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_145 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_146 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_15 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_16 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_17 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_18 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_19 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_2 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_20 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_21 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_22 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_23 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_24 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_25 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_3 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_4 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_5 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_6 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_69 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_7 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_70 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_71 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_72 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_73 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_74 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_75 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_76 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_77 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_8 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_80 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_81 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_82 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_83 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_84 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_85 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_86 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_87 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_88 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_89 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_9 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_90 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_91 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_92 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_93 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_94 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_95 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_96 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_97 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_98 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_99 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result plain_attack : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result returned_formula_0 : its callers by name go on without reading the register or hand it back through the same table, whose only caller, at 0x021b7420, does not read it
+result returned_formula_10 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_100 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_103 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_104 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_105 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_106 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_107 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_108 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_109 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_11 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_110 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_111 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_112 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_113 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_114 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_115 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_116 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_117 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_118 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_119 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_12 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_120 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_121 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_122 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_123 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_124 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_125 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_126 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_127 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_128 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_129 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_13 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_130 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_131 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_132 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_133 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_134 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_135 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_136 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_137 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_138 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_139 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_14 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_140 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_141 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_145 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_146 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_15 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_16 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_17 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_18 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_19 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_2 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_20 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_21 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_22 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_23 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_24 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_25 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_3 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_4 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_5 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_6 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_69 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_7 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_70 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_71 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_72 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_73 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_74 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_75 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_76 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_77 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_8 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_80 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_81 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_82 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_83 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_84 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_85 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_86 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_87 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_88 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_89 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_9 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_90 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_91 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_92 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_93 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_94 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_95 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_96 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_97 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_98 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_99 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result strike_target : its callers by name write the register before any read or hand it back through the table of the formulas, whose two callers write it before any read
 strict announce_refusal battle+0xa 0x021bd968 : the side goes to the text buffer, never to the battle
 strict announce_refusal battle+0xa 0x021bd974 : the name goes to the text buffer, never to the battle
 strict announce_refusal battle+0xa 0x021bd97c : the number of the skill goes to the text buffer, never to the battle
@@ -31,7 +289,3 @@ strict pass_status_gate battle+0x8 0x021bd554 : the name goes to the text buffer
 strict pass_status_gate battle+0x9 0x021bd4f8 : the stage is a pure computation, nothing is written
 strict pass_status_gate fighters[]+0x1ec 0x021bd554 : the name goes to the text buffer, never to the battle
 strict pay_mp battle+0x8 0x021bdad8 : the cost of a skill is computed from two tables and nothing is written
-strict roll_line_b line_b_chances[]+0x0 0x021a6d2c : the element is read from a table and nothing is written
-strict roll_line_b line_b_chances[]+0x0 0x021a6d64 : the draw writes its own counters, never this table
-strict roll_line_b tiers_immune[]+0x0 0x021a6d2c : the element is read from a table and nothing is written
-strict roll_line_b tiers_mirrored[]+0x0 0x021a6d2c : the table is in the ROM and nobody writes it

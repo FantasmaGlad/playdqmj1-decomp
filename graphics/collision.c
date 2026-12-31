@@ -1,29 +1,6 @@
 #include "graphics/collision.h"
+#include "graphics/triangle.h"
 #include "nintendo/math.h"
-
-static const void *chunk_data(const struct chunk_file *file, int index)
-{
-	const void *start = file;
-
-	return start + file->chunks[index].offset;
-}
-
-static bool encloses(const struct triangle *triangle,
-		     const struct vector *point)
-{
-	struct vector from = subtract(&triangle->corners[0], point);
-
-	for (int edge = 0; edge < 3; edge++) {
-		struct vector to =
-			subtract(&triangle->corners[(edge + 1) % 3], point);
-		struct vector turn = cross(&from, &to);
-
-		if (dot(&triangle->normal, &turn) < 0)
-			return false;
-		from = to;
-	}
-	return true;
-}
 
 static bool crosses(const struct ray *ray, const struct triangle *triangle,
 		    struct vector *hit)
