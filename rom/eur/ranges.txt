@@ -15,6 +15,7 @@ buffer load_edge_colors 0 16 : the size given to the copy is a constant of the f
 buffer load_fog_table 0 32 : the copy moves eight words and has no other size
 buffer normalize_vector 0 12 : both vectors hold three words, the next word of the caller is another variable
 buffer normalize_vector 1 12 : both vectors hold three words, the next word of the caller is another variable
+buffer overlay1_021a7e54 0 8 : a rule is returned whole, as two words
 buffer overlay1_021c622c 0 12 : the function writes the three words of a vector
 buffer overlay1_021c78d4 1 12 : the function writes the three words of a vector
 buffer read_joint_position 3 12 : the callee fills a vector of three words

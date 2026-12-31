@@ -1,13 +1,21 @@
 ai_condition_161 0x0220b1d8 equal : one standing fighter was counted on this side, so its first place is below its end
 ai_condition_161 0x0220b1dc taken : one standing fighter was counted on this side, so its first place is below its end
+aim_action 0x021b50c0 passed : only the numbers 35 and 36 reach this comparison, and both take the branch
+aim_action 0x021b5aec taken : a fighter has fallen here, and the first of them has set its place, which is never negative
+aim_action 0x021b5f54 taken : a fighter was counted here, and the first of them has set its place, which is never negative
+aim_action 0x021b5f80 taken : a fighter was counted here, and the first of them has set its place, which is never negative
 aim_at_afflicted 0x02202c78 passed : the fighter held was taken among those that carry one of the five ailments, so the last one tested is there when the others are not
 aim_at_afflicted 0x02202ccc passed : only a fighter with one of the five ailments is weighed, so the last one tested is there when the others are not
 aim_by_skill 0x02203bd8 passed : the aim of a skill is at most three
 amend_damage 0x021be358 taken : an unsigned half-word never equals minus one
 amend_returned_damage 0x021be910 taken : an unsigned half-word never equals minus one
+apply_action 0x021b6d3c taken : the only way here is the branch at 0x021b6d28, which is taken when the two places differ
+begin_action 0x021b3b8c passed : the two comparisons before keep the numbers from 39 to 41, and each of the three is tested
 draw_amounts 0x021c9a40 taken : the count is not zero at 0x021c9a30, and no writer takes it below zero, so one less is not negative
 draw_amounts 0x021c9a44 taken : the count is not zero at 0x021c9a30, and no writer takes it below zero, so one less is not negative
 draw_battle_menu 0x022153dc taken : the rank of a panel starts at zero and the loop leaves at eight, so it is never negative
+end_action 0x021bbe48 equal : the place read is seven at most, so the next one is eight at most, and eight is past the last fighter of the side that starts at zero, four on a side at most, which brings it back to four: the place compared is under eight
+end_action 0x021bbe4c passed : the place read is seven at most, so the next one is eight at most, and eight is past the last fighter of the side that starts at zero, four on a side at most, which brings it back to four: the place compared is under eight
 estimate_high_physical 0x021879cc passed : a number above zero has no sign bit
 estimate_high_physical 0x021879e8 passed : the halved gap is above zero, so the attack is above half the defence
 estimate_high_physical 0x02187e94 taken : an unsigned half-word never equals minus one
@@ -202,6 +210,7 @@ formula_60 0x0218e1c0 equal : the kind has just been set to damage, with only th
 formula_60 0x0218e1c4 passed : the kind has just been set to damage, with only the draw called in between, which writes no hit
 formula_60 0x0218e1c8 passed : the kind has just been set to damage, with only the draw called in between, which writes no hit
 formula_60 0x0218e1cc passed : the kind has just been set to damage, with only the draw called in between, which writes no hit
+gamble_critical 0x02186dbc passed : the draw keeps three bits and the table has eight entries
 learn_group_from_book 0x021cd660 equal : the value compared is one of seven codes and none of them is four
 load_enemy 0x021e1014 taken : the loop before it always leaves with six, below thirty
 load_teams 0x021c0914 taken : an unsigned byte is never below zero
@@ -242,6 +251,10 @@ normal_physical_damage 0x021872ac taken : an unsigned half-word never equals min
 overlay1_02198900 0x02198a90 passed : the kind has just been set to damage, and the functions called in between write no hit
 overlay1_02198900 0x02198a94 passed : the kind has just been set to damage, and the functions called in between write no hit
 overlay1_02198900 0x02198a98 passed : the kind has just been set to damage, and the functions called in between write no hit
+overlay1_021a9d98 0x021a9ec4 passed : shift only takes 0, 1 or 2
+overlay1_021a9d98 0x021a9f70 passed : shift only takes 0, 1 or 2
+overlay1_021aa0b4 0x021aa1e0 passed : shift only takes 0, 1 or 2
+overlay1_021aa0b4 0x021aa28c passed : shift only takes 0, 1 or 2
 overlay1_021c5954 0x021c5a44 passed : After the two comparisons before it leave only 82 and 83, and 82 has already branched away.
 overlay1_021c5954 0x021c5af4 passed : After the two comparisons before it leave only 82 and 83, and 82 has already branched away.
 overlay1_021db888 0x021dbb70 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
@@ -254,8 +267,30 @@ physical_damage 0x02187370 passed : a number above zero has no sign bit
 physical_damage 0x02187390 passed : the halved gap is above zero, so the attack is above half the defence
 physical_damage 0x02187444 taken : an unsigned half-word never equals minus one
 pick_scouting_target 0x021e2270 taken : an unsigned half-word that is not above zero at 0x021e2268 is zero
+plan_turn 0x021855e4 equal : the outer loop has just compared the same rank with the same count and found it below
+plan_turn 0x021855e8 taken : the outer loop has just compared the same rank with the same count and found it below
 power_between 0x021878c4 taken : an unsigned half-word never equals minus one
 power_of_skill 0x021876b0 taken : an unsigned half-word never equals minus one
+queue_skill_amount 0x021c9098 passed : the two comparisons before it leave a single skill, the one that is compared
+queue_skill_amount 0x021c909c passed : the two comparisons before it leave a single skill, the one that is compared
+queue_skill_amount 0x021c90a8 passed : the two comparisons before it leave a single skill, the one that is compared
+queue_skill_amount 0x021c90ac passed : the two comparisons before it leave a single skill, the one that is compared
+queue_skill_amount 0x021c90e4 passed : the two comparisons before it leave a single skill, the one that is compared
+queue_skill_amount 0x021c90e8 passed : the two comparisons before it leave a single skill, the one that is compared
+queue_skill_amount 0x021c9114 passed : the two comparisons before it leave a single skill, the one that is compared
+queue_skill_amount 0x021c9118 passed : the two comparisons before it leave a single skill, the one that is compared
+queue_skill_amount 0x021c9154 passed : the two comparisons before it leave a single skill, the one that is compared
+queue_skill_amount 0x021c9158 passed : the two comparisons before it leave a single skill, the one that is compared
+queue_skill_amount 0x021c9164 passed : the two comparisons before it leave a single skill, the one that is compared
+queue_skill_amount 0x021c9168 passed : the two comparisons before it leave a single skill, the one that is compared
+queue_skill_amount 0x021c9194 passed : the two comparisons before it leave a single skill, the one that is compared
+queue_skill_amount 0x021c9198 passed : the two comparisons before it leave a single skill, the one that is compared
+queue_skill_amount 0x021c9208 passed : the two comparisons before it leave a single skill, the one that is compared
+queue_skill_amount 0x021c920c passed : the two comparisons before it leave a single skill, the one that is compared
+resistance_rate 0x021a7d74 passed : shift only takes 0, 1 or 2
+resistance_rate 0x021a7db4 passed : shift only takes 0, 1 or 2
+resisted_power 0x021a9a88 passed : shift only takes 0, 1 or 2
+resisted_power 0x021a9ba8 passed : shift only takes 0, 1 or 2
 returned_formula_0 0x02198874 taken : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_0 0x021988cc passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_0 0x021988d0 passed : the kind has just been set to damage, and the functions called in between write no hit
@@ -554,6 +589,8 @@ run_loading 0x021c02cc taken : an unsigned byte is never below zero
 run_loading 0x021c02e0 passed : the byte is two at most and neither zero nor one, so it is two
 run_loading 0x021c0314 passed : the byte is above 64 and 65 at most, so it is 65
 run_menu_button 0x022185c8 taken : the instruction before it returns on the same flags
+run_skill_formula 0x02188d9c taken : an unsigned half-word never equals minus one
+run_skill_formula 0x02188fe4 taken : an unsigned half-word never equals minus one
 score_skill 0x02204da0 equal : fifty over the cost, less twice the cost, plus fifty is zero for no cost, and the division gives back fifty when the cost is zero
 sort_candidates 0x02204ac8 equal : the outer loop goes on only below its bound, and nothing changes the rank between its test and this one
 sort_candidates 0x02204acc taken : the outer loop goes on only below its bound, and nothing changes the rank between its test and this one
@@ -563,6 +600,15 @@ sort_slots_down_then_up 0x02203934 taken : the inner loop starts at the rank of 
 sort_slots_up 0x02203814 taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
 sort_slots_up_then_down 0x02203a50 taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
 sort_slots_up_then_down 0x02203adc taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
+start_target_side_effect 0x021dee04 passed : the script of the effect is the constant written at 0x021ded88, so the staging always runs, and the two other scripts were just cleared
+start_target_side_effect 0x021dee08 passed : the script of the effect is the constant written at 0x021ded88, so the staging always runs, and the two other scripts were just cleared
+start_target_side_effect 0x021dee0c passed : the script of the effect is the constant written at 0x021ded88, so the staging always runs, and the two other scripts were just cleared
+start_target_side_effect 0x021dee10 passed : the script of the effect is the constant written at 0x021ded88, so the staging always runs, and the two other scripts were just cleared
+start_target_side_effect 0x021dee14 passed : the script of the effect is the constant written at 0x021ded88, so the staging always runs, and the two other scripts were just cleared
+start_target_side_effect 0x021dee18 passed : the script of the effect is the constant written at 0x021ded88, so the staging always runs, and the two other scripts were just cleared
+start_target_side_effect 0x021dee1c passed : the script of the effect is the constant written at 0x021ded88, so the staging always runs, and the two other scripts were just cleared
+start_target_side_effect 0x021dee4c passed : the number was set at 0x021dedc0 or 0x021dedc4 to the one that means no sound
+start_target_side_effect 0x021dee60 passed : the number was set at 0x021dedc0 or 0x021dedc4 to the one that means no sound
 takes_hold 0x021a7a70 passed : shift only takes 0, 1 or 2
 takes_hold 0x021a7ab0 passed : shift only takes 0, 1 or 2
 takes_hold 0x021a7af0 passed : shift only takes 0, 1 or 2
@@ -594,3 +640,7 @@ target_function_75 0x021f1650 taken : the hit points left to a fighter that a bl
 target_function_87 0x021f4850 passed : this walk is reached only when no fighter was counted, and the division by zero leaves a remainder of zero, so the first one standing is taken
 target_function_87 0x021f4854 passed : this walk is reached only when no fighter was counted, and the division by zero leaves a remainder of zero, so the first one standing is taken
 target_function_87 0x021f4858 passed : this walk is reached only when no fighter was counted, and the division by zero leaves a remainder of zero, so the first one standing is taken
+target_must_change 0x021bf764 passed : the byte is from 39 to 41 and neither 39 nor 40, so it is 41
+tense_power 0x021a95b0 taken : an unsigned half-word never equals minus one
+use_item 0x021bc6a8 equal : a hit of that side landed, so the side has a first place before its end, and the call in between writes nothing
+use_item 0x021bc6ac taken : a hit of that side landed, so the side has a first place before its end, and the call in between writes nothing

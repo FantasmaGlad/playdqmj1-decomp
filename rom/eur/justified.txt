@@ -7,6 +7,7 @@ mutant ai_condition_116 54955df85addc430 : adding or taking away four flips the 
 mutant ai_condition_156 4d8f4949bd22f0a9 : adding or taking away four flips the same bit, the only one that the mask keeps
 mutant count_owned_of_species cc57d240bff2a639 : With the counter cleared in place of the index, the compiler takes the index as zero, and the only changed instruction clears a register on a path where it already holds zero.
 ours ai_condition_20 74fa0e2bec4b717d ai_condition_20+0x1c equal : the byte is shifted left by 24, so its low bits are zero and it never equals the constant
+ours begin_action 8759a0ed0cdda1f1 begin_action+0x128 equal : the compared word has just been shifted by twenty-four, so its low bits are clear and the constant has them set
 ours estimate_high_power 3d42d752cb433e3b with_spread+0x14 negative : the level is a byte, so the power is 20 to 630 and its product with the percentage is never below zero
 ours estimate_low_power 9b23b085651dc966 with_spread+0x14 negative : the level is a byte, so the power is 20 to 630 and its product with the percentage is never below zero
 ours formula_148 760f406c56b94a6f formula_148+0x114 taken : the compiled code comes here only when the condition was clear before the roll, and the roll writes no fighter
@@ -39,12 +40,14 @@ ours formula_60 d98d21c591ee70bb offer_mp_loss+0xbc passed : the kind has just b
 ours master_item_helps 3236f84be8fed3d3 has_dropped+0x14 negative : the ceiling is a halfword without a sign and the percentage is 70 at most, so their product is never below zero
 ours master_item_helps 3236f84be8fed3d3 needs_item+0x24 entry-8 : the item 9 has returned before the table is read
 ours overlay1_02198900 e3169edd6294761d overlay1_02198900+0xc4 taken : the kind has just been set to damage, and the functions called in between write no hit
+ours overlay1_021a64f0 005e3920cded5531 overlay1_021a64f0+0x14 mask-6-7 : the kind has six bits, so less two it only sets these two together with all the higher ones
 ours overlay1_021db888 cd57f06bfa5d6cee cast_blows+0x38 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
 ours overlay1_021ddb18 916c0b9f0f9197cd cast_blows+0x38 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
 ours overlay1_021dfb54 2d59574513e4843e overlay1_021dfb54+0x24 bit-30 : a number above 87 has already gone, so the rank counted from 58 is 29 at most
 ours overlay1_021e05f4 7f0dbde0ae302d19 overlay1_021e05f4+0x3c taken : only the skills 107 to 174 come here, so the rank counted from 107 is 67 at most
 ours overlay1_02211554 92252b8c7bb6b7a5 count_foes_felled_by_low_blow+0x30 taken : one standing fighter was found on this side, so its first place is below its end
 ours overlay1_02211740 3c4976e38bcfed22 overlay1_02211740+0x24 taken : the two comparisons before it leave only the skills from 32 to 41, which the table covers
+ours queue_skill_amount d755838667a8daef shows_no_amount+0x24 taken : the skill has just been found between 29 and 106, so its distance from 29 never exceeds 77
 ours returned_formula_0 5b0afad8f9181c37 returned_formula_0+0x48 taken : the kind has just been set to damage, and the functions called in between write no hit
 ours returned_formula_0 5b0afad8f9181c37 returned_formula_0+0x8c passed : the kind has just been set to damage, and the functions called in between write no hit
 ours returned_formula_10 015f0a90535ce98a returned_formula_10+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
@@ -166,6 +169,7 @@ ours target_function_145 d6396fe71544ea6d target_function_145+0xf0 stack-index :
 ours target_function_44 cfd7ba66b1a634ac target_function_44+0x140 passed : the second walk is reached only when the first took no fighter and drew nothing, so its range is the one already found to hold a slot
 ours target_function_87 9af0b9435350a4c7 target_function_87+0x1e4 equal : this walk is reached only when no fighter was counted, and the division by zero leaves a remainder of zero, so the first one standing is taken
 ours target_function_87 9af0b9435350a4c7 target_function_87+0x1e8 passed : this walk is reached only when no fighter was counted, and the division by zero leaves a remainder of zero, so the first one standing is taken
+ours use_item 16957239bbeb2d82 some_receiver_falls+0x108 passed : a hit of that side landed, so the side has a first place before its end, and the call in between writes nothing
 result aim_at_afflicted : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result aim_at_attacker : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result aim_at_caster : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
@@ -229,6 +233,7 @@ result close_in_on_target : the reader of the table of the camera scripts and ev
 result copy_bytes : the function returns with its source pointer moved on, or with the last half-word written when the size is odd, so the register carries no result
 result copy_halfwords : the routine leaves in the register the source that it received, and the word that holds its address serves a jump at 0x020042c4 and no table
 result copy_words : the loop of the kit leaves in the register the source moved past the words that it copied, so it carries no result
+result dispel_effects : 0x021b95ac and 0x021bb944 go on to a write of the register, and 0x02197e58 and 0x021a5a74 may return it through the tables called at 0x02196218, 0x02196250 and 0x021a3f7c, whose callers, at 0x021afb7c, 0x021b58a4, 0x021bc5f4 and 0x021b7a10, write it before any read
 result draw_window_text : no direct caller reads the register, which keeps what the last test of the function left
 result estimate_high_physical : the only word is the result of amount_at_stage, at 0x02187bd8, which gives back its half-word untouched or cut to a half-word
 result estimate_high_power : the only word is the half-word of overlay1_021a9d98 shifted right by the barrier, at 0x02188778, which still fits a half-word
@@ -355,6 +360,8 @@ result formula_201 : two functions call through the table of the formulas, at 0x
 result formula_202 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
 result formula_203 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
 result formula_204 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_205 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
+result formula_206 : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
 result formula_21 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
 result formula_22 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
 result formula_23 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
@@ -960,6 +967,7 @@ result returned_formula_97 : the function at 0x021987e0 returns the register of 
 result returned_formula_98 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
 result returned_formula_99 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
 result set_sprite_animation : the function never writes the register, which still holds the sprite that it received
+result skip_formula : run_skill_formula and run_item_formula call through the table, at 0x02188bc8 and 0x021890b8, and both write the register before any read
 result start_battle_scene : it is reached through the table of the scenes, whose only reader, arm9 0x0203e218, loads another value into the register after each of its two calls
 result strike_target : its callers by name write the register before any read or hand it back through the table of the formulas, whose two callers write it before any read
 result target_function_0 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
@@ -1134,11 +1142,39 @@ strict check_action_allowed battle+0xb 0x021bd6f8 : the flags are read from a ta
 strict check_action_allowed battle+0xb 0x021bd730 : the flags are read from a table and nothing is written
 strict check_action_allowed battle+0xb 0x021bd774 : the flags are read from a table and nothing is written
 strict check_action_allowed battle+0xb 0x021bd7ac : the flags are read from a table and nothing is written
+strict overlay1_021a6fb0 rate_tiers_5+0x0 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a6fb0 rate_tiers_5+0x14 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a6fb0 rate_tiers_5+0x1c 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a6fb0 rate_tiers_5+0x20 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a6fb0 rate_tiers_5+0x24 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a6fb0 rate_tiers_5+0x2c 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a6fb0 rate_tiers_5+0x34 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a6fb0 rate_tiers_5+0x4 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a6fb0 rate_tiers_5+0x40 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a6fb0 rate_tiers_5+0x42 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a6fb0 rate_tiers_5+0x46 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a6fb0 rate_tiers_5+0x4e 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a6fb0 rate_tiers_5+0xc 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a7448 rate_tiers_8+0x0 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a7448 rate_tiers_8+0x14 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a7448 rate_tiers_8+0x18 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a7448 rate_tiers_8+0x1c 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a7448 rate_tiers_8+0x20 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a7448 rate_tiers_8+0x24 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a7448 rate_tiers_8+0x34 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a7448 rate_tiers_8+0x4 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a7448 rate_tiers_8+0x40 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a7448 rate_tiers_8+0x42 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
+strict overlay1_021a7448 rate_tiers_8+0x4e 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
 strict pass_status_gate battle+0x8 0x021bd0ac : the cost of a skill is computed from two tables and nothing is written
 strict pass_status_gate battle+0x8 0x021bd554 : the name goes to the text buffer, never to the battle
 strict pass_status_gate battle+0x9 0x021bd4f8 : the stage is a pure computation, nothing is written
 strict pass_status_gate fighters[]+0x1ec 0x021bd554 : the name goes to the text buffer, never to the battle
 strict pay_mp battle+0x8 0x021bdad8 : the cost of a skill is computed from two tables and nothing is written
+strict resisted_power drained_tiers[]+0x0 0x021a99e4 : the element is read from a table and nothing is written
+strict resisted_power drained_tiers[]+0x0 0x021a9a30 : the class is read from a table and nothing is written
+strict resisted_power mirrored_tiers[]+0x0 0x021a99e4 : the element is read from a table and nothing is written
+strict resisted_power mirrored_tiers[]+0x0 0x021a9a30 : the class is read from a table and nothing is written
 strict roll_line_e roll_tiers_e+0x0 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
 strict roll_line_e roll_tiers_e+0x1c 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
 strict roll_line_e roll_tiers_e+0x20 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
@@ -1151,3 +1187,4 @@ strict roll_line_e roll_tiers_e+0x42 0x021a7640 : the element is read from a tab
 strict roll_line_e roll_tiers_e+0x42 0x021a7678 : the element is read from a table and nothing is written, and no code writes this constant table
 strict target_function_72 fighters[]+0xbf 0x021f02e8 : the draw writes the words of its generator only, never a fighter
 strict target_function_72 fighters[]+0xbf 0x021f049c : the draw writes the words of its generator only, never a fighter
+strict tense_power tension_percents[]+0x0 0x021a94a4 : the limits are read from a table and nothing is written
