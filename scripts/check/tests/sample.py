@@ -39,6 +39,8 @@ def evidence_of(known: Fingerprint, infeasible: int) -> dict:
         "simulated": mode,
         "real": mode,
         "infeasible": infeasible,
+        "undefined": 0,
+        "endless": 0,
         "bounds": 2,
         "mutants": {"planted": 10, "refused": 9, "equivalent": 1, "justified": 0, "sites": 30},
         "object": known.object,
@@ -110,7 +112,7 @@ class Sample:
             entry = evidence_of(prints[name], infeasible[name]) | changes
             entries.setdefault(symbol.module, []).append(entry)
         for module, kept in entries.items():
-            content = {"schema": 1, "module": module, "entries": kept}
+            content = {"schema": 2, "module": module, "entries": kept}
             self.write(f"proof/{module}.json", json.dumps(content))
 
     def same_code(self, folder: str) -> list[str]:

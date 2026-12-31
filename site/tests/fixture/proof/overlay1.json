@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "module": "overlay1",
  "entries": [
   {
@@ -19,6 +19,8 @@
     "outcomes": 6
    },
    "infeasible": 1,
+   "undefined": 0,
+   "endless": 0,
    "bounds": 0,
    "mutants": {
     "planted": 10,

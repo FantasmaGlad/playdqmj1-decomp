@@ -30,7 +30,8 @@ STYLE: list[Case] = [
     ("syntax", WHEEL, "{ 0, 2, 4 }", "{ 0, 2, 4, 5, 6, 7, 8, 9, 1 }", r"a table of 9 values, 8 at most"),
     ("syntax", WHEEL, "{ 0, 2, 4 }", "{ 0, 2, SLOTS, SLOTS, 1, 1, 1, 1, 1 }", r"a table of 9 values"),
     ("content", WHEEL, RESET, "\twheel->turns = 0x536c696d6553ULL >> 40;\n", r"more than 32 bits"),
-    ("content", WHEEL, RESET, "\twheel->turns = (u8)1.5;\n", r"1\.5 is not an integer"),
+    ("content", WHEEL, RESET, "\twheel->turns = (u8)0x1.8p0;\n", r"0x1\.8p0 is neither an integer nor a decimal constant"),
+    ("syntax", WHEEL, RESET, "\tstatic const double shares[] = { 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9 };\n\n\twheel->turns = shares[wheel->turns];\n", r"a table of 9 values, 8 at most"),
     ("format", WHEEL, RESET, "\twheel->turns=0;\n", r"wheel\.c:\d+: not formatted"),
 ]
 MEANING: list[Case] = [

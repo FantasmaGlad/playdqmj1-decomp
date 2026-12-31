@@ -42,6 +42,16 @@ class Limits(unittest.TestCase):
         self.assertEqual(refused(function("\ta = 0xffffffff;\n")), [])
         self.assertEqual(refused(function("\ta = 0x100000000;\n")), ["a constant of more than 32 bits"])
 
+    def test_a_decimal_constant_has_the_digits_of_thirty_two_bits(self) -> None:
+        for kept in ("0.8", "400.0", "0.25f", "4.294967295"):
+            self.assertEqual(refused(function(f"\ta = {kept};\n")), [], kept)
+        self.assertEqual(refused(function("\ta = 4.294967296;\n")), ["a constant of more than 32 bits"])
+        for strange in ("0x1.8p0", "1e5", "1.5e3", "1.5L", "0.8F", ".5", "5.", "0.8.1", "\u0660.\u0668"):
+            self.assertEqual(refused(function(f"\ta = {strange};\n")), [f"{strange} is neither an integer nor a decimal constant"])
+        longest = "1" * 5000 + ".5"
+        cause = f"{longest} is neither an integer nor a decimal constant"
+        self.assertEqual(refused(function(f"\ta = {longest};\n")), ["5015 columns, 80 at most", cause])
+
     def test_what_is_not_c_is_refused_with_its_line(self) -> None:
         for text, line in (("\n\n@", 3), ("void f(void)\n{\n\t(;\n}\n", 4), ("}\n", 1), ("/* open", 1), ("\\\n'", 2)):
             with self.assertRaises(Refused) as caught:
