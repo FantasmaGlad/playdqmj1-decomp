@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { PART_KINDS } from "../src/data/plan.ts";
+import { swatch } from "../src/drawing/textures.ts";
+import { LOCALES } from "../src/locales/index.ts";
 import { captures, page, PAGES, SAMPLE } from "./served.ts";
 
 const css = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
@@ -27,7 +29,7 @@ test("texts and drawings stand out in both themes", () => {
     const { ink = "", muted = "", ground = "", panel = "" } = theme;
     for (const surface of [ground, panel]) assert.ok(contrast(ink, surface) >= 7, `ink ${surface}`);
     assert.ok(contrast(muted, ground) >= 7);
-    for (const mark of ["located", "read", "traced", "written", "proven", "data", "raw", "reviewed"]) {
+    for (const mark of ["written", "proven", "unproven", "equal", "reviewed", "unreached", "done", "raw", "data"]) {
       assert.ok(contrast(theme[mark] ?? ground, ground) >= 3, `${mark} ${contrast(theme[mark] ?? ground, ground)}`);
     }
     for (const part of ["written", "proven"]) assert.ok(contrast(theme[part] ?? ground, theme["line"] ?? "") >= 4.5, `${part} on the rest of the bar`);
@@ -47,19 +49,19 @@ test("the bar has its ground, its border and its cut, and each part its own colo
   ]) assert.equal(css.split(`\n${rule}\n`).length, 2, rule);
 });
 
-test("the statuses go from light to dark, or from dark to light, one step at a time", () => {
+test("the states of the C go from light to dark, or from dark to light, one step at a time", () => {
   for (const theme of themes) {
-    const ladder = ["located", "read", "traced", "written", "proven"].map((status) => contrast(theme[status] ?? "#000", theme["ground"] ?? "#000"));
+    const ladder = ["unproven", "equal", "reviewed", "unreached", "done"].map((state) => contrast(theme[state] ?? "#000", theme["ground"] ?? "#000"));
     ladder.slice(1).forEach((value, rank) => assert.ok(value > (ladder[rank] ?? 0) * 1.2, String(ladder)));
   }
 });
 
-test("a status has a name and a texture of its own beside its color", () => {
+test("a state has a name and a texture of its own beside its color", () => {
   const legend = [...page("/").matchAll(/<li data-kind="(\w+)">.*?<path class="grain" d="([^"]*)".*?<b>([^<]+)<\/b>/g)];
-  assert.deepEqual(legend.map(([, kind]) => kind), PART_KINDS);
-  assert.equal(new Set(legend.map(([, , grain]) => grain)).size, PART_KINDS.length);
-  assert.equal(new Set(legend.map(([, , , name]) => name)).size, PART_KINDS.length);
-  for (const kind of PART_KINDS) assert.ok(css.includes(`.fill-${kind} {`), kind);
+  assert.deepEqual(legend.map(([, kind]) => kind), ["done", "raw", "none", "outside", "unknown", "data", "unattributed"]);
+  assert.equal(new Set(PART_KINDS.map(swatch).map((drawn) => /class="grain" d="([^"]*)"/.exec(drawn)?.[1])).size, PART_KINDS.length);
+  for (const { state, plan } of LOCALES) assert.equal(new Set([...Object.values(state), plan.data, plan.unattributed].map(({ name }) => name)).size, PART_KINDS.length);
+  for (const kind of PART_KINDS) assert.match(css, new RegExp(`\\.mark-${kind}[ ,]`), kind);
 });
 
 test("each page has one title, titles in order, a way past the menu and named tables", () => {

@@ -1,14 +1,15 @@
 import type { Atlas, ModuleMap } from "../map/atlas.ts";
-import { STATUSES } from "../map/contract.ts";
 import { defaultName, numberOf, titleOf } from "../map/modules.ts";
+import { standingOf, STATES, sumBy } from "../record/tally.ts";
 
-export const PART_KINDS = [...STATUSES, "data", "unattributed"] as const;
+export const PART_KINDS = [...STATES, "data", "unattributed"] as const;
 export type PartKind = (typeof PART_KINDS)[number];
 type Part = readonly [address: number, size: number, kind: PartKind, name?: string];
 
 export function partsOf({ module, facts, entries }: ModuleMap): Part[] {
-  const functions = entries.map(({ name, status, facts: { address, size } }): Part => {
-    const part = [numberOf(address), size, status] as const;
+  const functions = entries.map((entry): Part => {
+    const { name, facts: { address, size } } = entry;
+    const part = [numberOf(address), size, standingOf(entry)] as const;
     return name === defaultName(module, address) ? part : [...part, name];
   });
   const spans = (["data", "unattributed"] as const).flatMap((kind) =>
@@ -17,11 +18,7 @@ export function partsOf({ module, facts, entries }: ModuleMap): Part[] {
   return [...functions, ...spans].sort(([one], [other]) => one - other);
 }
 
-export function bytesByKind(module: ModuleMap): Record<PartKind, number> {
-  const bytes = Object.fromEntries(PART_KINDS.map((kind) => [kind, 0])) as Record<PartKind, number>;
-  for (const [, size, kind] of partsOf(module)) bytes[kind] += size;
-  return bytes;
-}
+export const bytesByKind = (module: ModuleMap): Record<PartKind, number> => sumBy(PART_KINDS, partsOf(module).map(([, size, kind]) => [kind, size]));
 
 export function planData(atlas: Atlas): string {
   const modules = atlas.modules.map((each) => ({

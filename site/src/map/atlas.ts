@@ -1,6 +1,6 @@
 import type { Library } from "../code/library.ts";
 import type { WrittenState } from "../code/proof.ts";
-import { type Facts, type FunctionFacts, type Note, type Origin, type Place, readContract, type Status, type StatusFile } from "./contract.ts";
+import { type Facts, type FunctionFacts, type Note, type Origin, type Place, readContract } from "./contract.ts";
 import { checkFacts, checkNotes, checkPlaces, extent } from "./coherence.ts";
 import type { Files } from "./lock.ts";
 import { defaultName, isDefaultName, MODULES, type ModuleId } from "./modules.ts";
@@ -13,7 +13,6 @@ export type Entry = {
   readonly facts: FunctionFacts;
   readonly note: Note | undefined;
   readonly origin: Origin;
-  readonly status: Status;
   readonly code: { readonly state: CodeState; readonly text: string; readonly file?: string };
   readonly callers: Entry[];
 };
@@ -25,7 +24,6 @@ export type ModuleMap = {
 };
 export type Atlas = {
   readonly revision: string | null;
-  readonly coreRevision: string | null;
   readonly modules: readonly ModuleMap[];
   readonly entries: readonly Entry[];
   readonly entryAt: (place: Place) => Entry | undefined;
@@ -35,26 +33,10 @@ export type Atlas = {
 export const keyOf = (module: string | null, address: string): string => `${module}/${address}`;
 export const pathTo = ({ module, facts }: Entry): string => `/${module}/${facts.address}/`;
 
-function statusesOf(file: StatusFile): Map<string, Status> {
-  const statuses = new Map<string, Status>();
-  for (const { module, address, value } of file.entries) {
-    const key = keyOf(module, address);
-    admit(!statuses.has(key), () => `map/status.json: ${key} has two statuses`);
-    statuses.set(key, value);
-  }
-  return statuses;
-}
-
 function group<T>(items: readonly T[], key: (item: T) => string): Map<string, T[]> {
   const groups = new Map<string, T[]>();
   for (const item of items) groups.set(key(item), [...(groups.get(key(item)) ?? []), item]);
   return groups;
-}
-
-function admitCore(entry: Entry): void {
-  const { status, note, module, facts } = entry;
-  if (status !== "written" && status !== "proven") return;
-  admit(note?.core !== undefined, () => `${keyOf(module, facts.address)}: ${status} without a function of the core`);
 }
 
 function admitNames(modules: readonly ModuleMap[]): void {
@@ -78,7 +60,7 @@ function admitOwnNames(entries: readonly Entry[]): void {
   }
 }
 
-function readModule(module: ModuleId, files: Files, statuses: ReadonlyMap<string, Status>, library: Library): ModuleMap {
+function readModule(module: ModuleId, files: Files, library: Library): ModuleMap {
   const name = `map/${module}/facts.json`;
   const facts = readContract("facts", files.get(name) ?? refuse(`${name} is missing`), name);
   checkFacts(facts, module);
@@ -95,7 +77,6 @@ function readModule(module: ModuleId, files: Files, statuses: ReadonlyMap<string
       facts: fact,
       note,
       origin: note?.origin.value ?? "unknown",
-      status: statuses.get(key) ?? refuse(`${key} has no status`),
       code: library.code.get(key) ?? { state: "none", text: "" },
       callers: [],
     };
@@ -106,18 +87,14 @@ function readModule(module: ModuleId, files: Files, statuses: ReadonlyMap<string
 export function buildAtlas(revision: string | null, files: Files, library: Library): Atlas {
   if (revision === null) {
     admit(library.code.size === 0, () => "code/ holds a function and map.lock pins no map");
-    return { revision, coreRevision: null, modules: [], entries: [], entryAt: () => undefined, notesAt: () => [] };
+    return { revision, modules: [], entries: [], entryAt: () => undefined, notesAt: () => [] };
   }
-  const status = readContract("status", files.get("map/status.json") ?? refuse("map/status.json is missing"), "map/status.json");
-  const statuses = statusesOf(status);
   const present = MODULES.filter((module) => [...files.keys()].some((path) => path.startsWith(`map/${module}/`)));
-  const modules = present.map((module) => readModule(module, files, statuses, library));
+  const modules = present.map((module) => readModule(module, files, library));
   const entries = modules.flatMap((module) => module.entries);
   const byKey = new Map(entries.map((entry) => [keyOf(entry.module, entry.facts.address), entry]));
-  for (const key of statuses.keys()) admit(byKey.has(key), () => `map/status.json: ${key} is not a function`);
   admitNames(modules);
   admitOwnNames(entries);
-  entries.forEach(admitCore);
   checkPlaces(modules.map(({ facts }) => facts));
   for (const entry of entries) {
     for (const { module, address } of entry.facts.calls) byKey.get(keyOf(module, address))?.callers.push(entry);
@@ -128,7 +105,6 @@ export function buildAtlas(revision: string | null, files: Files, library: Libra
   );
   return {
     revision,
-    coreRevision: status.core_revision,
     modules,
     entries,
     entryAt: ({ module, address }) => byKey.get(keyOf(module, address)),

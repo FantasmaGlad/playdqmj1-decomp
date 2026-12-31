@@ -1,9 +1,9 @@
 {
-  type Row = readonly [path: string, name: string, summary: string];
+  type Row = readonly [path: string, name: string, summary: string, state: string];
   type Bucket = readonly (readonly [word: string, steps: readonly number[]])[];
   type Manifest = { readonly keys: readonly string[]; readonly common: readonly string[]; readonly rows: number };
   type Found = { readonly count: number; readonly rows: readonly Row[] };
-  type View = { readonly field: HTMLElement; readonly input: HTMLInputElement; readonly outcome: HTMLElement; readonly results: HTMLElement };
+  type View = { readonly field: HTMLElement; readonly input: HTMLInputElement; readonly outcome: HTMLElement; readonly results: HTMLElement; readonly states: Readonly<Record<string, string>> };
   const WORD_KEY = 3;
   const LEAST = 2;
   const ADDRESS_KEY = 5;
@@ -81,21 +81,21 @@
   const say = (text = "", values: Readonly<Record<string, number>> = {}): string =>
     text.replaceAll(/\{(\w+)\}/g, (whole, name: string) => values[name]?.toLocaleString(document.documentElement.lang) ?? whole);
 
-  const item = ([path, name, summary]: Row): HTMLElement => {
+  const item = ([path, name, summary, state]: Row, states: Readonly<Record<string, string>>): HTMLElement => {
     const line = document.createElement("li");
     const link = document.createElement("a");
     link.href = path;
     link.textContent = name;
     const where = document.createElement("span");
     where.className = "where";
-    where.textContent = path.split("/").filter((part) => part !== "").join(" ");
+    where.textContent = [...path.split("/").filter((part) => part !== ""), states[state] ?? state].join(" ");
     line.append(link, " ", where, ...(summary === "" ? [] : [" ", summary]));
     return line;
   };
 
-  const show = ({ outcome, results }: View, text: string, rows: readonly Row[] = []): void => {
+  const show = ({ outcome, results, states }: View, text: string, rows: readonly Row[] = []): void => {
     outcome.textContent = text;
-    results.replaceChildren(...rows.map(item));
+    results.replaceChildren(...rows.map((row) => item(row, states)));
   };
 
   const summary = (labels: DOMStringMap, count: number): string => {
@@ -129,5 +129,8 @@
   const input = root?.querySelector<HTMLInputElement>("input");
   const outcome = root?.querySelector<HTMLElement>(".outcome");
   const results = root?.querySelector<HTMLElement>(".results");
-  if (root && source && field && input && outcome && results) start(root.dataset, { field, input, outcome, results }, new Index(source));
+  if (root && source && field && input && outcome && results) {
+    const states = JSON.parse(root.dataset["states"] ?? "{}") as Record<string, string>;
+    start(root.dataset, { field, input, outcome, results, states }, new Index(source));
+  }
 }

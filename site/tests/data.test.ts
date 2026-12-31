@@ -12,14 +12,14 @@ const source = (island: string): string => captures(page("/"), new RegExp(`src="
 
 test("the plan holds every byte of each module once, in order", () => {
   const { kinds, modules } = json<{ kinds: string[]; modules: { id: string; start: number; parts: [number, number, string?][] }[] }>(source("plan"));
-  assert.deepEqual(kinds, ["located", "read", "traced", "written", "proven", "data", "unattributed"]);
+  assert.deepEqual(kinds, ["done", "unreached", "reviewed", "equal", "written", "raw", "none", "outside", "unknown", "data", "unattributed"]);
   for (const { module, facts } of sampleAtlas().modules) {
     const drawn = modules.find(({ id }) => id === module) ?? assert.fail(module);
     assert.equal(drawn.start, Number(facts.image.address));
     assert.equal(drawn.parts.reduce((total, [size]) => total + size, 0), facts.image.size);
   }
   const overlay = modules.find(({ id }) => id === "overlay1");
-  assert.deepEqual(overlay?.parts, [[0x40, 1, "restart_wheel"], [0x80, 4, "pick_weighted_slot"], [0x40, 2], [0x100, 5]]);
+  assert.deepEqual(overlay?.parts, [[0x40, 5, "restart_wheel"], [0x80, 0, "pick_weighted_slot"], [0x40, 8], [0x100, 9]]);
   for (const module of sampleAtlas().modules) assert.equal(totalOf(bytesByKind(module)), module.facts.image.size);
 });
 
@@ -27,7 +27,12 @@ test("the search index finds a function by its address and by each word", () => 
   const index = source("search");
   const { keys, common, rows } = json<{ keys: string[]; common: string[]; rows: number }>(index);
   const file = <T>(name: string): T => json<T>(index.replace("index.json", `${name}.json`));
-  const paths = file<[string][]>("rows-0").map(([path]) => path);
+  const found = file<[string, string, string, string][]>("rows-0");
+  const paths = found.map(([path]) => path);
+  assert.deepEqual(
+    found.map(([, , , state]) => state),
+    ["outside", "none", "unknown", "unknown", "raw", "done", "unknown", "unknown"],
+  );
   assert.ok(paths.length <= rows);
   const bucket = (key: string): string[] => {
     const ranks = new Set<number>();
@@ -46,9 +51,9 @@ test("the search index finds a function by its address and by each word", () => 
   assert.equal([...SAMPLE.keys()].filter((path) => path.startsWith("/search/")).length, keys.length + 2);
 });
 
-test("the downloads are the files of the map, unchanged", () => {
-  for (const [path, text] of filesOf(written())) assert.equal(SAMPLE.get(path.replace("map/", "/data/")), text);
-  for (const kind of ["facts", "notes", "status"]) {
+test("the downloads are the files of the map, unchanged, without the scale of another program", () => {
+  for (const [path, text] of filesOf(written())) assert.equal(SAMPLE.get(path.replace("map/", "/data/")), path === "map/status.json" ? undefined : text, path);
+  for (const kind of ["facts", "notes", "progress"]) {
     const name = `${kind}.schema.json`;
     assert.equal(SAMPLE.get(`/data/schema/${name}`), readFileSync(new URL(`../../schema/${name}`, import.meta.url), "utf8"));
   }

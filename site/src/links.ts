@@ -11,4 +11,3 @@ export const STYLE_GUIDE = `${CONTRIBUTING}#c`;
 export const MERGED = `${SOURCE}/pulls?q=is%3Apr+is%3Amerged`;
 export const MAP = "https://github.com/FantasmaGlad/playdqmj1-reverse";
 export const SCENES = `${MAP}/tree/main/scenes/library`;
-export const CORE = "https://github.com/FantasmaGlad/playdqmj1-core";

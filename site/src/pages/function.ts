@@ -1,10 +1,11 @@
 import { escape } from "../escape.ts";
-import { CORE, MAP, SOURCE } from "../links.ts";
+import { SOURCE } from "../links.ts";
 import { DEFAULT_LOCALE } from "../locales/index.ts";
 import { amount } from "../locales/words.ts";
 import { type Atlas, type CodeState, type Entry, holders, pathTo } from "../map/atlas.ts";
 import type { Place } from "../map/contract.ts";
 import { titleOf } from "../map/modules.ts";
+import { standingOf } from "../record/tally.ts";
 import { code, link, shorten, terms } from "./html.ts";
 import type { Page } from "./page.ts";
 
@@ -36,25 +37,16 @@ function reached(atlas: Atlas, place: Place): string {
   return `${name}${code(address)} <span class="where">${titleOf(module)}</span>`;
 }
 
-function rust({ coreRevision }: Atlas, { note, status }: Entry): string {
-  const written = note?.core;
-  if (written === undefined) return "None.";
-  if (status !== "written" && status !== "proven") return code(written);
-  return link(`${CORE}/blob/${coreRevision}/${written.replace(/::.*$/, "")}`, written);
-}
-
-function identity(atlas: Atlas, entry: Entry): string {
-  const { module, facts, note, origin, status } = entry;
+function identity(entry: Entry): string {
+  const { module, facts, note, origin } = entry;
   const { jpn } = facts.regions;
   const pairs: [string, string][] = [
     ["Module", link(`/${module}/`, titleOf(module))],
     ["European address", code(facts.address)],
     ["Size", `${amount(locale, facts.size)} bytes, ${facts.mode === "arm" ? "ARM" : "Thumb"} instructions`],
-    ["Status", `<b>${locale.status[status].name}</b>. ${escape(locale.status[status].meaning)}`],
+    ["State", `<b>${escape(locale.state[standingOf(entry)].name)}</b>`],
     ["Origin", `<b>${locale.origin[origin].name}</b>. ${escape(note?.origin.evidence ?? locale.origin[origin].meaning)}`],
-    ["Rust equivalent", rust(atlas, entry)],
   ];
-  if (note?.bench !== undefined) pairs.push(["Evidence", `Case ${code(note.bench)} of the ${link(`${MAP}/tree/${atlas.revision}/diff-harness`, "test bench")}`]);
   if (jpn !== undefined) pairs.push(["Japanese address", `${code(jpn.address)}, ${amount(locale, jpn.size)} bytes`]);
   return terms(pairs);
 }
@@ -76,10 +68,10 @@ function linked(atlas: Atlas, entry: Entry): string {
 function codeOf(atlas: Atlas, entry: Entry): string {
   const { state, file } = entry.code;
   if (file === undefined) {
-    const reason = entry.origin === "game" ? locale.code.none.meaning : locale.origin[entry.origin].meaning;
+    const reason = entry.origin === "game" ? locale.state.none.meaning : locale.origin[entry.origin].meaning;
     return section("Code", `<p>${escape(reason)}</p>`);
   }
-  const { name, meaning } = locale.code[state];
+  const { name, meaning } = locale.state[state];
   const heading = state === "raw" ? "Draft" : "C";
   return section(
     heading,
@@ -107,7 +99,7 @@ export function functionPage(atlas: Atlas, entry: Entry): Page {
     main: [
       `<h1>${escape(name)}</h1>`,
       `<p class="lead">${escape(lead)}</p>`,
-      identity(atlas, entry),
+      identity(entry),
       codeOf(atlas, entry),
       ...described(entry),
       section(`Called by (${entry.callers.length})`, list(entry.callers.map(reference))),

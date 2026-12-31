@@ -1,7 +1,8 @@
 import { join } from "node:path";
 import { type Library, readLibrary } from "../src/code/library.ts";
 import { type Atlas, buildAtlas } from "../src/map/atlas.ts";
-import type { Facts, FunctionFacts, Notes, StatusFile } from "../src/map/contract.ts";
+import type { Facts, FunctionFacts, Notes } from "../src/map/contract.ts";
+import type { Head } from "../src/git.ts";
 import { digestOf } from "../src/map/lock.ts";
 
 type Mutable<T> = { -readonly [K in keyof T]: T[K] extends readonly (infer I)[] ? Mutable<I>[] : T[K] extends object ? Mutable<T[K]> : T[K] };
@@ -12,11 +13,10 @@ export type Written = {
   overlay1: Versioned<Facts>;
   overlay1Notes: Versioned<Notes>;
   overlay2: Versioned<Facts>;
-  status: Versioned<StatusFile>;
 };
 
 export const REVISION = "a".repeat(40);
-export const CORE_REVISION = "b".repeat(40);
+export const HEAD: Head = { commit: "c".repeat(40), day: "2026-01-02" };
 export const TREE = join(import.meta.dirname, "fixture");
 
 const routine = (address: string, size: number, more: Partial<FunctionFacts> = {}): Mutable<FunctionFacts> =>
@@ -106,21 +106,7 @@ function notes(): Pick<Written, "arm9Notes" | "overlay1Notes"> {
   };
 }
 
-function status(): Versioned<StatusFile> {
-  const values = [
-    ["arm9", "0x02000000", "located"],
-    ["arm9", "0x02000040", "written"],
-    ["arm9", "0x02000070", "located"],
-    ["arm9", "0x02000080", "located"],
-    ["overlay1", "0x021f0000", "read"],
-    ["overlay1", "0x021f0040", "proven"],
-    ["overlay1", "0x021f00c0", "traced"],
-    ["overlay2", "0x021f0040", "located"],
-  ] as const;
-  return { schema: 1, core_revision: CORE_REVISION, entries: values.map(([module, address, value]) => ({ module, address, value })) };
-}
-
-export const written = (): Written => ({ arm9: arm9(), overlay1: overlay1(), overlay2: overlay2(), status: status(), ...notes() });
+export const written = (): Written => ({ arm9: arm9(), overlay1: overlay1(), overlay2: overlay2(), ...notes() });
 
 export function filesOf(map: Written): Map<string, string> {
   const text = (value: unknown): string => `${JSON.stringify(value)}\n`;
@@ -130,7 +116,7 @@ export function filesOf(map: Written): Map<string, string> {
     ["map/overlay1/facts.json", text(map.overlay1)],
     ["map/overlay1/notes.json", text(map.overlay1Notes)],
     ["map/overlay2/facts.json", text(map.overlay2)],
-    ["map/status.json", text(map.status)],
+    ["map/status.json", "{}\n"],
   ]);
 }
 

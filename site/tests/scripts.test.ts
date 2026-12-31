@@ -119,7 +119,7 @@ test("a function written in C, without its draft, is admitted on the tree that m
   write(folder, map.map(([, text]) => [`.map/${digestOf(text)}.json`, text] as const));
   write(folder, [["map.lock", writeLock("a".repeat(40), new Map(map))]]);
   const check = (): ReturnType<typeof run> => run(folder, "node", "site/src/commands/check.ts");
-  assert.match((await check()).output, /^code admitted: 0 done, 0 unreached, 0 reviewed, 0 equal, 3 written, 1 raw, 2 none/);
+  assert.match((await check()).output, /^code admitted: 0 done, 0 unreached, 0 reviewed, 0 equal, 3 written, 1 raw, 0 none, /);
   const draft = readFileSync(join(folder, spare), "utf8");
   write(folder, [["code/overlay1/0x021f0040.c", draft]]);
   assert.match((await check()).output, /battle\/wheel\.c and code\/overlay1\/0x021f0040\.c hold the same function/);
@@ -175,7 +175,7 @@ test("a page keeps its day from one publication to the next, and the published s
   assert.equal(build.code, 0, build.output);
   const sitemap = readFileSync(join(site, "sitemap.xml"), "utf8");
   assert.equal(sitemap.split("<lastmod>2026-01-02</lastmod>").length, 14);
-  commitAll(folder, "2026-02-03");
+  const next = commitAll(folder, "2026-02-03");
   const compare = async (headers: Readonly<Record<string, string>> = HEADERS, absent = 404, ...before: string[]): Promise<[number | null, string]> => {
     let outcome: [number | null, string] = [null, ""];
     await serve(folderServer(site, headers, absent), async (origin) => {
@@ -184,6 +184,12 @@ test("a page keeps its day from one publication to the next, and the published s
     });
     return outcome;
   };
+  const [late, stale] = await compare();
+  assert.equal(late, 1, stale);
+  assert.match(stale, /site\/progress\.json \S+dist\/progress\.json/);
+  assert.equal((await run(folder, "node", "site/src/build.ts", "--dates", join(site, "data/dates.json"), "--output", site)).code, 0);
+  assert.equal(readFileSync(join(site, "sitemap.xml"), "utf8"), sitemap);
+  assert.match(readFileSync(join(site, "progress.json"), "utf8"), new RegExp(`"commit": "${next}",\\n  "date": "2026-02-03"`));
   const [code, output] = await compare();
   assert.equal(code, 0, output);
   assert.match(output, /published files are those of the repository[^]*has its headers[^]*answers 404[^]*http leads to/);
@@ -205,7 +211,7 @@ test("a page keeps its day from one publication to the next, and the published s
   const { "strict-transport-security": _, ...others } = HEADERS;
   assert.match((await compare(others))[1], /has no header strict-transport-security/);
   assert.match((await compare(HEADERS, 200))[1], /an absent address answers 200/);
-  for (const path of ["overlay1/index.html", "data/status.json", "robots.txt", ".well-known/security.txt", "share/ja.png", "progress/fr-dark.svg"]) {
+  for (const path of ["overlay1/index.html", "data/arm9/facts.json", "progress.json", "robots.txt", ".well-known/security.txt", "share/ja.png", "progress/fr-dark.svg"]) {
     const content = readFileSync(join(site, path));
     writeFileSync(join(site, path), Buffer.concat([content, Buffer.from(" ")]));
     assert.equal((await compare())[0], 1, path);

@@ -22,21 +22,16 @@ export const FR: Locale = {
     legend: { proven: "C prouvé égal à l’original", unproven: "C écrit, pas encore prouvé" },
   },
   nav: { label: "Pages", home: "Carte", progress: "Avancement", guide: "Mode d’emploi" },
-  status: {
-    located: { name: "Repérée", meaning: "Son module, son adresse et sa taille sont connus." },
-    read: { name: "Lue", meaning: "Ses entrées, ses sorties et ses tirages au sort sont décrits." },
-    traced: { name: "Tracée", meaning: "Un banc d’essai exécute la fonction d’origine et consigne ses résultats." },
-    written: { name: "Écrite", meaning: "Une fonction Rust la reproduit, testée sur des résultats de l’original." },
-    proven: { name: "Prouvée", meaning: "Le banc ne trouve aucun écart entre la fonction Rust et l’original." },
-  },
-  code: {
+  state: {
     done: { name: "Terminée", meaning: "Égale, relue, et exécutée sans écart par une scène du jeu." },
     unreached: { name: "Non atteinte", meaning: "Égale et relue. Aucune scène jouée jusqu’ici ne l’exécute." },
-    reviewed: { name: "Relue", meaning: "Égale, puis comparée aux instructions d’origine lors d’une relecture séparée." },
+    reviewed: { name: "Relue", meaning: "Égale, et comparée aux instructions d’origine lors d’une relecture séparée." },
     equal: { name: "Égale", meaning: "Le banc d’essai ne trouve aucun écart entre ce C et l’original." },
     written: { name: "Écrite", meaning: "Écrite en C, puis relue contre les instructions d’origine. Huit scènes se jouent à l’identique avec une ROM qui la contient. Ses résultats ne sont pas encore prouvés." },
     raw: { name: "Brouillon", meaning: "Sortie d’un décompilateur, à réécrire en C. Il peut être faux." },
-    none: { name: "Aucun", meaning: "Aucun code n’est publié." },
+    none: { name: "Sans code", meaning: "Une fonction du jeu dont le code n’est pas publié." },
+    outside: { name: "Hors du jeu", meaning: "Fait partie du kit Nintendo ou d’une bibliothèque. Son code reste celui de la ROM." },
+    unknown: { name: "Non classée", meaning: "Son origine n’est pas établie. Aucun code n’est publié." },
   },
   origin: {
     game: { name: "Jeu", meaning: "Écrite pour ce jeu. Son code peut être publié." },
@@ -74,22 +69,21 @@ export const FR: Locale = {
   home: {
     title: "Décompilation de Dragon Quest Monsters: Joker | PlayDQMJ1",
     description:
-      "Carte de la ROM européenne de Dragon Quest Monsters: Joker : chaque fonction repérée, son statut, son code et les fonctions qui l’appellent.",
+      "Carte de la ROM européenne de Dragon Quest Monsters: Joker : chaque fonction repérée, son état, son code et les fonctions qui l’appellent.",
     heading: "Dragon Quest Monsters: Joker, fonction par fonction",
-    lead: "Chaque fonction repérée de la ROM européenne a sa page, en anglais : son adresse, son statut, ce qu’elle appelle, ce qui l’appelle, et son code quand il est publié.",
+    lead: "Chaque fonction repérée de la ROM européenne a sa page, en anglais : son adresse, son état, ce qu’elle appelle, ce qui l’appelle, et son code quand il est publié.",
     functions: "Fonctions",
     parts: "Parties de la ROM",
-    partsNote: "Les trois overlays occupent tour à tour les mêmes adresses : une adresse ne désigne rien sans son module.",
+    partsNote: "Les trois overlays occupent tour à tour les mêmes adresses : une adresse ne désigne rien sans son module. Ce qui n’est pas du jeu est compté à part : ce n’est pas du travail à faire.",
     more: "Ce qui est fait, ce qui ne l’est pas, et comment c’est vérifié",
   },
   table: {
     module: "Module",
     content: "Contenu",
     functions: "Fonctions",
-    status: "Statut",
-    code: "Code",
-    written: "C",
-    origin: "Origine",
+    state: "État",
+    meaning: "Signification",
+    bytes: "Octets",
     total: "Total",
   },
   search: {
@@ -119,8 +113,7 @@ export const FR: Locale = {
       "Combien de fonctions de Dragon Quest Monsters: Joker sont écrites en C, par partie du jeu et de la ROM, comment elles sont vérifiées et ce qui manque.",
     heading: "Avancement",
     lead: "Ces nombres sont lus dans la carte que ce site épingle et dans le C de son dépôt. Aucun n’est une estimation.",
-    byStatus: "Par statut",
-    byCode: "Par code",
+    byState: "Par état",
     byOrigin: "Par origine",
     byModule: {
       heading: "Le jeu en C, par module",
@@ -142,19 +135,19 @@ export const FR: Locale = {
     },
     checks: {
       heading: "Ce que veut dire une fonction en C",
-      text: "Une fonction en C n’est pas un brouillon rendu lisible. Voici par où elle passe.",
+      text: "Une fonction en C n’est pas un brouillon rendu lisible. Les trois premières étapes précèdent sa publication. La dernière la prouve.",
       items: [
         "Elle est réécrite depuis les instructions de l’original.",
         "Une relecture séparée la compare à ces instructions.",
-        "Un banc d’essai l’exécute avec l’original sur les mêmes entrées, et compare ce que les deux rendent, écrivent et appellent.",
         "Elle est remise dans une ROM, qui joue de courtes scènes du jeu et que l’on compare à l’original.",
+        "Un banc d’essai l’exécute avec l’original sur les mêmes entrées, et compare ce que les deux rendent, écrivent et appellent.",
       ],
       scenes: "Les scènes (en anglais)",
     },
     missing: {
       heading: "Ce qui manque",
       evidence: { name: "Preuves", text: "Les preuves sont publiées pour {proven} des {written} fonctions en C. La page d’une fonction sans preuve, en anglais, dit « Written »." },
-      console: { name: "Console", text: "Non validé sur une vraie console : les scènes sont jouées sur un ordinateur." },
+      console: { name: "Console", text: "Une ROM avec le combat en C, sauf neuf de ses fonctions, a été jouée sur une vraie console, en plusieurs combats, sans que rien de faux soit vu. Toutes les fonctions n’y ont pas été exécutées, et rien n’y a été mesuré. Les scènes sont jouées sur un ordinateur." },
     },
     follow: {
       heading: "Suivre les changements",
@@ -165,20 +158,16 @@ export const FR: Locale = {
   guide: {
     title: "Lire la carte de la ROM, mode d’emploi | PlayDQMJ1",
     description:
-      "Ce que signifient les statuts, les origines et le code de ce site, quels fichiers télécharger et comment proposer une fonction.",
+      "Ce que signifient les états et les origines de ce site, quels fichiers télécharger et comment proposer une fonction.",
     heading: "Mode d’emploi",
     lead: "Ce que signifie chaque mot de ce site, et d’où viennent ses faits.",
     page: {
       heading: "Adresse d’une page",
       text: "Une fonction se désigne par son module et son adresse dans la ROM européenne. Un nom peut changer, l’adresse de sa page ne change pas. Une fonction sans note porte le nom des deux.",
     },
-    status: {
-      heading: "Statut",
-      text: "Le statut est calculé depuis des preuves, dans le dépôt de la carte. Ce site ne fait que l’afficher. Chaque statut comprend ceux qui le précèdent.",
-    },
-    code: {
-      heading: "Code",
-      text: "Une fonction est montrée en C dès qu’elle est écrite, et en brouillon avant. Son état est calculé depuis les preuves que contient le dépôt. Les textes, tables, noms, images et sons du jeu en sont absents.",
+    state: {
+      heading: "État",
+      text: "Une fonction est montrée en C dès qu’elle est écrite, et en brouillon avant. Son état est calculé depuis le C et les preuves que contient le dépôt. Les textes, tables, noms, images et sons du jeu en sont absents.",
     },
     origin: {
       heading: "Origine",
@@ -186,10 +175,10 @@ export const FR: Locale = {
     },
     downloads: {
       heading: "Fichiers",
-      text: "Les fichiers JSON sont ceux dont ce site est tiré, inchangés, et suivent les schémas. Les symboles en sont tirés.",
+      text: "Les faits et les notes sont les fichiers de la carte, inchangés. Les symboles et l’avancement sont calculés depuis eux et depuis le C. Les fichiers JSON suivent les schémas.",
       facts: "Faits, lus dans la ROM par un programme",
       notes: "Notes : noms, descriptions, origines",
-      status: "Statut de chaque fonction",
+      progress: "Avancement du jeu en C : nombres, commit, date",
       symbols: "Symboles, un par ligne : nom, genre, jeu d’instructions, taille, adresse",
       schemas: "Schémas",
     },

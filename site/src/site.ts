@@ -2,7 +2,9 @@ import { type Assets, buildAssets } from "./assets.ts";
 import { robots, sitemap } from "./crawlers.ts";
 import { downloads } from "./data/downloads.ts";
 import { planData } from "./data/plan.ts";
+import { progressFile } from "./data/progress.ts";
 import { searchIndex } from "./data/search.ts";
+import type { Head } from "./git.ts";
 import { LOCALES } from "./locales/index.ts";
 import type { Atlas } from "./map/atlas.ts";
 import type { Files } from "./map/lock.ts";
@@ -28,7 +30,7 @@ export function pagesOf({ atlas }: Content): Page[] {
   ];
 }
 
-export function renderSite(content: Content, dates: Dates): Map<string, string> {
+export function renderSite(content: Content, dates: Dates, head: Head): Map<string, string> {
   const { atlas, files } = content;
   const pages = pagesOf(content);
   const index = searchIndex(atlas);
@@ -39,7 +41,7 @@ export function renderSite(content: Content, dates: Dates): Map<string, string> 
     site.set(path, text);
   };
   for (const page of pages) add(`${page.path}index.html`, renderPage(page, assets));
-  for (const [path, text] of [...assets.files, ...index.files, ...downloads(atlas, files), ...gaugeImages(atlas)]) add(path, text);
+  for (const [path, text] of [...assets.files, ...index.files, ...downloads(atlas, files), ...gaugeImages(atlas), ...progressFile(atlas, head)]) add(path, text);
   add("/data/dates.json", writeDates(dates));
   add("/404.html", renderMissing(assets));
   add("/robots.txt", robots);

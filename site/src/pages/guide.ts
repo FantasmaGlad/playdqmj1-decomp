@@ -1,10 +1,10 @@
-import { moduleFile, schemaFile, STATUS_FILE } from "../data/downloads.ts";
+import { moduleFile, schemaFile, SCHEMAS } from "../data/downloads.ts";
+import { PROGRESS_FILE } from "../data/progress.ts";
 import { escape } from "../escape.ts";
 import { CONTRIBUTING, MAP, STYLE_GUIDE } from "../links.ts";
 import { pathOf } from "../locales/index.ts";
 import type { Locale, Meaning } from "../locales/text.ts";
 import type { Atlas } from "../map/atlas.ts";
-import { CONTRACT } from "../map/contract.ts";
 import { titleOf } from "../map/modules.ts";
 import { link, terms } from "./html.ts";
 import type { Page } from "./page.ts";
@@ -23,11 +23,11 @@ function files(locale: Locale, atlas: Atlas): string {
     const modules = atlas.modules.filter(({ notes }) => name !== "notes.json" || notes.length > 0);
     return [label, modules.map(({ module }) => link(moduleFile(module, name), titleOf(module))).join(", ")];
   };
-  const schemas = CONTRACT.map((kind) => link(schemaFile(kind), `${kind}.schema.json`)).join(", ");
+  const schemas = SCHEMAS.map((kind) => link(schemaFile(kind), `${kind}.schema.json`)).join(", ");
   const pinned: [string, string][] = [
     perModule(downloads.facts, "facts.json"),
     perModule(downloads.notes, "notes.json"),
-    [downloads.status, link(STATUS_FILE, "status.json")],
+    [downloads.progress, link(PROGRESS_FILE, "progress.json")],
     perModule(downloads.symbols, "symbols.txt"),
   ];
   const served = pinned.filter(([, links]) => links !== "" && atlas.revision !== null);
@@ -46,8 +46,7 @@ export function guidePage(locale: Locale, atlas: Atlas): Page {
       `<h1>${escape(guide.heading)}</h1>`,
       `<p class="lead">${escape(guide.lead)}</p>`,
       section("address", guide.page),
-      section("status", guide.status, meanings(locale.status)),
-      section("code", guide.code, meanings(locale.code)),
+      section("state", guide.state, meanings(locale.state)),
       section("origin", guide.origin, meanings(locale.origin)),
       section("files", guide.downloads, files(locale, atlas)),
       section("contribute", guide.contribute, `<p>${link(STYLE_GUIDE, guide.contribute.style)}<br>${link(CONTRIBUTING, guide.contribute.rules)}</p>`),

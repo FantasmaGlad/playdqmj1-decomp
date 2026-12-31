@@ -12,18 +12,18 @@ const refused = (name: string, cause: RegExp, change: Change): void => {
   assert.throws(() => sampleAtlas(change), (error: Error) => error.name === "Refusal" && cause.test(error.message), name);
 };
 
-test("the map gives each function its name, its origin, its status and its callers", () => {
+test("the map gives each function its name, its origin, its code and its callers", () => {
   const atlas = sampleAtlas();
-  const facts = atlas.entries.map(({ name, origin, status, code, callers }) => [name, origin, status, code.state, callers.map((caller) => caller.name)]);
+  const facts = atlas.entries.map(({ name, origin, code, callers }) => [name, origin, code.state, callers.map((caller) => caller.name)]);
   assert.deepEqual(facts, [
-    ["start_up", "sdk", "located", "none", []],
-    ["draw_below", "game", "written", "none", ["pick_weighted_slot"]],
-    ["arm9_02000070", "unknown", "located", "none", ["draw_below"]],
-    ["arm9_02000080", "unknown", "located", "none", []],
-    ["restart_wheel", "game", "read", "raw", []],
-    ["pick_weighted_slot", "game", "proven", "done", ["restart_wheel"]],
-    ["overlay1_021f00c0", "unknown", "traced", "none", []],
-    ["overlay2_021f0040", "unknown", "located", "none", []],
+    ["start_up", "sdk", "none", []],
+    ["draw_below", "game", "none", ["pick_weighted_slot"]],
+    ["arm9_02000070", "unknown", "none", ["draw_below"]],
+    ["arm9_02000080", "unknown", "none", []],
+    ["restart_wheel", "game", "raw", []],
+    ["pick_weighted_slot", "game", "done", ["restart_wheel"]],
+    ["overlay1_021f00c0", "unknown", "none", []],
+    ["overlay2_021f0040", "unknown", "none", []],
   ]);
   assert.deepEqual(holders(atlas, "0x021f0040").map(({ module }) => module), ["overlay1", "overlay2"]);
 });
@@ -38,7 +38,6 @@ test("a map that breaks its schema is refused with the place and the cause", () 
     ["a size with a fraction", /size: integer expected/, (map) => (at(map.arm9.functions, 0).size = 1.5)],
     ["a call listed twice", /calls: the same item is written twice/, (map) => at(map.overlay1.functions, 1).calls.push({ module: "arm9", address: "0x02000040" })],
     ["an unknown module", /matches no form of the schema/, (map) => (at(at(map.overlay1.functions, 1).calls, 0).module = "arm11" as never)],
-    ["an unknown status", /"done" is not one of/, (map) => (at(map.status.entries, 0).value = "done" as never)],
     ["a long summary", /summary: longer than 280 characters/, (map) => (at(map.arm9Notes.entries, 0).summary = "a".repeat(281))],
     ["a name in capitals", /id: "Start" does not match/, (map) => (at(map.arm9Notes.entries, 0).id = "Start")],
     ["a script for a function of the core", /core: "javascript:alert\(1\)" does not match/, (map) => (at(map.arm9Notes.entries, 1).core = "javascript:alert(1)")],
@@ -77,10 +76,6 @@ test("a map whose parts do not fit together is refused", () => {
     ["two notes on one function", /has two function notes/, (map) => map.arm9Notes.entries.unshift({ ...at(map.arm9Notes.entries, 0), id: "other" })],
     ["one name for two functions", /the name start_up already belongs to arm9\/0x02000000/, (map) => (at(map.overlay1Notes.entries, 0).id = "start_up")],
     ["the default name of another function", /points at another address/, (map) => (at(map.overlay1Notes.entries, 0).id = "arm9_02000070")],
-    ["a function without a status", /arm9\/0x02000000 has no status/, (map) => map.status.entries.shift()],
-    ["a status without a function", /overlay2\/0x021f0000 is not a function/, (map) => map.status.entries.push({ module: "overlay2", address: "0x021f0000", value: "located" })],
-    ["two statuses", /has two statuses/, (map) => map.status.entries.push({ ...at(map.status.entries, 0), value: "proven" })],
-    ["proven without a line of the core", /proven without a function of the core/, (map) => Reflect.deleteProperty(at(map.overlay1Notes.entries, 1), "core")],
     ["a write outside the module", /reaches arm9\/0x02300000, outside the module/, (map) => (at(at(map.arm9.functions, 1).writes, 0).address = "0x02300000")],
     ["a Thumb function on an odd address", /0x02000081 is not aligned for thumb/, (map) => {
       at(map.arm9.functions, 2).size += 1;

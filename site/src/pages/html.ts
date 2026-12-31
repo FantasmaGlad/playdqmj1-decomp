@@ -4,14 +4,13 @@ export const link = (href: string, label: string): string => `<a href="${escape(
 export const code = (text: string): string => `<code>${escape(text)}</code>`;
 
 export type Cell = string | { readonly number: string };
-export type Head = string | { readonly html: string };
 
 function cell(content: Cell, header: boolean): string {
   if (typeof content !== "string") return `<td class="number">${escape(content.number)}</td>`;
   return header ? `<th scope="row">${content}</th>` : `<td>${content}</td>`;
 }
 
-export function table(caption: string, heads: readonly Head[], rows: readonly (readonly Cell[])[], total?: readonly Cell[]): string {
+export function table(caption: string, heads: readonly string[], rows: readonly (readonly Cell[])[], total?: readonly Cell[]): string {
   const row = (cells: readonly Cell[]): string => `<tr>${cells.map((content, rank) => cell(content, rank === 0)).join("")}</tr>`;
   const foot = total === undefined ? "" : `\n<tfoot>\n${row(total)}\n</tfoot>`;
   const label = escape(caption);
@@ -19,7 +18,7 @@ export function table(caption: string, heads: readonly Head[], rows: readonly (r
 <table>
 <caption>${label}</caption>
 <thead>
-<tr>${heads.map((head) => `<th scope="col">${typeof head === "string" ? escape(head) : head.html}</th>`).join("")}</tr>
+<tr>${heads.map((head) => `<th scope="col">${escape(head)}</th>`).join("")}</tr>
 </thead>
 <tbody>
 ${rows.map(row).join("\n")}

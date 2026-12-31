@@ -36,19 +36,13 @@ export type Note = {
   readonly bench?: string;
 };
 export type Notes = { readonly module: ModuleId; readonly entries: readonly Note[] };
-export const STATUSES = ["located", "read", "traced", "written", "proven"] as const;
-export type Status = (typeof STATUSES)[number];
-export type StatusFile = {
-  readonly core_revision: string;
-  readonly entries: readonly { readonly module: ModuleId; readonly address: string; readonly value: Status }[];
-};
 
-export const CONTRACT = ["facts", "notes", "status"] as const;
+export const CONTRACT = ["facts", "notes"] as const;
 export const MEASURES = ["flow", "accesses"] as const;
 type Kind = (typeof CONTRACT)[number];
-type Content = { facts: Facts; notes: Notes; status: StatusFile };
+type Content = { facts: Facts; notes: Notes };
 
-export const schemaText = (kind: Kind | (typeof MEASURES)[number]): string =>
+export const schemaText = (kind: Kind | (typeof MEASURES)[number] | "progress"): string =>
   readFileSync(new URL(`../../../schema/${kind}.schema.json`, import.meta.url), "utf8");
 
 export function readContract<K extends Kind>(kind: K, text: string, name: string): Content[K] {

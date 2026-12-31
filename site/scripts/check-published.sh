@@ -16,7 +16,7 @@ fetch --max-time 30 "$site/data/dates.json" --output "$work/dates.json"
 node "$root/src/build.ts" --dates "$work/dates.json" --output "$work/dist"
 (
   cd "$work/dist"
-  printf '%s\n' robots.txt sitemap.xml favicon.ico icon.png
+  printf '%s\n' robots.txt sitemap.xml favicon.ico icon.png progress.json
   find .well-known share assets search data -type f
   find progress -name '*.svg' -type f
   sed --quiet --regexp-extended "s#.*<loc>$SITEMAP/([^<]*)</loc>.*#\1index.html#p" sitemap.xml > "$work/pages"

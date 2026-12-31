@@ -6,8 +6,7 @@ import { DEFAULT_LOCALE } from "../locales/index.ts";
 import { amount } from "../locales/words.ts";
 import { type Entry, type ModuleMap, pathTo } from "../map/atlas.ts";
 import { hex, numberOf, titleOf } from "../map/modules.ts";
-import { STATUSES } from "../map/contract.ts";
-import { CODE_STATES, tallyOf } from "../record/tally.ts";
+import { presentIn, standingOf, STATES, tallyOf } from "../record/tally.ts";
 import { code, link, table, terms } from "./html.ts";
 import type { Page } from "./page.ts";
 
@@ -16,14 +15,14 @@ const number = (value: number): string => amount(locale, value);
 
 function facts({ facts: { image }, entries, module, notes }: ModuleMap): string {
   const start = numberOf(image.address);
-  const { status, code: states } = tallyOf(entries);
+  const { functions, bytes } = tallyOf(entries);
+  const states = presentIn(STATES, functions).map((state) => `<span class="marked">${swatch(state)}${escape(locale.state[state].name)}: ${number(functions[state])} (${number(bytes[state])} bytes)</span>`);
   return terms([
     ["Addresses", `${code(image.address)} to ${code(hex(start + image.size - 1))}`],
     ["Size", `${number(image.size)} bytes, then ${number(image.zeroed)} set to zero`],
     ["SHA-256 of the European image", code(image.sha256)],
     ["Functions", number(entries.length)],
-    ["By status", STATUSES.map((kind) => `<span class="marked">${swatch(kind)}${locale.status[kind].name}: ${number(status[kind])}</span>`).join(" ")],
-    ["By code", CODE_STATES.map((kind) => `${locale.code[kind].name}: ${number(states[kind])}`).join(", ")],
+    ["By state", states.length === 0 ? "None." : states.join(" ")],
     [
       "Files",
       [
@@ -41,8 +40,7 @@ function row(entry: Entry): (string | { number: string })[] {
     code(entry.facts.address),
     { number: number(entry.facts.size) },
     escape(locale.origin[entry.origin].name),
-    escape(locale.status[entry.status].name),
-    escape(locale.code[entry.code.state].name),
+    escape(locale.state[standingOf(entry)].name),
   ];
 }
 
@@ -60,8 +58,8 @@ export function modulePage(module: ModuleMap): Page {
     `<h1>${title}</h1>`,
     `<p class="lead">${escape(locale.modules[module.module])}.</p>`,
     facts(module),
-    bar(tallyOf(entries).status),
-    `<section>\n<h2>Functions</h2>\n${table(`Functions of ${title}`, ["Name", "Address", "Bytes", "Origin", "Status", "Code"], entries.map(row))}\n</section>`,
+    bar(tallyOf(entries).functions),
+    `<section>\n<h2>Functions</h2>\n${table(`Functions of ${title}`, ["Name", "Address", "Bytes", "Origin", "State"], entries.map(row))}\n</section>`,
     otherNotes(module),
   ];
   return {
@@ -69,7 +67,7 @@ export function modulePage(module: ModuleMap): Page {
     locale,
     translated: undefined,
     title: `${title}, Dragon Quest Monsters: Joker | PlayDQMJ1`,
-    description: `The ${number(entries.length)} located functions of the module ${title}, with their address, size, origin, status and code.`,
+    description: `The ${number(entries.length)} located functions of the module ${title}, with their address, size, origin and state.`,
     main: main.filter((part) => part !== "").join("\n"),
     indexed: true,
     crumbs: [{ name: "Map", path: "/" }, { name: title, path: `/${module.module}/` }],

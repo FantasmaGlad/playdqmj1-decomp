@@ -1,10 +1,11 @@
 import { type Atlas, type Entry, pathTo } from "../map/atlas.ts";
 import { digestOf } from "../map/lock.ts";
+import { type State, standingOf } from "../record/tally.ts";
 
 export const WORD_KEY = 3;
 export const ADDRESS_KEY = 5;
 export const ROWS = 200;
-type Row = readonly [path: string, name: string, summary: string];
+type Row = readonly [path: string, name: string, summary: string, state: State];
 type Holders = Map<string, number[]>;
 
 export const COMMON = ["an", "and", "are", "as", "at", "be", "by", "each", "for", "from", "has", "if", "in", "into", "is", "it", "its", "no", "not", "of", "on", "one", "or", "that", "the", "then", "this", "to", "when", "with"];
@@ -40,7 +41,7 @@ export function searchIndex(atlas: Atlas): SearchIndex {
     }
   });
   const keys = [...buckets.keys()].sort();
-  const rows = atlas.entries.map((entry): Row => [pathTo(entry), entry.name, entry.note?.summary ?? ""]);
+  const rows = atlas.entries.map((entry): Row => [pathTo(entry), entry.name, entry.note?.summary ?? "", standingOf(entry)]);
   const parts = Array.from({ length: Math.ceil(rows.length / ROWS) }, (_, part) => rows.slice(part * ROWS, (part + 1) * ROWS));
   const contents = [
     ...keys.map((key) => [key, JSON.stringify([...(buckets.get(key) ?? [])].map(([word, ranks]) => [word, steps(ranks)]))] as const),

@@ -1,13 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { BUDGET, weigh } from "../src/budget.ts";
-import { LOCALES, pathOf } from "../src/locales/index.ts";
+import { DEFAULT_LOCALE, LOCALES, pathOf } from "../src/locales/index.ts";
 import { amount, fill } from "../src/locales/words.ts";
 import { digestOf } from "../src/map/lock.ts";
 import { escape } from "../src/escape.ts";
 import { tallyNote } from "../src/pages/tally.ts";
-import { briefly, tallyOf } from "../src/record/tally.ts";
+import { progressOf } from "../src/record/game.ts";
+import { STATES, tallyOf, totalOf } from "../src/record/tally.ts";
 import { dated } from "./content.ts";
+import { pageOf, tableIn } from "./counts.ts";
 import { filesOf, sampleAtlas, sampleLibrary, type Written, written } from "./fixture.ts";
 import { large } from "./large.ts";
 import { captures, EMPTY, page, PAGES, pagesIn, render, SAMPLE } from "./served.ts";
@@ -35,12 +37,15 @@ test("a total equals the sum of its parts in every table, by row and by column",
   let [tables, summarized] = [0, 0];
   for (const site of [SAMPLE, LARGE_SITE]) {
     for (const { path, html } of pagesIn(site).filter((each) => /^\/(?:(?:fr|ja)\/)?(?:progress\/)?$/.test(each.path))) {
-      const summed = html.replaceAll(/<section id="c-by-(?:module|part)">[^]*?<\/section>/g, "");
+      const summed = html.replaceAll(/<section id="(?:c-by-(?:module|part)|by-state)">[^]*?<\/section>/g, "");
       for (const [, body = "", foot] of summed.matchAll(/<tbody>([^]*?)<\/tbody>(?:\s*<tfoot>([^]*?)<\/tfoot>)?/g)) {
         const rows = captures(body, /<tr>(.*)<\/tr>/g).map(counted);
         if (foot === undefined) {
-          const figures = captures(html, /<dd>([^<]+)<\/dd>/g).slice(0, 2).map((text) => Number(text.replaceAll(/[^\d]/g, "")));
-          assert.deepEqual([0, 3].map((column) => sum(rows.map((row) => row[column] ?? 0))), figures, path);
+          const figures = captures(html, /<dd>([^<]+)<\/dd>/g).slice(0, 3).map((text) => Number(text.replaceAll(/[^\d]/g, "")));
+          const { state } = LOCALES.find(({ lang }) => path.startsWith(`/${lang}/`)) ?? DEFAULT_LOCALE;
+          const heads = captures(html, /<th scope="col">([^<]*)<\/th>/g).slice(2);
+          const columns = [0, heads.indexOf(state.outside.name), heads.indexOf(state.unknown.name)];
+          assert.deepEqual(columns.map((column) => sum(rows.map((row) => row[column] ?? 0))), figures, path);
           for (const [whole, ...parts] of rows) assert.equal(whole, sum(parts), path);
           summarized += 1;
           continue;
@@ -52,17 +57,15 @@ test("a total equals the sum of its parts in every table, by row and by column",
       }
     }
   }
-  assert.deepEqual([tables, summarized], [2 * 3 * 4, 2 * 3]);
+  assert.deepEqual([tables, summarized], [2 * 3 * 2, 2 * 3]);
 });
 
 test("a function page says what the map says", () => {
   const html = page("/overlay1/0x021f0040/");
   for (const text of [
     "<h1>pick_weighted_slot</h1>",
-    "<b>Proven</b>. The bench finds no difference between the Rust function and the original.",
-    '<a href="https://github.com/FantasmaGlad/playdqmj1-core/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/crates/sample/src/wheel.rs">crates/sample/src/wheel.rs::Wheel::pick</a>',
+    "<dt>State</dt>\n<dd><b>Done</b></dd>",
     '<p class="state done"><b>Done</b>. Equal, reviewed, and run without a difference by a scene of the game.',
-    'Case <code>wheel:pick</code> of the <a href="https://github.com/FantasmaGlad/playdqmj1-reverse/tree/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/diff-harness">test bench</a>',
     'wheel-&gt;on_pick(wheel, <a href="/arm9/0x02000040/">draw_below</a>(tally.total));',
     "static const u8 doubled[] = { 0, 2, 4 };",
     "Called by (1)",
@@ -92,19 +95,30 @@ test("each list, each count and each address of a page is its own", () => {
   assert.deepEqual(list(draw, "Data written (1)"), ["0x04000208 module not established"]);
   const module = page("/overlay1/");
   assert.ok(module.includes("<dd><code>0x021f0000</code> to <code>0x021f01ff</code></dd>"));
-  const counts = captures(module.split("By status")[1]?.split("By code")[0] ?? "", /<\/svg>([^<]+)<\/span>/g);
-  assert.deepEqual(counts, ["Located: 0", "Read: 1", "Traced: 1", "Written: 0", "Proven: 1"]);
-  assert.ok(module.includes("<dd>Done: 1, Not reached: 0, Reviewed: 0, Equal: 0, Written: 0, Draft: 1, None: 1</dd>"));
+  const counts = captures(module.split("By state")[1]?.split("<dt>Files")[0] ?? "", /<\/svg>([^<]+)<\/span>/g);
+  assert.deepEqual(counts, ["Done: 1 (128 bytes)", "Draft: 1 (64 bytes)", "Not classified: 1 (64 bytes)"]);
+  const rows = captures(module.split("<h2>Functions</h2>")[1]?.split("</table>")[0] ?? "", /<tr>(<th scope="row">.*)<\/tr>/g).map((row) => captures(row, /<td>([^<]*)<\/td>/g));
+  assert.deepEqual(rows, [["Game", "Draft"], ["Game", "Done"], ["Not classified", "Not classified"]]);
 });
 
-test("only a function written in the core links its Rust equivalent", () => {
-  const site = rendered((map) => {
-    const status = map.status.entries.find(({ address }) => address === "0x02000040");
-    if (status !== undefined) status.value = "read";
-  });
-  assert.ok((site.get("/arm9/0x02000040/index.html") ?? "").includes("<dt>Rust equivalent</dt>\n<dd><code>crates/sample/src/draw.rs::draw_below</code></dd>"));
-  assert.match(page("/arm9/0x02000040/"), /<dd><a href="[^"]+\/draw\.rs">crates\/sample\/src\/draw\.rs::draw_below<\/a><\/dd>/);
-  assert.match(page("/arm9/0x02000070/"), /<dt>Rust equivalent<\/dt>\n<dd>None\.<\/dd>/);
+test("each page shows the one scale of the C, without an empty column, and none names a program in Rust", () => {
+  const { functions, bytes } = tallyOf(LARGE.atlas.entries);
+  const present = STATES.filter((state) => functions[state] > 0);
+  assert.deepEqual(present, ["reviewed", "raw", "outside"]);
+  for (const locale of LOCALES) {
+    const names = present.map((state) => locale.state[state].name);
+    const home = pageOf(LARGE_SITE, locale, "/");
+    const progress = pageOf(LARGE_SITE, locale, "/progress/");
+    const heads = captures(home, /<thead>\n<tr>(.*)<\/tr>/g).map((row) => captures(row, /<th scope="col">([^<]*)<\/th>/g));
+    assert.deepEqual(heads.map((row) => row.filter((head) => Object.values(locale.state).some(({ name }) => name === head))), [names, names]);
+    assert.deepEqual(captures(home, /<li data-kind="\w+">.*?<b>([^<]+)<\/b>/g), [...names, locale.plan.data.name, locale.plan.unattributed.name]);
+    const [, ...rows] = tableIn(progress, "by-state");
+    assert.deepEqual(rows, [
+      ...present.map((state) => [locale.state[state].name, escape(locale.state[state].meaning), amount(locale, functions[state]), amount(locale, bytes[state])]),
+      [locale.table.total, "", amount(locale, totalOf(functions)), amount(locale, totalOf(bytes))],
+    ]);
+  }
+  for (const site of [SAMPLE, LARGE_SITE, EMPTY]) for (const { path, html } of pagesIn(site)) assert.doesNotMatch(html, /\bRust\b|Traced|Tracée|記録済み/, path);
 });
 
 test("the page of an absent address speaks each language", () => {
@@ -180,8 +194,8 @@ test("every page names the holders of the rights and links the rest of the proje
 });
 
 test("the home page and the progress say in each language how many functions are drafts, with the count of the map", () => {
-  const { c, raw } = briefly(tallyOf(LARGE.atlas.entries));
-  assert.ok(c > 0 && raw > 0 && c !== raw);
+  const { raw } = tallyOf(LARGE.atlas.entries).functions;
+  assert.ok(raw > 0);
   for (const locale of LOCALES) {
     for (const path of ["/", "/progress/"]) {
       const html = LARGE_SITE.get(`${pathOf(locale, path)}index.html`) ?? "";
@@ -192,7 +206,8 @@ test("the home page and the progress say in each language how many functions are
 });
 
 test("the home page says once how many functions are in C and how many are drafts", () => {
-  const { c, raw } = briefly(tallyOf(LARGE.atlas.entries));
+  const { raw } = tallyOf(LARGE.atlas.entries).functions;
+  const c = progressOf(LARGE.atlas.entries).written;
   for (const locale of LOCALES) {
     const main = (LARGE_SITE.get(`${pathOf(locale)}index.html`) ?? "").split("<main")[1]?.split("</main>")[0] ?? "";
     const numbers = captures(main, />([^<>]+)</g).flatMap((text) => text.match(/\d+(?:[,.\u202f]\d+)*/g) ?? []);

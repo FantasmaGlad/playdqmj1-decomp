@@ -2,13 +2,14 @@ import { weigh } from "../src/budget.ts";
 import { writeSite } from "../src/output.ts";
 import { PATHS } from "../src/project.ts";
 import { renderSite } from "../src/site.ts";
+import { HEAD } from "./fixture.ts";
 import { large } from "./large.ts";
 
 const folder = process.argv[2] ?? PATHS.preview;
 const started = performance.now();
 const content = large();
 const mapped = performance.now();
-const site = renderSite(content, content.dates);
+const site = renderSite(content, content.dates, HEAD);
 const rendered = performance.now();
 const weights = weigh(site);
 writeSite(site, folder, PATHS.public);

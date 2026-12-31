@@ -2,38 +2,51 @@ import { bar } from "../drawing/bar.ts";
 import { swatch } from "../drawing/textures.ts";
 import { escape } from "../escape.ts";
 import { pathOf } from "../locales/index.ts";
-import type { Locale, Meaning } from "../locales/text.ts";
+import type { Locale } from "../locales/text.ts";
 import { amount } from "../locales/words.ts";
 import type { Atlas } from "../map/atlas.ts";
-import { STATUSES } from "../map/contract.ts";
 import { titleOf } from "../map/modules.ts";
-import { type Tally, tallyOf, totalOf } from "../record/tally.ts";
+import { ORIGINS, presentIn, STATES, tallyOf, totalOf } from "../record/tally.ts";
 import { gaugeSection } from "./gauge.ts";
-import { type Head, link, table } from "./html.ts";
+import { link, table } from "./html.ts";
 import type { Page } from "./page.ts";
 import { tallyNote } from "./tally.ts";
 import { checksOfC, writtenByModule, writtenByPart } from "./written.ts";
 
-function headOf(names: Readonly<Record<string, Meaning>>, kind: string): Head {
-  const name = names[kind]?.name ?? kind;
-  const status = STATUSES.find((each) => each === kind);
-  return status === undefined ? name : { html: `<span class="marked" data-kind="${status}">${swatch(status)}${escape(name)}</span>` };
-}
-
-function counts(locale: Locale, atlas: Atlas, heading: string, part: keyof Tally, names: Readonly<Record<string, Meaning>>): string {
-  const { module, total } = locale.table;
-  const row = (tally: Tally): { number: string }[] =>
-    [...Object.values(tally[part]), totalOf(tally[part])].map((count) => ({ number: amount(locale, count) }));
-  const whole = tallyOf(atlas.entries);
-  const kinds = Object.keys(whole[part]);
-  const drawing = part === "status" ? `\n${bar(whole.status)}` : "";
-  return `<section>
-<h2>${escape(heading)}</h2>${drawing}
+function byState(locale: Locale, atlas: Atlas): string {
+  const { progress: { byState: heading }, state: names, table: heads } = locale;
+  const { functions, bytes } = tallyOf(atlas.entries);
+  const count = (value: number): { number: string } => ({ number: amount(locale, value) });
+  return `<section id="by-state">
+<h2>${escape(heading)}</h2>
+${bar(functions)}
 ${table(
   heading,
-  [module, ...kinds.map((kind) => headOf(names, kind)), total],
-  atlas.modules.map((each) => [link(`/${each.module}/`, titleOf(each.module)), ...row(tallyOf(each.entries))]),
-  [escape(total), ...row(whole)],
+  [heads.state, heads.meaning, heads.functions, heads.bytes],
+  presentIn(STATES, functions).map((state) => [
+    `<span class="marked">${swatch(state)}${escape(names[state].name)}</span>`,
+    escape(names[state].meaning),
+    count(functions[state]),
+    count(bytes[state]),
+  ]),
+  [escape(heads.total), "", count(totalOf(functions)), count(totalOf(bytes))],
+)}
+</section>`;
+}
+
+function byOrigin(locale: Locale, atlas: Atlas): string {
+  const { progress: { byOrigin: heading }, table: heads } = locale;
+  const cells = (entries: Atlas["entries"]): { number: string }[] => {
+    const { origin } = tallyOf(entries);
+    return [...ORIGINS.map((each) => origin[each]), entries.length].map((value) => ({ number: amount(locale, value) }));
+  };
+  return `<section>
+<h2>${escape(heading)}</h2>
+${table(
+  heading,
+  [heads.module, ...ORIGINS.map((origin) => locale.origin[origin].name), heads.total],
+  atlas.modules.map(({ module, entries }) => [link(`/${module}/`, titleOf(module)), ...cells(entries)]),
+  [escape(heads.total), ...cells(atlas.entries)],
 )}
 </section>`;
 }
@@ -47,9 +60,8 @@ export function progressPage(locale: Locale, atlas: Atlas): Page {
     writtenByPart(locale, atlas),
     writtenByModule(locale, atlas),
     checksOfC(locale, atlas),
-    counts(locale, atlas, progress.byStatus, "status", locale.status),
-    counts(locale, atlas, progress.byCode, "code", locale.code),
-    counts(locale, atlas, progress.byOrigin, "origin", locale.origin),
+    byState(locale, atlas),
+    byOrigin(locale, atlas),
   ];
   return {
     path: pathOf(locale, "/progress/"),
