@@ -52,16 +52,26 @@ ai_condition_304 battle 0x188 1 0x6a 1 7 : a condition and not a proof, the choo
 ai_condition_304 battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
 ai_condition_304 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then hands the estimate a place that no fighter has
 ai_condition_9 battle 0x188 1 0x6a 1 7 : a condition and not a proof, the chooser is the place of a fighter but not all its writers were read, and past the last place the original reads outside the fighters
+aim_action battle 0x188 1 0x10a 2 7 : a condition and not a proof, the target of a scouting is the place of a fighter, but not every writer of that field was read, and past the last place the original reads outside the fighters
+aim_action battle 0x188 1 0x46 1 7 : condition and not a proof, a side that intercepts holds the place of one of the eight as its guard, but not every writer of that field was read
+aim_action battle 0x188 1 0x48 1 7 : condition and not a proof, a side that intercepts holds the place of one of the eight as its guard, but not every writer of that field was read
+aim_action battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
+aim_action battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then walks past the last fighter
 aim_at_most_damaged battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then overflows its array too
 aim_at_most_drained battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then overflows its array too
 aim_by_skill @skills 40 256 0x5 1 3 : the aim of every record of the skill table was read
 aim_by_skill battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
 aim_by_skill battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then overflows its array too
+apply_action battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
+apply_action battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then writes past the fighters
 apply_function_0 battle 0x188 1 0x46 1 7 : condition and not a proof, a side that intercepts holds the place of one of the eight as its guard, but not every writer of that field was read
 apply_function_0 battle 0x188 1 0x48 1 7 : condition and not a proof, a side that intercepts holds the place of one of the eight as its guard, but not every writer of that field was read
 apply_function_30 battle 0x188 1 0x46 1 7 : condition and not a proof, a side that intercepts holds the place of one of the eight as its guard, but not every writer of that field was read
 apply_function_30 battle 0x188 1 0x48 1 7 : condition and not a proof, a side that intercepts holds the place of one of the eight as its guard, but not every writer of that field was read
 apply_item_result @0x0221ba50 8 160 1 1 33 : every record of the table of the items was read in a state of the battle and holds an effect of the thirty-four
+begin_action battle 0x188 1 0x30 1 7 : a condition and not a proof, the count of actions stops at eight, but a save copied without a check may give more, and the original then reads past the order
+begin_action battle 0x188 1 0x32 8 7 : a condition and not a proof, the only writer that was read records the place of a fighter, but not every writer was read, and the original then reads past its fighters
+begin_action battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
 draw_amounts amount_display 0xb0 1 0x2c 1 3 : a condition and not a proof, a number is queued only when one of three places is free, but another field of the same words may be written over a listed place
 draw_amounts amount_display 0xb0 1 0x2d 3 0 : a condition and not a proof, a number is queued only when one of three places is free, but another field of the same words may be written over a listed place
 draw_amounts amount_display 4 3 0 1 2 : a condition and not a proof, each place written in the list is one of three, but another field of the same words may be written over a listed place
@@ -70,6 +80,9 @@ draw_battle_menu battle 0x188 1 2 2 0 0xfb : the three places of the setup that 
 draw_battle_menu battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then reaches past the last fighter
 draw_own_points battle 0x188 1 4 2 4 : a condition and not a proof, the function walks the first side alone, and all that the game computes gives it four fighters at most, but a save copied without a check may give more, and the original then reaches past the last fighter
 draw_status_panels battle 0x188 1 4 2 3 : a condition and not a proof, the party of the first side and the table of foes of the second stop at three, but the exchange of a network battle counts up to four on either side, and past three on one of them the original reads a register that nothing has set
+end_action battle 0x188 1 0x68 1 7 : each writer gives zero, or the next place, which goes back to the first of a side when it passes the last fighter of the other
+end_action battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
+end_action battle 0x188 1 4 2 3 : a condition and not a proof, a side fights with three, but a save or an exchanged side copied without a check may give four, and the original then never leaves the loop at 0x021bbbc8 to 0x021bbe4c
 fighter_from_monster @0x0216b764 0x88 352 0x56 1 16 : the 352 records of the species table were read and hold sixteen at most, past which the original reads its own frame
 formula_10 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then hands the power a place that no fighter has
 formula_11 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then hands the power a place that no fighter has
@@ -163,6 +176,10 @@ overlay1_021ddb18 battle 0x188 1 4 2 4 : a condition and not a proof, all that t
 overlay1_02211554 battle 0x188 1 0x6a 1 7 : a condition and not a proof, the chooser is the place of a fighter but not all its writers were read, and past the last place the original reads outside the fighters
 overlay1_02211554 battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
 overlay1_02211554 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then hands the estimate a place that no fighter has
+plan_turn battle 0x188 1 0x31 1 8 : a condition and not a proof, the order of a turn has eight places and each fighter takes one at most, but two sides of four fighters and their masters would take more, and the original then writes past them
+plan_turn battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
+plan_turn battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then plans the turn of a place that no fighter has
+queue_amount amount_display 0xb0 1 0x2c 4 3 : a condition and not a proof, a number is queued only when one of three places is free, but another field of the same words may be written over a listed place
 returned_formula_10 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then hands the power a place that no fighter has
 returned_formula_11 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then hands the power a place that no fighter has
 returned_formula_119 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then hands the power a place that no fighter has
@@ -236,3 +253,5 @@ target_function_88 battle 0x188 1 2 2 0 0xfb : the three places of the setup tha
 target_function_88 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then hands the estimate a place that no fighter has
 target_function_89 battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
 target_function_89 battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then hands the estimate a place that no fighter has
+use_item battle 0x188 1 2 2 0 0xfb : the three places of the setup that write a first place give zero or four
+use_item battle 0x188 1 4 2 4 : a condition and not a proof, all that the game computes gives four at most, but a save copied without a check may give more, and the original then reads and writes a place that no fighter has

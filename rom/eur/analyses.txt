@@ -1,3 +1,4 @@
+clang battle/aim_action.c drain_side core.DivideZero 1 : the original divides without a test too, by the number of amounts that are not zero: with fighters counted and no such amount, the quotient only chooses the message 25, and with no fighter counted it is not used
 clang battle/battle_menu.c await_sheet_end core.FixedAddressDereference 1 : the control register of the sub screen has a fixed address on the console
 clang battle/battle_sprite.c overlay1_022118bc core.FixedAddressDereference 1 : the console holds the control of the main screen at this fixed address
 clang battle/fighter_sheet.c overlay1_02211b50 core.FixedAddressDereference 1 : the registers of the sub screen have a fixed address on the console
@@ -20,6 +21,7 @@ clang battle/target/poison.c draw_standing core.DivideZero 1 : nobody standing o
 clang battle/target/random.c aim_at_random core.DivideZero 1 : nobody standing on the side divides by zero, as at 0x021e2b98 and 0x021e2c48 of the original
 clang battle/target/resistance.c target_function_40 core.DivideZero 1 : nobody standing on the other side divides by zero, as at 0x021e885c of the original
 clang battle/target/skill.c aim_at_one_of core.DivideZero 1 : the original divides by the number of fighters counted, which nothing keeps above zero
+clang battle/use_item.c tell_result_on_side core.DivideZero 1 : a side where no amount changes divides zero by zero, as at 0x021bc548 of the original
 gcc battle/target/ailing.c is_worse analyzer-out-of-bounds 1 : no target yet and 9999 HP read past the eight fighters, as at 0x021e6e04 of the original
 gcc battle/target/healing.c breaks_healing_tie analyzer-out-of-bounds 3 : the original reads past the fighters when a ratio equals the first one before any choice, as at 0x021e5de0
 gcc battle/target/poison.c weigh_for_curing analyzer-out-of-bounds 1 : the original reads past the fighters when a ratio equals the first one before any choice, as at 0x021e6bdc

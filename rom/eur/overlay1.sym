@@ -1711,6 +1711,7 @@ last_turns 0x022196bc
 breath_refusal_messages 0x022196c4
 dance_refusal_messages 0x022198c4
 mp_refusal_messages 0x02219ac4
+unrepeated_skills 0x02219cc4
 party_step_sounds 0x02219d24
 step_sounds 0x02219d35
 formation_headings 0x02219d48
