@@ -49,7 +49,7 @@ ours master_item_helps 3236f84be8fed3d3 has_dropped+0x14 negative : the ceiling 
 ours master_item_helps 3236f84be8fed3d3 needs_item+0x24 entry-8 : the item 9 has returned before the table is read
 ours overlay1_02198900 e3169edd6294761d overlay1_02198900+0xc4 taken : the kind has just been set to damage, and the functions called in between write no hit
 ours overlay1_021a64f0 005e3920cded5531 overlay1_021a64f0+0x14 mask-6-7 : the kind has six bits, so less two it only sets these two together with all the higher ones
-ours overlay1_021c9c3c 1a6f17d8852df3fe draw_percentage+0xc equal : the gauge has just been rounded to a multiple of a hundred, or cut to sixteen bits below a hundred, so it never equals the bound of the comparison
+ours overlay1_021c9c3c a8d63c7587c07f42 draw_percentage+0xc equal : the gauge has just been rounded to a multiple of a hundred, or cut to sixteen bits below a hundred, so it never equals the bound of the comparison
 ours overlay1_021db888 cd57f06bfa5d6cee cast_blows+0x38 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
 ours overlay1_021ddb18 916c0b9f0f9197cd cast_blows+0x38 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
 ours overlay1_021dfb54 2d59574513e4843e overlay1_021dfb54+0x24 bit-30 : a number above 87 has already gone, so the rank counted from 58 is 29 at most
@@ -1222,12 +1222,12 @@ strict roll_line_e roll_tiers_e+0x42 0x021a7678 : the element is read from a tab
 strict target_function_72 fighters[]+0xbf 0x021f02e8 : the draw writes the words of its generator only, never a fighter
 strict target_function_72 fighters[]+0xbf 0x021f049c : the draw writes the words of its generator only, never a fighter
 strict tense_power tension_percents[]+0x0 0x021a94a4 : the limits are read from a table and nothing is written
-unset formula_158 r8 : only 0x02193df4 writes it, for a fighter that the loop counts, and 0x02193e48 reads it for a count of zero too
+unset formula_158 r8 : only 0x02193df4 writes it, and 0x02193e48 reads it when the loop frees nobody too; the caller leaves there the number of standing fighters that its loop of 0x021b42bc did not stop at, which the C counts by their bit shroud_struck
 unset overlay1_021c7708 r4 : only 0x021c7764 writes it, once the model is drawn, and 0x021c7768 returns it on each path
 unset overlay1_021c788c stack-16 : 0x021c78b4 loads the third word of the vector, which only 0x02039368 writes, and arm9_02039230 returns at 0x0203924c before it when the two lowest bits of the byte 8 of the model are clear
 unset overlay1_021c788c stack-20 : 0x021c78b4 loads the second word of the vector, which only 0x02039358 writes, and arm9_02039230 returns at 0x0203924c before it when the two lowest bits of the byte 8 of the model are clear
 unset overlay1_021c788c stack-24 : 0x021c78b4 loads the first word of the vector, which only 0x02039348 writes, and arm9_02039230 returns at 0x0203924c before it when the two lowest bits of the byte 8 of the model are clear
-unset overlay1_021c9c3c r6 : only 0x021c9c74 and 0x021c9c98 write it, for a side whose scouting state is one or two
+unset overlay1_021c9c3c r6 : only 0x021c9c74 and 0x021c9c98 write it, for a side whose scouting state is one or two; the caller leaves there the slide of the panels, loaded at 0x021df6c8, which the C reads
 unset overlay1_02217ce4 r8 : only a touch state of one or three clears it, and 0x02217e94 and 0x022180e4 ask for the state again before they read it
-unset returned_formula_158 r9 : only 0x021a3160 writes it, after the calls of 0x021a313c and 0x021a315c that receive it
+unset returned_formula_158 r9 : only 0x021a3160 writes it, after the calls of 0x021a313c and 0x021a315c that receive it; no caller writes it since the start of the console, and the C takes zero
 unset target_function_91 stack-68 : no instruction of the function writes this word, which 0x021f6368 loads

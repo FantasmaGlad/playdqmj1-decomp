@@ -86,7 +86,7 @@ static void draw_percentage(u16 gauge, u8 palette)
 
 static inline int scouting_side(void)
 {
-	volatile int side;
+	int side = panel_slide;
 
 	if (is_scouting(side_of(battle.first_slot[0])))
 		side = side_of(battle.first_slot[0]);

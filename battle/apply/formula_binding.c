@@ -100,14 +100,26 @@ void formula_157(void)
 	overlay1_021a6540();
 }
 
-void formula_158(void)
+static int count_reached(int slot, int end)
 {
-	volatile int last;
-	int slot = battle.target & 4;
-	int end = slot + battle.count[slot != battle.first_slot[0]];
-	int freed = 0;
+	int reached = 0;
 
 	for (; slot < end; slot++) {
+		if (fighters[slot].standing == STANDING_UP &&
+		    !fighters[slot].shroud_struck)
+			reached++;
+	}
+	return reached;
+}
+
+void formula_158(void)
+{
+	int first = battle.target & 4;
+	int end = first + battle.count[first != battle.first_slot[0]];
+	int last = 0;
+	int freed = 0;
+
+	for (int slot = first; slot < end; slot++) {
 		hits[slot].kind = HIT_EFFECT;
 		if (fighters[slot].standing == STANDING_FALLEN ||
 		    !has_hindrance((u8)slot))
@@ -122,6 +134,8 @@ void formula_158(void)
 		battle.messages[0].number = 184;
 		name_fighter_in_message(1, battle.target);
 	} else {
+		if (!freed)
+			last = count_reached(first, end);
 		battle.messages[0].number = 183;
 		name_fighter_in_message(0, last);
 	}
