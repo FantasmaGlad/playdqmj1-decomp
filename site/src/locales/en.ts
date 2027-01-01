@@ -5,11 +5,11 @@ export const EN: Locale = {
   territory: "en_US",
   name: "English",
   missing: "This page does not exist.",
-  share: { title: "Decompilation", lines: ["Dragon Quest Monsters Joker,", "function by function"] },
+  share: { title: "Function map", lines: ["Dragon Quest Monsters Joker,", "function by function"] },
   skip: "Skip to the content",
   unpinned: "This repository pins no map: there is no function to show.",
   tally: {
-    drafts: "The structures and the prototypes that this C needs are declared. The {drafts} other functions published here are drafts of a decompiler.",
+    drafts: "The structures and the prototypes that this C needs are declared. The {drafts} other functions published here are still raw decompiler output.",
     complete: "The structures and the prototypes that this C needs are declared.",
   },
   gauge: {
@@ -67,15 +67,15 @@ export const EN: Locale = {
     lib: "Common functions",
   },
   home: {
-    title: "Dragon Quest Monsters Joker decompilation | PlayDQMJ1",
+    title: "Dragon Quest Monsters Joker function map | PlayDQMJ1",
     description:
-      "Map of the European ROM of Dragon Quest Monsters Joker, with each located function, its state, its code, and the functions that call it.",
+      "Every located function of Dragon Quest Monsters Joker (DQMJ1, Nintendo DS), with its address in the European ROM, its callers and the code of the game.",
     heading: "Dragon Quest Monsters Joker, function by function",
-    lead: "Each located function of the European ROM has a page: its address, its state, what it calls, what calls it, and its code when it is published.",
+    lead: "PlayDQMJ1 maps the program of Dragon Quest Monsters Joker (DQMJ1) as it is in the European ROM. Each function located so far has a page with its address, its callers and the functions it calls. When the function belongs to the game itself, the page shows its code too.",
     functions: "Functions",
     parts: "Parts of the ROM",
     partsNote: "The three overlays take turns at the same addresses: an address means nothing without its module. What is not the game is counted apart: it is not work left to do.",
-    more: "What is done, what is not, and how it is checked",
+    more: "Progress by module, and how the C is checked",
   },
   table: {
     module: "Module",
@@ -110,9 +110,9 @@ export const EN: Locale = {
   progress: {
     title: "Progress of the decompilation | PlayDQMJ1",
     description:
-      "How many functions of Dragon Quest Monsters Joker are written in C, by part of the game and of the ROM, how each is checked, and what is missing.",
+      "How many functions of Dragon Quest Monsters Joker are written in C, by part of the game and by module of the ROM, and how each one is checked.",
     heading: "Progress",
-    lead: "These counts are read from the map that this site pins and from the C of its repository. None is an estimate.",
+    lead: "These counts come from the ROM map that this site pins and from the C in its repository.",
     byState: "By state",
     byOrigin: "By origin",
     byModule: {
@@ -134,8 +134,8 @@ export const EN: Locale = {
       wholeShare: "Share of the bytes of the game",
     },
     checks: {
-      heading: "What a function in C means",
-      text: "A function in C is not a draft made readable. The first three steps come before it is published. The last one proves it.",
+      heading: "How a function in C is checked",
+      text: "This is a non-matching decompilation: the C is compiled with GCC, not with the compiler of the original game, so the bytes differ. What has to match is the behaviour. A function goes through the first three steps before it is published, and the last one proves it.",
       items: [
         "It is rewritten from the instructions of the original.",
         "A separate review compares it with these instructions.",
@@ -145,8 +145,8 @@ export const EN: Locale = {
       scenes: "The scenes",
     },
     missing: {
-      heading: "What is missing",
-      evidence: { name: "Evidence", text: "The evidence is published for {proven} of the {written} functions in C. The page of a function without evidence says “Written”." },
+      heading: "Not proven yet",
+      evidence: { name: "Proofs", text: "A proof is published for {proven} of the {written} functions in C. The page of a function without one says “Written”." },
       console: { name: "Console", text: "A ROM with the battle in C, all but nine of its functions, was played on a real console, in several battles, and nothing wrong was seen. Not every function ran there, and nothing was measured. The scenes run on a computer." },
     },
     follow: {
@@ -164,9 +164,13 @@ export const EN: Locale = {
       heading: "Address of a page",
       text: "A function is known by its module and its address in the European ROM. A name can change, the address of its page does not. A function without a note is named after both.",
     },
+    rom: {
+      heading: "The ROM",
+      text: "The map and the C of this site follow the European ROM of the game, and come from reading it. These fingerprints tell whether yours is the same.",
+    },
     state: {
       heading: "State",
-      text: "A function is shown in C once it is written, and as a draft before. Its state is computed from the C and from the evidence that the repository holds. Text, tables, names, images and sounds of the game are left out.",
+      text: "A function is shown in C once it is written, and as a draft before. Its state is computed from the C and from the proofs in the repository. Text, tables, names, images and sounds of the game are left out.",
     },
     origin: {
       heading: "Origin",
@@ -183,7 +187,7 @@ export const EN: Locale = {
     },
     contribute: {
       heading: "Propose a function",
-      text: "A proposal states where it comes from, and its evidence is replayed against the ROM before it is accepted. Nothing may come from another project on the series, from a leak, or from the development kit.",
+      text: "A proposal says how the function was read from the ROM, and its proof is replayed against the ROM before it is accepted. Code from another project on the series, from a leak or from the development kit cannot be accepted.",
       style: "Style of the C",
       rules: "Rules and checks",
     },
@@ -199,7 +203,7 @@ export const EN: Locale = {
       source: "Source code",
       copy: "Backup copy on Codeberg",
       decompilation: "Decompilation",
-      music: "Music workshop",
+      music: "Music editor",
       packages: "Packages",
       contribute: "Contribute",
       report: "Report a vulnerability",

@@ -5,11 +5,11 @@ export const FR: Locale = {
   territory: "fr_FR",
   name: "Français",
   missing: "Cette page n’existe pas.",
-  share: { title: "Décompilation", lines: ["Dragon Quest Monsters Joker,", "fonction par fonction"] },
+  share: { title: "Carte des fonctions", lines: ["Dragon Quest Monsters Joker,", "fonction par fonction"] },
   skip: "Aller au contenu",
   unpinned: "Ce dépôt n’épingle aucune carte : il n’y a pas de fonction à montrer.",
   tally: {
-    drafts: "Les structures et les prototypes dont ce C a besoin sont déclarés. Les {drafts} autres fonctions publiées ici sont des brouillons d’un décompilateur.",
+    drafts: "Les structures et les prototypes dont ce C a besoin sont déclarés. Les {drafts} autres fonctions publiées ici sont encore une sortie brute de décompilateur.",
     complete: "Les structures et les prototypes dont ce C a besoin sont déclarés.",
   },
   gauge: {
@@ -67,15 +67,15 @@ export const FR: Locale = {
     lib: "Fonctions communes",
   },
   home: {
-    title: "Décompilation de Dragon Quest Monsters Joker | PlayDQMJ1",
+    title: "Dragon Quest Monsters Joker, carte des fonctions | PlayDQMJ1",
     description:
-      "Carte de la ROM européenne de Dragon Quest Monsters Joker, avec chaque fonction repérée, son état, son code et les fonctions qui l’appellent.",
+      "Chaque fonction repérée de Dragon Quest Monsters Joker (DQMJ1, Nintendo DS), avec son adresse dans la ROM européenne et, si elle appartient au jeu, son code.",
     heading: "Dragon Quest Monsters Joker, fonction par fonction",
-    lead: "Chaque fonction repérée de la ROM européenne a sa page, en anglais : son adresse, son état, ce qu’elle appelle, ce qui l’appelle, et son code quand il est publié.",
+    lead: "PlayDQMJ1 dresse la carte du programme de Dragon Quest Monsters Joker (DQMJ1), tel qu’il est dans la ROM européenne. Chaque fonction déjà repérée a sa page, en anglais, avec son adresse et les fonctions auxquelles elle est liée par un appel. Quand elle appartient au jeu lui-même, la page montre aussi son code.",
     functions: "Fonctions",
     parts: "Parties de la ROM",
     partsNote: "Les trois overlays occupent tour à tour les mêmes adresses : une adresse ne désigne rien sans son module. Ce qui n’est pas du jeu est compté à part : ce n’est pas du travail à faire.",
-    more: "Ce qui est fait, ce qui ne l’est pas, et comment c’est vérifié",
+    more: "L’avancement par module, et la façon dont le C est vérifié",
   },
   table: {
     module: "Module",
@@ -110,9 +110,9 @@ export const FR: Locale = {
   progress: {
     title: "Avancement de la décompilation | PlayDQMJ1",
     description:
-      "Combien de fonctions de Dragon Quest Monsters Joker sont écrites en C, par partie du jeu et de la ROM, comment elles sont vérifiées et ce qui manque.",
+      "Combien de fonctions de Dragon Quest Monsters Joker sont écrites en C, par partie du jeu et par module de la ROM, et comment chacune est vérifiée.",
     heading: "Avancement",
-    lead: "Ces nombres sont lus dans la carte que ce site épingle et dans le C de son dépôt. Aucun n’est une estimation.",
+    lead: "Ces nombres viennent de la carte de la ROM que ce site épingle et du C de son dépôt.",
     byState: "Par état",
     byOrigin: "Par origine",
     byModule: {
@@ -134,8 +134,8 @@ export const FR: Locale = {
       wholeShare: "Part des octets du jeu",
     },
     checks: {
-      heading: "Ce que veut dire une fonction en C",
-      text: "Une fonction en C n’est pas un brouillon rendu lisible. Les trois premières étapes précèdent sa publication. La dernière la prouve.",
+      heading: "Comment une fonction en C est vérifiée",
+      text: "Cette décompilation est dite « non-matching » : le C est compilé avec GCC, et non avec le compilateur du jeu d’origine, donc les octets diffèrent. C’est le comportement qui doit être le même. Une fonction passe les trois premières étapes avant d’être publiée, et la dernière la prouve.",
       items: [
         "Elle est réécrite depuis les instructions de l’original.",
         "Une relecture séparée la compare à ces instructions.",
@@ -145,8 +145,8 @@ export const FR: Locale = {
       scenes: "Les scènes (en anglais)",
     },
     missing: {
-      heading: "Ce qui manque",
-      evidence: { name: "Preuves", text: "Les preuves sont publiées pour {proven} des {written} fonctions en C. La page d’une fonction sans preuve, en anglais, dit « Written »." },
+      heading: "Pas encore prouvé",
+      evidence: { name: "Preuves", text: "Une preuve est publiée pour {proven} des {written} fonctions en C. La page d’une fonction sans preuve, en anglais, dit « Written »." },
       console: { name: "Console", text: "Une ROM avec le combat en C, sauf neuf de ses fonctions, a été jouée sur une vraie console, en plusieurs combats, sans que rien de faux soit vu. Toutes les fonctions n’y ont pas été exécutées, et rien n’y a été mesuré. Les scènes sont jouées sur un ordinateur." },
     },
     follow: {
@@ -164,6 +164,10 @@ export const FR: Locale = {
     page: {
       heading: "Adresse d’une page",
       text: "Une fonction se désigne par son module et son adresse dans la ROM européenne. Un nom peut changer, l’adresse de sa page ne change pas. Une fonction sans note porte le nom des deux.",
+    },
+    rom: {
+      heading: "La ROM",
+      text: "La carte et le C de ce site suivent la ROM européenne du jeu, et viennent de sa lecture. Ces empreintes disent si la vôtre est la même.",
     },
     state: {
       heading: "État",
@@ -184,7 +188,7 @@ export const FR: Locale = {
     },
     contribute: {
       heading: "Proposer une fonction",
-      text: "Une proposition dit d’où elle vient, et ses preuves sont rejouées avec la ROM avant d’être acceptées. Rien ne peut venir d’un autre projet sur la série, d’une fuite ou du kit de développement.",
+      text: "Une proposition dit comment la fonction a été lue dans la ROM, et sa preuve est rejouée avec la ROM avant d’être acceptée. Du code venu d’un autre projet sur la série, d’une fuite ou du kit de développement ne peut pas être accepté.",
       style: "Style du C (en anglais)",
       rules: "Règles et contrôles (en anglais)",
     },
@@ -200,7 +204,7 @@ export const FR: Locale = {
       source: "Code source",
       copy: "Copie de secours sur Codeberg",
       decompilation: "Décompilation",
-      music: "Atelier de musique",
+      music: "Éditeur de musique",
       packages: "Paquets",
       contribute: "Contribuer",
       report: "Signaler une faille",

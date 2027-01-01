@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Dragon Quest Monsters Joker (Nintendo DS), décompilé en C, avec la carte de sa ROM.
+  Dragon Quest Monsters Joker (DQMJ1, Nintendo DS), décompilé en C, avec la carte de sa ROM.
 </p>
 
 <p align="center">
@@ -35,9 +35,18 @@
 
 En dehors de la jaquette et de l'icône du jeu, ce dépôt ne contient ni donnée, ni texte, ni image, ni son du jeu.
 
-Marche : la carte de toutes les fonctions, les structures et les prototypes dont le C a besoin, et une partie du jeu en C qu'un banc d'essai compare à l'original.<br>
-Pas encore : les autres fonctions du jeu sont des brouillons d'un décompilateur, et la preuve de celles en C n'est pas publiée. La [page d'avancement](https://reverse.dqmj1.wiki/fr/progress/) compte les unes et les autres.<br>
+Fait : la carte des fonctions de la ROM et le module de combat, entièrement écrit en C.<br>
+Pas encore : le reste du jeu est surtout une sortie brute de décompilateur, et les preuves que le C se comporte comme l'original ne sont pas publiées. La [page d'avancement](https://reverse.dqmj1.wiki/fr/progress/) tient les comptes.<br>
 Prévu : le jeu entier construit depuis ce C.
+
+Cette décompilation est dite « non-matching » : GCC, qui compile le C, ne produit pas les mêmes octets que le compilateur du jeu d'origine. C'est le comportement qui doit être le même, c'est-à-dire ce que chaque fonction rend, écrit et appelle.
+
+La carte et le C suivent la ROM européenne, et viennent de sa lecture. Pour vérifier que la vôtre est la même :
+
+| Empreinte | ROM européenne |
+| :--- | :--- |
+| SHA-1 | `ac92cb26f38c8117c3a8`<br>`98a7b8bc5bce73007d2c` |
+| SHA-256 | `9c6295eb95cdb72618dae45019b3aa02`<br>`aa926f74368b2f79eaaa0d6e728368a7` |
 
 ## Contribuer
 
