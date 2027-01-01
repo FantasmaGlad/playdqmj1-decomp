@@ -7,7 +7,7 @@ from arguments import returns_through_memory
 from elf import FUNCTION, OBJECT
 from gamemap import GameMap
 from layout import Kind
-from outcomes import BYTE, ORIGINAL_RANK, ORIGINAL_SIDE, OUTCOME, PLACE, causes_of_ranks, last_of
+from outcomes import BYTE, ORIGINAL_RANK, ORIGINAL_SIDE, OUTCOME, PLACE, SILENT, causes_of_ranks, last_of
 from report import Refusal
 from symbols import FOLDER, Symbols, path_of, rows_of
 from tree import MODULES, Tree
@@ -51,6 +51,7 @@ FORMS = {
     ),
     "infeasible.txt": (
         rf"(?P<key>(?P<function>\w+) (?P<inside>0x[0-9a-f]{{8}})) {ORIGINAL_SIDE}",
+        rf"(?P<key>(?P<function>\w+) (?P<inside>0x[0-9a-f]{{8}}) {SILENT})",
         rf"(?P<key>(?P<function>\w+) (?P<inside>0x[0-9a-f]{{8}}) {ORIGINAL_RANK})",
     ),
     "justified.txt": (
