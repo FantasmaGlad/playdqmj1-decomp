@@ -113,6 +113,16 @@ class Outcomes(SampleCase):
         self.assertRegex(self.refused(JUSTIFIED, line_of(JUSTIFIED, "silent")), r"^rom/eur/justified\.txt:1: write ")
         self.assertRegex(self.refused(INFEASIBLE, line_of(INFEASIBLE, "silent-3")), r"^rom/eur/infeasible\.txt:1: write ")
 
+    def test_a_silent_store_stands_beside_a_side_of_the_same_instruction(self) -> None:
+        for side in ("equal", "passed"):
+            with self.subTest(side):
+                lines = line_of(INFEASIBLE, side) + line_of(INFEASIBLE, "silent")
+                self.assertEqual(self.refused(INFEASIBLE, lines), "")
+        store = line_of(INFEASIBLE, "silent")
+        self.assertRegex(self.refused(INFEASIBLE, store + store.replace(": a", ": b")), r"pick_slot 0x021f0044 silent is already at")
+        sides = line_of(INFEASIBLE, "passed") + line_of(INFEASIBLE, "taken")
+        self.assertRegex(self.refused(INFEASIBLE, sides), r"pick_slot 0x021f0044 is already at")
+
     def test_a_rank_that_cannot_be_is_refused(self) -> None:
         for file, outcome, cause in FALSE:
             with self.subTest(outcome=outcome, file=file):

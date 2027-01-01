@@ -7,6 +7,7 @@ from dataclasses import dataclass
 ORIGINAL, COMPILED = "infeasible.txt", "justified.txt"
 BOTH, OURS, THEIRS = frozenset((ORIGINAL, COMPILED)), frozenset((COMPILED,)), frozenset((ORIGINAL,))
 BYTE, PICKED, MIXED = "byte", "mask", "same"
+SILENT = "silent"
 UNSWEPT = "unswept"
 MOST_PICKED, ALL_MIXES, MOST_HOLES = 8, 8, 16
 SIX_DIGITS = 10**6
@@ -39,7 +40,7 @@ SHAPES = (
     Shape("negative", OURS),
     Shape("positive", OURS),
     Shape("stack-index", OURS),
-    Shape("silent", THEIRS),
+    Shape(SILENT, THEIRS),
     Shape("bit", BOTH, ranks="bits", below=32),
     Shape("above", BOTH, ranks="cuts", below=32),
     Shape(PICKED, OURS, ranks="bits", below=32),
@@ -53,7 +54,8 @@ RANKED = {each.name: each for each in SHAPES if each.below}
 
 
 def _any_of(file: str, is_ranked: bool, *fed: bool) -> str:
-    return "|".join(each.name for each in SHAPES if file in each.files and bool(each.below) == is_ranked and each.is_fed in fed)
+    kept = (each for each in SHAPES if each.name != SILENT and file in each.files)
+    return "|".join(each.name for each in kept if bool(each.below) == is_ranked and each.is_fed in fed)
 
 
 ORIGINAL_SIDE = rf"(?:{_any_of(ORIGINAL, False, False, True)})"
