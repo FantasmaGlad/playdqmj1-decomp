@@ -6,7 +6,7 @@ from tests.sample import SampleCase
 INFEASIBLE, JUSTIFIED = "infeasible.txt", "justified.txt"
 PROGRAM = "ours pick_slot 0123456789abcdef"
 NAMED: list[tuple[str, tuple[str, ...]]] = [
-    (INFEASIBLE, ("taken", "passed", "equal", "bit-0", "bit-14", "bit-31", "above-0", "above-1", "above-31")),
+    (INFEASIBLE, ("taken", "passed", "equal", "silent", "bit-0", "bit-14", "bit-31", "above-0", "above-1", "above-31")),
     (INFEASIBLE, ("last-0", "last-1", "last-99", "row-0", "row-17", "row-99999")),
     (JUSTIFIED, ("equal", "stack-index", "bit-14", "bit-0-31", "above-0", "above-1,4", "mask-6", "mask-0-7", "mask-24-31")),
     (JUSTIFIED, ("same-0", "same-1", "same-0-7", "same-15", "same-0,15", "same-0,65535", "entry-0-4,7,9-1023", "byte-0", "byte-0-2")),
@@ -16,7 +16,7 @@ INVENTED = (
     "near", "equals", "EQUAL", "bit", "bit-", "bit14", "bit--1", "bit-014", "bits-1", "above", "mask", "same_1", "entry", "byte", "zero-1", "carry-1", "case-1",
     "stack-index-1", "stack-index:pick_slot+0x0", "zero:pick_slot+0x0", "not-zero:pick_slot+0x0", "negative:pick_slot+0x0", "positive:pick_slot+0x0",
     "equal:pick_slot+0x0", "bit-1:pick_slot+0x0", "above-0:pick_slot+0x0", "taken:", "taken,passed", "0",
-    "last", "last-", "last0", "last--1", "last-01", "lasts-0", "last-0:pick_slot+0x0", "row", "row-", "row0", "row-a", "row-01", "rows-0", "row-0:pick_slot+0x0",
+    "silent-3", "silent-0", "silent:pick_slot+0x0", "silents", "last", "last-", "last0", "last--1", "last-01", "lasts-0", "last-0:pick_slot+0x0", "row", "row-", "row0", "row-a", "row-01", "rows-0", "row-0:pick_slot+0x0",
 )
 ELSEWHERE = ("ranges.txt", "domains.txt", "calls.txt", "analyses.txt", JUSTIFIED)
 ONLY_OURS = ("carry", "no-carry", "zero", "not-zero", "negative", "positive", "stack-index", "mask-6", "same-1", "entry-1", "byte-1")
@@ -77,7 +77,7 @@ class Outcomes(SampleCase):
             return "\n".join(self.sample.refusals("bounds"))
 
     def test_each_form_is_admitted_in_its_files_alone(self) -> None:
-        self.assertEqual(len({each.name for each in SHAPES}), 18)
+        self.assertEqual(len({each.name for each in SHAPES}), 19)
         for shape in SHAPES:
             outcome = f"{shape.name}-0" if shape.below else shape.name
             for file in (INFEASIBLE, JUSTIFIED):
@@ -107,6 +107,11 @@ class Outcomes(SampleCase):
             with self.subTest(outcome):
                 self.assertEqual(self.refused(JUSTIFIED, line_of(JUSTIFIED, outcome)), "")
                 self.assertRegex(self.refused(INFEASIBLE, line_of(INFEASIBLE, outcome)), r"infeasible\.txt:1: write <function>")
+
+    def test_a_silent_store_is_one_of_the_original(self) -> None:
+        self.assertEqual(self.refused(INFEASIBLE, line_of(INFEASIBLE, "silent")), "")
+        self.assertRegex(self.refused(JUSTIFIED, line_of(JUSTIFIED, "silent")), r"^rom/eur/justified\.txt:1: write ")
+        self.assertRegex(self.refused(INFEASIBLE, line_of(INFEASIBLE, "silent-3")), r"^rom/eur/infeasible\.txt:1: write ")
 
     def test_a_rank_that_cannot_be_is_refused(self) -> None:
         for file, outcome, cause in FALSE:
