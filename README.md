@@ -35,7 +35,7 @@
 
 Apart from the cover art and the icon of the game, no data, text, image or sound of the game is in this repository.
 
-Done: the map of the functions of the ROM, the whole battle module, written in C, and the proofs of nearly all its functions for damage and effects. A proof means that the C and the original code ran on the same inputs and did the same thing.<br>
+Done: the map of the functions of the ROM, the whole battle module, written in C, and the proofs of nearly all its functions for damage and effects. A proof means that the C and the original code ran on the same inputs in an emulator, within the bounds written in `rom/eur/`, and did the same thing.<br>
 Not yet: the proofs of the other functions. Most of the rest of the game is still raw decompiler output. The [progress page](https://reverse.dqmj1.wiki/progress/) keeps the counts.<br>
 Planned: the whole game built from this C.
 
