@@ -14,6 +14,7 @@
 #include "battle/scouting_display.h"
 #include "battle/script_steps.h"
 #include "battle/staging.h"
+#include "battle/turn_steps.h"
 #include "graphics/screen.h"
 #include "skill/skill.h"
 #include "sound/effect.h"
@@ -33,16 +34,6 @@ static inline void await_gauge(int side)
 	if (battle.scouting[side] == SCOUTING_UNDER_WAY)
 		battle.wait = 0.5 * (FRAMES_PER_SECOND / arm9_0203e5b0());
 	battle.scouting_step = 1;
-}
-
-static inline bool acts_again(const struct fighter *fighter)
-{
-	return fighter->traits.double_action &&
-	       !skill_flags(battle.skill).acts_early &&
-	       battle.skill != SKILL_197 && battle.skill != SKILL_218 &&
-	       !fighter->actions_taken && !fighter->paralysed &&
-	       !fighter->asleep && !fighter->confused && !fighter->pinned &&
-	       !fighter->stunned;
 }
 
 static inline bool side_acts_next(int slot)

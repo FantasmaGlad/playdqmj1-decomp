@@ -10,6 +10,7 @@
 #include "battle/hit.h"
 #include "battle/scouting_display.h"
 #include "battle/staging.h"
+#include "skill/skill.h"
 
 static inline bool strikes_are_over(void)
 {
@@ -26,6 +27,16 @@ static inline bool can_move(const struct fighter *fighter)
 {
 	return !fighter->paralysed && !fighter->asleep && !fighter->confused &&
 	       !fighter->pinned && !fighter->stunned;
+}
+
+static inline bool acts_again(const struct fighter *fighter)
+{
+	return fighter->traits.double_action &&
+	       !skill_flags(battle.skill).acts_early &&
+	       battle.skill != SKILL_197 && battle.skill != SKILL_218 &&
+	       !fighter->actions_taken && !fighter->paralysed &&
+	       !fighter->asleep && !fighter->confused && !fighter->pinned &&
+	       !fighter->stunned;
 }
 
 static inline void watch_caster(void)

@@ -2,6 +2,7 @@
 #include "battle/battle_states.h"
 #include "battle/fighter.h"
 #include "battle/foe.h"
+#include "battle/foe_condition.h"
 #include "battle/takes_hold.h"
 #include "battle/teams.h"
 #include "monster/encounter.h"
@@ -22,20 +23,6 @@ static void set_statistics(struct fighter *fighter,
 	fighter->defence = fighter->base.defence;
 	fighter->agility = fighter->base.agility;
 	fighter->wisdom = fighter->base.wisdom;
-}
-
-static void draw_hp(struct fighter *fighter)
-{
-	if (battle.mode == BATTLE_SOLO) {
-		u32 share = draw_for_battle() % 21 + 80;
-
-		fighter->hp = fighter->max_hp * share / 100;
-	} else {
-		fighter->hp = fighter->max_hp;
-	}
-	if (fighter->hp < 1)
-		fighter->hp = 1;
-	fighter->mp = fighter->max_mp;
 }
 
 static void copy_strengthening(struct strengthening *to,
@@ -133,19 +120,6 @@ static void set_mind_and_spoils(struct fighter *fighter,
 	fighter->gold = fighter->least_gold;
 	fighter->scouting_rate = from->scouting_rate;
 	fighter->scouting_hp = from->scouting_hp;
-}
-
-static void copy_resistances(struct fighter *fighter,
-			     const struct species *species)
-{
-	int i;
-
-	fighter->base_resistances[0] = 0;
-	for (i = 0; i < RESISTANCES - 1; i++)
-		fighter->base_resistances[i + 1] =
-			species->resistances[i / 8] >> i % 8 * 4 & 15;
-	for (i = 0; i < RESISTANCES; i++)
-		fighter->resistances[i] = fighter->base_resistances[i];
 }
 
 void load_enemy(u8 slot, u16 foe)

@@ -1,35 +1,16 @@
 #include "battle/battle.h"
 #include "battle/fighter.h"
+#include "battle/measures.h"
 #include "battle/mind_conditions.h"
 #include "battle/sides.h"
 #include "skill/skill.h"
 
-static int attack_of(const struct fighter *fighter)
-{
-	return fighter->attack;
-}
-
-static int defence_of(const struct fighter *fighter)
+static u16 defence_of(const struct fighter *fighter)
 {
 	return fighter->defence;
 }
 
-static int agility_of(const struct fighter *fighter)
-{
-	return fighter->agility;
-}
-
-static int wisdom_of(const struct fighter *fighter)
-{
-	return fighter->wisdom;
-}
-
-static int mp_of(const struct fighter *fighter)
-{
-	return fighter->mp;
-}
-
-static int candidate_resistance_of(const struct fighter *fighter)
+static u16 candidate_resistance_of(const struct fighter *fighter)
 {
 	return fighter->resistances[skill_element(battle.candidate)];
 }
@@ -39,7 +20,7 @@ static bool is_not_blinded(const struct fighter *fighter)
 	return !fighter->blinded;
 }
 
-static inline void add_up(int side, int (*measure)(const struct fighter *),
+static inline void add_up(int side, statistic_fn measure,
 			  bool (*counts)(const struct fighter *), u16 *total,
 			  u16 *count)
 {
@@ -62,7 +43,7 @@ static int mean_of(int total, int count)
 	return total / count;
 }
 
-static inline int mean_of_foes(int (*measure)(const struct fighter *))
+static inline int mean_of_foes(statistic_fn measure)
 {
 	u16 total = 0;
 	u16 count = 0;
@@ -76,8 +57,7 @@ static u32 unsigned_quotient(u32 total, u32 count)
 	return total / count;
 }
 
-static inline u16 unsigned_mean(int side,
-				int (*measure)(const struct fighter *),
+static inline u16 unsigned_mean(int side, statistic_fn measure,
 				bool (*counts)(const struct fighter *))
 {
 	u16 total = 0;

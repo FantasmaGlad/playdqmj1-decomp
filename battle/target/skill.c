@@ -3,25 +3,9 @@
 #include "battle/battle_messages.h"
 #include "battle/battle_states.h"
 #include "battle/fighter.h"
+#include "battle/scouted_aim.h"
 #include "battle/sides.h"
 #include "skill/skill.h"
-
-static bool aim_at_scouting_target(int slot)
-{
-	int side = side_of(battle.first_slot[0]);
-	int target;
-
-	if (battle.scouting[side] != SCOUTING_CHOSEN &&
-	    battle.scouting[side] != SCOUTING_UNDER_WAY)
-		return false;
-	if (first_slot_of(slot) != battle.first_slot[0])
-		return false;
-	target = battle.scouting_targets[side];
-	if (fighters[target].standing != STANDING_UP)
-		return false;
-	fighters[slot].action_target = target;
-	return true;
-}
 
 static void aim_at_first(int slot, int side, int standing)
 {
@@ -165,7 +149,7 @@ static void aim_at_first_foe(int slot)
 
 void aim_by_skill(int slot)
 {
-	if (aim_at_scouting_target(slot))
+	if (aim_at_scouted(slot, 0))
 		return;
 	switch (skill_aim(fighters[slot].action)) {
 	case 0:
