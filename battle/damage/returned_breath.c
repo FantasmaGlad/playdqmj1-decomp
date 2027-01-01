@@ -18,8 +18,8 @@ static void breathe_on_slot(int slot)
 	amount = boost_with_deep_breath(battle.target, (u8)slot,
 					hits[slot].amount);
 	hits[slot].amount = amount;
-	amount = overlay1_021aa0b4(battle.skill, battle.target,
-				   hits[slot].amount);
+	amount = scale_by_returned_resistance(battle.skill, battle.target,
+					      hits[slot].amount);
 	hits[slot].amount = amount;
 	land_amount(slot);
 }
@@ -33,7 +33,7 @@ static void breathe_on_side(void)
 		if (fighters[slot].standing == STANDING_UP)
 			breathe_on_slot(slot);
 	}
-	overlay1_021a6314(battle.skill);
+	announce_returned_amount(battle.skill);
 }
 
 static void spend_on_slot(int slot)
@@ -45,8 +45,8 @@ static void spend_on_slot(int slot)
 	amount = tense_power(battle.caster, battle.target, hits[slot].amount);
 	hits[slot].amount = amount;
 	hits[slot].kind = HIT_DAMAGE;
-	amount = overlay1_021aa0b4(battle.skill, battle.target,
-				   hits[slot].amount);
+	amount = scale_by_returned_resistance(battle.skill, battle.target,
+					      hits[slot].amount);
 	hits[slot].amount = amount;
 	land_amount(slot);
 }
@@ -100,5 +100,5 @@ void returned_formula_77(void)
 		if (fighters[slot].standing == STANDING_UP)
 			spend_on_slot(slot);
 	}
-	overlay1_021a6314(battle.skill);
+	announce_returned_amount(battle.skill);
 }

@@ -33,7 +33,7 @@ static bool triggers_ready_effect(struct fighter *fighter)
 
 static void choose_218_or_0(struct fighter *fighter, bool outside_planning)
 {
-	if (overlay1_02211554() || outside_planning)
+	if (is_attack_favoured() || outside_planning)
 		fighter->action = 0;
 	else
 		fighter->action = 218;
@@ -143,7 +143,7 @@ void choose_skill(int slot)
 		choose_218_or_0(fighter, outside_planning);
 }
 
-void overlay1_02204aac(int slot)
+void choose_skill_again(int slot)
 {
 	choose_skill(slot);
 }

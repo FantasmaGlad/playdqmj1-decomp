@@ -45,7 +45,7 @@ static void clear_gains(void)
 	battle.gains.free_points = 0;
 }
 
-void overlay1_021c2680(u8 slot, u8 level)
+void count_level_gains(u8 slot, u8 level)
 {
 	const struct fighter *fighter = &fighters[slot];
 	struct statistics *gains = &battle.gains.statistics;
@@ -73,7 +73,7 @@ static inline u32 strength_of(const struct fighter *fighter)
 	       fighter->defence + fighter->agility + fighter->wisdom;
 }
 
-void overlay1_021c2d6c(void)
+void record_party_bests(void)
 {
 	int slot = battle.first_slot[0];
 	int end = slot + battle.count[0];

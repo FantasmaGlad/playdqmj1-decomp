@@ -53,6 +53,6 @@ void queue_amount(int slot, int amount, u32 unknown_2);
 void clear_amount_display(void);
 void draw_amounts(void);
 bool no_amount_is_shown(void);
-void overlay1_021c9b38(void);
+void end_amount_display(void);
 
 #endif

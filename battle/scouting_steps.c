@@ -40,7 +40,7 @@ static inline void announce_departure(int side)
 		fighters[battle.scouting_targets[side]].standing =
 			STANDING_GONE;
 	}
-	overlay1_021c72e8(battle.scouting_targets[side], 0);
+	set_actor_visible(battle.scouting_targets[side], 0);
 }
 
 static inline void announce_calm(int side, u8 count, int first)
@@ -58,7 +58,7 @@ static inline void announce_calm(int side, u8 count, int first)
 		battle.target = battle.scouting_targets[side];
 		break;
 	}
-	overlay1_022183ec();
+	enable_scouting();
 	battle.scouting[side] = SCOUTING_NONE;
 }
 
@@ -120,7 +120,7 @@ static inline void conclude_scouting(int side)
 		draw_anger(side);
 		break;
 	case 10:
-		if (overlay1_021c857c() && overlay1_021c86a4())
+		if (is_caster_at_rest() && is_target_at_rest())
 			battle.scouting_step = 11;
 		break;
 	case 11:

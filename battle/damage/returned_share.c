@@ -14,7 +14,7 @@ void returned_formula_145(void)
 
 	hits[slot].kind = HIT_DAMAGE;
 	hits[slot].landed = false;
-	if (overlay1_02186ae8(battle.target)) {
+	if (current_skill_takes_hold(battle.target)) {
 		slot = battle.caster;
 		if (fighters[slot].hp > 1)
 			hits[slot].amount = fighters[battle.target].hp - 1;
@@ -29,7 +29,7 @@ void returned_formula_145(void)
 	slot = battle.caster;
 	hits[slot].amount = amount;
 	land_amount(slot);
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }
 
 void returned_formula_146(void)
@@ -42,8 +42,8 @@ void returned_formula_146(void)
 	hits[slot].kind = HIT_DAMAGE;
 	hits[slot].landed = false;
 	hits[slot].amount = hp * 80 / 100 + 1;
-	amount = overlay1_021aa0b4(battle.skill, battle.target,
-				   hits[slot].amount);
+	amount = scale_by_returned_resistance(battle.skill, battle.target,
+					      hits[slot].amount);
 	hits[slot].amount = amount;
 	reread = battle.caster;
 	amount = weapon_family_bonus(slot, battle.target, battle.skill,
@@ -51,5 +51,5 @@ void returned_formula_146(void)
 	hits[reread].amount = amount;
 	if (hits[reread].kind != HIT_DEATH && hits[battle.caster].amount)
 		hits[battle.caster].landed = true;
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }

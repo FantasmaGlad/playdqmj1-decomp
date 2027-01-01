@@ -5,7 +5,7 @@
 
 void apply_returned_result(void)
 {
-	returned_effects[overlay1_021a7e54(battle.skill).returned_effect]();
+	returned_effects[hit_rule_for_skill(battle.skill).returned_effect]();
 }
 
 void returned_formula_38(void)

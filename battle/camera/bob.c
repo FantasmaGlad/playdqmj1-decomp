@@ -1,6 +1,6 @@
 #include "battle/camera.h"
 
-void overlay1_021c62b8(void)
+void start_camera_bob(void)
 {
 	camera_move.bob_time += 0x400;
 }
@@ -22,15 +22,15 @@ static inline void restart_move(void)
 {
 	if (camera_move.move == 13) {
 		if (camera_move.unknown_154 == 0)
-			overlay1_021c5288();
+			view_from_own_corner();
 		if (camera_move.unknown_154 == 3)
-			overlay1_021c5308();
+			view_from_foe_corner();
 	}
 	if (camera_move.move == 6)
-		overlay1_021c5804();
+		hold_fighter_view();
 }
 
-void overlay1_021c62d0(void)
+void step_camera_bob(void)
 {
 	struct vector focus;
 	s32 part;

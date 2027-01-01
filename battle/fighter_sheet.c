@@ -28,7 +28,7 @@ static inline void count_panel_skills(void)
 	}
 }
 
-void overlay1_02211b50(struct fighter *fighter)
+void open_fighter_panel(struct fighter *fighter)
 {
 	const u16 *part;
 
@@ -41,7 +41,7 @@ void overlay1_02211b50(struct fighter *fighter)
 	overlay1_0221ea80 = menu_map(2);
 	fill_blocks(0, overlay1_0221ea80, 0x1000);
 	SUB_SCREEN->control = (SUB_SCREEN->control & ~0x1f00) | 0x1f00;
-	part = overlay1_02212d60(6);
+	part = menu_file_part(6);
 	arm9_02053674(part, 2, 3, 0, overlay1_0221ea80, KEEPS_PALETTE);
 	arm9_020534e8(2);
 	panel_skill_count = 0;
@@ -62,7 +62,7 @@ static inline void write_value(int value, int column, u8 row)
 	arm9_02053458(SHEET_WINDOW, value, 0, column, row);
 }
 
-void overlay1_02211d14(void)
+void write_fighter_sheet(void)
 {
 	write_label(FAMILY_NAMES, panel_fighter->family + 68, 0, 0);
 	arm9_020540c0(SHEET_WINDOW, panel_fighter->name, 1, 0);
@@ -92,7 +92,7 @@ void overlay1_02211d14(void)
 		write_label(STATE_NAMES, 15, 3, 6);
 }
 
-void overlay1_02212014(int message, int column, int row, int turns)
+void write_state_with_turns(int message, int column, int row, int turns)
 {
 	struct turns_frame frame = {
 		.after = { overlay1_0221aef3[0], overlay1_0221aef3[1] },
@@ -115,7 +115,7 @@ static inline bool write_state(int present, int message, int column, int row,
 {
 	if (!present)
 		return false;
-	overlay1_02212014(message, column, row, turns);
+	write_state_with_turns(message, column, row, turns);
 	return true;
 }
 
@@ -123,9 +123,9 @@ static inline bool write_stage(int stage, int raised, int lowered, int row,
 			       int turns)
 {
 	if (stage > 0)
-		overlay1_02212014(raised - stage, 0, row, turns);
+		write_state_with_turns(raised - stage, 0, row, turns);
 	else if (stage < 0)
-		overlay1_02212014(lowered - stage, 0, row, turns);
+		write_state_with_turns(lowered - stage, 0, row, turns);
 	return stage != 0;
 }
 
@@ -136,7 +136,7 @@ static inline bool write_poison(void)
 	return write_state(panel_fighter->poisoned, 65, SECOND_COLUMN, 3, 0);
 }
 
-void overlay1_022120f8(void)
+void write_fighter_states(void)
 {
 	bool written = write_state(panel_fighter->standing == STANDING_FALLEN,
 				   68, 0, 0, 0);
@@ -164,17 +164,17 @@ void overlay1_022120f8(void)
 		arm9_0205404c(STATES_WINDOW, STATE_NAMES, 76, 0, 0);
 }
 
-bool overlay1_02212488(void)
+bool is_fighter_panel_hidden(void)
 {
 	return fighter_panel_step == PANEL_HIDDEN;
 }
 
-void overlay1_022124a4(void)
+void clear_sheet_window(void)
 {
 	arm9_02054010(SHEET_WINDOW, 8, 0);
 }
 
-void overlay1_022124bc(void)
+void clear_states_window(void)
 {
 	arm9_02054010(STATES_WINDOW, 8, 0);
 }

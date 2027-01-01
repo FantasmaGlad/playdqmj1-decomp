@@ -76,7 +76,7 @@ static inline void tell_action(void)
 
 static inline void show_action(void)
 {
-	if (!overlay1_021c857c() || !overlay1_021c86a4())
+	if (!is_caster_at_rest() || !is_target_at_rest())
 		return;
 	if (skill_flags(battle.skill).may_be_critical &&
 	    (fighters[battle.caster].attack_stage <= 0 ||
@@ -131,7 +131,7 @@ int begin_action(void)
 		show_action();
 		break;
 	case 6:
-		return overlay1_021bcc64();
+		return advance_payment();
 	case 7:
 		if (caster_forfeits()) {
 			battle.phase = PHASE_CLOSING;

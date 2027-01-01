@@ -2,13 +2,13 @@
 #include "nintendo/memory.h"
 #include "system/heap.h"
 
-bool overlay1_021c6588(const u8 *path, int heap)
+bool load_mark_frames(const u8 *path, int heap)
 {
 	mark_frames = load_file(path, heap);
 	return mark_frames != NULL;
 }
 
-bool overlay1_021c65ac(int heap)
+bool release_mark_frames(int heap)
 {
 	if (!mark_frames)
 		return false;
@@ -17,7 +17,7 @@ bool overlay1_021c65ac(int heap)
 	return true;
 }
 
-void overlay1_021c65e0(void)
+void clear_actors(void)
 {
 	fill_blocks(0, actors, sizeof(actors));
 }

@@ -76,10 +76,10 @@ extern struct target_line *current_line;
 extern struct target_line target_lines[TARGET_LINES];
 extern const int overlay1_0221af0c[LINE_SLOTS];
 
-void overlay1_022124f8(s8 tile);
-void clear_status_panels(s8 slot);
-void overlay1_022125a8(s8 slot, s8 cursor);
-u8 overlay1_02212724(int line);
-void overlay1_02212ba0(void);
+void set_line_tile(s8 tile);
+void clear_slot_lines(s8 slot);
+void start_target_line(s8 slot, s8 cursor);
+u8 step_target_line(int line);
+void draw_target_lines(void);
 
 #endif

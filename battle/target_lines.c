@@ -6,13 +6,13 @@
 #define FOE_SIDE_COLUMN 23
 #define FIRST_LINE_PALETTE 10
 
-void overlay1_022124d4(void)
+void clear_target_lines(void)
 {
 	for (int slot = 0; slot < LINE_SLOTS; slot++)
-		clear_status_panels(slot);
+		clear_slot_lines(slot);
 }
 
-void overlay1_022124f8(s8 tile)
+void set_line_tile(s8 tile)
 {
 	current_line->tiles[current_line->column][current_line->row] = tile;
 }
@@ -27,7 +27,7 @@ static inline void clear_line(int line)
 	}
 }
 
-void clear_status_panels(s8 slot)
+void clear_slot_lines(s8 slot)
 {
 	for (int i = 0; i < LINES_PER_SLOT; i++)
 		clear_line(slot * LINES_PER_SLOT + i);
@@ -59,11 +59,11 @@ static inline void aim_at_foe_side(s8 slot)
 	}
 }
 
-void overlay1_022125a8(s8 slot, s8 cursor)
+void start_target_line(s8 slot, s8 cursor)
 {
 	if (cursor == NO_TARGET)
 		return;
-	clear_status_panels(slot);
+	clear_slot_lines(slot);
 	current_line = &target_lines[slot * LINES_PER_SLOT];
 	current_line->slot = slot;
 	current_line->target = cursor;
@@ -86,7 +86,7 @@ static inline void mark_self(void)
 
 	current_line->column = panel->column + 3;
 	current_line->row = panel->row - 2;
-	overlay1_022124f8(TILE_SELF);
+	set_line_tile(TILE_SELF);
 	current_line->step = LINE_DONE;
 }
 
@@ -111,20 +111,20 @@ static inline void turn(int level, int rising, int rising_tile, int sinking,
 		current_line->step = level;
 	} else if (current_line->row > current_line->last_row) {
 		current_line->step = rising;
-		overlay1_022124f8(rising_tile);
+		set_line_tile(rising_tile);
 	} else {
 		current_line->step = sinking;
-		overlay1_022124f8(sinking_tile);
+		set_line_tile(sinking_tile);
 	}
 }
 
 static inline void climb(int rows, int corner, int next)
 {
 	current_line->row += rows;
-	overlay1_022124f8(TILE_UPRIGHT);
+	set_line_tile(TILE_UPRIGHT);
 	if (current_line->row != current_line->last_row)
 		return;
-	overlay1_022124f8(corner);
+	set_line_tile(corner);
 	if (current_line->row == current_line->last_row)
 		current_line->step = next;
 }
@@ -133,17 +133,17 @@ static inline void arrive(int last_column)
 {
 	current_line->column++;
 	if (current_line->column != last_column) {
-		overlay1_022124f8(TILE_ACROSS);
+		set_line_tile(TILE_ACROSS);
 		return;
 	}
-	overlay1_022124f8(TILE_END);
+	set_line_tile(TILE_END);
 	current_line->step = LINE_DONE;
 }
 
 static inline void leave_for_foe(void)
 {
 	current_line->column++;
-	overlay1_022124f8(TILE_ACROSS);
+	set_line_tile(TILE_ACROSS);
 	if (current_line->column == overlay1_0221af0c[current_line->slot])
 		turn(LINE_FOE_ARRIVING, LINE_FOE_RISING, TILE_CORNER_42,
 		     LINE_FOE_SINKING, TILE_CORNER_40);
@@ -152,13 +152,13 @@ static inline void leave_for_foe(void)
 static inline void leave_for_own(void)
 {
 	current_line->column--;
-	overlay1_022124f8(TILE_ACROSS);
+	set_line_tile(TILE_ACROSS);
 	if (current_line->column == current_line->slot + 6)
 		turn(LINE_OWN_ARRIVING, LINE_OWN_RISING, TILE_CORNER_41,
 		     LINE_OWN_SINKING, TILE_CORNER_39);
 }
 
-u8 overlay1_02212724(int line)
+u8 step_target_line(int line)
 {
 	current_line = &target_lines[line];
 	switch (current_line->step) {
@@ -209,7 +209,7 @@ static inline void draw_across(int column, int row, int palette)
 	} else if (current_line->tiles[column + 1][row] == TILE_ACROSS) {
 		tile = TILE_ACROSS_TWO;
 	}
-	overlay1_02218518(tile, column, row, palette);
+	draw_menu_tile(tile, column, row, palette);
 }
 
 static inline void draw_line_tile(int column, int row, int palette)
@@ -221,7 +221,7 @@ static inline void draw_line_tile(int column, int row, int palette)
 	if (tile == TILE_ACROSS)
 		draw_across(column, row, palette);
 	else
-		overlay1_02218518(tile, column, row, palette);
+		draw_menu_tile(tile, column, row, palette);
 	drawn_tiles[column][row] = tile;
 }
 
@@ -233,7 +233,7 @@ static inline void draw_current_line(int palette)
 	}
 }
 
-void overlay1_02212ba0(void)
+void draw_target_lines(void)
 {
 	for (int row = 0; row < TILE_ROWS; row++) {
 		for (int column = 0; column < TILE_COLUMNS; column++)

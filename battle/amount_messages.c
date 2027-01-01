@@ -57,13 +57,13 @@ static void announce_return_on_side(void)
 	}
 }
 
-void overlay1_021a60b4(u32 skill)
+void announce_skill_amount(u32 skill)
 {
 	int end = end_of_side(battle.target);
 
 	frame_returned_messages();
-	if (overlay1_021a7e54(skill).unknown_4_0 &&
-	    overlay1_021a7e54(skill).unknown_4_1 &&
+	if (hit_rule_for_skill(skill).unknown_4_0 &&
+	    hit_rule_for_skill(skill).unknown_4_1 &&
 	    count_open_to_strike(first_slot_of(battle.target), end) > 1)
 		announce_amount_on_side();
 	else
@@ -71,13 +71,13 @@ void overlay1_021a60b4(u32 skill)
 	battle.amount_shown = true;
 }
 
-void overlay1_021a6314(u32 skill)
+void announce_returned_amount(u32 skill)
 {
 	int end = end_of_side(battle.target);
 
 	frame_returned_messages();
-	if (!overlay1_021a7e54(skill).unknown_4_0 ||
-	    !overlay1_021a7e54(skill).unknown_4_1)
+	if (!hit_rule_for_skill(skill).unknown_4_0 ||
+	    !hit_rule_for_skill(skill).unknown_4_1)
 		announce_amount_on_target();
 	else if (count_open_to_strike(first_slot_of(battle.target), end) > 1)
 		announce_return_on_side();

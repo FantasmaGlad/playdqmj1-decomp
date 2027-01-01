@@ -28,7 +28,7 @@ static inline void blunt_in_return(void)
 {
 	if (!blow_reached_target(battle.caster) ||
 	    fighters[battle.target].attack_stage < -1 ||
-	    !overlay1_02186b1c(battle.target))
+	    !attack_drop_takes_hold(battle.target))
 		return;
 	show_on_target(battle.skill);
 	show_text(drop_attack_in_return());

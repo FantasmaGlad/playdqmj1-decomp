@@ -17,8 +17,8 @@
 
 bool is_anything_pressed(void)
 {
-	return overlay1_02215c50()->pressed ||
-	       overlay1_02215c60() == TOUCH_STARTED;
+	return current_menu_pad()->pressed ||
+	       current_touch_state() == TOUCH_STARTED;
 }
 
 void close_commands_but_tactics(void)
@@ -32,12 +32,12 @@ void close_commands_but_tactics(void)
 
 static void draw_part(int file, s16 column, s16 row, s16 part)
 {
-	const u16 *parts = overlay1_02212d60(file);
+	const u16 *parts = menu_file_part(file);
 
 	arm9_02053674(parts, column, row, part, menu_maps[2], KEEPS_PALETTE);
 }
 
-void overlay1_02217718(void)
+void draw_wait_panel(void)
 {
 	draw_part(9, 0, 9, 0);
 	hide_window(4);
@@ -46,13 +46,13 @@ void overlay1_02217718(void)
 	overlay1_022208ec = 1;
 }
 
-void overlay1_0221778c(void)
+void clear_menu_panel(void)
 {
 	fill_blocks(0, menu_maps[2], MAP_BYTES);
 	overlay1_022208ec = 0;
 }
 
-u32 overlay1_022177bc(void)
+u32 has_chosen_to_give_up(void)
 {
 	return overlay1_02220bd4;
 }
@@ -76,25 +76,25 @@ void draw_commands(void)
 	scroll_sub_2(0, 0);
 }
 
-void overlay1_02217924(void)
+void hide_commands(void)
 {
 	draw_part(COMMAND_FILE, 0, 4, 1);
 }
 
 static void touch_command(void)
 {
-	u8 state = overlay1_02215c60();
+	u8 state = current_touch_state();
 	int distance;
 	s8 row;
 
 	if (state != TOUCH_STARTED && state != TOUCH_3)
 		return;
-	distance = (s16)overlay1_02215c74()->x - 32;
+	distance = (s16)current_touch_point()->x - 32;
 	if (distance < 0)
 		distance = -distance;
 	if (distance >= 64)
 		return;
-	row = (overlay1_02215c74()->y - 40) >> 4;
+	row = (current_touch_point()->y - 40) >> 4;
 	if (row < 0 || row >= COMMANDS)
 		return;
 	if (row != command_cursor) {
@@ -107,18 +107,18 @@ static void touch_command(void)
 
 static void move_command_cursor(void)
 {
-	if (overlay1_02215c50()->repeated & KEY_UP) {
+	if (current_menu_pad()->repeated & KEY_UP) {
 		command_cursor--;
 		if (command_cursor < 0)
 			command_cursor = COMMANDS - 1;
-		overlay1_022138f8(-1);
+		draw_command_message(-1);
 		play_sound_effect(SOUND_MOVED);
 	}
-	if (overlay1_02215c50()->repeated & KEY_DOWN) {
+	if (current_menu_pad()->repeated & KEY_DOWN) {
 		command_cursor++;
 		if (command_cursor >= COMMANDS)
 			command_cursor = 0;
-		overlay1_022138f8(-1);
+		draw_command_message(-1);
 		play_sound_effect(SOUND_MOVED);
 	}
 }
@@ -128,7 +128,7 @@ bool choose_command(void)
 	touch_command();
 	move_command_cursor();
 	draw_sprite(&command_sprite, 0, (s16)(command_cursor * 16 + 40));
-	if (!(overlay1_02215c50()->pressed & (KEY_A | KEY_L)))
+	if (!(current_menu_pad()->pressed & (KEY_A | KEY_L)))
 		return false;
 	if (commands_open[command_cursor])
 		return true;

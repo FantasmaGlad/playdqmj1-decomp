@@ -4,8 +4,8 @@
 #include "types.h"
 #include "battle/fighter.h"
 
-bool overlay1_02204430(u8 slot);
-bool overlay1_022043b0(u8 slot);
+bool has_revival_skill(u8 slot);
+bool has_healing_skill(u8 slot);
 
 static inline bool knows_skill_between(int slot, int first, int last)
 {

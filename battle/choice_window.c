@@ -41,11 +41,11 @@ void close_choices(void)
 {
 	if (choice_window_step != 2)
 		return;
-	overlay1_02215da0();
+	clear_choice_texts();
 	choice_window_step = 3;
 }
 
-void overlay1_022170b8(void)
+void remove_choice_windows(void)
 {
 	for (int i = 0; i < CHOICE_WINDOWS; i++)
 		arm9_02053f2c(i + 1);

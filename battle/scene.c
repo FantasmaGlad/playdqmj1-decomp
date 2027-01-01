@@ -33,10 +33,10 @@ int run_battle_scene(void)
 	if (battle.phase && !arm9_02046fb8()->unknown_2f_0)
 		arm9_02047368();
 	draw_battle_menu();
-	next = overlay1_021df8a4();
+	next = run_battle_phase();
 	if (battle.phase)
-		overlay1_021dfa74();
-	overlay1_022119d4(228, 2);
+		update_and_draw_stage();
+	draw_wireless_icon(228, 2);
 	sort_both_screens();
 	copy_halfwords(arm9_0209add0, MAIN_MAP_2, sizeof(arm9_0209add0));
 	if (battle.mode != BATTLE_WIFI_SYNCED && battle.mode != BATTLE_WIFI_A &&

@@ -17,7 +17,7 @@ static inline void cast_smaller_on_target(int number)
 	effects.count++;
 }
 
-void overlay1_021de4d8(void)
+void cast_effect_7(void)
 {
 	if (!runs_effect(7))
 		return;
@@ -27,7 +27,7 @@ void overlay1_021de4d8(void)
 	staging.camera_step = 0;
 }
 
-void overlay1_021de620(void)
+void cast_effect_224_for_whip(void)
 {
 	launch_on_mark(224, 78);
 }

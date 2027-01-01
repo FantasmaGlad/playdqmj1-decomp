@@ -23,7 +23,7 @@ static void show_item_amount(int slot)
 
 	if (hits[slot].kind == HIT_DEATH)
 		return;
-	is_healing = overlay1_021a64f0(slot);
+	is_healing = is_healing_hit(slot);
 	queue_amount(slot, hits[slot].amount, is_healing);
 }
 
@@ -143,13 +143,13 @@ static bool some_receiver_falls(void)
 	battle.item_step = 9;
 	if (!fallen)
 		return false;
-	open_battle_message(1, 2, overlay1_021e0bf8(), 2);
+	open_battle_message(1, 2, message_of_item_falls(), 2);
 	return true;
 }
 
 static inline bool display_is_over(void)
 {
-	return overlay1_021c857c() && overlay1_021c86a4() && !staging.running &&
+	return is_caster_at_rest() && is_target_at_rest() && !staging.running &&
 	       !staging.vanishing_count && no_amount_is_shown();
 }
 

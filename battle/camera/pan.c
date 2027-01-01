@@ -14,7 +14,7 @@ static inline s32 swing_at(s32 time)
 	return swing + divide_fixed(time - 0x4800, 0x14000);
 }
 
-void overlay1_021c5674(void)
+void step_camera_pan(void)
 {
 	s32 time, eye_z, focus_z;
 

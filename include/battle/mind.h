@@ -43,10 +43,10 @@ extern const u8 mind_scores_path[];
 extern const u8 known_conditions_path[];
 
 void choose_skill(int slot);
-void overlay1_02204aac(int slot);
+void choose_skill_again(int slot);
 void score_skill(int rank);
 void sort_candidates(void);
-bool overlay1_02211554(void);
+bool is_attack_favoured(void);
 void start_patterns(void);
 void choose_by_pattern(int slot, bool outside_planning);
 void follow_pattern(int slot);
@@ -59,7 +59,7 @@ int pattern_5_rank(int slot);
 int pattern_6_rank(int slot);
 void give_master_items(void);
 void choose_for_master(void);
-s16 overlay1_02211740(int skill, int caster, int target);
+s16 estimate_healing(int skill, int caster, int target);
 
 static inline bool chooses_by_wit(void)
 {

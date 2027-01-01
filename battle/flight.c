@@ -71,7 +71,7 @@ static inline void give_up_scouting(void)
 	if (battle.scouting[side_of(battle.first_slot[0])] !=
 	    SCOUTING_UNDER_WAY)
 		return;
-	overlay1_021c7680(&actors[master].model, 0, 0);
+	set_model_pose(&actors[master].model, 0, 0);
 	remove_scouting_glows();
 	hide_scouting_gauge();
 	battle.scouting[side_of(battle.first_slot[0])] = SCOUTING_SETTLED;
@@ -105,7 +105,7 @@ static inline void leave_battle(void)
 {
 	int slot;
 
-	overlay1_021ab054();
+	keep_party_order_on_flight();
 	for (slot = battle.first_slot[0];
 	     slot < battle.first_slot[0] + battle.count[0]; slot++)
 		restore_base_statistics(slot);
@@ -143,7 +143,7 @@ static inline void step_flight(void)
 		battle.flight_step = 2;
 		break;
 	case 2:
-		if (overlay1_021c4718(150))
+		if (is_camera_path_near_end(150))
 			battle.flight_step = 3;
 		break;
 	case 3:
@@ -163,6 +163,6 @@ int run_flight(void)
 	u32 level = BRIGHTEST - battle_fade;
 
 	step_flight();
-	overlay1_021dff8c(level | level << 5 | level << 10);
+	set_ground_color(level | level << 5 | level << 10);
 	return 2;
 }

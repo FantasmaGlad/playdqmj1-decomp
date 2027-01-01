@@ -13,8 +13,8 @@ void returned_formula_101(void)
 	if (!fighters[battle.target].critical_ward &&
 	    fighters[battle.target].critical) {
 		fighters[battle.target].critical = true;
-		overlay1_02198900();
-		overlay1_021a60b4(battle.skill);
+		land_returned_attack();
+		announce_skill_amount(battle.skill);
 		return;
 	}
 	switch (draw_for_battle() % 6) {
@@ -26,7 +26,7 @@ void returned_formula_101(void)
 		slot = battle.caster;
 		hits[slot].amount = 0;
 		hits[slot].kind = HIT_DAMAGE;
-		overlay1_021a60b4(battle.skill);
+		announce_skill_amount(battle.skill);
 		break;
 	}
 }
@@ -36,7 +36,8 @@ void returned_formula_102(void)
 	int slot;
 
 	hits[battle.caster].landed = false;
-	if (draw_for_battle() % 8 != 0 || !overlay1_02186ae8(battle.target)) {
+	if (draw_for_battle() % 8 != 0 ||
+	    !current_skill_takes_hold(battle.target)) {
 		returned_formula_0();
 		return;
 	}

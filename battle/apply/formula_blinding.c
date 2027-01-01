@@ -11,5 +11,5 @@ void formula_57(void)
 	settle_on_target(skill_60_takes_hold_awake(battle.target));
 	frame_returned_messages();
 	announce_blinding();
-	overlay1_021a6540();
+	pick_next_target();
 }

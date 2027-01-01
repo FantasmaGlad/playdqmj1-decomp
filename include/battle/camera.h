@@ -110,35 +110,35 @@ void set_battle_camera_shift(const struct vector *shift);
 void clear_battle_camera_shift(void);
 s32 swap_battle_camera_angle(s32 angle);
 bool is_in_battle_view(const struct vector *point);
-void overlay1_021c4350(void);
-void overlay1_021c390c(void);
-void overlay1_021c467c(void);
-s32 overlay1_021c46a8(void);
-s32 overlay1_021c46dc(void);
-bool overlay1_021c4718(int margin);
-void overlay1_021c4740(void);
-void overlay1_021c487c(void);
-void overlay1_021c48c8(void);
-void overlay1_021c4d58(void);
-void overlay1_021c5288(void);
-void overlay1_021c5308(void);
-void overlay1_021c5388(void);
-void overlay1_021c547c(void);
-void overlay1_021c5674(void);
-void overlay1_021c5804(void);
-void overlay1_021c5954(void);
-void overlay1_021c5c30(void);
-void overlay1_021c5d78(void);
-void overlay1_021c5e84(void);
-void overlay1_021c5f58(void);
-void overlay1_021c60ec(void);
-void overlay1_021c622c(struct vector *to, struct model *model);
-void overlay1_021c62b8(void);
-void overlay1_021c62d0(void);
-bool overlay1_021c63ec(void);
-bool overlay1_021c6480(struct model *model, struct vector *to);
-void overlay1_021c72e8(int slot, int is_visible);
-s32 overlay1_021c7430(int slot);
+void step_camera_move(void);
+void load_camera_paths(void);
+void release_camera_paths(void);
+s32 camera_path_frame(void);
+s32 last_camera_path_frame(void);
+bool is_camera_path_near_end(int margin);
+void step_camera_swing(void);
+void step_attack_view(void);
+void step_camera_charge(void);
+void step_camera_strike(void);
+void view_from_own_corner(void);
+void view_from_foe_corner(void);
+void step_camera_retreat(void);
+void step_camera_close_in(void);
+void step_camera_pan(void);
+void hold_fighter_view(void);
+void hold_framed_fighter_view(void);
+void step_camera_orbit(void);
+void hold_side_view(void);
+void step_camera_sweep(void);
+void step_camera_approach(void);
+void step_camera_turn_around(void);
+void locate_model_face(struct vector *to, struct model *model);
+void start_camera_bob(void);
+void step_camera_bob(void);
+bool is_caster_at_greater_x(void);
+bool locate_model_joint(struct model *model, struct vector *to);
+void set_actor_visible(int slot, int is_visible);
+s32 mark_frame_of_motion_1(int slot);
 
 static inline void refresh_view(void)
 {
@@ -172,7 +172,7 @@ static inline void show_target_side(int is_visible)
 
 	for (u8 slot = first; slot < end; slot++) {
 		if (fighters[slot].standing == STANDING_UP)
-			overlay1_021c72e8(slot, is_visible);
+			set_actor_visible(slot, is_visible);
 	}
 }
 
@@ -189,7 +189,7 @@ static inline void show_own_side(int is_visible)
 	for (slot = battle.first_slot[0];
 	     slot < battle.first_slot[0] + battle.count[0]; slot++) {
 		if (fighters[slot].standing == STANDING_UP)
-			overlay1_021c72e8(slot, is_visible);
+			set_actor_visible(slot, is_visible);
 	}
 }
 

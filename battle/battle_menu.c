@@ -22,13 +22,13 @@ static inline void open_sheet(void)
 	if (choice_window_step)
 		return;
 	select_ordered_fighter(battle.first_slot[0] + ordering_member % 3);
-	overlay1_02211b50(ordered_fighter);
+	open_fighter_panel(ordered_fighter);
 	battle_menu_step = MENU_SHEET;
 }
 
 static inline void await_sheet_end(void)
 {
-	if (!overlay1_02212488())
+	if (!is_fighter_panel_hidden())
 		return;
 	SUB_SCREEN->control =
 		(SUB_SCREEN->control & ~SHOWN_LAYERS) | SHOWN_LAYERS;
@@ -41,7 +41,7 @@ static inline void return_to_commands(void)
 	if (choice_window_step)
 		return;
 	battle_menu_step = MENU_COMMANDS;
-	overlay1_022138f8(-1);
+	draw_command_message(-1);
 	mark_panel(-1);
 }
 
@@ -51,7 +51,7 @@ static inline void end_pause(void)
 		menu_pause--;
 		return;
 	}
-	overlay1_022138f8(-1);
+	draw_command_message(-1);
 	battle_menu_step = MENU_COMMANDS;
 }
 
@@ -141,10 +141,10 @@ static inline void step_menu_sprites(void)
 static inline void step_target_lines(void)
 {
 	for (s8 line = 0; line < TARGET_LINES; line++) {
-		overlay1_02212724(line);
-		overlay1_02212724(line);
+		step_target_line(line);
+		step_target_line(line);
 	}
-	overlay1_02212ba0();
+	draw_target_lines();
 }
 
 void draw_battle_menu(void)
@@ -165,5 +165,5 @@ void draw_battle_menu(void)
 	draw_panels();
 	step_choice_window();
 	step_target_lines();
-	overlay1_02211a44();
+	step_fighter_panel();
 }

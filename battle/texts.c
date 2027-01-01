@@ -2,7 +2,7 @@
 
 #define PATH_SIZE 32
 
-bool overlay1_021e0c00(void)
+bool load_battle_texts(void)
 {
 	u8 path[PATH_SIZE];
 
@@ -12,7 +12,7 @@ bool overlay1_021e0c00(void)
 	return overlay1_0221ea28 != NULL;
 }
 
-bool overlay1_021e0c5c(void)
+bool release_battle_texts(void)
 {
 	return arm9_02068540(2, &overlay1_0221ea28);
 }

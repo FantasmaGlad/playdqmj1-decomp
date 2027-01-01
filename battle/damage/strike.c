@@ -21,7 +21,7 @@ void strike_target(void)
 	slot = battle.target;
 	hits[slot].amount = amount;
 	land_amount(slot);
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }
 
 static void raise_to_boosted_hit(void)

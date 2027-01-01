@@ -45,7 +45,7 @@ extern u8 overlay1_0221ba9c[4];
 void count_experience_prize(void);
 void count_gold_prize(void);
 void draw_loot(void);
-bool overlay1_021ab0bc(void);
+bool record_battle_outcome(void);
 void train_absent_monsters(void);
 bool draw_loot_odds(u8 odds);
 void arm9_020543e8(u8 unknown_0, u8 unknown_1, u8 unknown_2);

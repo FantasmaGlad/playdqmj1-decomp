@@ -145,7 +145,7 @@ static inline void notice_fall(int rank)
 		return;
 	}
 	if (rank < SLOTS_PER_SIDE)
-		overlay1_02218644(rank, 0);
+		load_panel_portrait(rank, 0);
 	current_panel->state = PANEL_FALLEN;
 }
 
@@ -162,9 +162,9 @@ static inline void notice_return(int rank)
 		return;
 	current_panel->state = PANEL_STILL;
 	if (rank < SLOTS_PER_SIDE)
-		overlay1_02218644(rank, ordered_fighter->species);
+		load_panel_portrait(rank, ordered_fighter->species);
 	else if (faces_master())
-		overlay1_02218644(rank - 1, ordered_fighter->species);
+		load_panel_portrait(rank - 1, ordered_fighter->species);
 }
 
 static inline void step_panel(int rank)

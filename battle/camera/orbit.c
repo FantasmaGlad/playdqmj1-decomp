@@ -3,7 +3,7 @@
 #include "graphics/model.h"
 #include "nintendo/math.h"
 
-void overlay1_021c5c30(void)
+void step_camera_orbit(void)
 {
 	struct vector focus, eye, offset;
 	struct rotation rotation;

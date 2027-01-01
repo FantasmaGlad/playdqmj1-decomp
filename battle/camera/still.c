@@ -11,11 +11,11 @@ static inline void hide_other_side(int slot)
 
 	for (u8 other = first; other < end; other++) {
 		if (fighters[other].standing == STANDING_UP)
-			overlay1_021c72e8(other, 0);
+			set_actor_visible(other, 0);
 	}
 }
 
-void overlay1_021c5804(void)
+void hold_fighter_view(void)
 {
 	struct vector focus, eye;
 	int slot;
@@ -54,7 +54,7 @@ static inline struct framing framing_of(int species)
 	return framing;
 }
 
-void overlay1_021c5954(void)
+void hold_framed_fighter_view(void)
 {
 	struct vector focus, eye;
 	struct framing framing;
@@ -62,7 +62,7 @@ void overlay1_021c5954(void)
 
 	if (camera_move.step)
 		camera_move.step = 0;
-	if (!overlay1_021c6480(&actors[camera_move.slot].model, &focus))
+	if (!locate_model_joint(&actors[camera_move.slot].model, &focus))
 		focus = actors[camera_move.slot].position;
 	eye = focus;
 	slot = camera_move.slot;
@@ -74,7 +74,7 @@ void overlay1_021c5954(void)
 	show_view(&eye, &focus);
 }
 
-void overlay1_021c5d78(void)
+void hold_side_view(void)
 {
 	if (camera_move.slot < SLOTS_PER_SIDE) {
 		set_battle_camera_eye(0, 0x5052, -0x9a14);

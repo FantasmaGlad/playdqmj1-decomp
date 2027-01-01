@@ -25,7 +25,7 @@ static void take_hundredth_off(int slot)
 
 static void offer_death_or_damage(void)
 {
-	if (!overlay1_02186ae8(battle.target)) {
+	if (!current_skill_takes_hold(battle.target)) {
 		hits[battle.target].kind = HIT_DEATH;
 		hits[battle.target].landed = false;
 	} else if (fighters[battle.target].hp <= 1 || !roll_50_in_100()) {
@@ -52,7 +52,7 @@ static void announce_death_or_damage(void)
 
 void formula_26(void)
 {
-	if (overlay1_02186ae8(battle.target))
+	if (current_skill_takes_hold(battle.target))
 		offer_death(battle.target);
 	else
 		clear_hit(battle.target);
@@ -64,12 +64,12 @@ void formula_26(void)
 void formula_27(void)
 {
 	formula_26();
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 void formula_28(void)
 {
 	offer_death_or_damage();
 	announce_death_or_damage();
-	overlay1_021a6540();
+	pick_next_target();
 }

@@ -50,7 +50,7 @@ int finish_orders(void);
 void clear_order_steps(void);
 bool flight_succeeds(void);
 int run_flight(void);
-void overlay1_021ab054(void);
-u8 overlay1_02215b50(void);
+void keep_party_order_on_flight(void);
+u8 current_menu_step(void);
 
 #endif

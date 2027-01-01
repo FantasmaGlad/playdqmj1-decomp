@@ -18,8 +18,8 @@ static inline void strike_slot(int slot, u8 source)
 	hits[slot].landed = false;
 	hits[slot].amount = power_between(source, battle.target);
 	hits[slot].kind = HIT_DAMAGE;
-	amount = overlay1_021aa0b4(battle.skill, battle.target,
-				   hits[slot].amount);
+	amount = scale_by_returned_resistance(battle.skill, battle.target,
+					      hits[slot].amount);
 	hits[slot].amount = amount;
 	land_amount(slot);
 }
@@ -34,8 +34,8 @@ static inline void strike_caster(void)
 	hits[slot].amount = power_between(slot, battle.target);
 	hits[slot].kind = HIT_DAMAGE;
 	reread = battle.caster;
-	amount = overlay1_021aa0b4(battle.skill, battle.target,
-				   hits[slot].amount);
+	amount = scale_by_returned_resistance(battle.skill, battle.target,
+					      hits[slot].amount);
 	hits[reread].amount = amount;
 	if (hits[reread].kind != HIT_DEATH && hits[battle.caster].amount)
 		hits[battle.caster].landed = true;
@@ -63,7 +63,7 @@ static inline void strike_by_skill(void)
 	hits[reread].amount = amount;
 	if (hits[reread].kind != HIT_DEATH && hits[battle.target].amount)
 		hits[battle.target].landed = true;
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }
 
 static inline void weigh_skill_on_slot(int slot)
@@ -86,7 +86,7 @@ static inline void weigh_skill_on_side(void)
 		if (fighters[slot].standing == STANDING_UP)
 			weigh_skill_on_slot(slot);
 	}
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }
 
 #endif

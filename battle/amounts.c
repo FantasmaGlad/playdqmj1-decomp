@@ -103,9 +103,9 @@ static void flag_hurt_fighter(int slot)
 	if (kind == HIT_HEALING || kind == HIT_REVIVAL || kind == HIT_DRAIN)
 		return;
 	if ((slot & SLOTS_PER_SIDE) == battle.first_slot[0])
-		overlay1_02217680(slot & (SLOTS_PER_SIDE - 1));
+		shake_portrait(slot & (SLOTS_PER_SIDE - 1));
 	else
-		overlay1_02217680(slot | SLOTS_PER_SIDE);
+		shake_portrait(slot | SLOTS_PER_SIDE);
 }
 
 static void split_digits(u16 *digits, int amount)

@@ -49,7 +49,7 @@ static inline void breathe_on_side_of_target(void)
 		if (fighters[slot].standing == STANDING_UP)
 			share_fate_of_cover(slot);
 	}
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }
 
 void formula_69(void)

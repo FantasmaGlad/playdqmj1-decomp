@@ -22,9 +22,9 @@ void returned_formula_98(void)
 	amount = tense_power(caster, target, hits[caster].amount);
 	hits[slot].amount = amount;
 	caster = battle.caster;
-	amount = overlay1_021aa0b4(battle.skill, battle.target,
-				   hits[slot].amount);
+	amount = scale_by_returned_resistance(battle.skill, battle.target,
+					      hits[slot].amount);
 	hits[caster].amount = amount;
 	land_amount(caster);
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }

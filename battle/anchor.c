@@ -2,7 +2,7 @@
 #include "graphics/model.h"
 #include "nintendo/math.h"
 
-void overlay1_021c7770(struct model *model)
+void place_plain_model(struct model *model)
 {
 	struct vector offset;
 	struct rotation rotation;
@@ -24,7 +24,7 @@ void overlay1_021c7770(struct model *model)
 	model->plain.position.z = offset.z;
 }
 
-bool overlay1_021c788c(struct model *model)
+bool animate_model(struct model *model)
 {
 	struct vector position;
 	bool is_read = false;
@@ -33,11 +33,11 @@ bool overlay1_021c788c(struct model *model)
 		model->position = position;
 		is_read = true;
 	}
-	overlay1_021c7770(model);
+	place_plain_model(model);
 	return is_read;
 }
 
-struct vector *overlay1_021c78d4(struct model *model, struct vector *to)
+struct vector *model_origin(struct model *model, struct vector *to)
 {
 	if (to)
 		*to = model->origin;

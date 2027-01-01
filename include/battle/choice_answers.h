@@ -35,9 +35,9 @@ static inline enum tap tap_choice(void)
 	const struct touch *touch;
 	s8 rank;
 
-	if (overlay1_02215c60() != TOUCH_STARTED)
+	if (current_touch_state() != TOUCH_STARTED)
 		return TAP_ELSEWHERE;
-	touch = overlay1_02215c74();
+	touch = current_touch_point();
 	if (touch->x < CHOICES_LEFT) {
 		picked_rank = CANCELLED;
 		return TAP_ANSWERED;
@@ -68,16 +68,16 @@ static inline s8 count_shown(void)
 
 static inline int touch_gap_x(int x)
 {
-	if (overlay1_02215c74()->x - x < 0)
-		return -(overlay1_02215c74()->x - x);
-	return overlay1_02215c74()->x - x;
+	if (current_touch_point()->x - x < 0)
+		return -(current_touch_point()->x - x);
+	return current_touch_point()->x - x;
 }
 
 static inline int touch_gap_y(int y)
 {
-	if (overlay1_02215c74()->y - y < 0)
-		return -(overlay1_02215c74()->y - y);
-	return overlay1_02215c74()->y - y;
+	if (current_touch_point()->y - y < 0)
+		return -(current_touch_point()->y - y);
+	return current_touch_point()->y - y;
 }
 
 static inline bool touch_arrows(void)
@@ -103,9 +103,9 @@ static inline void touch_row(int shown)
 	s8 row;
 	s8 rank;
 
-	if (overlay1_02215c74()->x <= CHOICES_LEFT)
+	if (current_touch_point()->x <= CHOICES_LEFT)
 		return;
-	row = (overlay1_02215c74()->y - CHOICES_TOP) >> 4;
+	row = (current_touch_point()->y - CHOICES_TOP) >> 4;
 	if (row < 0 || row >= shown)
 		return;
 	rank = row + first_shown_choice;
@@ -116,7 +116,7 @@ static inline void touch_row(int shown)
 
 static inline bool turn_page(void)
 {
-	if (overlay1_02215c50()->repeated & KEY_RIGHT &&
+	if (current_menu_pad()->repeated & KEY_RIGHT &&
 	    first_shown_choice + CHOICES_SHOWN < choice_count) {
 		highlighted_choice += CHOICES_SHOWN;
 		if (highlighted_choice >= choice_count)
@@ -124,7 +124,7 @@ static inline bool turn_page(void)
 		show_next_page();
 		return true;
 	}
-	if (overlay1_02215c50()->repeated & KEY_LEFT &&
+	if (current_menu_pad()->repeated & KEY_LEFT &&
 	    highlighted_choice >= CHOICES_SHOWN) {
 		highlighted_choice -= CHOICES_SHOWN;
 		show_former_page();
@@ -175,7 +175,7 @@ static inline bool move_down(void)
 
 static inline void answer_with_keys(void)
 {
-	if (overlay1_02215c50()->repeated & (KEY_A | KEY_L)) {
+	if (current_menu_pad()->repeated & (KEY_A | KEY_L)) {
 		if (!choices[highlighted_choice].usable) {
 			play_sound_effect(SOUND_REFUSED);
 			return;
@@ -184,7 +184,7 @@ static inline void answer_with_keys(void)
 		if (ordering_member == COMMAND_ITEMS)
 			battle.item_rank = highlighted_choice;
 	}
-	if (overlay1_02215c50()->repeated & KEY_B)
+	if (current_menu_pad()->repeated & KEY_B)
 		picked_rank = CANCELLED;
 }
 
@@ -196,16 +196,16 @@ static inline bool choose(void)
 	if (tap != TAP_ELSEWHERE)
 		return tap == TAP_ANSWERED;
 	shown = count_shown();
-	if (overlay1_02215c60() == TOUCH_3) {
+	if (current_touch_state() == TOUCH_3) {
 		if (touch_arrows())
 			return false;
 		touch_row(shown);
 	}
 	if (turn_page())
 		return false;
-	if (overlay1_02215c50()->repeated & KEY_UP && move_up())
+	if (current_menu_pad()->repeated & KEY_UP && move_up())
 		return false;
-	if (overlay1_02215c50()->repeated & KEY_DOWN && move_down())
+	if (current_menu_pad()->repeated & KEY_DOWN && move_down())
 		return false;
 	answer_with_keys();
 	return false;

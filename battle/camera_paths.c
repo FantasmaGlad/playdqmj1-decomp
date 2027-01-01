@@ -40,7 +40,7 @@ bool stop_camera_path(void)
 	return true;
 }
 
-void overlay1_021c390c(void)
+void load_camera_paths(void)
 {
 	u8 name[32];
 

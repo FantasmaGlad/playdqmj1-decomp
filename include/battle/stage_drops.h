@@ -24,7 +24,7 @@ static inline void show_on_target(int skill)
 
 static inline int skill_message(int skill)
 {
-	return overlay1_021e05f4(skill, battle.caster, battle.target);
+	return message_of_skill_effect(skill, battle.caster, battle.target);
 }
 
 static inline void open_skill_message(void)
@@ -77,7 +77,7 @@ static inline void blunt_target(int struck)
 {
 	if (!blow_reached_target(struck) ||
 	    fighters[battle.target].attack_stage < -1 ||
-	    !overlay1_02186b1c(battle.target))
+	    !attack_drop_takes_hold(battle.target))
 		return;
 	show_on_target(battle.skill);
 	show_text(drop_attack_by_stage());
@@ -119,7 +119,7 @@ static inline void weaken_target(int struck)
 
 	if (!blow_reached_target(struck) ||
 	    defence_at_floor(&fighters[battle.target]) ||
-	    !overlay1_02186b50(battle.target))
+	    !defence_drop_takes_hold(battle.target))
 		return;
 	show_on_target(battle.skill);
 	show_text(drop_defence_by_stage());
@@ -167,12 +167,13 @@ static inline void slow_target(int struck)
 
 	if (!blow_reached_target(struck) || !fighters[battle.target].agility ||
 	    fighters[battle.target].agility_stage < -1 ||
-	    !overlay1_02186b84(battle.target))
+	    !agility_drop_takes_hold(battle.target))
 		return;
 	show_on_target(battle.skill);
 	show_text(drop_agility_by_stage());
-	agility = overlay1_021a6ae4(fighters[battle.target].agility_stage,
-				    base_stats[battle.target].agility);
+	agility =
+		apply_stage_without_floor(fighters[battle.target].agility_stage,
+					  base_stats[battle.target].agility);
 	fighters[battle.target].agility = agility;
 }
 
@@ -214,12 +215,12 @@ static inline void dull_target(int struck)
 	u16 wisdom;
 
 	if (!blow_reached_target(struck) || wisdom_cannot_drop() ||
-	    !overlay1_02186bb8(battle.target))
+	    !wisdom_drop_takes_hold(battle.target))
 		return;
 	show_on_target(battle.skill);
 	show_text(drop_wisdom_by_stage());
-	wisdom = overlay1_021a6ae4(fighters[battle.target].wisdom_stage,
-				   base_stats[battle.target].wisdom);
+	wisdom = apply_stage_without_floor(fighters[battle.target].wisdom_stage,
+					   base_stats[battle.target].wisdom);
 	fighters[battle.target].wisdom = wisdom;
 }
 

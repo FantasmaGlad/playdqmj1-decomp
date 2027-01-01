@@ -3,12 +3,12 @@
 #include "battle/fighter.h"
 #include "battle/hit.h"
 
-bool overlay1_021a64f0(int slot)
+bool is_healing_hit(int slot)
 {
 	return hits[slot].kind == HIT_HEALING || hits[slot].kind == HIT_REVIVAL;
 }
 
-struct hit_rule overlay1_021a7e54(u32 skill)
+struct hit_rule hit_rule_for_skill(u32 skill)
 {
 	u8 weapon = fighters[battle.caster].weapon;
 

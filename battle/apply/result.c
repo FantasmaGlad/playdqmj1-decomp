@@ -100,7 +100,7 @@ static void move_mp_to_caster(int slot)
 		caster->mp = caster->max_mp;
 }
 
-void overlay1_0219663c(int slot)
+void apply_result_to_mp(int slot)
 {
 	switch (hits[slot].kind) {
 	case HIT_DAMAGE:
@@ -149,7 +149,7 @@ static inline void drain_all_unreflected(void)
 {
 	for (u8 slot = 0; slot < FIGHTER_SLOTS; slot++) {
 		if (!hits[slot].reflected)
-			overlay1_0219663c(slot);
+			apply_result_to_mp(slot);
 	}
 }
 
@@ -167,7 +167,7 @@ void apply_function_1(void)
 	if (strikes_all()) {
 		drain_all_unreflected();
 	} else if (!hits[battle.target].reflected) {
-		overlay1_0219663c(battle.target);
+		apply_result_to_mp(battle.target);
 	}
 }
 
@@ -185,6 +185,6 @@ void apply_function_31(void)
 	if (items_rule_strikes_all()) {
 		drain_all_unreflected();
 	} else if (!hits[battle.target].reflected) {
-		overlay1_0219663c(battle.target);
+		apply_result_to_mp(battle.target);
 	}
 }

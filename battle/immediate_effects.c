@@ -60,7 +60,7 @@ static inline void sound_on_target_side(int number, int stream)
 	}
 }
 
-void overlay1_021d9b9c(void)
+void cast_effect_311(void)
 {
 	int slot = staging.moment == 3 ? staging.slot : battle.target;
 
@@ -71,7 +71,7 @@ void overlay1_021d9b9c(void)
 	staging.effect_step = 2;
 }
 
-void overlay1_021d9cd8(void)
+void cast_effect_269(void)
 {
 	if (!runs_effect(269))
 		return;
@@ -80,12 +80,12 @@ void overlay1_021d9cd8(void)
 	staging.effect_step = 2;
 }
 
-void overlay1_021d9e1c(void)
+void cast_effect_309(void)
 {
 	strike_and_reset(309, 109);
 }
 
-void overlay1_021d9f68(void)
+void cast_effect_310(void)
 {
 	if (!runs_effect(310))
 		return;
@@ -94,7 +94,7 @@ void overlay1_021d9f68(void)
 	end_cast();
 }
 
-void overlay1_021da114(void)
+void cast_effect_312_then_132(void)
 {
 	switch (staging.effect_step) {
 	case 0:
@@ -110,25 +110,25 @@ void overlay1_021da114(void)
 		await_effect();
 		break;
 	case 3:
-		overlay1_021c7ae8(312);
+		release_effect_file(312);
 		staging.effect_step = 0;
-		overlay1_021ce930();
+		cast_effect_132_on_side();
 		staging.effect_script = 50;
 		break;
 	}
 }
 
-void overlay1_021da2c0(void)
+void cast_effect_299(void)
 {
 	strike_and_reset(299, 103);
 }
 
-void overlay1_021da40c(void)
+void cast_effect_306(void)
 {
 	strike_and_reset(306, 107);
 }
 
-void overlay1_021da558(void)
+void cast_effect_130_on_caster(void)
 {
 	if (!runs_effect(130))
 		return;
@@ -138,7 +138,7 @@ void overlay1_021da558(void)
 	staging.effect_step = 2;
 }
 
-void overlay1_021da6e8(void)
+void cast_effect_305(void)
 {
 	if (!runs_effect(305))
 		return;
@@ -149,7 +149,7 @@ void overlay1_021da6e8(void)
 	staging.camera_script = 6;
 }
 
-void overlay1_021da818(void)
+void cast_effect_295(void)
 {
 	if (!runs_effect(295))
 		return;
@@ -158,7 +158,7 @@ void overlay1_021da818(void)
 	end_cast();
 }
 
-void overlay1_021da968(void)
+void cast_effect_256(void)
 {
 	if (!runs_effect(256))
 		return;
@@ -167,7 +167,7 @@ void overlay1_021da968(void)
 	end_cast();
 }
 
-void overlay1_021daa84(void)
+void cast_effect_257_on_target(void)
 {
 	if (!runs_effect(257))
 		return;
@@ -176,7 +176,7 @@ void overlay1_021daa84(void)
 	end_cast();
 }
 
-void overlay1_021dabd0(void)
+void cast_effect_257_on_side(void)
 {
 	if (!runs_effect(257))
 		return;

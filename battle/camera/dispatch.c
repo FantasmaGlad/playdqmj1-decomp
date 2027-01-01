@@ -13,48 +13,48 @@ static inline void follow_caster(void)
 	if (camera_move.unknown_148 != battle.caster)
 		camera_move.step = 0;
 	else
-		overlay1_021c547c();
+		step_camera_close_in();
 }
 
 static inline void run_later_move(void)
 {
 	switch (camera_move.move) {
 	case 6:
-		overlay1_021c5804();
+		hold_fighter_view();
 		break;
 	case 7:
-		overlay1_021c5954();
+		hold_framed_fighter_view();
 		break;
 	case 8:
-		overlay1_021c5c30();
+		step_camera_orbit();
 		break;
 	case 9:
-		overlay1_021c5d78();
+		hold_side_view();
 		break;
 	case 10:
 	case 11:
-		overlay1_021c5e84();
+		step_camera_sweep();
 		break;
 	case 12:
 		stop_without_path();
 		return;
 	case 13:
-		overlay1_021c487c();
+		step_attack_view();
 		break;
 	case 14:
-		overlay1_021c5388();
+		step_camera_retreat();
 		break;
 	case 15:
 		follow_caster();
 		break;
 	case 16:
-		overlay1_021c5674();
+		step_camera_pan();
 		break;
 	case 17:
-		overlay1_021c5f58();
+		step_camera_approach();
 		break;
 	case 18:
-		overlay1_021c60ec();
+		step_camera_turn_around();
 		break;
 	default:
 		camera_move.running = 0;
@@ -73,7 +73,7 @@ static inline void run_move(void)
 		stop_without_path();
 		break;
 	case 2:
-		overlay1_021c4740();
+		step_camera_swing();
 		break;
 	case 3:
 		stop_without_path();
@@ -85,27 +85,27 @@ static inline void run_move(void)
 	}
 }
 
-void overlay1_021c4350(void)
+void step_camera_move(void)
 {
 	if (camera_move.running)
 		run_move();
-	overlay1_021c62d0();
+	step_camera_bob();
 }
 
-void overlay1_021c487c(void)
+void step_attack_view(void)
 {
 	switch (camera_move.unknown_154) {
 	case 0:
-		overlay1_021c5288();
+		view_from_own_corner();
 		break;
 	case 1:
-		overlay1_021c4d58();
+		step_camera_strike();
 		break;
 	case 2:
-		overlay1_021c48c8();
+		step_camera_charge();
 		break;
 	case 3:
-		overlay1_021c5308();
+		view_from_foe_corner();
 		break;
 	}
 }

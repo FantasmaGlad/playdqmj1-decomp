@@ -192,13 +192,13 @@ static inline void choose_mode(void)
 static inline void start_displays(void)
 {
 	reset_amount_display();
-	overlay1_021c9bb8();
+	reset_scouting_display();
 	arm9_02037b44();
-	overlay1_021c87c8();
+	clear_status_effects();
 	arm9_02054b48();
-	overlay1_022118bc();
-	overlay1_0221190c(0);
-	overlay1_02212d7c();
+	load_battle_sprite();
+	start_battle_sprite(0);
+	start_battle_menu();
 	arm9_0203e798(0);
 }
 
@@ -211,19 +211,19 @@ void start_battle_scene(void)
 	create_heap(2, 0x139000);
 	heap_before_battle = select_heap(2);
 	arm9_0203f370(2);
-	overlay1_021e0c00();
+	load_battle_texts();
 	load_battle_sounds();
-	overlay1_021c79f8();
+	load_battle_tables();
 	share_video_banks();
 	clear_main_screen();
 	start_drawing();
 	place_backgrounds();
 	set_command_buffer(&battle_command_buffer);
 	place_windows();
-	overlay1_021c7520();
+	start_models();
 	start_battle_camera();
-	overlay1_02184b40();
-	overlay1_021dfcdc();
+	start_battle_lights();
+	apply_battle_scene();
 	number_places();
 	clear_steps();
 	clear_scouting();

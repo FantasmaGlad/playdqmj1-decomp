@@ -22,7 +22,7 @@ static void strike_by_level_of_caster(int slot)
 	hits[slot].amount = amount;
 	spend_tension_of_caster();
 	land_amount(slot);
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }
 
 void formula_98(void)
@@ -44,7 +44,7 @@ void formula_98(void)
 	spend_tension_of_caster();
 	slot = battle.target;
 	land_amount(slot);
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }
 
 void formula_99(void)
@@ -90,7 +90,7 @@ static inline void strike_target_by_level(void)
 	spend_tension_of_caster();
 	cap_amount_on_target();
 	land_amount(battle.target);
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }
 
 static inline void weigh_level_blow(int slot, int base, int spread)
@@ -110,7 +110,7 @@ static inline void weigh_level_blow(int slot, int base, int spread)
 	spend_tension_of_caster();
 	settle_level_strike(slot);
 	land_amount(slot);
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }
 
 static void weigh_side_light(void)

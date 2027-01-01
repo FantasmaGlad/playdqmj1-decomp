@@ -3,7 +3,7 @@
 #include "battle/camera.h"
 #include "battle/sides.h"
 
-bool overlay1_021c63ec(void)
+bool is_caster_at_greater_x(void)
 {
 	struct vector caster = actors[battle.caster].position;
 	struct vector target = actors[battle.target].position;

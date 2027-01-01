@@ -97,7 +97,7 @@ static inline void start_hit_effect(void)
 
 static inline bool is_staging_over(void)
 {
-	return overlay1_021c84b4() && !staging.running &&
+	return both_motions_are_over() && !staging.running &&
 	       staging.vanishing_count < 1 && no_amount_is_shown();
 }
 

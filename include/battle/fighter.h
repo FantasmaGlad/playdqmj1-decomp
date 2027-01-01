@@ -294,7 +294,7 @@ static inline int first_slot_of(int slot)
 }
 
 void strengthen_second_side(void);
-void overlay1_021c2624(u16 slot);
+void keep_base_statistics(u16 slot);
 void fighter_from_monster(int slot, const struct monster *monster);
 bool knows_skill(int slot, int value);
 void restore_attack(int slot);
@@ -302,7 +302,7 @@ void restore_defence(int slot);
 void restore_agility(int slot);
 void restore_wisdom(int slot);
 u16 apply_stage(int stage, u16 base);
-u16 overlay1_021a6ae4(int stage, u16 base);
+u16 apply_stage_without_floor(int stage, u16 base);
 bool has_dispellable_effect(u8 slot);
 void dispel_effects(u8 slot);
 void clear_effects(int slot);

@@ -2,47 +2,47 @@
 #include "battle/stage_scripts.h"
 #include "battle/staging.h"
 
-void overlay1_021d0c74(void)
+void cast_effect_174(void)
 {
 	strike_at_once(174, 47, 1);
 }
 
-void overlay1_021d0db4(void)
+void cast_effect_174_for_side(void)
 {
-	overlay1_021d0c74();
+	cast_effect_174();
 }
 
-void overlay1_021d0dc0(void)
+void cast_effect_176(void)
 {
 	cast_on_staged_slot(176, 48);
 }
 
-void overlay1_021d0ef8(void)
+void cast_effect_177(void)
 {
 	strike_at_once(177, 49, 1);
 }
 
-void overlay1_021d1038(void)
+void cast_effect_177_for_side(void)
 {
-	overlay1_021d0ef8();
+	cast_effect_177();
 }
 
-void overlay1_021d1044(void)
+void cast_effect_180(void)
 {
 	cast_on_staged_slot(180, 50);
 }
 
-void overlay1_021d117c(void)
+void cast_effect_181(void)
 {
 	strike_at_once(181, 51, 0);
 }
 
-void overlay1_021d147c(void)
+void cast_effect_183(void)
 {
 	strike_at_once(183, 53, 0);
 }
 
-void overlay1_021d15bc(void)
+void cast_effect_282(void)
 {
 	strike_at_once(282, 105, 1);
 }

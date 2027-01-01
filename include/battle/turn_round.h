@@ -104,7 +104,7 @@ static inline void tell_calm(u8 count, int first)
 		show_text(0x1d0);
 		break;
 	}
-	overlay1_022183ec();
+	enable_scouting();
 	battle.scouting[side_of(battle.first_slot[0])] = SCOUTING_NONE;
 }
 

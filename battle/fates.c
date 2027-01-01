@@ -20,7 +20,7 @@ bool foes_share_species(void)
 	return foes_are_of_one_species();
 }
 
-void overlay1_021ab054(void)
+void keep_party_order_on_flight(void)
 {
 	keep_party_order();
 }
@@ -91,7 +91,7 @@ static void announce_draw(void)
 	open_battle_message(1, 4, shift + 90, 2);
 }
 
-bool overlay1_021ab0bc(void)
+bool record_battle_outcome(void)
 {
 	int allies;
 	int foes;

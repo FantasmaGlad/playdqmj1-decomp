@@ -15,7 +15,7 @@ static inline void shift_to_face(void)
 {
 	struct vector face, shift;
 
-	overlay1_021c622c(&face, &actors[camera_move.slot].model);
+	locate_model_face(&face, &actors[camera_move.slot].model);
 	shift = face;
 	clear_battle_camera_shift();
 	set_battle_camera_shift(&shift);

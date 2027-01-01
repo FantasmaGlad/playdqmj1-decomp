@@ -9,7 +9,7 @@
 #include "skill/skill.h"
 #include "sound/effect.h"
 
-void overlay1_021c6f04(int slot, int pose)
+void set_actor_pose(int slot, int pose)
 {
 	struct actor *actor = &actors[slot];
 
@@ -18,7 +18,7 @@ void overlay1_021c6f04(int slot, int pose)
 	actor->unknown_1f8 = 0;
 	actor->former_pose = actor->pose;
 	actor->pose = pose;
-	overlay1_021c7680(&actor->model, pose, 0);
+	set_model_pose(&actor->model, pose, 0);
 }
 
 static inline void clear_progress(struct actor *actor)
@@ -46,36 +46,36 @@ void start_motion(int slot, int motion)
 	actor->motion = motion;
 	switch (motion) {
 	case MOTION_IDLE:
-		overlay1_021c6f04(slot, 0);
+		set_actor_pose(slot, 0);
 		break;
 	case MOTION_1:
-		overlay1_021c6f04(slot, 1);
+		set_actor_pose(slot, 1);
 		actor->steps = 0;
 		actor->last_position = actor->model.position;
 		break;
 	case MOTION_2:
-		overlay1_021c6f04(slot, 3);
+		set_actor_pose(slot, 3);
 		break;
 	case MOTION_3:
 	case MOTION_4:
-		overlay1_021c6f04(slot, 2);
+		set_actor_pose(slot, 2);
 		break;
 	case MOTION_HURT:
-		overlay1_021c6f04(slot, 4);
+		set_actor_pose(slot, 4);
 		break;
 	case MOTION_FADE_OUT:
 		actor->fading_out = 1;
 		actor->fade_out = OPAQUE_MODEL;
 		break;
 	case MOTION_FADE_IN:
-		overlay1_021c6f04(slot, 0);
+		set_actor_pose(slot, 0);
 		actor->fading_in = 1;
 		actor->fade_in = 0;
 		break;
 	}
 }
 
-bool overlay1_021c736c(int slot)
+bool end_finished_motion(int slot)
 {
 	struct actor *actor = &actors[slot];
 	struct vector at;
@@ -83,12 +83,12 @@ bool overlay1_021c736c(int slot)
 	if (actor->model.animation->frame < end_of_motion(actor))
 		return false;
 	actor->moving = 0;
-	overlay1_021c78d4(&actor->model, &at);
+	model_origin(&actor->model, &at);
 	place_model(&actor->model, at.x, at.y, at.z);
 	start_motion(slot, MOTION_IDLE);
 	actor->sliding = 0;
 	start_turn(slot, actor->home_angle, 0);
-	overlay1_021c71f0(slot);
+	turn_actor(slot);
 	return true;
 }
 
@@ -108,7 +108,7 @@ static void step_forward(int slot, s32 frame, const struct mark_frames *marks)
 	    actor->steps++ % 12 == 0 && fighters[slot].step_sound != NO_SOUND)
 		play_sound_effect(fighters[slot].step_sound);
 	actor->last_position = actor->model.position;
-	if (!overlay1_021c736c(slot) && frame == marks->motion_1)
+	if (!end_finished_motion(slot) && frame == marks->motion_1)
 		actor->marks_reached[0] = 1;
 }
 
@@ -127,7 +127,7 @@ static void suffer(int slot)
 		return;
 	if (is_spared_for_scouting(slot) ||
 	    fighters[slot].hp > hits[slot].amount)
-		overlay1_021c736c(slot);
+		end_finished_motion(slot);
 	actor->moving = 0;
 }
 
@@ -144,7 +144,7 @@ static void fade_out(int slot)
 		actor->fading_out = 0;
 		actor->fade_out = 0;
 		actor->visible = 0;
-		overlay1_021c6f04(slot, 0);
+		set_actor_pose(slot, 0);
 	}
 	actor->model.opacity = actor->fade_out;
 }
@@ -162,12 +162,12 @@ static void fade_in(int slot)
 		actor->moving = 0;
 		actor->fading_in = 0;
 		actor->fade_in = 0;
-		overlay1_021c6f04(slot, 0);
+		set_actor_pose(slot, 0);
 	}
 	actor->model.opacity = actor->fade_in;
 }
 
-void overlay1_021c6b1c(int slot)
+void step_actor_motion(int slot)
 {
 	struct actor *actor = &actors[slot];
 	const struct mark_frames *marks = &mark_frames[actor->number];
@@ -183,15 +183,15 @@ void overlay1_021c6b1c(int slot)
 		step_forward(slot, frame, marks);
 		break;
 	case MOTION_2:
-		if (overlay1_021c736c(slot) || frame == marks->motion_2)
+		if (end_finished_motion(slot) || frame == marks->motion_2)
 			actor->marks_reached[1] = 1;
 		break;
 	case MOTION_3:
-		if (overlay1_021c736c(slot) || frame == marks->motion_3)
+		if (end_finished_motion(slot) || frame == marks->motion_3)
 			actor->marks_reached[2] = 1;
 		break;
 	case MOTION_4:
-		actor->marks_reached[3] = overlay1_021c736c(slot);
+		actor->marks_reached[3] = end_finished_motion(slot);
 		break;
 	case MOTION_HURT:
 		suffer(slot);

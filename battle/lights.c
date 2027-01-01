@@ -3,7 +3,7 @@
 
 #define ALL_LIGHTS 15
 
-void overlay1_02184b40(void)
+void start_battle_lights(void)
 {
 	set_lights(ALL_LIGHTS);
 	for (int i = 0; i < BATTLE_LIGHTS; i++)

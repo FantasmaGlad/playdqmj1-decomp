@@ -32,7 +32,7 @@ static inline void move_towards(struct vector *eye, const struct vector *aim)
 {
 	struct by_size shares = size_strike_shares;
 	int size = species_of(fighters[battle.target].species)->size;
-	s32 length = overlay1_021c7430(battle.caster);
+	s32 length = mark_frame_of_motion_1(battle.caster);
 	s32 share = divide_fixed(camera_move.unknown_14c, length);
 	struct vector way;
 
@@ -63,7 +63,7 @@ static inline void view_striking(struct vector *eye, struct vector *aim)
 	struct vector to = actors[battle.target].model.position;
 	int size;
 
-	if (!overlay1_021c6480(&actors[battle.caster].model, aim)) {
+	if (!locate_model_joint(&actors[battle.caster].model, aim)) {
 		*aim = from;
 		aim->y += 0x1000;
 		size = species_of(fighters[battle.caster].species)->size;
@@ -78,7 +78,7 @@ static inline void view_striking(struct vector *eye, struct vector *aim)
 	show_target_side(0);
 }
 
-void overlay1_021c4d58(void)
+void step_camera_strike(void)
 {
 	struct by_size distances = size_strike_distances;
 	struct vector eye, aim;
@@ -90,7 +90,7 @@ void overlay1_021c4d58(void)
 		view_struck(&eye, &aim, &distances);
 	else
 		view_striking(&eye, &aim);
-	if (camera_move.unknown_14c < overlay1_021c7430(battle.caster))
+	if (camera_move.unknown_14c < mark_frame_of_motion_1(battle.caster))
 		camera_move.unknown_14c += 0x1000;
 	show_view(&eye, &aim);
 }

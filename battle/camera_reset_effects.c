@@ -3,45 +3,45 @@
 #include "battle/stage_scripts.h"
 #include "battle/staging.h"
 
-void overlay1_021d75b8(void)
+void cast_effect_210(void)
 {
 	strike_in_view(210, 31, 1);
 }
 
-void overlay1_021d7710(void)
+void cast_effect_211_past_mark(void)
 {
 	if (runs_past_mark(1))
-		overlay1_021d7784();
+		cast_effect_211();
 }
 
-void overlay1_021d7784(void)
+void cast_effect_211(void)
 {
 	strike_in_view(211, 31, 1);
 }
 
-void overlay1_021d78dc(void)
+void cast_effect_212_past_mark(void)
 {
 	if (runs_past_mark(1))
-		overlay1_021d7950();
+		cast_effect_212();
 }
 
-void overlay1_021d7950(void)
+void cast_effect_212(void)
 {
 	strike_in_view(212, 32, 1);
 }
 
-void overlay1_021d7aa8(void)
+void cast_effect_213_past_mark(void)
 {
 	if (runs_past_mark(1))
-		overlay1_021d7b1c();
+		cast_effect_213();
 }
 
-void overlay1_021d7b1c(void)
+void cast_effect_213(void)
 {
 	strike_in_view(213, 33, 1);
 }
 
-void overlay1_021d7c74(void)
+void cast_effect_252(void)
 {
 	if (!runs_effect(252))
 		return;
@@ -51,72 +51,72 @@ void overlay1_021d7c74(void)
 	staging.camera_step = 0;
 }
 
-void overlay1_021d7dbc(void)
+void cast_effect_253(void)
 {
 	strike_on_mark(253, 108);
 }
 
-void overlay1_021d7f34(void)
+void cast_effect_254(void)
 {
 	strike_on_mark(254, 108);
 }
 
-void overlay1_021d80ac(void)
+void cast_effect_241_on_mark(void)
 {
 	if (actors[battle.caster].marks_reached[2])
-		overlay1_021d80e0();
+		cast_effect_241();
 }
 
-void overlay1_021d80e0(void)
+void cast_effect_241(void)
 {
 	launch_in_view(241, 89);
 }
 
-void overlay1_021d822c(void)
+void cast_effect_242_on_mark(void)
 {
 	if (actors[battle.caster].marks_reached[2])
-		overlay1_021d8260();
+		cast_effect_242();
 }
 
-void overlay1_021d8260(void)
+void cast_effect_242(void)
 {
 	launch_in_view(242, 89);
 }
 
-void overlay1_021d83ac(void)
+void cast_effect_243_on_mark(void)
 {
 	if (actors[battle.caster].marks_reached[2])
-		overlay1_021d83e0();
+		cast_effect_243();
 }
 
-void overlay1_021d83e0(void)
+void cast_effect_243(void)
 {
 	launch_in_view(243, 90);
 }
 
-void overlay1_021d852c(void)
+void cast_effect_244_on_mark(void)
 {
 	if (actors[battle.caster].marks_reached[2])
-		overlay1_021d8560();
+		cast_effect_244();
 }
 
-void overlay1_021d8560(void)
+void cast_effect_244(void)
 {
 	launch_in_view(244, 90);
 }
 
-void overlay1_021d86ac(void)
+void cast_effect_245_on_mark(void)
 {
 	if (actors[battle.caster].marks_reached[2])
-		overlay1_021d86e0();
+		cast_effect_245();
 }
 
-void overlay1_021d86e0(void)
+void cast_effect_245(void)
 {
 	launch_in_view(245, 89);
 }
 
-void overlay1_021d882c(void)
+void cast_effect_267(void)
 {
 	if (!runs_effect(267))
 		return;

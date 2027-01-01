@@ -29,7 +29,7 @@ static void drain_target_magic(void)
 
 void formula_152(void)
 {
-	if (overlay1_02186c40(battle.target)) {
+	if (mp_loss_takes_hold(battle.target)) {
 		drain_target_magic();
 		return;
 	}
@@ -41,7 +41,7 @@ void formula_152(void)
 void formula_153(void)
 {
 	settle_on_target(free_and_unpinned(battle.target) &&
-			 overlay1_02187030(battle.target));
+			 pin_or_stun_takes_hold(battle.target));
 	frame_returned_messages();
 	if (fighters[battle.target].stunned == 2) {
 		battle.messages[0].number = 172;
@@ -58,7 +58,7 @@ void formula_155(void)
 	settle_on_target(takes_hold_awake(battle.target));
 	frame_returned_messages();
 	announce_second_blinding();
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 void formula_156(void)
@@ -66,7 +66,7 @@ void formula_156(void)
 	settle_on_target(takes_hold_awake(battle.target));
 	frame_returned_messages();
 	announce_third_blinding();
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 static void announce_lowered_side(void)
@@ -83,7 +83,7 @@ void formula_157(void)
 {
 	bool lowered;
 
-	if (overlay1_02186ae8(battle.target))
+	if (current_skill_takes_hold(battle.target))
 		hits[battle.target].landed = true;
 	else
 		hits[battle.target].landed = false;
@@ -97,7 +97,7 @@ void formula_157(void)
 		battle.messages[0].number = 113;
 		name_fighter_in_message(0, battle.target);
 	}
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 static int count_reached(int slot, int end)
@@ -145,7 +145,7 @@ void formula_158(void)
 void formula_159(void)
 {
 	hits[battle.target].kind = HIT_EFFECT;
-	if (overlay1_02186ae8(battle.target))
+	if (current_skill_takes_hold(battle.target))
 		hits[battle.target].landed = true;
 	else
 		hits[battle.target].landed = false;

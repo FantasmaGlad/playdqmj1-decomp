@@ -15,14 +15,14 @@ static inline void view_from_corner(bool is_far)
 	refresh_view();
 }
 
-void overlay1_021c5288(void)
+void view_from_own_corner(void)
 {
 	if (camera_move.step)
 		camera_move.step = 0;
 	view_from_corner(battle.first_slot[0] < SLOTS_PER_SIDE);
 }
 
-void overlay1_021c5308(void)
+void view_from_foe_corner(void)
 {
 	if (camera_move.step)
 		camera_move.step = 0;

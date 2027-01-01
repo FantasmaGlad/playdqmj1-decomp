@@ -1,176 +1,176 @@
 #include "battle/aims.h"
 
-void overlay1_022025a8(int slot)
+void target_function_149(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_022025b4(int slot)
+void target_function_150(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_022025c0(int slot)
+void target_function_151(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_022025cc(int slot)
+void target_function_152(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_022025d8(int slot)
+void target_function_153(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_022025e4(int slot)
+void target_function_154(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_022025f0(int slot)
+void target_function_155(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_022025fc(int slot)
+void target_function_156(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_02202608(int slot)
+void target_function_157(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_02202614(int slot)
+void target_function_158(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_02202620(int slot)
+void target_function_159(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_022036d0(int slot)
+void target_function_168(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_022036dc(int slot)
+void target_function_169(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_022036e8(int slot)
+void target_function_170(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_022036f4(int slot)
+void target_function_171(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_02203700(int slot)
+void target_function_172(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_0220370c(int slot)
+void target_function_173(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_02203718(int slot)
+void target_function_174(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_02203724(int slot)
+void target_function_175(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_02203730(int slot)
+void target_function_176(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_0220373c(int slot)
+void target_function_177(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_02203748(int slot)
+void target_function_178(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_02203754(int slot)
+void target_function_179(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_02203760(int slot)
+void target_function_180(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_0220376c(int slot)
+void target_function_181(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_02203778(int slot)
+void target_function_182(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_02203784(int slot)
+void target_function_183(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_02203790(int slot)
+void target_function_184(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_0220379c(int slot)
+void target_function_185(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_022037a8(int slot)
+void target_function_186(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_022037b4(int slot)
+void target_function_187(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_022037c0(int slot)
+void target_function_188(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_022037cc(int slot)
+void target_function_189(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_022037d8(int slot)
+void target_function_190(int slot)
 {
 	aim_by_skill(slot);
 }
 
-void overlay1_022037e4(int slot)
+void target_function_191(int slot)
 {
 	aim_by_skill(slot);
 }

@@ -127,26 +127,26 @@ static inline bool motion_is_over(const struct model *model)
 	return state->frame >= (state->animation->frames << FIXED_SHIFT) - 1;
 }
 
-bool overlay1_021c65ac(int heap);
-bool overlay1_021c6588(const u8 *path, int heap);
-void overlay1_021c65e0(void);
+bool release_mark_frames(int heap);
+bool load_mark_frames(const u8 *path, int heap);
+void clear_actors(void);
 void start_motion(int slot, int motion);
-void overlay1_021c6f04(int slot, int pose);
+void set_actor_pose(int slot, int pose);
 void start_turn(int slot, s32 angle, s32 frames);
-void overlay1_021c6600(int slot, u16 number, struct vector at, s32 angle);
-void overlay1_021c68bc(void);
-void overlay1_021c6914(void);
-void overlay1_021c6b1c(int slot);
-void overlay1_021c6fb0(int slot);
-void overlay1_021c7008(int slot);
-void overlay1_021c71f0(int slot);
-void overlay1_021c7310(int slot);
-bool overlay1_021c736c(int slot);
-bool overlay1_021c7520(void);
-bool overlay1_021c7530(int number);
-void overlay1_021c755c(struct model *model);
-bool overlay1_021c7628(struct model *model, int number);
-bool overlay1_021c76b8(struct model *model, int number);
-void overlay1_021c7708(struct model *model);
+void load_actor(int slot, u16 number, struct vector at, s32 angle);
+void update_actors(void);
+void release_actors(void);
+void step_actor_motion(int slot);
+void scale_master_actor(int slot);
+void slide_actor(int slot);
+void turn_actor(int slot);
+void draw_and_animate_actor(int slot);
+bool end_finished_motion(int slot);
+bool start_models(void);
+bool load_model_resources(int number);
+void scale_plain_model_by_size(struct model *model);
+bool set_up_model(struct model *model, int number);
+bool load_model(struct model *model, int number);
+void draw_actor_model(struct model *model);
 
 #endif

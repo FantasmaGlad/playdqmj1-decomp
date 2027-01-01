@@ -22,7 +22,7 @@ void draw_shown_choices(void)
 		draw_choice(first_shown_choice + i);
 }
 
-void overlay1_02215da0(void)
+void clear_choice_texts(void)
 {
 	for (int i = 0; i < SHOWN_CHOICES; i++)
 		arm9_02054010((u8)(i + 1), EMPTY_BANK, 0);

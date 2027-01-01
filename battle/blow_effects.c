@@ -8,23 +8,23 @@
 #include "battle/staging.h"
 #include "sound/effect.h"
 
-void overlay1_021dc188(void)
+void show_blow_on_caster(void)
 {
 	int slot = battle.caster;
 
 	if (hits[slot].amount < fighters[slot].max_hp / 4) {
 		staging.effect_script = 224;
-		overlay1_021dc220();
+		show_light_blow_on_caster();
 	} else if (hits[slot].amount < fighters[slot].max_hp / 2) {
 		staging.effect_script = 225;
-		overlay1_021dc52c();
+		show_medium_blow_on_caster();
 	} else {
 		staging.effect_script = 226;
-		overlay1_021dc8c0();
+		show_heavy_blow_on_caster();
 	}
 }
 
-void overlay1_021dc220(void)
+void show_light_blow_on_caster(void)
 {
 	int slot = blow_receiver(&battle.caster);
 
@@ -46,7 +46,7 @@ void overlay1_021dc220(void)
 	}
 }
 
-void overlay1_021dc52c(void)
+void show_medium_blow_on_caster(void)
 {
 	int slot = blow_receiver(&battle.caster);
 
@@ -69,7 +69,7 @@ void overlay1_021dc52c(void)
 	}
 }
 
-void overlay1_021dc8c0(void)
+void show_heavy_blow_on_caster(void)
 {
 	int slot = blow_receiver(&battle.caster);
 
@@ -93,7 +93,7 @@ void overlay1_021dc8c0(void)
 	}
 }
 
-void overlay1_021dccdc(void)
+void show_bare_blow_on_caster(void)
 {
 	int slot = blow_receiver(&battle.caster);
 
@@ -115,23 +115,23 @@ void overlay1_021dccdc(void)
 	}
 }
 
-void overlay1_021dced4(void)
+void show_blow_on_aimed_target(void)
 {
 	int slot = battle.target;
 
 	if (hits[slot].amount < fighters[slot].max_hp / 4) {
 		staging.effect_script = 229;
-		overlay1_021dcf6c();
+		show_light_blow_on_aimed_target();
 	} else if (hits[slot].amount < fighters[slot].max_hp / 2) {
 		staging.effect_script = 230;
-		overlay1_021dd28c();
+		show_medium_blow_on_aimed_target();
 	} else {
 		staging.effect_script = 231;
-		overlay1_021dd670();
+		show_heavy_blow_on_aimed_target();
 	}
 }
 
-void overlay1_021dcf6c(void)
+void show_light_blow_on_aimed_target(void)
 {
 	int slot = battle.caster;
 
@@ -153,7 +153,7 @@ void overlay1_021dcf6c(void)
 	}
 }
 
-void overlay1_021dd28c(void)
+void show_medium_blow_on_aimed_target(void)
 {
 	int slot = battle.caster;
 
@@ -176,7 +176,7 @@ void overlay1_021dd28c(void)
 	}
 }
 
-void overlay1_021dd670(void)
+void show_heavy_blow_on_aimed_target(void)
 {
 	int slot = battle.caster;
 

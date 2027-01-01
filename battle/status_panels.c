@@ -28,7 +28,7 @@ static inline int draw_frames(int count, s16 column, s16 full_part, int row)
 	default:
 		return row;
 	}
-	frames = overlay1_02212d60(FRAMES_FILE);
+	frames = menu_file_part(FRAMES_FILE);
 	arm9_02053674(frames, column, FRAMES_ROW, full_part + 3 - count,
 		      menu_maps[0], KEEPS_PALETTE);
 	return row;
@@ -51,9 +51,9 @@ static inline void draw_own_panels(int row)
 		place_panel(panel, row);
 		select_ordered_fighter(battle.first_slot[0] + i);
 		if (ordered_fighter->standing == STANDING_UP)
-			overlay1_02218644(i, ordered_fighter->species);
+			load_panel_portrait(i, ordered_fighter->species);
 		else
-			overlay1_02218644(i, 0);
+			load_panel_portrait(i, 0);
 		panel++;
 		row += PANEL_ROWS;
 	}
@@ -65,7 +65,7 @@ static inline void draw_foe_panels(int row)
 		place_panel(&slot_panels[i + SLOTS_PER_SIDE], row);
 		select_ordered_fighter(battle.first_slot[1] + i);
 		if (ordered_fighter->standing == STANDING_UP)
-			overlay1_02218644(i + 3, ordered_fighter->species);
+			load_panel_portrait(i + 3, ordered_fighter->species);
 		row += PANEL_ROWS;
 	}
 }

@@ -31,7 +31,7 @@ void formula_67(void)
 	}
 	battle.messages[1].number = 25;
 	name_fighter_in_message(0, battle.target);
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 static void offer_sharp_breath_barrier(void)

@@ -17,10 +17,10 @@ static inline void launch_turned(int number)
 	effects.count++;
 }
 
-void overlay1_021d6388(void)
+void cast_effect_41(void)
 {
 	s32 frame = actors[battle.caster].model.animation->frame;
-	s32 length = overlay1_021c74a8(battle.caster);
+	s32 length = mark_frame_of_motion_3(battle.caster);
 
 	switch (staging.effect_step) {
 	case 0:
@@ -46,10 +46,10 @@ void overlay1_021d6388(void)
 	}
 }
 
-void overlay1_021d6cac(void)
+void cast_effect_51(void)
 {
 	s32 frame = actors[battle.caster].model.animation->frame;
-	s32 length = overlay1_021c74a8(battle.caster);
+	s32 length = mark_frame_of_motion_3(battle.caster);
 
 	switch (staging.effect_step) {
 	case 0:
@@ -75,13 +75,13 @@ void overlay1_021d6cac(void)
 	}
 }
 
-void overlay1_021d740c(void)
+void cast_effect_249(void)
 {
 	cast_on_staged_slot(249, 91);
 }
 
-void overlay1_021d7544(void)
+void cast_effect_210_past_mark(void)
 {
 	if (runs_past_mark(1))
-		overlay1_021d75b8();
+		cast_effect_210();
 }

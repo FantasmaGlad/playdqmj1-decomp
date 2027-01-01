@@ -30,7 +30,7 @@ static inline void await_silence(void)
 		staging.target_step = 2;
 }
 
-void overlay1_021cb71c(void)
+void sound_miss_on_target(void)
 {
 	switch (staging.target_step) {
 	case 0:
@@ -42,7 +42,7 @@ void overlay1_021cb71c(void)
 	}
 }
 
-void overlay1_021cb7ec(void)
+void sound_misses_on_target_side(void)
 {
 	u8 slot = first_slot_of(battle.target);
 	u8 end = end_of_side(battle.target);
@@ -60,7 +60,7 @@ void overlay1_021cb7ec(void)
 	}
 }
 
-void overlay1_021cb904(void)
+void sound_caster_miss_on_target(void)
 {
 	switch (staging.target_step) {
 	case 0:
@@ -72,7 +72,7 @@ void overlay1_021cb904(void)
 	}
 }
 
-void overlay1_021cb9d8(void)
+void sound_caster_side_miss_on_target(void)
 {
 	u8 slot = first_slot_of(battle.caster);
 	u8 end = slot + battle.count[side_with(battle.target)];

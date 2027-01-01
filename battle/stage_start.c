@@ -29,10 +29,10 @@ static void run_staging(void)
 		play_sound_effect(staging.sound);
 	if (staging.stream != NO_SOUND)
 		play_sound_stream(staging.stream);
-	overlay1_021c7fb0();
+	step_staging();
 }
 
-void overlay1_021c7bc4(void)
+void prepare_staging(void)
 {
 	staging.action = 0;
 	staging.slot = 0;
@@ -47,22 +47,22 @@ void overlay1_021c7bc4(void)
 	staging.stream = NO_SOUND;
 	staging.unknown_1f = 0;
 	forget_vanishings();
-	overlay1_021c7ab4(1, 1);
-	overlay1_021c7ab4(2, 1);
-	overlay1_021c7ab4(3, 1);
-	overlay1_021c7ab4(4, 1);
-	overlay1_021c7ab4(8, 1);
-	overlay1_021c7ab4(10, 1);
-	overlay1_021c7ab4(11, 1);
-	overlay1_021c7ab4(15, 1);
-	overlay1_021c7ab4(60, 1);
-	overlay1_021c7ab4(61, 1);
-	overlay1_021c7ab4(62, 1);
-	overlay1_021c7ab4(63, 1);
-	overlay1_021c7ab4(205, 1);
-	overlay1_021c7ab4(206, 1);
-	overlay1_021c7ab4(207, 1);
-	overlay1_021c7ab4(208, 1);
+	load_effect_file(1, 1);
+	load_effect_file(2, 1);
+	load_effect_file(3, 1);
+	load_effect_file(4, 1);
+	load_effect_file(8, 1);
+	load_effect_file(10, 1);
+	load_effect_file(11, 1);
+	load_effect_file(15, 1);
+	load_effect_file(60, 1);
+	load_effect_file(61, 1);
+	load_effect_file(62, 1);
+	load_effect_file(63, 1);
+	load_effect_file(205, 1);
+	load_effect_file(206, 1);
+	load_effect_file(207, 1);
+	load_effect_file(208, 1);
 	forget_handles();
 }
 
@@ -102,7 +102,7 @@ u8 start_skill_effect(int skill, int slot, int moment)
 	return staging.running;
 }
 
-void overlay1_021c7fb0(void)
+void step_staging(void)
 {
 	if (!staging.running)
 		return;

@@ -83,9 +83,9 @@ extern struct model ground_model;
 extern const u8 battle_scene_path[];
 extern const u8 ground_model_format[];
 
-void overlay1_021dfe60(struct drawing_state *state);
-bool overlay1_021dff38(void);
-bool overlay1_021dff58(void);
-u16 overlay1_021dff8c(u16 color);
+void color_ground_material(struct drawing_state *state);
+bool draw_ground(void);
+bool release_ground(void);
+u16 set_ground_color(u16 color);
 
 #endif

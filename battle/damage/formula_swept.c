@@ -67,5 +67,5 @@ void formula_77(void)
 		if (fighters[slot].standing == STANDING_UP)
 			strike_by_mp_spent(slot);
 	}
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }

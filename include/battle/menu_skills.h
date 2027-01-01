@@ -28,7 +28,7 @@ static inline void leave_skills(void)
 static inline void order_aimed_skill(void)
 {
 	give_order(chosen_rank);
-	overlay1_022125a8(ordering_member, target_cursor);
+	start_target_line(ordering_member, target_cursor);
 	ask_next_skill();
 }
 
@@ -86,7 +86,7 @@ static inline void open_next_skills(void)
 static inline void run_skill_target(void)
 {
 	draw_menu_prompt(-1);
-	if (!overlay1_02217ce4(aims_at_foes))
+	if (!step_target_choice(aims_at_foes))
 		return;
 	if (target_cursor == -1) {
 		menu_pause = 0;
@@ -113,7 +113,7 @@ static inline void await_scouting(void)
 static inline void run_scouting_target(void)
 {
 	draw_menu_prompt(-1);
-	if (!overlay1_02217ce4(2))
+	if (!step_target_choice(2))
 		return;
 	if (target_cursor != -1) {
 		scout_aimed_foe();
@@ -121,7 +121,7 @@ static inline void run_scouting_target(void)
 	}
 	clear_menu_message();
 	overlay1_02220be8 = 0;
-	overlay1_022124d4();
+	clear_target_lines();
 	show_orders_again();
 	battle_menu_step = MENU_PAUSE;
 	battle.orders_step = 1;

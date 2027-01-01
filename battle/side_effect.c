@@ -27,7 +27,7 @@ static void run_side_effect(void)
 		play_sound_effect(staging.sound);
 	if (staging.stream != NO_SOUND)
 		play_sound_stream(staging.stream);
-	overlay1_021c7fb0();
+	step_staging();
 }
 
 void start_target_side_effect(void)

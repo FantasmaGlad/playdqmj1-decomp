@@ -79,10 +79,10 @@ static inline void load_menu_file(void)
 
 	print_text(path, menu_file_path, arm9_0203dd80(-1));
 	menu_file = load_file(path, MENU_HEAP);
-	load_sub_tiles_0(overlay1_02212d60(3), 0, TILE_BYTES);
-	load_sub_tiles_1(overlay1_02212d60(0), 0, TILE_BYTES);
-	load_sub_tiles_2(overlay1_02212d60(5), 0, TILE_BYTES);
-	copy_sub_background_palette(overlay1_02212d60(1), 0, PALETTE_BYTES);
+	load_sub_tiles_0(menu_file_part(3), 0, TILE_BYTES);
+	load_sub_tiles_1(menu_file_part(0), 0, TILE_BYTES);
+	load_sub_tiles_2(menu_file_part(5), 0, TILE_BYTES);
+	copy_sub_background_palette(menu_file_part(1), 0, PALETTE_BYTES);
 }
 
 static inline void allocate_menu_map(int rank, u32 size)
@@ -97,18 +97,18 @@ static inline void prepare_menu_maps(void)
 {
 	u16 *map;
 
-	menu_maps[0] = overlay1_02212d60(2);
+	menu_maps[0] = menu_file_part(2);
 	allocate_menu_map(1, SMALL_MAP_BYTES);
 	allocate_menu_map(2, LARGE_MAP_BYTES);
 	allocate_menu_map(3, LARGE_MAP_BYTES);
 	map = menu_maps[1];
-	copy_halfwords(overlay1_02212d60(4), map, SMALL_MAP_BYTES);
+	copy_halfwords(menu_file_part(4), map, SMALL_MAP_BYTES);
 }
 
 static inline void start_menu_sprite(struct sprite *sprite, int priority,
 				     int unknown_2, int animation)
 {
-	start_sprite(sprite, overlay1_02212d60(SPRITES_FILE));
+	start_sprite(sprite, menu_file_part(SPRITES_FILE));
 	set_sprite_priority(sprite, priority);
 	arm9_0204a8e8(sprite, unknown_2);
 	set_sprite_animation(sprite, animation);
@@ -120,9 +120,9 @@ static inline void start_menu_sprites(void)
 
 	select_sprite_screen(1);
 	show_sprites();
-	load_sub_object_tiles(overlay1_02212d60(10), 0, 0x2000);
-	copy_sub_object_palette(overlay1_02212d60(11), 0, PALETTE_BYTES);
-	start_sprite(&menu_sprite, overlay1_02212d60(SPRITES_FILE));
+	load_sub_object_tiles(menu_file_part(10), 0, 0x2000);
+	copy_sub_object_palette(menu_file_part(11), 0, PALETTE_BYTES);
+	start_sprite(&menu_sprite, menu_file_part(SPRITES_FILE));
 	arm9_0204a8e8(&menu_sprite, 0);
 	set_sprite_animation(&menu_sprite, 0);
 	start_menu_sprite(&choice_sprite, 1, 0, 15);
@@ -161,7 +161,7 @@ static inline void start_slot_panel(int slot)
 	current_panel = panel;
 	fill_blocks(0, panel, sizeof(*panel));
 	place_slot_panel(slot);
-	sprites = overlay1_02212d60(SPRITES_FILE);
+	sprites = menu_file_part(SPRITES_FILE);
 	start_sprite(&current_panel->sprite, sprites);
 	arm9_0204a8e8(&current_panel->sprite, 0);
 	set_sprite_priority(&current_panel->sprite, 0);
@@ -202,7 +202,7 @@ static inline void clear_menu_state(void)
 	overlay1_02220be8 = 0;
 }
 
-void overlay1_02212d7c(void)
+void start_battle_menu(void)
 {
 	prepare_sub_screen();
 	clear_sub_tiles();
@@ -218,8 +218,8 @@ void overlay1_02212d7c(void)
 	for (int slot = 0; slot < FIGHTER_SLOTS; slot++)
 		start_slot_panel(slot);
 	prepare_choice_window();
-	overlay1_02211a30();
+	reset_fighter_panel();
 	clear_menu_state();
-	overlay1_022124d4();
+	clear_target_lines();
 	forget_master_item();
 }

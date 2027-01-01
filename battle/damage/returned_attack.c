@@ -29,7 +29,7 @@ static void spend_tension(void)
 		fighter->tension_spent = true;
 }
 
-void overlay1_02198900(void)
+void land_returned_attack(void)
 {
 	int slot = battle.caster;
 	u16 attack = fighters[slot].attack;
@@ -41,8 +41,8 @@ void overlay1_02198900(void)
 	slot = battle.caster;
 	hits[slot].amount = attack * percent / 100;
 	hits[slot].kind = HIT_DAMAGE;
-	amount = overlay1_021aa0b4(battle.skill, battle.target,
-				   hits[slot].amount);
+	amount = scale_by_returned_resistance(battle.skill, battle.target,
+					      hits[slot].amount);
 	hits[battle.caster].amount = amount;
 	if (skill_limits(battle.skill).uses_tension) {
 		raise_to_best_blow();

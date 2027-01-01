@@ -55,7 +55,7 @@ extern struct hit_rules hit_rules;
 extern const u8 damage_table_path[];
 extern const u8 item_damage_table_path[];
 
-bool overlay1_021a64f0(int slot);
+bool is_healing_hit(int slot);
 u8 skill_class_against_target(u32 skill);
 void apply_returned_result(void);
 void strike_target(void);
@@ -64,15 +64,15 @@ void change_target_mp(int slot);
 void run_skill_formula(void);
 void run_returned_formula(void);
 void apply_result_to_fighter(int receiver, int slot);
-void overlay1_0219663c(int slot);
-void overlay1_021a6314(u32 skill);
+void apply_result_to_mp(int slot);
+void announce_returned_amount(u32 skill);
 void run_item_formula(void);
-void overlay1_021a6540(void);
+void pick_next_target(void);
 void apply_skill_result(void);
 void apply_item_result(void);
 void clear_hits(void);
-void overlay1_021a60b4(u32 skill);
-bool overlay1_021a66c4(u32 skill, int caster, int target);
-struct hit_rule overlay1_021a7e54(u32 skill);
+void announce_skill_amount(u32 skill);
+bool is_skill_reflected(u32 skill, int caster, int target);
+struct hit_rule hit_rule_for_skill(u32 skill);
 
 #endif

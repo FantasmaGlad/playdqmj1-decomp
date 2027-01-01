@@ -47,7 +47,7 @@ void returned_formula_26(void)
 	bool takes;
 
 	clear_hit(slot);
-	takes = overlay1_02186ae8(battle.target);
+	takes = current_skill_takes_hold(battle.target);
 	slot = battle.caster;
 	if (takes) {
 		hits[slot].kind = HIT_DEATH;
@@ -67,7 +67,7 @@ void returned_formula_27(void)
 
 void returned_formula_28(void)
 {
-	if (!overlay1_02186ae8(battle.target))
+	if (!current_skill_takes_hold(battle.target))
 		defeat_caster(false);
 	else if (fighters[battle.target].hp > 1 && roll_50_in_100())
 		take_share_of_hp();

@@ -2,7 +2,7 @@
 #include "battle/stage_scripts.h"
 #include "battle/staging.h"
 
-void overlay1_021cbaf8(void)
+void cast_effects_10_11(void)
 {
 	switch (staging.effect_step) {
 	case 0:

@@ -27,15 +27,15 @@ extern u32 panel_has_skills;
 extern const u8 overlay1_0221aef0[3];
 extern const u8 overlay1_0221aef3[2];
 
-void overlay1_02217680(u8 slot);
-void overlay1_02211a30(void);
-void overlay1_02211a44(void);
-void overlay1_02211d14(void);
-void overlay1_022120f8(void);
-void overlay1_022124a4(void);
-void overlay1_022124bc(void);
-void overlay1_02211b50(struct fighter *fighter);
-void overlay1_02212014(int message, int column, int row, int turns);
-bool overlay1_02212488(void);
+void shake_portrait(u8 slot);
+void reset_fighter_panel(void);
+void step_fighter_panel(void);
+void write_fighter_sheet(void);
+void write_fighter_states(void);
+void clear_sheet_window(void);
+void clear_states_window(void);
+void open_fighter_panel(struct fighter *fighter);
+void write_state_with_turns(int message, int column, int row, int turns);
+bool is_fighter_panel_hidden(void);
 
 #endif

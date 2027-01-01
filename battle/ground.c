@@ -84,7 +84,7 @@ static void set_scene_edges(const struct battle_scene *scene)
 		load_edge_colors(scene->edge_colors);
 }
 
-void overlay1_021dfcdc(void)
+void apply_battle_scene(void)
 {
 	struct battle_scene *scene;
 
@@ -98,7 +98,7 @@ void overlay1_021dfcdc(void)
 	release_in(2, scene);
 }
 
-void overlay1_021dfe60(struct drawing_state *state)
+void color_ground_material(struct drawing_state *state)
 {
 	struct drawn_material *material = state->material;
 	const struct battle_ground *ground;
@@ -110,7 +110,7 @@ void overlay1_021dfe60(struct drawing_state *state)
 				    ground->color | 0x8000;
 }
 
-bool overlay1_021dfe9c(const u8 *name)
+bool load_ground_model(const u8 *name)
 {
 	u8 path[PATH_SIZE];
 
@@ -119,19 +119,19 @@ bool overlay1_021dfe9c(const u8 *name)
 		return false;
 	if (!start_model(&ground_model, &battle_ground.file, 0))
 		return false;
-	set_model_handler(&ground_model, 4, 2, overlay1_021dfe60,
+	set_model_handler(&ground_model, 4, 2, color_ground_material,
 			  &battle_ground);
 	battle_ground.color = WHITE;
 	return true;
 }
 
-bool overlay1_021dff38(void)
+bool draw_ground(void)
 {
 	draw_model(NULL, &ground_model, 0);
 	return true;
 }
 
-bool overlay1_021dff58(void)
+bool release_ground(void)
 {
 	hide_model(&ground_model);
 	unload_model_file(&battle_ground.file);
@@ -139,7 +139,7 @@ bool overlay1_021dff58(void)
 	return true;
 }
 
-u16 overlay1_021dff8c(u16 color)
+u16 set_ground_color(u16 color)
 {
 	u16 former = battle_ground.color;
 

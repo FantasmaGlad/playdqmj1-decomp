@@ -22,7 +22,7 @@ u16 message_width(int bank, int entry, int font)
 	return arm9_020471b8(text, font);
 }
 
-void overlay1_022138f8(int command)
+void draw_command_message(int command)
 {
 	if (command < 0)
 		command = command_cursor;
@@ -60,7 +60,7 @@ static inline void ask_for_member(void)
 	u16 width = draw_question(72);
 	const u8 *name;
 
-	name = overlay1_022183d4(battle.first_slot[0] + ordering_member);
+	name = fighter_name_at(battle.first_slot[0] + ordering_member);
 	arm9_020540c0(0, name, (u8)(width + 2), 0);
 }
 
@@ -83,7 +83,7 @@ static inline void show_skill_target(void)
 	width = arm9_020471b8(name, PROMPT_FONT) + 1;
 	draw_message(93, width);
 	first = battle.first_slot[aims_at_foes != 0];
-	draw_capitalised(overlay1_022183d4((target_cursor & 3) + first),
+	draw_capitalised(fighter_name_at((target_cursor & 3) + first),
 			 width + 2);
 }
 
@@ -106,7 +106,7 @@ void draw_menu_prompt(int step)
 		break;
 	case 10:
 		width = draw_question(73);
-		draw_capitalised(overlay1_022183d4(target_cursor), width + 2);
+		draw_capitalised(fighter_name_at(target_cursor), width + 2);
 		break;
 	case 11:
 	case 12:

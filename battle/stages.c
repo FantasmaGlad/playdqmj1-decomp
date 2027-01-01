@@ -47,7 +47,7 @@ u16 apply_stage(int stage, u16 base)
 	return statistic < 1 ? 1 : statistic;
 }
 
-u16 overlay1_021a6ae4(int stage, u16 base)
+u16 apply_stage_without_floor(int stage, u16 base)
 {
 	return statistic_at_stage(stage, base);
 }

@@ -1,7 +1,7 @@
 #include "battle/camera.h"
 #include "nintendo/math.h"
 
-void overlay1_021c5e84(void)
+void step_camera_sweep(void)
 {
 	struct vector way, eye;
 	s32 weight;

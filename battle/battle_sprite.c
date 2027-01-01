@@ -8,12 +8,12 @@
 #include "system/hardware.h"
 #include "system/heap.h"
 
-const void *overlay1_022118a0(int part)
+const void *battle_sprite_part(int part)
 {
 	return arm9_02050938(battle_sprite_file, part);
 }
 
-void overlay1_022118bc(void)
+void load_battle_sprite(void)
 {
 	start_sprites();
 	MAIN_SCREEN->control = (MAIN_SCREEN->control & 0xffcfffef) | 0x10;
@@ -22,30 +22,30 @@ void overlay1_022118bc(void)
 	battle_sprite_file = load_file(battle_sprite_path, 2);
 }
 
-void overlay1_0221190c(int unused)
+void start_battle_sprite(int unused)
 {
 	(void)unused;
-	start_sprite(&battle_sprite, overlay1_022118a0(2));
-	load_main_object_tiles(overlay1_022118a0(0), 0, 0x4000);
-	copy_main_object_palette(overlay1_022118a0(1), 0, 0x200);
+	start_sprite(&battle_sprite, battle_sprite_part(2));
+	load_main_object_tiles(battle_sprite_part(0), 0, 0x4000);
+	copy_main_object_palette(battle_sprite_part(1), 0, 0x200);
 	set_sprite_priority(&battle_sprite, 0);
 	set_sprite_animation(&battle_sprite, 0);
 	arm9_0204a8e8(&battle_sprite, 1);
 }
 
-void overlay1_02211978(u8 palette)
+void set_battle_sprite_palette(u8 palette)
 {
 	arm9_0204a900(&battle_sprite, palette);
 }
 
-void overlay1_02211990(u8 cell, int x, int y, int priority)
+void draw_battle_sprite(u8 cell, int x, int y, int priority)
 {
 	select_sprite_screen(0);
 	set_sprite_priority(&battle_sprite, priority);
 	draw_sprite_cell(&battle_sprite, cell, x, y);
 }
 
-void overlay1_022119d4(int x, int y)
+void draw_wireless_icon(int x, int y)
 {
 	u8 cell;
 

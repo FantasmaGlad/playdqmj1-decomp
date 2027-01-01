@@ -27,7 +27,7 @@ s16 estimate_low_physical(int caster, int target, u32 skill)
 	amount = tense_power(caster, target, amount);
 	amount = weapon_family_bonus(caster, target, skill, amount);
 	amount = raise_by_skill(caster, target, skill, 160, amount);
-	amount = overlay1_021a9d98(skill, target, amount);
+	amount = scale_by_resistance(skill, target, amount);
 	amount = raise_by_attack_stage(caster, attack_stage_of(caster), skill,
 				       amount);
 	amount = estimate_on_metal(caster, target, skill, amount);

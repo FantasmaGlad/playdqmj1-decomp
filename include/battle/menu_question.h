@@ -23,30 +23,30 @@
 
 static inline int touch_distance(void)
 {
-	if (overlay1_02215c74()->x - 100 < 0)
-		return -(overlay1_02215c74()->x - 100);
-	return overlay1_02215c74()->x - 100;
+	if (current_touch_point()->x - 100 < 0)
+		return -(current_touch_point()->x - 100);
+	return current_touch_point()->x - 100;
 }
 
 static inline void touch_answer(void)
 {
 	s8 row;
 
-	if (overlay1_02215c60() != TOUCH_STARTED &&
-	    overlay1_02215c60() != TOUCH_3)
+	if (current_touch_state() != TOUCH_STARTED &&
+	    current_touch_state() != TOUCH_3)
 		return;
 	if (touch_distance() >= 64) {
-		if (overlay1_02215c60() == TOUCH_STARTED)
+		if (current_touch_state() == TOUCH_STARTED)
 			menu_pad->pressed = KEY_B;
 		return;
 	}
-	row = (s8)((overlay1_02215c74()->y - 40) >> 4) - 4;
+	row = (s8)((current_touch_point()->y - 40) >> 4) - 4;
 	if (row < 0 || row > 1)
 		return;
 	if (row != highlighted_answer) {
 		highlighted_answer = row;
 		play_sound_effect(SOUND_MOVED);
-	} else if (overlay1_02215c60() == TOUCH_STARTED) {
+	} else if (current_touch_state() == TOUCH_STARTED) {
 		menu_pad->pressed = KEY_A;
 	}
 }
@@ -61,28 +61,28 @@ static inline void accept_answer(void)
 	}
 	overlay1_02220bd4 = 1;
 	close_commands_but_tactics();
-	overlay1_022124d4();
+	clear_target_lines();
 	battle_menu_step = MENU_ORDERS_GIVEN;
-	overlay1_02217924();
+	hide_commands();
 	clear_menu_message();
 	draw_menu_prompt(-1);
 	forget_master_item();
 	if (battle.mode == BATTLE_WIFI_SYNCED)
-		overlay1_02217718();
+		draw_wait_panel();
 }
 
 static inline void run_question(void)
 {
 	draw_menu_prompt(-1);
 	touch_answer();
-	if (overlay1_02215c50()->repeated & (KEY_UP | KEY_DOWN)) {
+	if (current_menu_pad()->repeated & (KEY_UP | KEY_DOWN)) {
 		highlighted_answer = highlighted_answer == 0;
 		play_sound_effect(SOUND_MOVED);
 	}
 	draw_sprite(&command_sprite, 96, (s16)(highlighted_answer * 16 + 104));
-	if (overlay1_02215c50()->pressed & (KEY_A | KEY_L)) {
+	if (current_menu_pad()->pressed & (KEY_A | KEY_L)) {
 		accept_answer();
-	} else if (overlay1_02215c50()->pressed & KEY_B) {
+	} else if (current_menu_pad()->pressed & KEY_B) {
 		play_sound_effect(SOUND_REFUSED);
 		draw_question_box(QUESTION_HIDDEN);
 		battle_menu_step = MENU_COMMANDS;

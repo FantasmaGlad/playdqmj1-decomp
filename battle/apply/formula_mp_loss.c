@@ -22,7 +22,7 @@ static void offer_mp_loss(void)
 
 void formula_60(void)
 {
-	if (!overlay1_02186c40(battle.target)) {
+	if (!mp_loss_takes_hold(battle.target)) {
 		frame_returned_messages();
 		battle.messages[1].number = 19;
 		battle.messages[0].number = 19;

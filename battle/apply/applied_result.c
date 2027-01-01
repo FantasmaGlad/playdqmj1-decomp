@@ -4,7 +4,7 @@
 
 void apply_skill_result(void)
 {
-	effects_of_hits[overlay1_021a7e54(battle.skill).effect]();
+	effects_of_hits[hit_rule_for_skill(battle.skill).effect]();
 }
 
 void apply_item_result(void)

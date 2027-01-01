@@ -1,7 +1,7 @@
 #include "battle/fighter.h"
 #include "battle/mind_fighters.h"
 
-bool overlay1_022043b0(u8 slot)
+bool has_healing_skill(u8 slot)
 {
 	int rank;
 
@@ -21,7 +21,7 @@ bool overlay1_022043b0(u8 slot)
 	return false;
 }
 
-bool overlay1_02204430(u8 slot)
+bool has_revival_skill(u8 slot)
 {
 	int rank;
 

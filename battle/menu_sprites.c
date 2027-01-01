@@ -28,7 +28,7 @@ void draw_panel_mark(void)
 				 (s16)(panel->y >> 8));
 }
 
-void overlay1_02218518(int tile, int column, int row, int palette)
+void draw_menu_tile(int tile, int column, int row, int palette)
 {
 	set_sprite_priority(&menu_sprite, 2);
 	arm9_0204a900(&menu_sprite, (u8)palette);

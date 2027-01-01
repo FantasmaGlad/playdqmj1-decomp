@@ -125,7 +125,7 @@ static inline void run_first_steps(void)
 {
 	switch (battle.result_step) {
 	case 0:
-		if (!overlay1_021c857c() || !overlay1_021c86a4() ||
+		if (!is_caster_at_rest() || !is_target_at_rest() ||
 		    !amounts_are_over())
 			break;
 		battle.result_step = 1;
@@ -202,7 +202,7 @@ static inline void run_returned_result(void)
 		fell_target_if_spent();
 		__attribute__((fallthrough));
 	case 18:
-		if (overlay1_021c84b4() && amounts_are_over())
+		if (both_motions_are_over() && amounts_are_over())
 			battle.result_step = 19;
 		break;
 	case 19:

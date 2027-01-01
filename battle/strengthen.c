@@ -119,7 +119,7 @@ void strengthen_second_side(void)
 				 gap);
 		if (fighter->strengthened) {
 			refill_fighter(fighter);
-			overlay1_021c2624(slot);
+			keep_base_statistics(slot);
 		}
 	}
 }

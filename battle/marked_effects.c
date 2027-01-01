@@ -2,86 +2,86 @@
 #include "battle/effect_steps.h"
 #include "battle/stage_scripts.h"
 
-void overlay1_021d12bc(void)
+void cast_effect_182_past_mark(void)
 {
 	if (!runs_past_mark(1))
 		return;
-	overlay1_021d1330();
+	cast_effect_182();
 }
 
-void overlay1_021d1330(void)
+void cast_effect_182(void)
 {
 	launch_at_once(182, 52, 11);
 }
 
-void overlay1_021d1700(void)
+void cast_effect_185_on_mark(void)
 {
 	if (actors[battle.caster].marks_reached[2])
-		overlay1_021d1734();
+		cast_effect_185();
 }
 
-void overlay1_021d1734(void)
+void cast_effect_185(void)
 {
 	launch_at_once(185, 54, 11);
 }
 
-void overlay1_021d1880(void)
+void cast_effect_186_on_mark(void)
 {
 	if (actors[battle.caster].marks_reached[2])
-		overlay1_021d18b4();
+		cast_effect_186();
 }
 
-void overlay1_021d18b4(void)
+void cast_effect_186(void)
 {
 	launch_at_once(186, 54, 11);
 }
 
-void overlay1_021d1a00(void)
+void cast_effect_187_on_mark(void)
 {
 	if (actors[battle.caster].marks_reached[2])
-		overlay1_021d1a34();
+		cast_effect_187();
 }
 
-void overlay1_021d1a34(void)
+void cast_effect_187(void)
 {
 	launch_at_once(187, 55, 11);
 }
 
-void overlay1_021d1b80(void)
+void cast_effect_188_on_mark(void)
 {
 	if (actors[battle.caster].marks_reached[2])
-		overlay1_021d1bb4();
+		cast_effect_188();
 }
 
-void overlay1_021d1bb4(void)
+void cast_effect_188(void)
 {
 	launch_at_once(188, 56, 7);
 }
 
-void overlay1_021d1d00(void)
+void cast_effect_190_on_mark(void)
 {
 	if (actors[battle.caster].marks_reached[2])
-		overlay1_021d1d34();
+		cast_effect_190();
 }
 
-void overlay1_021d1d34(void)
+void cast_effect_190(void)
 {
 	launch_at_once(190, 57, 11);
 }
 
-void overlay1_021d1e80(void)
+void cast_effect_191_on_mark(void)
 {
 	if (actors[battle.caster].marks_reached[2])
-		overlay1_021d1eb4();
+		cast_effect_191();
 }
 
-void overlay1_021d1eb4(void)
+void cast_effect_191(void)
 {
 	launch_at_once(191, 57, 11);
 }
 
-void overlay1_021d2000(void)
+void cast_effect_192_on_mark(void)
 {
 	if (actors[battle.caster].marks_reached[2])
-		overlay1_021d2034();
+		cast_effect_192();
 }

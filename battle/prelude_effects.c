@@ -12,89 +12,89 @@ static inline void strike_with_sound(int number, int stream, int sound)
 	staging.effect_step = 2;
 }
 
-void overlay1_021cd1cc(void)
+void cast_effect_105(void)
 {
 	strike_in_view(105, 22, 0);
 }
 
-void overlay1_021cd324(void)
+void cast_effect_106_past_mark(void)
 {
 	if (runs_past_mark(1))
 		launch_in_view(106, 22);
 }
 
-void overlay1_021cd4d0(void)
+void cast_effect_106(void)
 {
 	launch_in_view(106, 22);
 }
 
-void overlay1_021cd61c(void)
+void cast_effect_107_past_mark(void)
 {
 	if (runs_past_mark(1))
-		overlay1_021cd690();
+		cast_effect_107();
 }
 
-void overlay1_021cd690(void)
+void cast_effect_107(void)
 {
 	launch_in_view(107, 23);
 }
 
-void overlay1_021cd7dc(void)
+void cast_effect_108_past_mark(void)
 {
 	if (runs_past_mark(1))
-		overlay1_021cd850();
+		cast_effect_108();
 }
 
-void overlay1_021cd850(void)
+void cast_effect_108(void)
 {
 	launch_in_view(108, 24);
 }
 
-void overlay1_021cd99c(void)
+void cast_effect_120_past_mark(void)
 {
 	if (runs_past_mark(1))
-		overlay1_021cda10();
+		cast_effect_120();
 }
 
-void overlay1_021cda10(void)
+void cast_effect_120(void)
 {
 	strike_in_view(120, 28, 1);
 }
 
-void overlay1_021cdb68(void)
+void cast_effect_121_past_mark(void)
 {
 	if (runs_past_mark(1))
-		overlay1_021cdbdc();
+		cast_effect_121();
 }
 
-void overlay1_021cdbdc(void)
+void cast_effect_121(void)
 {
 	strike_in_view(121, 28, 1);
 }
 
-void overlay1_021cdd34(void)
+void cast_effect_122_past_mark(void)
 {
 	if (runs_past_mark(1))
-		overlay1_021cdda8();
+		cast_effect_122();
 }
 
-void overlay1_021cdda8(void)
+void cast_effect_122(void)
 {
 	strike_in_view(122, 29, 1);
 }
 
-void overlay1_021cdf00(void)
+void cast_effect_123_past_mark(void)
 {
 	if (runs_past_mark(1))
-		overlay1_021cdf74();
+		cast_effect_123();
 }
 
-void overlay1_021cdf74(void)
+void cast_effect_123(void)
 {
 	strike_in_view(123, 30, 1);
 }
 
-void overlay1_021ce0cc(void)
+void cast_effect_125(void)
 {
 	if (!runs_effect(125))
 		return;
@@ -104,28 +104,28 @@ void overlay1_021ce0cc(void)
 	staging.camera_step = 0;
 }
 
-void overlay1_021ce214(void)
+void cast_effect_125_for_side(void)
 {
-	overlay1_021ce0cc();
+	cast_effect_125();
 }
 
-void overlay1_021ce220(void)
+void cast_effect_127_past_mark(void)
 {
 	if (runs_past_mark(1))
-		overlay1_021ce294();
+		cast_effect_127();
 }
 
-void overlay1_021ce294(void)
+void cast_effect_127(void)
 {
 	launch_in_view(127, 35);
 }
 
-void overlay1_021ce3e0(void)
+void cast_effect_130_on_target(void)
 {
 	strike_with_sound(130, 36, 76);
 }
 
-void overlay1_021ce528(void)
+void cast_effect_131_on_target(void)
 {
 	strike_with_sound(131, 36, 76);
 }

@@ -86,7 +86,7 @@ static inline void reset_turn(int slot)
 	fighter->turn_state = 0xff;
 	fighter->action = 0xff;
 	fighter->action_target = NO_SLOT;
-	overlay1_021c2624(slot);
+	keep_base_statistics(slot);
 }
 
 static inline void take_condition(struct fighter *fighter, u8 condition)
@@ -104,11 +104,11 @@ static inline void set_mind(int slot, const struct step_sounds *sounds)
 	struct fighter *fighter = &fighters[slot];
 
 	fighter->wit = wit_of_wisdom(fighter->wisdom);
-	fighter->instinct = overlay1_021c2918(fighter->wisdom);
+	fighter->instinct = instinct_of_wisdom(fighter->wisdom);
 	fighter->pattern = 6;
 	fighter->step_sound =
 		sounds->numbers[species_of(fighter->species)->unknown_56];
-	overlay1_021c2cf4(slot);
+	read_attack_views(slot);
 	fighter->scouting_rate = refuses_scouting(fighter->species) ? 0 : 100;
 	fighter->scouting_hp = fighter->max_hp;
 }
@@ -166,7 +166,7 @@ void fighter_from_monster(int slot, const struct monster *monster)
 	list_actions(fighter);
 }
 
-void overlay1_021c0854(int slot, int suffix)
+void set_foe_name_suffix(int slot, int suffix)
 {
 	struct fighter *fighter = &fighters[slot];
 	u8 name[NAME_ROOM];

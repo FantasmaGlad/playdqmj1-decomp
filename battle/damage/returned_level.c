@@ -27,12 +27,12 @@ static inline void strike_caster_by_level(void)
 	amount = tense_power(slot, battle.target, hits[battle.target].amount);
 	slot = battle.caster;
 	hits[slot].amount = amount;
-	amount = overlay1_021aa0b4(battle.skill, battle.target,
-				   hits[slot].amount);
+	amount = scale_by_returned_resistance(battle.skill, battle.target,
+					      hits[slot].amount);
 	hits[battle.caster].amount = amount;
 	settle_level_strike(battle.caster);
 	land_amount(battle.caster);
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }
 
 static inline void strike_slot_by_level(int slot, int base, int spread)
@@ -48,12 +48,12 @@ static inline void strike_slot_by_level(int slot, int base, int spread)
 	hits[slot].amount = amount;
 	amount = tense_power(battle.caster, battle.target, hits[slot].amount);
 	hits[slot].amount = amount;
-	amount = overlay1_021aa0b4(battle.skill, battle.target,
-				   hits[slot].amount);
+	amount = scale_by_returned_resistance(battle.skill, battle.target,
+					      hits[slot].amount);
 	hits[slot].amount = amount;
 	settle_level_strike(slot);
 	land_amount(slot);
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }
 
 static void strike_side_light(void)

@@ -37,22 +37,22 @@ extern const u8 overlay1_0221b580[];
 
 bool release_damage_tables(int heap);
 bool load_damage_tables(int heap);
-bool overlay1_02204508(int heap);
+bool release_ai_tables(int heap);
 bool load_ai_tables(int heap);
-void overlay1_021dfb34(void);
-bool overlay1_021c78f0(int number);
-bool overlay1_021c791c(int number);
-bool overlay1_021c7948(struct model *model);
-bool overlay1_021c7970(struct model *model);
-u8 overlay1_021c79ec(void);
-bool overlay1_021c79f8(void);
-void overlay1_021c7a74(void);
-bool overlay1_021c7ab4(int number, int unknown_1);
-bool overlay1_021c7ae8(int number);
-bool overlay1_021c7b14(const u8 *path, int heap);
-bool overlay1_021c7b38(const u8 *path, int heap);
-bool overlay1_021c7b5c(int heap);
-bool overlay1_021c7b90(int heap);
-void overlay1_021c7d3c(void);
+void restore_effect_memory(void);
+bool release_motion_file(int number);
+bool release_model_file(int number);
+bool take_down_model(struct model *model);
+bool unload_model(struct model *model);
+u8 release_plain_model(void);
+bool load_battle_tables(void);
+void release_battle_tables(void);
+bool load_effect_file(int number, int unknown_1);
+bool release_effect_file(int number);
+bool load_cues(const u8 *path, int heap);
+bool load_weapon_cues(const u8 *path, int heap);
+bool release_cues(int heap);
+bool release_weapon_cues(int heap);
+void release_common_effects(void);
 
 #endif

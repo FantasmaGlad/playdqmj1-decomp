@@ -16,17 +16,17 @@ void read_menu_input(void)
 	menu_touch = arm9_02042768();
 }
 
-struct pad *overlay1_02215c50(void)
+struct pad *current_menu_pad(void)
 {
 	return menu_pad;
 }
 
-u8 overlay1_02215c60(void)
+u8 current_touch_state(void)
 {
 	return menu_touch_state->state;
 }
 
-struct touch *overlay1_02215c74(void)
+struct touch *current_touch_point(void)
 {
 	struct touch *touch = menu_touch;
 
@@ -53,9 +53,9 @@ static bool is_button_touched(void)
 {
 	const struct touch *touch;
 
-	if (overlay1_02215c60() != TOUCH_STARTED)
+	if (current_touch_state() != TOUCH_STARTED)
 		return false;
-	touch = overlay1_02215c74();
+	touch = current_touch_point();
 	return is_near(touch->x, BUTTON_CENTER_X, BUTTON_HALF_WIDTH) &&
 	       is_near(touch->y, BUTTON_CENTER_Y, BUTTON_HALF_HEIGHT);
 }
@@ -67,7 +67,7 @@ bool run_menu_button(int cell)
 	draw_sprite_cell(&menu_sprite, cell, BUTTON_COLUMN, BUTTON_ROW);
 	if (choice_window_step != WINDOW_OPEN)
 		return false;
-	if (!(overlay1_02215c50()->pressed & KEY_Y) && !is_button_touched())
+	if (!(current_menu_pad()->pressed & KEY_Y) && !is_button_touched())
 		return false;
 	play_sound_effect(EFFECT_CHOSEN);
 	return true;

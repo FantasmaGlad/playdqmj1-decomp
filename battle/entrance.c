@@ -111,7 +111,7 @@ static void hide_party(void)
 
 	for (slot = 0; slot < FIGHTER_SLOTS; slot++) {
 		if (slot >= battle.first_slot[0] && slot < PARTY_PLACES)
-			overlay1_021c72e8(slot, 0);
+			set_actor_visible(slot, 0);
 	}
 }
 
@@ -134,8 +134,8 @@ static void show_party(void)
 		if (slot < battle.first_slot[0] || slot >= PARTY_PLACES)
 			continue;
 		if (fighters[slot].hp >= 1)
-			overlay1_021c72e8(slot, 1);
-		overlay1_021c72e8(battle.first_slot[0] + 3, 1);
+			set_actor_visible(slot, 1);
+		set_actor_visible(battle.first_slot[0] + 3, 1);
 	}
 }
 

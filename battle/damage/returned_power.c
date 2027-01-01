@@ -11,7 +11,7 @@
 static inline void strike_caster_by_power(void)
 {
 	strike_caster();
-	overlay1_021a6314(battle.skill);
+	announce_returned_amount(battle.skill);
 }
 
 static inline void strike_side_by_power(bool each_as_source)
@@ -24,7 +24,7 @@ static inline void strike_side_by_power(bool each_as_source)
 			strike_slot(slot,
 				    each_as_source ? slot : battle.caster);
 	}
-	overlay1_021a6314(battle.skill);
+	announce_returned_amount(battle.skill);
 }
 
 void returned_formula_0(void)
@@ -39,12 +39,12 @@ void returned_formula_0(void)
 		return;
 	slot = battle.caster;
 	hits[slot].kind = HIT_DAMAGE;
-	amount = overlay1_021aa0b4(battle.skill, battle.target,
-				   hits[slot].amount);
+	amount = scale_by_returned_resistance(battle.skill, battle.target,
+					      hits[slot].amount);
 	slot = battle.caster;
 	hits[slot].amount = amount;
 	land_amount(slot);
-	overlay1_021a6314(battle.skill);
+	announce_returned_amount(battle.skill);
 }
 
 void returned_formula_2(void)
