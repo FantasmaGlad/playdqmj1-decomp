@@ -28,7 +28,7 @@ bool roll_line_e(int target);
 bool roll_line_f(int target);
 bool roll_line_g(int target);
 bool roll_line_h(int target);
-int lasting_turns(int unused, int kind, u8 shortest);
+int lasting_turns(int unused, int duration, u8 shortest);
 bool try_to_wake(void);
 bool skill_29_takes_hold(int target);
 bool current_skill_takes_hold(int target);

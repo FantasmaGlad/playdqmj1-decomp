@@ -8,6 +8,15 @@
 #include "battle/returned_formulas.h"
 #include "battle/sides.h"
 
+static inline void cap_amount_on_caster(void)
+{
+	(void)skill_limits(battle.skill);
+	if (skill_limits(battle.skill).ceiling < hits[battle.caster].amount)
+		hits[battle.caster].amount = skill_limits(battle.skill).ceiling;
+	if (hits[battle.caster].amount < 0)
+		hits[battle.caster].amount = 0;
+}
+
 static inline void strike_caster_by_level(void)
 {
 	int base = fighters[battle.caster].level * 2 + 25;
@@ -30,7 +39,7 @@ static inline void strike_caster_by_level(void)
 	amount = scale_by_returned_resistance(battle.skill, battle.target,
 					      hits[slot].amount);
 	hits[battle.caster].amount = amount;
-	settle_level_strike(battle.caster);
+	cap_amount_on_caster();
 	land_amount(battle.caster);
 	announce_skill_amount(battle.skill);
 }

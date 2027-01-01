@@ -44,7 +44,7 @@ extern const u8 known_conditions_path[];
 
 void choose_skill(int slot);
 void choose_skill_again(int slot);
-void score_skill(int rank);
+void score_skill(int candidate_rank);
 void sort_candidates(void);
 bool is_attack_favoured(void);
 void start_patterns(void);
