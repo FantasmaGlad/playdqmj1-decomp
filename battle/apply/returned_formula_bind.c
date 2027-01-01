@@ -42,6 +42,35 @@ void returned_formula_157(void)
 	}
 }
 
+void returned_formula_158(void)
+{
+	volatile int last;
+	int slot = battle.target & 4;
+	int end = slot + battle.count[slot != battle.first_slot[0]];
+	int freed = 0;
+
+	clear_hit(battle.caster);
+	for (; slot < end; slot++) {
+		hits[slot].kind = HIT_EFFECT;
+		if (fighters[slot].standing == STANDING_FALLEN ||
+		    !has_hindrance(last))
+			continue;
+		hits[slot].landed = true;
+		clear_hindrances(last);
+		last = (u8)slot;
+		freed++;
+	}
+	frame_returned_messages();
+	if (freed > 1) {
+		battle.messages[0].number = 184;
+		name_fighter_in_message(1, battle.target);
+	} else {
+		battle.messages[0].number = 183;
+		name_fighter_in_message(0, last);
+	}
+	battle.messages[1].number = 25;
+}
+
 void returned_formula_163(void)
 {
 	clear_hit(battle.caster);

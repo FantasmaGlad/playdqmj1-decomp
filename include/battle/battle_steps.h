@@ -43,7 +43,7 @@ bool arm9_020677e8(const u8 *name, u16 species, u8 unknown_2);
 bool earns_second_action(int slot, u32 skill);
 bool overlay1_021bf9b0(int slot, u32 skill);
 void begin_reaction(void);
-void move_battle_camera(int move, int slot);
+void move_battle_camera(int move, int viewed);
 
 static inline void leave_strike_for_status(void)
 {

@@ -1,4 +1,6 @@
 clang battle/aim_action.c drain_side core.DivideZero 1 : the original divides without a test too, by the number of amounts that are not zero: with fighters counted and no such amount, the quotient only chooses the message 25, and with no fighter counted it is not used
+clang battle/apply/formula_binding.c formula_158 core.CallAndMessage 1 : a count of zero passes a place that nothing wrote, as at 0x02193e48 of the original
+clang battle/apply/returned_formula_bind.c returned_formula_158 core.CallAndMessage 2 : the first turn and a count of zero pass a place that nothing wrote, as at 0x021a3138 and 0x021a31b4 of the original
 clang battle/battle_loop.c overlay1_021df7cc core.FixedAddressDereference 1 : the control register of the main screen has a fixed address on the console
 clang battle/battle_loop.c restart_console core.FixedAddressDereference 1 : the register that allows interrupts has a fixed address on the console
 clang battle/battle_menu.c await_sheet_end core.FixedAddressDereference 1 : the control register of the sub screen has a fixed address on the console
@@ -7,6 +9,8 @@ clang battle/experience_steps.c rounded_up_share core.DivideZero 1 : nobody stan
 clang battle/fighter_sheet.c overlay1_02211b50 core.FixedAddressDereference 1 : the registers of the sub screen have a fixed address on the console
 clang battle/ground.c set_scene_edges core.FixedAddressDereference 2 : the render control register has a fixed address on the console
 clang battle/ground.c set_scene_fog core.FixedAddressDereference 1 : the fog color register has a fixed address on the console
+clang battle/menu_start.c order_sub_backgrounds core.FixedAddressDereference 1 : the registers of the sub screen have a fixed address on the console
+clang battle/menu_start.c prepare_sub_screen core.FixedAddressDereference 1 : the registers of the sub screen have a fixed address on the console
 clang battle/mind/averages.c unsigned_quotient core.DivideZero 1 : a side with no counted fighter gives the division of the original a count of zero
 clang battle/mind/balance.c ai_condition_248 core.DivideZero 2 : nobody standing on one side divides by zero, as at 0x0220f35c and 0x0220f388 of the original
 clang battle/mind/foe_skills.c mean_of core.DivideZero 1 : the original divides by the count without a test, at 0x0220cf08 and 0x0220d218
@@ -16,6 +20,7 @@ clang battle/mind/resistances.c mean_over_standing core.DivideZero 1 : a side wi
 clang battle/mind/strength.c overpowers core.DivideZero 2 : the original divides by both counts without a test, at 0x02208e1c, 0x02208e2c, 0x02208e3c, 0x0220b5d4, 0x0220b5e4 and 0x0220b5f4
 clang battle/scene_start.c clear_main_screen core.FixedAddressDereference 1 : the registers of the main screen have a fixed address on the console
 clang battle/scene_start.c place_backgrounds core.FixedAddressDereference 1 : the registers of the main screen have a fixed address on the console
+clang battle/scouting_gauge.c scouting_side core.uninitialized.UndefReturn 1 : no side in a scouting state of one or two leaves the rank as it was, as at 0x021c9c9c of the original
 clang battle/target/ailing.c target_function_30 core.DivideZero 1 : nobody standing on the side divides by zero, as at 0x021e6e7c of the original
 clang battle/target/brisk.c target_function_52 core.DivideZero 1 : nobody standing on the other side divides by zero, as at 0x021eae7c of the original
 clang battle/target/hardiest.c target_function_144 core.DivideZero 1 : nobody standing on the other side divides by zero, as at 0x02201520 of the original
@@ -24,6 +29,8 @@ clang battle/target/poison.c draw_standing core.DivideZero 1 : nobody standing o
 clang battle/target/random.c aim_at_random core.DivideZero 1 : nobody standing on the side divides by zero, as at 0x021e2b98 and 0x021e2c48 of the original
 clang battle/target/resistance.c target_function_40 core.DivideZero 1 : nobody standing on the other side divides by zero, as at 0x021e885c of the original
 clang battle/target/skill.c aim_at_one_of core.DivideZero 1 : the original divides by the number of fighters counted, which nothing keeps above zero
+clang battle/target/untainted.c seek_bulk_by_unset core.CallAndMessage 1 : nothing writes the word that the original loads at 0x021f6368
+clang battle/target_choice.c follow_touch core.uninitialized.Branch 1 : a touch state that changes between two calls leaves the mark unset, as at 0x02217e94 and 0x022180e4 of the original
 clang battle/use_item.c tell_result_on_side core.DivideZero 1 : a side where no amount changes divides zero by zero, as at 0x021bc548 of the original
 gcc battle/target/ailing.c is_worse analyzer-out-of-bounds 1 : no target yet and 9999 HP read past the eight fighters, as at 0x021e6e04 of the original
 gcc battle/target/healing.c breaks_healing_tie analyzer-out-of-bounds 3 : the original reads past the fighters when a ratio equals the first one before any choice, as at 0x021e5de0

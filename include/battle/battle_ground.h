@@ -81,6 +81,7 @@ FIELD_AT(struct drawing_state, material, 0xb0);
 extern struct battle_ground battle_ground;
 extern struct model ground_model;
 extern const u8 battle_scene_path[];
+extern const u8 ground_model_format[];
 
 void overlay1_021dfe60(struct drawing_state *state);
 bool overlay1_021dff38(void);

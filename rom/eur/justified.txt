@@ -6,6 +6,14 @@ mutant ai_condition_108 97828a8c1ab5afbf : a battle holds eight fighters, so the
 mutant ai_condition_116 54955df85addc430 : adding or taking away four flips the same bit, the only one that the mask keeps
 mutant ai_condition_156 4d8f4949bd22f0a9 : adding or taking away four flips the same bit, the only one that the mask keeps
 mutant count_owned_of_species cc57d240bff2a639 : With the counter cleared in place of the index, the compiler takes the index as zero, and the only changed instruction clears a register on a path where it already holds zero.
+mutant formula_158 08a721952ae2a56f : the original cuts the place to a byte too, and no place is above seven
+mutant formula_158 c87bab9b3c3698db : the original cuts the place to a byte too, and no place is above seven
+mutant formula_158 e0484327b70ae992 : the original cuts the place to a byte too, and no place is above seven
+mutant formula_158 fc1f64453b70d6fc : the original cuts the place to a byte too, and no place is above seven
+mutant overlay1_021c9c3c 8579a6a278389384 : the gauge is a multiple of a hundred, or less than a hundred, so it is on the same side of both numbers
+mutant overlay1_021c9c3c 8cec5e555828d7e9 : the gauge is a multiple of a hundred, or less than a hundred, and both quotients are the same up to the bound that caps them
+mutant overlay1_021c9c3c ac5b553d70b978ef : at equality the assignment writes the value that is already there
+mutant overlay1_021c9c3c e8877be5342a9ffe : the palette is a constant or the byte that a callee returns, so nothing is cut
 ours ai_condition_20 74fa0e2bec4b717d ai_condition_20+0x1c equal : the byte is shifted left by 24, so its low bits are zero and it never equals the constant
 ours begin_action 8759a0ed0cdda1f1 begin_action+0x128 equal : the compared word has just been shifted by twenty-four, so its low bits are clear and the constant has them set
 ours estimate_high_power 3d42d752cb433e3b with_spread+0x14 negative : the level is a byte, so the power is 20 to 630 and its product with the percentage is never below zero
@@ -41,12 +49,17 @@ ours master_item_helps 3236f84be8fed3d3 has_dropped+0x14 negative : the ceiling 
 ours master_item_helps 3236f84be8fed3d3 needs_item+0x24 entry-8 : the item 9 has returned before the table is read
 ours overlay1_02198900 e3169edd6294761d overlay1_02198900+0xc4 taken : the kind has just been set to damage, and the functions called in between write no hit
 ours overlay1_021a64f0 005e3920cded5531 overlay1_021a64f0+0x14 mask-6-7 : the kind has six bits, so less two it only sets these two together with all the higher ones
+ours overlay1_021c9c3c 1a6f17d8852df3fe draw_percentage+0xc equal : the gauge has just been rounded to a multiple of a hundred, or cut to sixteen bits below a hundred, so it never equals the bound of the comparison
 ours overlay1_021db888 cd57f06bfa5d6cee cast_blows+0x38 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
 ours overlay1_021ddb18 916c0b9f0f9197cd cast_blows+0x38 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
 ours overlay1_021dfb54 2d59574513e4843e overlay1_021dfb54+0x24 bit-30 : a number above 87 has already gone, so the rank counted from 58 is 29 at most
 ours overlay1_021e05f4 7f0dbde0ae302d19 overlay1_021e05f4+0x3c taken : only the skills 107 to 174 come here, so the rank counted from 107 is 67 at most
 ours overlay1_02211554 92252b8c7bb6b7a5 count_foes_felled_by_low_blow+0x30 taken : one standing fighter was found on this side, so its first place is below its end
 ours overlay1_02211740 3c4976e38bcfed22 overlay1_02211740+0x24 taken : the two comparisons before it leave only the skills from 32 to 41, which the table covers
+ours overlay1_02212d7c 63c81e72e61e36a4 overlay1_02212d7c+0x594 above-0-1 : the mode is a byte and only sixteen is taken from it, so the high bits are never more than a copy of the sign, and the mask is then never zero
+ours overlay1_02217ce4 1a725fe21ae07640 move_among_foes+0x50 above-2 : the cursor is a signed byte that moves by one, so only a step past its last value loses a bit, and the place compared is never there
+ours overlay1_02217ce4 1a725fe21ae07640 overlay1_02217ce4+0x1c4 above-0 : the rank of a panel is cut to a byte and never goes past eight, so no bit is lost
+ours overlay1_02217ce4 1a725fe21ae07640 overlay1_02217ce4+0xfc above-0 : the rank of a panel is cut to a byte and never goes past eight, so no bit is lost
 ours queue_skill_amount d755838667a8daef shows_no_amount+0x24 taken : the skill has just been found between 29 and 106, so its distance from 29 never exceeds 77
 ours returned_formula_0 5b0afad8f9181c37 returned_formula_0+0x48 taken : the kind has just been set to damage, and the functions called in between write no hit
 ours returned_formula_0 5b0afad8f9181c37 returned_formula_0+0x8c passed : the kind has just been set to damage, and the functions called in between write no hit
@@ -171,6 +184,17 @@ ours target_function_145 d6396fe71544ea6d target_function_145+0xf0 stack-index :
 ours target_function_44 cfd7ba66b1a634ac target_function_44+0x140 passed : the second walk is reached only when the first took no fighter and drew nothing, so its range is the one already found to hold a slot
 ours target_function_87 9af0b9435350a4c7 target_function_87+0x1e4 equal : this walk is reached only when no fighter was counted, and the division by zero leaves a remainder of zero, so the first one standing is taken
 ours target_function_87 9af0b9435350a4c7 target_function_87+0x1e8 passed : this walk is reached only when no fighter was counted, and the division by zero leaves a remainder of zero, so the first one standing is taken
+ours target_function_91 1f1378e69b662811 target_function_91+0x128 above-2 : the place kept is cut to a byte and no place is above seven, so no bit is lost
+ours target_function_91 1f1378e69b662811 target_function_91+0x14c above-2 : the place kept is cut to a byte and no place is above seven, so no bit is lost
+ours target_function_91 1f1378e69b662811 target_function_91+0x164 taken : the same two places have just been compared before the draw that came first, and no function called since writes them
+ours target_function_91 1f1378e69b662811 target_function_91+0x1c0 above-2,4 : the place kept is cut to a byte and no place is above seven, so no bit is lost
+ours target_function_91 1f1378e69b662811 target_function_91+0x1e4 above-2,4 : the place kept is cut to a byte and no place is above seven, so no bit is lost
+ours target_function_91 1f1378e69b662811 target_function_91+0x1fc taken : the same two places have just been compared before the draw that came first, and no function called since writes them
+ours target_function_91 1f1378e69b662811 target_function_91+0x258 above-2,4,6 : the place kept is cut to a byte and no place is above seven, so no bit is lost
+ours target_function_91 1f1378e69b662811 target_function_91+0x27c above-2,4,6 : the place kept is cut to a byte and no place is above seven, so no bit is lost
+ours target_function_91 1f1378e69b662811 target_function_91+0x294 taken : the same two places have just been compared before the draw that came first, and no function called since writes them
+ours target_function_91 1f1378e69b662811 target_function_91+0x2dc above-2,4,6,8 : the place kept is cut to a byte and no place is above seven, so no bit is lost
+ours target_function_91 1f1378e69b662811 target_function_91+0xa8 taken : only a case that has read the word of 0x021f6368, which nothing writes, goes that far
 ours use_item 16957239bbeb2d82 some_receiver_falls+0x108 passed : a hit of that side landed, so the side has a first place before its end, and the call in between writes nothing
 result aim_at_afflicted : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result aim_at_attacker : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
@@ -310,6 +334,7 @@ result formula_154 : two functions call through the table of the formulas, at 0x
 result formula_155 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
 result formula_156 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
 result formula_157 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
+result formula_158 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
 result formula_159 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
 result formula_16 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
 result formula_160 : two functions call through the table of the formulas, at 0x02188bc8 and 0x021890b8, and each writes the register before any read of it
@@ -862,6 +887,7 @@ result returned_formula_154 : the function at 0x021987e0 returns the register of
 result returned_formula_155 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
 result returned_formula_156 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
 result returned_formula_157 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
+result returned_formula_158 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
 result returned_formula_159 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
 result returned_formula_16 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
 result returned_formula_160 : the function at 0x021987e0 returns the register of its call through the table, and its only caller, at 0x021b7420, does not read it
@@ -1116,6 +1142,7 @@ result target_function_88 : two functions call through the table, pick_target an
 result target_function_89 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result target_function_9 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result target_function_90 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
+result target_function_91 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result target_function_92 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result target_function_93 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result target_function_94 : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
@@ -1148,6 +1175,7 @@ strict check_action_allowed battle+0xb 0x021bd6f8 : the flags are read from a ta
 strict check_action_allowed battle+0xb 0x021bd730 : the flags are read from a table and nothing is written
 strict check_action_allowed battle+0xb 0x021bd774 : the flags are read from a table and nothing is written
 strict check_action_allowed battle+0xb 0x021bd7ac : the flags are read from a table and nothing is written
+strict load_battle_ground drawn_grounds[]+0x0 0x021c24f0 : the table is constant data that no function of the map writes, and the draw only moves the generator
 strict overlay1_021a6fb0 rate_tiers_5+0x0 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
 strict overlay1_021a6fb0 rate_tiers_5+0x14 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
 strict overlay1_021a6fb0 rate_tiers_5+0x1c 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
@@ -1194,3 +1222,12 @@ strict roll_line_e roll_tiers_e+0x42 0x021a7678 : the element is read from a tab
 strict target_function_72 fighters[]+0xbf 0x021f02e8 : the draw writes the words of its generator only, never a fighter
 strict target_function_72 fighters[]+0xbf 0x021f049c : the draw writes the words of its generator only, never a fighter
 strict tense_power tension_percents[]+0x0 0x021a94a4 : the limits are read from a table and nothing is written
+unset formula_158 r8 : only 0x02193df4 writes it, for a fighter that the loop counts, and 0x02193e48 reads it for a count of zero too
+unset overlay1_021c7708 r4 : only 0x021c7764 writes it, once the model is drawn, and 0x021c7768 returns it on each path
+unset overlay1_021c788c stack-16 : 0x021c78b4 loads the third word of the vector, which only 0x02039368 writes, and arm9_02039230 returns at 0x0203924c before it when the two lowest bits of the byte 8 of the model are clear
+unset overlay1_021c788c stack-20 : 0x021c78b4 loads the second word of the vector, which only 0x02039358 writes, and arm9_02039230 returns at 0x0203924c before it when the two lowest bits of the byte 8 of the model are clear
+unset overlay1_021c788c stack-24 : 0x021c78b4 loads the first word of the vector, which only 0x02039348 writes, and arm9_02039230 returns at 0x0203924c before it when the two lowest bits of the byte 8 of the model are clear
+unset overlay1_021c9c3c r6 : only 0x021c9c74 and 0x021c9c98 write it, for a side whose scouting state is one or two
+unset overlay1_02217ce4 r8 : only a touch state of one or three clears it, and 0x02217e94 and 0x022180e4 ask for the state again before they read it
+unset returned_formula_158 r9 : only 0x021a3160 writes it, after the calls of 0x021a313c and 0x021a315c that receive it
+unset target_function_91 stack-68 : no instruction of the function writes this word, which 0x021f6368 loads

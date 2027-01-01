@@ -1,5 +1,6 @@
 buffer arm9_020359c0 1 32 : the only caller that gives its stack has an array of 32 bytes there
 buffer arm9_0203742c 1 12 : the callee fills a vector, the three words that the caller then copies
+buffer arm9_02038f00 1 32 : the caller that gives its stack has an array of 32 bytes there
 buffer arm9_0204249c 0 188 : start_battle_scene gives a list of 47 words on its stack, and the callee reads as many words as its second argument says
 buffer arm9_02046ff0 0 32 : the caller gives an array of 32 bytes on its stack
 buffer arm9_02046ff0 1 32 : the caller that gives its stack has an array of 32 bytes there
@@ -11,13 +12,16 @@ buffer camera_target 1 12 : the function writes the three words of a vector
 buffer copy_main_background_palette 0 2 : the two callers that give their stack hold one color there and give a size of two bytes
 buffer fill_with 0 32 : the size given to the fill is a constant of the callers, which give an array of 32 bytes
 buffer get_battle_camera_focus 0 12 : the callee fills a vector, the three words that the caller then reads
+buffer load_camera_path 0 32 : the only caller gives an array of 32 bytes on its stack
 buffer load_edge_colors 0 16 : the size given to the copy is a constant of the function
+buffer load_file 0 32 : the caller that gives its stack has an array of 32 bytes there
 buffer load_fog_table 0 32 : the copy moves eight words and has no other size
 buffer normalize_vector 0 12 : both vectors hold three words, the next word of the caller is another variable
 buffer normalize_vector 1 12 : both vectors hold three words, the next word of the caller is another variable
 buffer overlay1_021a7e54 0 8 : a rule is returned whole, as two words
 buffer overlay1_021c622c 0 12 : the function writes the three words of a vector
 buffer overlay1_021c78d4 1 12 : the function writes the three words of a vector
+buffer print_text 0 32 : the three callers give an array of 32 bytes on their stack
 buffer read_joint_position 3 12 : the callee fills a vector of three words
 buffer rotate_vector 0 12 : the function reads the three words of a vector
 buffer rotate_vector 1 36 : the function reads the nine words of a rotation
@@ -43,6 +47,7 @@ parameter listed 0 8 : condition, the original swaps past the arrays of eight en
 parameter receiver 0 7 : condition and not a proof, the two callers pass one of the eight places or the guard of a side, not every writer of which was read, past them the original writes beyond its fighters, and only apply_result_to_fighter has this parameter
 parameter slot 0 7 : a battle holds eight fighters, and formula_158 and returned_formula_158 may pass a register never set
 parameter target 0 7 : a battle holds eight fighters, every caller passes one of their places
+parameter viewed 0 255 : every call of the original passes a byte of the battle or cuts its value to one, and only move_battle_camera has this parameter
 result arm9_020128d8 0 3 : the two returns give zero or the code of the function that it calls first, zero or three
 result arm9_0204874c 0 4 : every record of the skill table was read, and a number past its end gives zero
 result group_rank 0 10 : the loop tries the ten ranks in turn and starts from zero

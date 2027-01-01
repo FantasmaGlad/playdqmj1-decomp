@@ -48,3 +48,13 @@ void overlay1_021c7310(int slot)
 		overlay1_021c7708(&actor->model);
 	overlay1_021c788c(&actor->model);
 }
+
+void overlay1_021c7708(struct model *model)
+{
+	if (!model->unknown_102 || !model->opacity ||
+	    !is_in_battle_view(&model->position))
+		return;
+	if (model->plain.unknown_0c)
+		draw_plain_model(NULL, &model->plain, -1);
+	draw_model(NULL, model, -1);
+}

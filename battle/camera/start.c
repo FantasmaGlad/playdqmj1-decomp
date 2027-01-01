@@ -245,7 +245,7 @@ static inline void start_move(void)
 	}
 }
 
-void move_battle_camera(int move, int slot)
+void move_battle_camera(int move, int viewed)
 {
 	remember_move();
 	if (move == 5) {
@@ -255,6 +255,6 @@ void move_battle_camera(int move, int slot)
 	}
 	stop_running_path();
 	show_hidden_side();
-	reset_move(move, slot);
+	reset_move(move, viewed);
 	start_move();
 }

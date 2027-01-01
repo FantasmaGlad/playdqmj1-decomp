@@ -47,6 +47,9 @@ const u8 *arm9_020537ec(int bank, int entry);
 void arm9_0205408c(u8 window, int bank, u16 message, u16 unknown_3);
 void arm9_020540c0(u8 window, const u8 *text, int unknown_2, int unknown_3);
 void arm9_020534e8(u8 value);
+void arm9_020534f8(u8 value);
+u8 arm9_02047e18(u8 value);
+void arm9_020483e4(int value);
 void arm9_0205404c(int window, int bank, u16 message, int column, u8 row);
 void arm9_02054110(int window, int value, int unknown_2, int unknown_3,
 		   u8 unknown_4);

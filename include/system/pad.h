@@ -48,5 +48,6 @@ int set_repeat_period(int frames);
 struct pad *read_pad(void);
 struct touch *arm9_02042768(void);
 struct touch_state *arm9_02048cfc(void);
+void arm9_02048be4(void);
 
 #endif
