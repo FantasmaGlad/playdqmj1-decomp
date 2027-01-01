@@ -95,7 +95,7 @@ export function functionPage(atlas: Atlas, entry: Entry): Page {
     locale,
     translated: undefined,
     title: full.length <= LONGEST_TITLE ? full : name,
-    description: shorten(`Function ${facts.address} of ${titleOf(module)}, Dragon Quest Monsters: Joker. ${lead}`, LONGEST_DESCRIPTION),
+    description: shorten(`Function ${facts.address} of ${titleOf(module)}, Dragon Quest Monsters Joker. ${lead}`, LONGEST_DESCRIPTION),
     main: [
       `<h1>${escape(name)}</h1>`,
       `<p class="lead">${escape(lead)}</p>`,

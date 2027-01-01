@@ -5,7 +5,7 @@ export const EN: Locale = {
   territory: "en_US",
   name: "English",
   missing: "This page does not exist.",
-  share: { title: "Decompilation", lines: ["Dragon Quest Monsters: Joker,", "function by function"] },
+  share: { title: "Decompilation", lines: ["Dragon Quest Monsters Joker,", "function by function"] },
   skip: "Skip to the content",
   unpinned: "This repository pins no map: there is no function to show.",
   tally: {
@@ -67,10 +67,10 @@ export const EN: Locale = {
     lib: "Common functions",
   },
   home: {
-    title: "Dragon Quest Monsters: Joker decompilation | PlayDQMJ1",
+    title: "Dragon Quest Monsters Joker decompilation | PlayDQMJ1",
     description:
-      "Map of the European ROM of Dragon Quest Monsters: Joker: each located function, its state, its code, and the functions that call it.",
-    heading: "Dragon Quest Monsters: Joker, function by function",
+      "Map of the European ROM of Dragon Quest Monsters Joker, with each located function, its state, its code, and the functions that call it.",
+    heading: "Dragon Quest Monsters Joker, function by function",
     lead: "Each located function of the European ROM has a page: its address, its state, what it calls, what calls it, and its code when it is published.",
     functions: "Functions",
     parts: "Parts of the ROM",
@@ -110,7 +110,7 @@ export const EN: Locale = {
   progress: {
     title: "Progress of the decompilation | PlayDQMJ1",
     description:
-      "How many functions of Dragon Quest Monsters: Joker are written in C, by part of the game and of the ROM, how each is checked, and what is missing.",
+      "How many functions of Dragon Quest Monsters Joker are written in C, by part of the game and of the ROM, how each is checked, and what is missing.",
     heading: "Progress",
     lead: "These counts are read from the map that this site pins and from the C of its repository. None is an estimate.",
     byState: "By state",
@@ -191,7 +191,7 @@ export const EN: Locale = {
   footer: {
     label: "Site map",
     rights:
-      "Unofficial fan project, not affiliated with SQUARE ENIX. All rights to Dragon Quest Monsters: Joker, its code and its music belong to ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX and SUGIYAMA KOBO.",
+      "Unofficial fan project, not affiliated with SQUARE ENIX. All rights to Dragon Quest Monsters Joker, its code and its music belong to ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX and SUGIYAMA KOBO.",
     game: { title: "Game", play: "Open the viewer", leaderboards: "Leaderboards", replays: "Replays", status: "Server status" },
     project: {
       title: "Project",

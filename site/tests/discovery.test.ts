@@ -65,7 +65,7 @@ test("a translated page links each language, and a page in English alone claims 
 });
 
 test("the home page names the site, and a reviewed function is an article", () => {
-  assert.deepEqual(structured(page("/")).map((fact) => [fact["@type"], fact["name"], fact["url"]]), [["WebSite", "Dragon Quest Monsters: Joker decompilation", `${SITE}/`]]);
+  assert.deepEqual(structured(page("/")).map((fact) => [fact["@type"], fact["name"], fact["url"]]), [["WebSite", "Dragon Quest Monsters Joker decompilation", `${SITE}/`]]);
   const [article, trail] = structured(page("/overlay1/0x021f0040/"));
   assert.equal(article?.["@type"], "TechArticle");
   assert.equal(article?.["url"], `${SITE}/overlay1/0x021f0040/`);
