@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/cover.png" width="240" alt="Cover art of Dragon Quest Monsters: Joker">
+  <img src="docs/cover.png" width="240" alt="Cover art of Dragon Quest Monsters Joker">
 </p>
 
 <h1 align="center">playdqmj1-decomp</h1>
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Decompilation of Dragon Quest Monsters: Joker in C, and the map of its ROM.
+  Dragon Quest Monsters Joker (Nintendo DS), decompiled in C, with the map of its ROM.
 </p>
 
 <p align="center">
@@ -59,4 +59,4 @@ Read the [contributing guide](docs/CONTRIBUTING.md) and the [code of conduct](do
 
 ## License
 
-MIT: [LICENSE](LICENSE). It covers the C, the text, the tools and the site of this repository, to the extent of the rights of their author. It covers neither the cover art, nor the icon of the game, nor the game Dragon Quest Monsters: Joker, nor the original code that the C and the drafts describe: all rights to them, and to the music, belong to ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX and SUGIYAMA KOBO. PlayDQMJ1 is an unofficial fan project, not affiliated with SQUARE ENIX. The logos belong to their owners.
+MIT: [LICENSE](LICENSE). It covers the C, the text, the tools and the site of this repository, to the extent of the rights of their author. It covers neither the cover art, nor the icon of the game, nor the game Dragon Quest Monsters Joker, nor the original code that the C and the drafts describe: all rights to them, and to the music, belong to ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX and SUGIYAMA KOBO. PlayDQMJ1 is an unofficial fan project, not affiliated with SQUARE ENIX. The logos belong to their owners.
