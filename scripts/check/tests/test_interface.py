@@ -12,10 +12,18 @@ BOTH, PICKED, DRAWN = {"pick_slot", "restart_wheel"}, {"pick_slot"}, {"draw_belo
 POINTED = "\twheel->on_pick(drawn);\n"
 SPARED = edit("rom/eur/arm9.sym", "draw_below", "draw_spare 0x02000000\ndraw_below")
 DIRECT = SPARED | edit(WHEEL, POINTED, "")
+STRING = {path: (REPOSITORY / path).read_text(encoding="ascii") for path in ("lib/string.c", "include/lib/string.h")}
+INCLUDED = '#include "lib/random.h"\n'
+COPIED = (INCLUDED, f'{INCLUDED}#include "lib/string.h"\n', RESET, "\tmemcpy(wheel->weights, &draw_state, 4);\n")
+SPUN = "void restart_wheel(struct wheel *wheel);\n"
+UNNAMED = SPARED | edit(WHEEL, POINTED, "", RESET, f"{RESET}\tspin_wheel(wheel);\n") | edit(HEADER, SPUN, f"{SPUN}void spin_wheel(struct wheel *wheel);\n")
+COMMON = SPARED | STRING | edit(WHEEL, POINTED, "", *COPIED)
 SITE = ["0x021f0048"]
 UNSET: list[tuple[str, str, Files, list[str], list[dict], set[str]]] = [
     ("only known calls", "draw_spare", DIRECT, [], [], set()),
     ("only known calls, above", "restart_wheel", DIRECT, [], [], {"restart_wheel"}),
+    ("a name that no list knows, called by the c", "draw_spare", UNNAMED, [], [], {"restart_wheel"}),
+    ("a function of lib, called by the c", "draw_spare", COMMON, [], [], set()),
     ("a pointer called by the original", "draw_spare", DIRECT, SITE, [], BOTH),
     ("a pointer called by the c", "draw_spare", SPARED, [], [], PICKED),
     ("a call to one of several modules", "draw_spare", DIRECT, [], [{"module": None, "address": "0x021f0000"}], DRAWN | BOTH),
