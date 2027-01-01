@@ -5,7 +5,7 @@ export const FR: Locale = {
   territory: "fr_FR",
   name: "Français",
   missing: "Cette page n’existe pas.",
-  share: { title: "Décompilation", lines: ["Dragon Quest Monsters: Joker,", "fonction par fonction"] },
+  share: { title: "Décompilation", lines: ["Dragon Quest Monsters Joker,", "fonction par fonction"] },
   skip: "Aller au contenu",
   unpinned: "Ce dépôt n’épingle aucune carte : il n’y a pas de fonction à montrer.",
   tally: {
@@ -67,10 +67,10 @@ export const FR: Locale = {
     lib: "Fonctions communes",
   },
   home: {
-    title: "Décompilation de Dragon Quest Monsters: Joker | PlayDQMJ1",
+    title: "Décompilation de Dragon Quest Monsters Joker | PlayDQMJ1",
     description:
-      "Carte de la ROM européenne de Dragon Quest Monsters: Joker : chaque fonction repérée, son état, son code et les fonctions qui l’appellent.",
-    heading: "Dragon Quest Monsters: Joker, fonction par fonction",
+      "Carte de la ROM européenne de Dragon Quest Monsters Joker, avec chaque fonction repérée, son état, son code et les fonctions qui l’appellent.",
+    heading: "Dragon Quest Monsters Joker, fonction par fonction",
     lead: "Chaque fonction repérée de la ROM européenne a sa page, en anglais : son adresse, son état, ce qu’elle appelle, ce qui l’appelle, et son code quand il est publié.",
     functions: "Fonctions",
     parts: "Parties de la ROM",
@@ -110,7 +110,7 @@ export const FR: Locale = {
   progress: {
     title: "Avancement de la décompilation | PlayDQMJ1",
     description:
-      "Combien de fonctions de Dragon Quest Monsters: Joker sont écrites en C, par partie du jeu et de la ROM, comment elles sont vérifiées et ce qui manque.",
+      "Combien de fonctions de Dragon Quest Monsters Joker sont écrites en C, par partie du jeu et de la ROM, comment elles sont vérifiées et ce qui manque.",
     heading: "Avancement",
     lead: "Ces nombres sont lus dans la carte que ce site épingle et dans le C de son dépôt. Aucun n’est une estimation.",
     byState: "Par état",
@@ -192,7 +192,7 @@ export const FR: Locale = {
   footer: {
     label: "Plan du site",
     rights:
-      "Projet de fans non officiel, sans lien avec SQUARE ENIX. Tous les droits sur Dragon Quest Monsters: Joker, son code et sa musique appartiennent à ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX et SUGIYAMA KOBO.",
+      "Projet de fans non officiel, sans lien avec SQUARE ENIX. Tous les droits sur Dragon Quest Monsters Joker, son code et sa musique appartiennent à ARMOR PROJECT, BIRD STUDIO, SQUARE ENIX et SUGIYAMA KOBO.",
     game: { title: "Jeu", play: "Ouvrir la visionneuse", leaderboards: "Classements", replays: "Rediffusions", status: "État du serveur" },
     project: {
       title: "Projet",
