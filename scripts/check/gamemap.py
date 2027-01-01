@@ -76,6 +76,10 @@ class GameMap:
             waiting.extend(called)
         return frozenset(seen)
 
+    def has_unknown_calls(self, places: Iterable[Place]) -> bool:
+        functions = (self.functions[place] for place in places)
+        return any(function.indirect or not function.calls <= self.functions.keys() for function in functions)
+
     def cells_reached(self, start: Place) -> frozenset[tuple[str | None, int]]:
         return frozenset(cell for place in self.reached((start,)) for cell in self.functions[place].cells)
 

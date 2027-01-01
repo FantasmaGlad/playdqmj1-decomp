@@ -129,6 +129,8 @@ FIRST: list[tuple[str, str, bool]] = [
     ("u64 slot", "0 7", False),
     ("const u8 *slot", "0 7", False),
     ("void", "0 7", False),
+    ("u8 slot, const u8 *labels", "0 255", True),
+    ("const u8 *labels, u8 slot", "0 7", False),
 ]
 TWICE: list[tuple[str, str, str, str]] = [
     (RANGES, "rows restart_wheel wheel_labels 4 8", "rows restart_wheel wheel_labels 8 4", "rows restart_wheel"),

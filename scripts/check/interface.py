@@ -45,15 +45,16 @@ class Interfaces:
                 symbol = self.symbols.by_name.get(name)
                 if symbol is not None and symbol.is_function:
                     body = each.body(function)
-                    interface = self.interface(symbol, body)
+                    interface = self.interface(symbol, body, programs.common)
                     found.append(Fingerprint(symbol.module, f"{symbol.address:#010x}", name, fingerprint_of(body, programs), interface))
         return sorted(found, key=lambda each: (each.module, each.address))
 
-    def interface(self, symbol: Symbol, body: Body) -> str:
+    def interface(self, symbol: Symbol, body: Body, common: frozenset[str]) -> str:
         used = {name for name in (*body.calls, *body.taken, symbol.name) if self.symbols.is_function(name)}
+        unset = self._unset_for(body, used, common)
         parts = {
             "prototypes": sorted([*self.symbols.by_name[name].place, *self._layout(name)] for name in used),
-            "facts": sorted([*self._facts(symbol, used), *self._domains(symbol)]),
+            "facts": sorted([*self._facts(symbol, used, unset), *self._domains(symbol)]),
         }
         return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()
 
@@ -64,14 +65,16 @@ class Interfaces:
         kinds = (prototype.result, *(kind for _, kind in prototype.parameters))
         return [[] if kind == "void" else list(astuple(self.types[kind])) for kind in kinds]
 
-    def _unset_below(self, used: set[str]) -> set[str]:
+    def _unset_for(self, body: Body, used: set[str], common: frozenset[str]) -> set[str]:
         if not self.unset:
             return set()
         reached = self.game.reached(self.symbols.by_name[name].place for name in used)
+        unknown = [name for name in body.calls - common if not self.symbols.is_function(name)]
+        if body.indirect or unknown or self.game.has_unknown_calls(reached):
+            return self.unset
         return {name for name in self.unset if self.symbols.by_name[name].place in reached}
 
-    def _facts(self, symbol: Symbol, used: set[str]) -> Iterator[str]:
-        unset = self._unset_below(used)
+    def _facts(self, symbol: Symbol, used: set[str], unset: set[str]) -> Iterator[str]:
         for row in self.facts:
             words = row["fact"].split()
             function = row.get("function", "")

@@ -1,13 +1,27 @@
 from __future__ import annotations
 
 from tests.changes import DRAWS, HEADER, RANDOM, RESET, WHEEL, Files, edit
-from tests.sample import PICK, REPOSITORY, WRITTEN, SampleCase, map_files
+from tests.sample import DRAW, PICK, REPOSITORY, WRITTEN, SampleCase, map_files
 
 RANGES, DOMAINS, IMPOSSIBLE, JUSTIFIED = (f"rom/eur/{name}.txt" for name in ("ranges", "domains", "infeasible", "justified"))
 SYMBOLS = "rom/eur/overlay1.sym"
 LIST = edit(RANGES, "buffer pick_slot", "buffer choose_slot", "result pick_slot", "result choose_slot")
 LAST = "result pick_slot -1 7 : a slot or none\n"
 BOTH, PICKED, DRAWN = {"pick_slot", "restart_wheel"}, {"pick_slot"}, {"draw_below", "pick_slot"}
+
+POINTED = "\twheel->on_pick(drawn);\n"
+SPARED = edit("rom/eur/arm9.sym", "draw_below", "draw_spare 0x02000000\ndraw_below")
+DIRECT = SPARED | edit(WHEEL, POINTED, "")
+SITE = ["0x021f0048"]
+UNSET: list[tuple[str, str, Files, list[str], list[dict], set[str]]] = [
+    ("only known calls", "draw_spare", DIRECT, [], [], set()),
+    ("only known calls, above", "restart_wheel", DIRECT, [], [], {"restart_wheel"}),
+    ("a pointer called by the original", "draw_spare", DIRECT, SITE, [], BOTH),
+    ("a pointer called by the c", "draw_spare", SPARED, [], [], PICKED),
+    ("a call to one of several modules", "draw_spare", DIRECT, [], [{"module": None, "address": "0x021f0000"}], DRAWN | BOTH),
+    ("a call to no known function", "draw_spare", DIRECT, [], [{"module": "overlay2", "address": "0x021f0104"}], DRAWN | BOTH),
+    ("three known calls", "draw_spare", DIRECT, [], [{"module": "arm9", "address": "0x02000000"}], DRAWN | BOTH),
+]
 
 CHANGES: list[tuple[str, Files, set[str]]] = [
     ("a bound of a parameter", edit(RANGES, "count 0 8", "count 0 2"), BOTH),
@@ -35,7 +49,7 @@ CHANGES: list[tuple[str, Files, set[str]]] = [
     ("a whole field that both reach", edit(DOMAINS, "0 1 3", "0 1 whole 3"), BOTH),
     ("a value that nothing wrote", {JUSTIFIED: WRITTEN[JUSTIFIED] + "unset pick_slot stack-8 : a\n"}, BOTH),
     ("a value that nothing wrote, two calls below", {JUSTIFIED: WRITTEN[JUSTIFIED] + "unset draw_below stack-8 : a\n"}, DRAWN | BOTH),
-    ("a value that nothing wrote, above", {JUSTIFIED: WRITTEN[JUSTIFIED] + "unset restart_wheel stack-8 : a\n"}, {"restart_wheel"}),
+    ("a value that nothing wrote, where the pointer of the other may lead", {JUSTIFIED: WRITTEN[JUSTIFIED] + "unset restart_wheel stack-8 : a\n"}, BOTH),
     ("an entry of the c that is not swept", {JUSTIFIED: "ours pick_slot aaaaaaaaaaaaaaaa weigh+0x4 unswept:doubled+0x1 : a\n" + WRITTEN[JUSTIFIED]}, PICKED),
     ("a pointer that has the name of a bound", edit(HEADER, "restart_wheel(struct wheel *wheel)", "restart_wheel(struct wheel *count)"), set()),
     ("a constant parameter", edit(HEADER, "restart_wheel(struct wheel *wheel)", "restart_wheel(struct wheel *const wheel)"), set()),
@@ -118,6 +132,25 @@ class Interface(SampleCase):
             with self.subTest(function), self.written({JUSTIFIED: WRITTEN[JUSTIFIED] + f"unset {function} stack-8 : a\n"}, built=False):
                 self.assertNotEqual(self.interfaces()["0x021f0000"], before["0x021f0000"])
         self.sample.pin(map_files())
+
+    def fallen_with_unset(self, function: str, files: Files, sites: list[str], calls: list[dict]) -> set[str]:
+        mapped = map_files()
+        of = {each["address"]: each for name in ("arm9", "overlay1") for each in mapped[f"map/{name}/facts.json"]["functions"]}
+        of[f"{PICK:#010x}"]["indirect_calls"] = sites
+        of[f"{DRAW:#010x}"]["calls"] += calls
+        self.sample.pin(mapped)
+        try:
+            with self.written(files):
+                before = self.interfaces()
+                with self.written({JUSTIFIED: WRITTEN[JUSTIFIED] + f"unset {function} stack-8 : a\n"}, built=False):
+                    return {each.name for each in self.sample.session().fingerprints if each.interface != before[each.address]}
+        finally:
+            self.sample.pin(map_files())
+
+    def test_an_unset_value_counts_wherever_a_call_may_lead(self) -> None:
+        for name, function, files, sites, calls, fallen in UNSET:
+            with self.subTest(name):
+                self.assertEqual(self.fallen_with_unset(function, files, sites, calls), fallen)
 
     def test_evidence_falls_with_an_unset_value_two_calls_below(self) -> None:
         with self.written({JUSTIFIED: WRITTEN[JUSTIFIED] + "unset draw_below stack-8 : a\n"}, built=False):
