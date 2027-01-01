@@ -3,30 +3,9 @@
 #include "battle/battle_messages.h"
 #include "battle/battle_states.h"
 #include "battle/fighter.h"
+#include "battle/scouted_aim.h"
 #include "battle/sides.h"
 #include "skill/skill.h"
-
-static inline int other_side(int slot)
-{
-	return first_slot_of(slot) == battle.first_slot[0];
-}
-
-static bool aim_at_scouting_target(int slot)
-{
-	int side = side_of(battle.first_slot[0]);
-	int target;
-
-	if (battle.scouting[side] != SCOUTING_CHOSEN &&
-	    battle.scouting[side] != SCOUTING_UNDER_WAY)
-		return false;
-	if (first_slot_of(slot) != battle.first_slot[0])
-		return false;
-	target = battle.scouting_targets[side];
-	if (fighters[target].standing != STANDING_UP)
-		return false;
-	fighters[slot].action_target = target;
-	return true;
-}
 
 static void aim_at_first(int slot, int side, int standing)
 {
@@ -151,11 +130,11 @@ static void aim_at_foe(int slot)
 	switch (arm9_02036124(slot, fighters[slot].action)) {
 	case 0:
 	case 2:
-		count = gather(choices, other_side(slot), STANDING_UP);
+		count = gather(choices, side_against(slot), STANDING_UP);
 		aim_at_one_of(slot, choices, count);
 		break;
 	case 1:
-		aim_at_first(slot, other_side(slot), STANDING_UP);
+		aim_at_first(slot, side_against(slot), STANDING_UP);
 		break;
 	}
 }
@@ -165,12 +144,12 @@ static void aim_at_first_foe(int slot)
 	int kind = arm9_02036124(slot, fighters[slot].action);
 
 	if (kind == 1 || kind == 2)
-		aim_at_first(slot, other_side(slot), STANDING_UP);
+		aim_at_first(slot, side_against(slot), STANDING_UP);
 }
 
 void aim_by_skill(int slot)
 {
-	if (aim_at_scouting_target(slot))
+	if (aim_at_scouted(slot, 0))
 		return;
 	switch (skill_aim(fighters[slot].action)) {
 	case 0:

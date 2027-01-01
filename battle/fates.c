@@ -15,8 +15,6 @@
 #include "system/hardware.h"
 #include "text/window.h"
 
-#define MASTER_PLACE 3
-
 bool foes_share_species(void)
 {
 	return foes_are_of_one_species();

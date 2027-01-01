@@ -1,5 +1,6 @@
 #include "battle/battle.h"
 #include "battle/battle_messages.h"
+#include "battle/battle_states.h"
 #include "battle/battle_steps.h"
 #include "battle/fighter.h"
 #include "battle/spoils.h"
@@ -11,7 +12,6 @@
 
 #define MOST_EXPERIENCE 9999999
 #define MOST_FREE_POINTS 999
-#define GOLD_STEP 4
 
 enum experience_step {
 	STEP_SHARE = 0,
@@ -24,7 +24,7 @@ enum experience_step {
 
 static inline void leave_experience(void)
 {
-	battle.spoils_step = GOLD_STEP;
+	battle.spoils_step = SPOILS_STEP_GOLD;
 	battle.experience_step = STEP_SHARE;
 }
 

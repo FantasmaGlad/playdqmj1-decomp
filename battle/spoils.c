@@ -3,8 +3,6 @@
 #include "battle/sides.h"
 #include "battle/spoils.h"
 
-#define TRAINER_PLACE 3
-
 static inline bool leaves_spoils(const struct fighter *foe)
 {
 	return foe->standing == STANDING_FALLEN && !foe->without_spoils;
@@ -117,7 +115,7 @@ void draw_loot(void)
 	}
 	if (is_against_trainer() && battle.trainer_record.item.item &&
 	    draw_loot_odds(battle.trainer_record.item.odds))
-		add_loot(battle.first_slot[1] + TRAINER_PLACE,
+		add_loot(battle.first_slot[1] + MASTER_PLACE,
 			 battle.trainer_record.item.item);
 	if (loot.count)
 		loot.any = 1;

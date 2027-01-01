@@ -4,9 +4,8 @@
 #include "types.h"
 #include "battle/sides.h"
 #include "battle/teams.h"
+#include "skill/skill.h"
 
-#define SKILL_39 39
-#define SKILL_40 40
 #define SKILL_41 41
 #define SKILL_163 163
 #define SKILL_182 182

@@ -13,7 +13,6 @@
 #include "battle/staging.h"
 #include "net/wireless.h"
 
-#define MASTER_PLACE 3
 #define FIRST_ACTION_MESSAGE 576
 
 static inline bool is_console_in_step(void)

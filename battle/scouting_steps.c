@@ -5,9 +5,11 @@
 #include "battle/battle_steps.h"
 #include "battle/fighter.h"
 #include "battle/menu.h"
+#include "battle/opponents.h"
 #include "battle/scouting_answers.h"
 #include "battle/scouting_display.h"
 #include "battle/staging.h"
+#include "battle/target.h"
 #include "sound/effect.h"
 
 static inline void announce_failure(int side)
@@ -39,25 +41,6 @@ static inline void announce_departure(int side)
 			STANDING_GONE;
 	}
 	overlay1_021c72e8(battle.scouting_targets[side], 0);
-}
-
-static inline u8 count_opponents(int side, bool are_roused, u8 *first)
-{
-	int team = side * SLOTS_PER_SIDE == battle.first_slot[0];
-	u8 slot = battle.first_slot[team];
-	int end = slot + battle.count[team];
-	u8 count = 0;
-
-	for (; slot < end; slot++) {
-		if (fighters[slot].standing != STANDING_UP)
-			continue;
-		count++;
-		if (*first == NO_SLOT)
-			*first = slot;
-		if (are_roused)
-			rouse(&fighters[slot]);
-	}
-	return count;
 }
 
 static inline void announce_calm(int side, u8 count, int first)
@@ -110,8 +93,9 @@ static inline void announce_anger(int side, u8 count, int first)
 static inline void draw_anger(int side)
 {
 	bool are_roused = draw_for_battle() & 1;
+	int rank = side * SLOTS_PER_SIDE == battle.first_slot[0];
 	u8 first = NO_SLOT;
-	u8 count = count_opponents(side, are_roused, &first);
+	u8 count = count_opponents(rank, end_of_rank(rank), are_roused, &first);
 
 	battle.scouting_step = 10;
 	if (are_roused)

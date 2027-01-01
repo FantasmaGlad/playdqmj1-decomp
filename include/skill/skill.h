@@ -5,6 +5,16 @@
 
 #define SKILL_COUNT 256
 
+enum skill_number {
+	SKILL_39 = 39,
+	SKILL_40 = 40,
+	SKILL_105 = 105,
+	SKILL_197 = 197,
+	SKILL_218 = 218,
+	SKILL_220 = 220,
+	SKILL_246 = 246,
+};
+
 enum skill_place {
 	SKILL_IN_FIELD = 0,
 	SKILL_IN_BATTLE = 1,

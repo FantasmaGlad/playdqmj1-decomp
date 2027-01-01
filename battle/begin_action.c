@@ -12,7 +12,6 @@
 #include "skill/skill.h"
 
 #define NO_MESSAGE 0xffff
-#define SKILL_105 105
 
 static inline bool settle_refusal(void)
 {

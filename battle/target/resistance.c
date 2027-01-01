@@ -9,24 +9,6 @@
 
 typedef bool (*foe_fn)(const struct fighter *fighter, int element);
 
-static inline int opposing_end(int slot)
-{
-	int rank = side_against(slot);
-
-	return battle.first_slot[rank] + battle.count[rank];
-}
-
-static inline int first_foe(int slot)
-{
-	return battle.first_slot[side_against(slot)];
-}
-
-static inline bool is_open(const struct fighter *fighter, int element)
-{
-	return !fighter->shrouded && !fighter->mirroring &&
-	       fighter->resistances[element] < 5;
-}
-
 static inline bool can_weaken(const struct fighter *fighter, int element)
 {
 	return !fighter->shrouded && !fighter->mirroring &&
@@ -116,7 +98,8 @@ static inline void aim_at_threat(struct resistance_choice *best, int slot,
 {
 	int target;
 
-	for (target = first_foe(slot); target < end; target++) {
+	for (target = battle.first_slot[side_against(slot)]; target < end;
+	     target++) {
 		const struct fighter *fighter = &fighters[target];
 		int power;
 
@@ -137,7 +120,8 @@ static inline void aim_at_sturdiest(struct resistance_choice *best, int slot,
 {
 	int target;
 
-	for (target = first_foe(slot); target < end; target++) {
+	for (target = battle.first_slot[side_against(slot)]; target < end;
+	     target++) {
 		if (fighters[target].standing == STANDING_UP &&
 		    fits(&fighters[target], element))
 			keep_sturdiest(best, target, element);
@@ -149,7 +133,8 @@ static inline void aim_by_coin(struct resistance_choice *best, int slot,
 {
 	int target;
 
-	for (target = first_foe(slot); target < end; target++) {
+	for (target = battle.first_slot[side_against(slot)]; target < end;
+	     target++) {
 		const struct fighter *fighter = &fighters[target];
 
 		if (fighter->standing != STANDING_UP || !fits(fighter, element))
@@ -170,26 +155,15 @@ static inline void aim_at_any_foe(struct resistance_choice *best, int slot,
 		aim_by_coin(best, slot, end, element, is_merely_reachable);
 }
 
-static inline u8 standing_foe_at(int slot, int end, int place)
-{
-	int target;
-
-	for (target = first_foe(slot); target < end; target++) {
-		if (fighters[target].standing == STANDING_UP && --place <= 0)
-			return target;
-	}
-	return NO_SLOT;
-}
-
 void target_function_36(int slot)
 {
 	struct resistance_choice best = { .resistance = 99, .target = NO_SLOT };
-	int end = opposing_end(slot);
+	int end = end_of_rank(side_against(slot));
 	int element = skill_element(fighters[slot].action);
 
 	aim_at_threat(&best, slot, end, element, can_weaken);
 	if (best.target == NO_SLOT)
-		aim_at_threat(&best, slot, end, element, is_open);
+		aim_at_threat(&best, slot, end, element, is_reachable_weak);
 	aim_at_any_foe(&best, slot, end, element);
 	fighters[slot].action_target = best.target;
 }
@@ -197,12 +171,13 @@ void target_function_36(int slot)
 void target_function_40(int slot)
 {
 	struct resistance_choice best = { .resistance = 99, .target = NO_SLOT };
-	int end = opposing_end(slot);
+	int end = end_of_rank(side_against(slot));
 	int element = skill_element(fighters[slot].action);
 	u32 standing = 0;
 	int target;
 
-	for (target = first_foe(slot); target < end; target++) {
+	for (target = battle.first_slot[side_against(slot)]; target < end;
+	     target++) {
 		const struct fighter *fighter = &fighters[target];
 
 		if (fighter->standing != STANDING_UP)
@@ -215,20 +190,20 @@ void target_function_40(int slot)
 			keep_sturdiest(&best, target, element);
 	}
 	if (best.target == NO_SLOT)
-		best.target = standing_foe_at(slot, end,
-					      draw_for_battle() % standing);
+		best.target = standing_at(draw_for_battle() % standing,
+					  side_against(slot), end);
 	fighters[slot].action_target = best.target;
 }
 
 void target_function_41(int slot)
 {
 	struct resistance_choice best = { .resistance = 99, .target = NO_SLOT };
-	int end = opposing_end(slot);
+	int end = end_of_rank(side_against(slot));
 	int element = skill_element(fighters[slot].action);
 
 	aim_at_sturdiest(&best, slot, end, element, can_soften);
 	if (best.target == NO_SLOT)
-		aim_at_sturdiest(&best, slot, end, element, is_open);
+		aim_at_sturdiest(&best, slot, end, element, is_reachable_weak);
 	aim_at_any_foe(&best, slot, end, element);
 	fighters[slot].action_target = best.target;
 }

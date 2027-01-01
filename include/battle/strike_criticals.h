@@ -10,8 +10,6 @@
 #include "skill/skill.h"
 #include "sound/effect.h"
 
-#define SKILL_105 105
-
 static inline void announce_critical(void)
 {
 	if (fighters[battle.caster].attack_stage > 0 &&

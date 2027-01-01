@@ -7,13 +7,6 @@
 
 typedef bool (*ally_fn)(const struct fighter *fighter);
 
-static inline int own_end(int slot)
-{
-	int rank = side_with(slot);
-
-	return battle.first_slot[rank] + battle.count[rank];
-}
-
 static inline bool can_raise_defence(const struct fighter *fighter)
 {
 	return fighter->defence < 999 && fighter->defence_stage < 2;
@@ -105,7 +98,7 @@ static inline void aim_or_stay(int slot, int target)
 void target_function_37(int slot)
 {
 	struct weakest_choice best = { .target = NO_SLOT };
-	int end = own_end(slot);
+	int end = end_of_rank(side_with(slot));
 
 	aim_at_frailest(&best, slot, end, can_bolster);
 	aim_or_stay(slot, best.target);
@@ -114,7 +107,7 @@ void target_function_37(int slot)
 void target_function_38(int slot)
 {
 	struct weakest_choice best = { .target = NO_SLOT };
-	int end = own_end(slot);
+	int end = end_of_rank(side_with(slot));
 
 	aim_at_frailest(&best, slot, end, can_bolster_unmirrored);
 	if (best.target == NO_SLOT)
@@ -125,7 +118,7 @@ void target_function_38(int slot)
 void target_function_39(int slot)
 {
 	struct weakest_choice best = { .target = NO_SLOT };
-	int end = own_end(slot);
+	int end = end_of_rank(side_with(slot));
 
 	aim_at_most_exposed(&best, slot, end, can_bolster_unmirrored);
 	if (best.target == NO_SLOT)

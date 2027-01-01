@@ -6,12 +6,11 @@
 #include "battle/aim_draws.h"
 #include "battle/battle.h"
 #include "battle/fighter.h"
+#include "battle/measures.h"
 #include "battle/sensitive.h"
 #include "battle/sides.h"
 #include "battle/target.h"
 #include "skill/skill.h"
-
-typedef u16 (*statistic_fn)(const struct fighter *fighter);
 
 static inline bool is_better(int resistance, int power,
 			     const struct vulnerable *best)
@@ -31,26 +30,6 @@ static inline bool is_bulkier(const struct fighter *fighter, int score,
 	if (score != best->score)
 		return score > best->score;
 	return wins_or_draws(fighter->hp, best->hp);
-}
-
-static inline u16 mp_of(const struct fighter *fighter)
-{
-	return fighter->mp;
-}
-
-static inline u16 wisdom_of(const struct fighter *fighter)
-{
-	return fighter->wisdom;
-}
-
-static inline u16 attack_of(const struct fighter *fighter)
-{
-	return fighter->attack;
-}
-
-static inline u16 agility_of(const struct fighter *fighter)
-{
-	return fighter->agility;
 }
 
 static inline bool is_richer(const struct aim_choice *best, int resistance,

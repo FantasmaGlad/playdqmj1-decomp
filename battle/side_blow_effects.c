@@ -1,4 +1,5 @@
 #include "battle/battle.h"
+#include "battle/blow_sound.h"
 #include "battle/blow_steps.h"
 #include "battle/cover.h"
 #include "battle/effect_steps.h"
@@ -8,11 +9,6 @@
 #include "battle/stage_scripts.h"
 #include "battle/staging.h"
 #include "skill/skill.h"
-
-static void play_blow_sound(int slot, int armed, int bare)
-{
-	sound_blow(slot, armed, bare);
-}
 
 static inline bool ward_stops_skill_on(const struct fighter *fighter)
 {

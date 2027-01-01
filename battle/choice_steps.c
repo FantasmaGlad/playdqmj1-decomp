@@ -4,6 +4,7 @@
 #include "battle/menu.h"
 #include "graphics/sprite.h"
 #include "nintendo/screen.h"
+#include "skill/skill.h"
 #include "sound/effect.h"
 #include "text/window.h"
 
@@ -12,8 +13,6 @@
 #define RESTING_FRAME 3
 #define LAST_FRAME 5
 #define DETAIL_WINDOW 7
-#define SKILL_218 218
-#define SKILL_220 220
 
 static inline void draw_turned_page(void)
 {

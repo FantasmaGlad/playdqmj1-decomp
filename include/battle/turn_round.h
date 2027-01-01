@@ -9,6 +9,7 @@
 #include "battle/battle_steps.h"
 #include "battle/fighter.h"
 #include "battle/menu.h"
+#include "battle/opponents.h"
 #include "battle/order.h"
 #include "battle/scouting.h"
 #include "battle/scouting_display.h"
@@ -16,7 +17,6 @@
 #include "battle/teams.h"
 #include "battle/turn_steps.h"
 
-#define FULL_GAUGE 10000
 #define NO_LIMIT 0xffff
 
 static inline void restore_tactics(int rank)
@@ -71,22 +71,6 @@ static inline bool a_shroud_ends(void)
 		}
 	}
 	return false;
-}
-
-static inline u8 count_opponents(int rank, int end, bool are_roused, u8 *first)
-{
-	u8 count = 0;
-
-	for (u8 slot = battle.first_slot[rank]; slot < end; slot++) {
-		if (fighters[slot].standing != STANDING_UP)
-			continue;
-		count++;
-		if (*first == NO_SLOT)
-			*first = slot;
-		if (are_roused)
-			rouse(&fighters[slot]);
-	}
-	return count;
 }
 
 static inline void open_gauge(int rank)

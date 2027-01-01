@@ -11,8 +11,6 @@
 #include "battle/sides.h"
 #include "save/player.h"
 
-#define MASTER_PLACE 3
-
 static inline u16 master_of(int side)
 {
 	return battle.first_slot[side] + MASTER_PLACE;

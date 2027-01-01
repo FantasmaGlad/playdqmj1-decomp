@@ -112,7 +112,7 @@ static inline void leave_battle(void)
 	keep_party_state();
 	battle.ending = 0x21;
 	battle.phase = PHASE_CLOSING;
-	battle.spoils_step = 8;
+	battle.spoils_step = SPOILS_STEP_FINISH;
 	battle.closing_step = 0;
 }
 

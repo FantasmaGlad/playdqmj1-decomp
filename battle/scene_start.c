@@ -125,7 +125,7 @@ static inline void clear_steps(void)
 	battle.planning_step = 0;
 	battle.action_step = 0;
 	battle.next_action_step = 0;
-	battle.spoils_step = 0;
+	battle.spoils_step = SPOILS_STEP_FADE;
 	battle.orders_end_step = 0;
 	battle.unknown_172 = 0;
 	battle.unknown_170 = 0;

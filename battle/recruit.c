@@ -9,7 +9,6 @@
 #include "save/player.h"
 
 #define HIGHEST_LEVEL 99
-#define MASTER_PLACE 3
 
 static void restore_scouted_fighter(struct fighter *scouted,
 				    const struct statistics *base)

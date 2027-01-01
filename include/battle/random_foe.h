@@ -6,6 +6,7 @@
 #include "battle/battle_states.h"
 #include "battle/fighter.h"
 #include "battle/foe.h"
+#include "battle/foe_condition.h"
 #include "battle/teams.h"
 #include "monster/encounter.h"
 #include "monster/monster.h"
@@ -104,20 +105,6 @@ static void add_gains(struct fighter *fighter, const struct level_gains *gains)
 	fighter->level += gains->levels;
 }
 
-static void draw_hp(struct fighter *fighter)
-{
-	if (battle.mode == BATTLE_SOLO) {
-		u32 share = draw_for_battle() % 21 + 80;
-
-		fighter->hp = fighter->max_hp * share / 100;
-	} else {
-		fighter->hp = fighter->max_hp;
-	}
-	if (fighter->hp < 1)
-		fighter->hp = 1;
-	fighter->mp = fighter->max_mp;
-}
-
 static void scale_to_level(struct fighter *fighter, int level)
 {
 	int i;
@@ -190,19 +177,6 @@ static void draw_mind(int slot, const struct step_sounds *sounds)
 		fighter->carried_items[i] = 0;
 		fighter->carried_odds[i] = 0;
 	}
-}
-
-static void copy_resistances(struct fighter *fighter,
-			     const struct species *species)
-{
-	int i;
-
-	fighter->base_resistances[0] = 0;
-	for (i = 0; i < RESISTANCES - 1; i++)
-		fighter->base_resistances[i + 1] =
-			species->resistances[i / 8] >> i % 8 * 4 & 15;
-	for (i = 0; i < RESISTANCES; i++)
-		fighter->resistances[i] = fighter->base_resistances[i];
 }
 
 static void list_candidates(struct fighter *fighter)

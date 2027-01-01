@@ -1,5 +1,6 @@
 #include "battle/battle.h"
 #include "battle/battle_messages.h"
+#include "battle/battle_states.h"
 #include "battle/battle_steps.h"
 #include "battle/fighter.h"
 #include "battle/sides.h"
@@ -9,8 +10,6 @@
 #include "sound/effect.h"
 
 #define MOST_IN_BAG 99
-#define TRAINER_PLACE 3
-#define SPOILS_STEP_6 6
 
 enum loot_step {
 	STEP_START = 0,
@@ -87,7 +86,7 @@ static void take_trainer_item(void)
 static void take_current_loot(void)
 {
 	battle.caster = loot.holders[battle.loot_rank];
-	if (battle.caster == battle.first_slot[1] + TRAINER_PLACE) {
+	if (battle.caster == battle.first_slot[1] + MASTER_PLACE) {
 		battle.loot_step = STEP_TRAINER_ITEM;
 		return;
 	}
@@ -116,7 +115,7 @@ int step_loot(void)
 		battle.loot_step = STEP_END;
 		break;
 	case STEP_END:
-		battle.spoils_step = SPOILS_STEP_6;
+		battle.spoils_step = SPOILS_STEP_PARTY;
 		battle.loot_step = STEP_START;
 		break;
 	}

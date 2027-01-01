@@ -6,8 +6,6 @@
 #include "battle/power.h"
 #include "skill/skill.h"
 
-#define SKILL_105 105
-
 static bool apply_critical(void)
 {
 	if (!skill_flags(battle.skill).may_be_critical &&

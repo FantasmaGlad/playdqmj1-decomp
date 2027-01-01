@@ -19,7 +19,6 @@
 
 #define STILL_RUNNING 2
 #define BRIGHTEST 31
-#define MASTER_PLACE 3
 #define MOST_GOLD 999999
 #define ENDINGS_WON 0x10
 #define ENDINGS_LOST 0x20
@@ -51,7 +50,7 @@ static void fade_battle_out(u32 level)
 	} else {
 		overlay1_022124d4();
 		draw_status_panels();
-		battle.spoils_step = 1;
+		battle.spoils_step = SPOILS_STEP_RESULT;
 		overlay1_021ab0bc();
 	}
 	overlay1_021dff8c(level | level << 5 | level << 10);
@@ -72,7 +71,7 @@ static void settle_result(void)
 	for (slot = battle.first_slot[0];
 	     slot < battle.first_slot[0] + battle.count[0]; slot++)
 		restore_base_statistics(slot);
-	battle.spoils_step = 2;
+	battle.spoils_step = SPOILS_STEP_AFTER_RESULT;
 	settle_battle();
 	battle.wait = 30;
 }
@@ -81,16 +80,16 @@ static void leave_result(void)
 {
 	if (plays_both_sides()) {
 		battle.closing_step = 0;
-		battle.spoils_step = 8;
+		battle.spoils_step = SPOILS_STEP_FINISH;
 		if (battle.mode == BATTLE_WIFI_SYNCED)
 			battle.wait = 30;
 	} else if (ending_is_among(ENDINGS_LOST)) {
 		keep_party_state();
-		battle.spoils_step = 8;
+		battle.spoils_step = SPOILS_STEP_FINISH;
 		battle.closing_step = 0;
 	} else {
 		count_spoils();
-		battle.spoils_step = 3;
+		battle.spoils_step = SPOILS_STEP_EXPERIENCE;
 	}
 }
 
@@ -122,7 +121,7 @@ static void collect_gold(void)
 		if (player.gold > MOST_GOLD)
 			player.gold = MOST_GOLD;
 	}
-	battle.spoils_step = 5;
+	battle.spoils_step = SPOILS_STEP_LOOT;
 }
 
 static bool may_name_scouted_monster(void)
@@ -162,40 +161,40 @@ static void take_scouted_monster(void)
 static int step_closing(u32 level)
 {
 	switch (battle.spoils_step) {
-	case 0:
+	case SPOILS_STEP_FADE:
 		fade_battle_out(level);
 		break;
-	case 1:
+	case SPOILS_STEP_RESULT:
 		settle_result();
 		break;
-	case 2:
+	case SPOILS_STEP_AFTER_RESULT:
 		if (!arm9_02042600())
 			leave_result();
 		hold_winning_pose();
 		break;
-	case 3:
+	case SPOILS_STEP_EXPERIENCE:
 		return step_experience();
-	case 4:
+	case SPOILS_STEP_GOLD:
 		collect_gold();
 		break;
-	case 5:
+	case SPOILS_STEP_LOOT:
 		return step_loot();
-	case 6:
+	case SPOILS_STEP_PARTY:
 		keep_party_state();
-		battle.spoils_step = 7;
+		battle.spoils_step = SPOILS_STEP_SCOUTED;
 		break;
-	case 7:
+	case SPOILS_STEP_SCOUTED:
 		if (scouting_roll(side_of(battle.first_slot[0])))
 			take_scouted_monster();
-		battle.spoils_step = 8;
+		battle.spoils_step = SPOILS_STEP_FINISH;
 		break;
-	case 8:
+	case SPOILS_STEP_FINISH:
 		return finish_battle();
-	case 9:
-	case 10:
-	case 11:
-	case 12:
-		battle.spoils_step = 8;
+	case SPOILS_STEP_9:
+	case SPOILS_STEP_10:
+	case SPOILS_STEP_11:
+	case SPOILS_STEP_12:
+		battle.spoils_step = SPOILS_STEP_FINISH;
 		break;
 	}
 	return STILL_RUNNING;

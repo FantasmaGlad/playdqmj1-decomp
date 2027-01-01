@@ -17,7 +17,6 @@
 #define SKILL_233 233
 #define SKILL_234 234
 #define SKILL_235 235
-#define SKILL_246 246
 #define UNREPEATED_SKILLS 93
 
 extern const u8 unrepeated_skills[UNREPEATED_SKILLS];

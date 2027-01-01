@@ -6,7 +6,6 @@
 #include "skill/skill.h"
 
 #define FIRST_OF_ALL 10000
-#define SKILL_246 246
 
 static inline bool scouts_from(int slot, int team)
 {
