@@ -17,6 +17,7 @@ export type Written = {
 
 export const REVISION = "a".repeat(40);
 export const HEAD: Head = { commit: "c".repeat(40), day: "2026-01-02" };
+export const EMPTY_LIBRARY: Library = { names: new Map(), code: new Map() };
 export const TREE = join(import.meta.dirname, "fixture");
 
 const routine = (address: string, size: number, more: Partial<FunctionFacts> = {}): Mutable<FunctionFacts> =>

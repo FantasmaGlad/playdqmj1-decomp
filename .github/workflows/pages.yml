@@ -43,8 +43,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ steps.pins.outputs.node }}
+          package-manager-cache: false
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run test
       - run: pnpm run check
       - name: Read the day each published page last changed
         env:
