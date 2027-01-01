@@ -29,7 +29,7 @@ EXPECTED = {
     "calls.txt": "indirect <function> <calls of the object> [target ...] or replaced <function> <module> 0x<address>",
     "ranges.txt": "result <function> <min> <max>, parameter <name> <min> <max>, buffer <function> <rank> <bytes> or rows <function> <base or @pointer> <step> <count> [within <min> <max>] [or-null]",
     "domains.txt": "<function or *> <base or @pointer> <step> <count> <offset> <length>, then <maximum> [mask] of each byte, or whole <maximum> [or <value>]",
-    "infeasible.txt": "<function> 0x<address> <taken, passed, equal, bit-rank, above-rank, last-rank or row-rank>",
+    "infeasible.txt": "<function> 0x<address> <taken, passed, equal, silent, bit-rank, above-rank, last-rank or row-rank>",
     "justified.txt": "result <function>, strict <function> <cell> 0x<call>, access <function> 0x<address>, mutant <function> <16 digits>, unset <function> <r2 to r11, or stack-bytes under the entry> or ours <function> <16 digits> <place> <outcome>",
 }
 FIELD = rf"(?P<every>\w+|\*) (?P<pointer>@?)(?P<base>\w+)(?P<field>(?: {NUMBER}){{4}})"

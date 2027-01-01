@@ -93,6 +93,7 @@ In a line `ours`, `<helper>` is `<function>` itself, another function of its com
 | `byte-<rank>` | `justified.txt` | a byte of a table that nothing reads, six digits at most |
 | `last-<rank>` | both | a side of a condition in the last turn of a loop: two digits at most in `infeasible.txt`, six in `justified.txt` |
 | `row-<rank>` | both | an address where an instruction loads a constant to compare: five digits at most in `infeasible.txt`, six in `justified.txt` |
+| `silent` | `infeasible.txt` | a store that never changes the memory: what it writes is there already |
 | `stack-index` | `justified.txt` | an access to the stack that is not followed |
 | `unswept[:<table>+0x<offset>]` | `justified.txt` | an entry of a table of the program that the instruction shifts and that was not played at every rank, or all its entries without the suffix |
 

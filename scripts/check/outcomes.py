@@ -5,7 +5,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 
 ORIGINAL, COMPILED = "infeasible.txt", "justified.txt"
-BOTH, OURS = frozenset((ORIGINAL, COMPILED)), frozenset((COMPILED,))
+BOTH, OURS, THEIRS = frozenset((ORIGINAL, COMPILED)), frozenset((COMPILED,)), frozenset((ORIGINAL,))
 BYTE, PICKED, MIXED = "byte", "mask", "same"
 UNSWEPT = "unswept"
 MOST_PICKED, ALL_MIXES, MOST_HOLES = 8, 8, 16
@@ -39,6 +39,7 @@ SHAPES = (
     Shape("negative", OURS),
     Shape("positive", OURS),
     Shape("stack-index", OURS),
+    Shape("silent", THEIRS),
     Shape("bit", BOTH, ranks="bits", below=32),
     Shape("above", BOTH, ranks="cuts", below=32),
     Shape(PICKED, OURS, ranks="bits", below=32),
