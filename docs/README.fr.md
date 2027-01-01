@@ -35,8 +35,8 @@
 
 En dehors de la jaquette et de l'icône du jeu, ce dépôt ne contient ni donnée, ni texte, ni image, ni son du jeu.
 
-Fait : la carte des fonctions de la ROM et le module de combat, entièrement écrit en C.<br>
-Pas encore : le reste du jeu est surtout une sortie brute de décompilateur, et les preuves que le C se comporte comme l'original ne sont pas publiées. La [page d'avancement](https://reverse.dqmj1.wiki/fr/progress/) tient les comptes.<br>
+Fait : la carte des fonctions de la ROM, le module de combat, entièrement écrit en C, et les preuves de presque toutes ses fonctions de dégâts et d'effets. Une preuve veut dire que le C et le code d'origine ont reçu les mêmes entrées dans un émulateur, dans les bornes écrites sous `rom/eur/`, et ont fait la même chose.<br>
+Pas encore : les preuves des autres fonctions. Le reste du jeu est surtout une sortie brute de décompilateur. La [page d'avancement](https://reverse.dqmj1.wiki/fr/progress/) tient les comptes.<br>
 Prévu : le jeu entier construit depuis ce C.
 
 Cette décompilation est dite « non-matching » : GCC, qui compile le C, ne produit pas les mêmes octets que le compilateur du jeu d'origine. C'est le comportement qui doit être le même, c'est-à-dire ce que chaque fonction rend, écrit et appelle.
