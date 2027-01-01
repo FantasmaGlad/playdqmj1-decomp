@@ -139,7 +139,7 @@ LISTS: list[tuple[Files, str]] = [
     (edit(DOMAINS, "4 8 0 1 3", "4 8 0 1 3 4"), r"the maximum is not a byte under its mask"),
     (edit("rom/eur/infeasible.txt", f"{PICK + 4:#010x}", f"{PICK + 5:#010x}"), r"0x021f0045 is not an instruction of pick_slot"),
     ({"rom/eur/infeasible.txt": "pick_slot 0x021f0044 equal : a\npick_slot 0x021f0044 taken : b\n"}, r"pick_slot 0x021f0044 is already at"),
-    ({"rom/eur/infeasible.txt": "pick_slot 0x021f0044 equals : a\n"}, r"write <function> 0x<address> <taken, passed, equal, bit-rank, above-rank, last-rank or row-rank>"),
+    ({"rom/eur/infeasible.txt": "pick_slot 0x021f0044 equals : a\n"}, r"write <function> 0x<address> <taken, passed, equal, silent, bit-rank, above-rank, last-rank or row-rank>"),
     ({"rom/eur/infeasible.txt": "pick_slot 0x021f0046 equal : a\n"}, r"0x021f0046 is not an instruction of pick_slot"),
     ({"rom/eur/justified.txt": "access draw_below 0x02000044 : a\naccess draw_below 0x02000044 : b\n"}, r"access draw_below 0x02000044 is already at"),
     ({"rom/eur/justified.txt": "access draw_below 0x02000080 : past its end\n"}, r"0x02000080 is not an instruction of draw_below"),
@@ -147,6 +147,8 @@ LISTS: list[tuple[Files, str]] = [
     ({"rom/eur/justified.txt": "access draw_state 0x02000400 : data\n"}, r"draw_state is not a function"),
     ({"rom/eur/justified.txt": "access draw_below 0x02000048 : b\naccess draw_below 0x02000044 : a\n"}, r"the lines are not sorted"),
     ({"rom/eur/justified.txt": "strict draw_below draw_state pick : a\n"}, r"justified\.txt:1: write result"),
+    ({"rom/eur/justified.txt": "unset draw_below r12 : a\n"}, r"justified\.txt:1: write result"),
+    ({"rom/eur/justified.txt": "unset draw_below stack-0 : a\n"}, r"justified\.txt:1: write result"),
     ({CALLS: "indirect draw_state 1 : data\n"}, r"draw_state is not a function"),
     ({"rom/eur/other.txt": "x\n"}, r"rom/eur/other\.txt: not a known file of rom/"),
 ]

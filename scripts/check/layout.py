@@ -18,6 +18,7 @@ from walk import QUALIFIED, Prototype, Record, Unit, Variable, is_aggregate, is_
 
 MEASURE = struct.Struct("<7I")
 WORD = 4
+INTEGER = 1
 
 
 @dataclass(frozen=True)
@@ -84,6 +85,12 @@ class Kind:
     is_bool: int
     pointed: int
     is_constant: int
+
+    def holds(self, least: int, most: int) -> bool:
+        if self.form != INTEGER or self.size > WORD:
+            return False
+        bits = 1 if self.is_bool else 8 * self.size - self.is_signed
+        return -self.is_signed << bits <= least <= most < 1 << bits
 
 
 def pointed_by(kind: str, complete: frozenset[str]) -> str | None:

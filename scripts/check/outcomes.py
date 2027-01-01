@@ -5,8 +5,9 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 
 ORIGINAL, COMPILED = "infeasible.txt", "justified.txt"
-BOTH, OURS = frozenset((ORIGINAL, COMPILED)), frozenset((COMPILED,))
+BOTH, OURS, THEIRS = frozenset((ORIGINAL, COMPILED)), frozenset((COMPILED,)), frozenset((ORIGINAL,))
 BYTE, PICKED, MIXED = "byte", "mask", "same"
+UNSWEPT = "unswept"
 MOST_PICKED, ALL_MIXES, MOST_HOLES = 8, 8, 16
 SIX_DIGITS = 10**6
 PLACE = r"[\w.]+\+0x(?:0|[1-9a-f][0-9a-f]{0,7})"
@@ -38,6 +39,7 @@ SHAPES = (
     Shape("negative", OURS),
     Shape("positive", OURS),
     Shape("stack-index", OURS),
+    Shape("silent", THEIRS),
     Shape("bit", BOTH, ranks="bits", below=32),
     Shape("above", BOTH, ranks="cuts", below=32),
     Shape(PICKED, OURS, ranks="bits", below=32),
@@ -57,7 +59,7 @@ def _any_of(file: str, is_ranked: bool, *fed: bool) -> str:
 ORIGINAL_SIDE = rf"(?:{_any_of(ORIGINAL, False, False, True)})"
 ORIGINAL_RANK = rf"(?P<kind>{_any_of(ORIGINAL, True, False)})-(?P<ranks>{RANK})"
 OUTCOME = (
-    rf"(?:(?:{_any_of(COMPILED, False, True)})(?::(?P<setter>{PLACE}))?|{_any_of(COMPILED, False, False)}"
+    rf"(?:(?:{_any_of(COMPILED, False, True)})(?::(?P<setter>{PLACE}))?|{_any_of(COMPILED, False, False)}|{UNSWEPT}(?::(?P<entry>{PLACE}))?"
     rf"|(?P<kind>{_any_of(COMPILED, True, False)})-(?P<ranks>{RUN}(?:,{RUN})*))"
 )
 

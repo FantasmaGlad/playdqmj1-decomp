@@ -13,34 +13,42 @@ from symbols import FOLDER, Symbols, path_of, rows_of
 from tree import MODULES, Tree
 from walk import Prototype, is_aggregate, is_pointer
 
-NUMBER = r"-?(?:0x[0-9a-f]{1,8}|\d{1,10})"
+NUMBER = r"-?(?:0x[0-9a-f]{1,8}|0|[1-9]\d{0,9})"
 LOWEST, HIGHEST = -(1 << 31), (1 << 32) - 1
 LARGEST_BUFFER = 0x3000
 LARGEST_TABLE = 4 << 20
-INSTRUCTION = 4
+INSTRUCTION = WORD = 4
+WHOLE_LENGTHS = (1, 2, 4)
+PASSED = frozenset(("r2", "r3"))
 LONGEST_REASON = 300
 SEPARATOR = " : "
 REASON = re.compile(r"[\x20-\x21\x23-\x7e]+")
+ADDRESS = re.compile(r"0x[0-9a-f]{8}")
 EXPECTED = {
     "analyses.txt": "<gcc or clang> <source> <function> <warning> <count>",
     "calls.txt": "indirect <function> <calls of the object> [target ...] or replaced <function> <module> 0x<address>",
-    "ranges.txt": "result <function> <min> <max>, parameter <name> <min> <max> or buffer <function> <rank> <bytes>",
-    "domains.txt": "<function or *> <base or @pointer> <step> <count> <offset> <length> <maximum> [mask]",
-    "infeasible.txt": "<function> 0x<address> <taken, passed, equal, bit-rank, above-rank, last-rank or row-rank>",
-    "justified.txt": "result <function>, strict <function> <cell> 0x<call>, access <function> 0x<address>, mutant <function> <16 digits> or ours <function> <16 digits> <place> <outcome>",
+    "ranges.txt": "result <function> <min> <max>, parameter <name> <min> <max>, buffer <function> <rank> <bytes> or rows <function> <base or @pointer> <step> <count> [within <min> <max>] [or-null]",
+    "domains.txt": "<function or *> <base or @pointer> <step> <count> <offset> <length>, then <maximum> [mask] of each byte, or whole <maximum> [or <value>]",
+    "infeasible.txt": "<function> 0x<address> <taken, passed, equal, silent, bit-rank, above-rank, last-rank or row-rank>",
+    "justified.txt": "result <function>, strict <function> <cell> 0x<call>, access <function> 0x<address>, mutant <function> <16 digits>, unset <function> <r2 to r11, or stack-bytes under the entry> or ours <function> <16 digits> <place> <outcome>",
 }
+FIELD = rf"(?P<every>\w+|\*) (?P<pointer>@?)(?P<base>\w+)(?P<field>(?: {NUMBER}){{4}})"
 FORMS = {
     "analyses.txt": (r"(?P<key>(?:gcc|clang) \S+ \w+ [\w.-]+) [1-9]\d{0,3}",),
     "calls.txt": (
-        r"(?P<key>indirect (?P<function>\w+)) (?P<calls>\d{1,3})(?P<targets>(?: \w+)*)",
+        r"(?P<key>indirect (?P<function>\w+)) (?P<calls>0|[1-9]\d{0,2})(?P<targets>(?: \w+)*)",
         r"(?P<key>replaced (?P<function>\w+) (?P<module>[\w-]+) (?P<callee>0x[0-9a-f]{8}))",
     ),
     "ranges.txt": (
         rf"(?P<key>result (?P<function>\w+)) (?P<low>{NUMBER}) (?P<high>{NUMBER})",
         rf"(?P<key>parameter (?P<parameter>\w+)) (?P<low>{NUMBER}) (?P<high>{NUMBER})",
-        r"(?P<key>buffer (?P<function>\w+) (?P<rank>\d{1,2})) (?P<bytes>[1-9]\d{0,4})",
+        r"(?P<key>buffer (?P<function>\w+) (?P<rank>0|[1-9]\d?)) (?P<bytes>[1-9]\d{0,4})",
+        rf"(?P<key>rows (?P<function>\w+)) (?P<pointer>@?)(?P<base>\w+)(?P<table>(?: {NUMBER}){{2}})(?: within (?P<least>{NUMBER}) (?P<most>{NUMBER}))?(?P<null> or-null)?",
     ),
-    "domains.txt": (rf"(?P<key>(?P<every>\w+|\*) @?(?P<base>\w+)(?P<field>(?: {NUMBER}){{4}}))(?P<top>(?: {NUMBER}){{1,2}})",),
+    "domains.txt": (
+        rf"(?P<key>{FIELD})(?P<top>(?: {NUMBER}){{1,2}})",
+        rf"(?P<key>{FIELD}) whole (?P<whole>{NUMBER})(?: or (?P<apart>{NUMBER}))?",
+    ),
     "infeasible.txt": (
         rf"(?P<key>(?P<function>\w+) (?P<inside>0x[0-9a-f]{{8}})) {ORIGINAL_SIDE}",
         rf"(?P<key>(?P<function>\w+) (?P<inside>0x[0-9a-f]{{8}}) {ORIGINAL_RANK})",
@@ -50,6 +58,7 @@ FORMS = {
         r"(?P<key>strict (?P<function>\w+) \S+ (?P<inside>0x[0-9a-f]{8}))",
         r"(?P<key>access (?P<function>\w+) (?P<inside>0x[0-9a-f]{8}))",
         r"(?P<key>mutant (?P<function>\w+) (?P<mark>[0-9a-f]{16}))",
+        r"(?P<key>unset (?P<function>\w+) (?P<unset>r[2-9]|r1[01]|stack-[1-9]\d{0,4}))",
         rf"(?P<key>ours (?P<function>\w+) (?P<program>[0-9a-f]{{16}}) (?P<place>{PLACE}) {OUTCOME})",
     ),
 }
@@ -119,10 +128,18 @@ class Bounds:
             yield from self._table(function, found["place"], last_of(found["ranks"]))
         elif "program" in found:
             yield from self._places(function, [place for place in (found["place"], found["setter"]) if place])
+        if found.get("entry"):
+            yield from self._entry(function, found["entry"])
         if "rank" in found:
             yield from self._buffer(function, int(found["rank"]), int(found["bytes"]))
-        if "base" in found:
-            yield from self._domain(found["base"], found["field"], found["top"])
+        if "base" in found and not self._known(found["base"]):
+            yield f"{found['base']} is neither a symbol nor an address of a module"
+        if "field" in found:
+            yield from self._domain(found)
+        if "table" in found:
+            yield from self._rows(function, found)
+        if "unset" in found and self.symbols.is_function(function):
+            yield from self._unset(function, found["unset"])
         if "inside" in found and self.symbols.is_function(function):
             place = self.symbols.by_name[function].place
             past = int(found["inside"], 16) - place[1]
@@ -144,6 +161,41 @@ class Bounds:
         elif last >= size:
             yield f"the table {place} holds {size} bytes"
 
+    def _entry(self, function: str, place: str) -> Iterator[str]:
+        name, _, past = place.partition("+")
+        if int(past, 16) >= self.sizes(function, OBJECT).get(name, 0):
+            yield f"{place} is not in a table of the program of {function}"
+
+    def _unset(self, function: str, place: str) -> Iterator[str]:
+        if place.startswith("stack-"):
+            if int(place.removeprefix("stack-")) % WORD:
+                yield f"a word of the stack is at a multiple of {WORD}"
+            return
+        known = self.game.arguments.get(self.symbols.by_name[function].place)
+        if place not in PASSED and (known is None or place not in known.unusual):
+            yield f"the map does not say that {function} reads {place} before writing it"
+
+    def _rows(self, function: str, found: dict[str, str]) -> Iterator[str]:
+        step, count = (int(word, 0) for word in found["table"].split())
+        if step < 1 or count < 1 or step * count > LARGEST_TABLE or self._address(found["base"]) % WORD:
+            yield "the rows are not a table"
+        if found["least"] and int(found["least"], 0) > int(found["most"], 0):
+            yield "the bounds of the argument are not a range"
+        elif found["least"]:
+            yield from self._within(function, int(found["least"], 0), int(found["most"], 0))
+        prototype = self.prototypes.get(function)
+        if prototype is not None and not is_pointer(prototype.result):
+            yield f"{function} gives no pointer"
+
+    def _within(self, function: str, least: int, most: int) -> Iterator[str]:
+        prototype = self.prototypes.get(function)
+        if prototype is None:
+            yield f"{function} has no prototype"
+            return
+        kind = self.types[prototype.parameters[0][1]] if prototype.parameters else None
+        if kind is None or not kind.holds(least, most):
+            yield f"the first argument of {function} is no integer that holds {least} to {most}"
+
     def _buffer(self, function: str, rank: int, size: int) -> Iterator[str]:
         if size > LARGEST_BUFFER:
             yield f"a buffer holds {LARGEST_BUFFER} bytes at most"
@@ -157,20 +209,40 @@ class Bounds:
         if rank >= len(kinds) or not is_pointer(kinds[rank]):
             yield f"the parameter {rank} of {function} is not a pointer"
 
-    def _domain(self, base: str, field: str, top: str) -> Iterator[str]:
-        if not self._known(base):
-            yield f"{base} is neither a symbol nor an address of a module"
-        step, count, offset, length = (int(word, 0) for word in field.split())
-        highest, mask = [*(int(word, 0) for word in top.split()), 255][:2]
+    def _domain(self, found: dict[str, str]) -> Iterator[str]:
+        step, count, offset, length = (int(word, 0) for word in found["field"].split())
         if step < 1 or count < 1 or length < 1 or step * count > LARGEST_TABLE or not 0 <= offset <= step - length:
             yield "the field is not inside its table"
+        if "whole" in found:
+            start = offset if found["pointer"] else self._address(found["base"]) + offset
+            yield from self._whole(start, step, length, int(found["whole"], 0), found["apart"])
+            return
+        highest, mask = [*(int(word, 0) for word in found["top"].split()), 255][:2]
         if not 0 <= highest <= 255 or not 0 < mask <= 255 or highest & ~mask:
             yield "the maximum is not a byte under its mask"
+
+    @staticmethod
+    def _whole(start: int, step: int, length: int, highest: int, apart: str | None) -> Iterator[str]:
+        if length not in WHOLE_LENGTHS:
+            yield "a whole field holds 1, 2 or 4 bytes"
+            return
+        past = 1 << 8 * length
+        if start % length or step % length:
+            yield "a whole field stands at a multiple of its length"
+        if not 0 <= highest < past - 1:
+            yield "the maximum bounds nothing"
+        if apart is not None and not highest < int(apart, 0) < past:
+            yield "the value apart is not above the maximum or does not fit"
+
+    def _address(self, base: str) -> int:
+        if base in self.symbols.by_name:
+            return self.symbols.by_name[base].address
+        return int(base, 16) if ADDRESS.fullmatch(base) else 0
 
     def _known(self, base: str) -> bool:
         if base in self.symbols.by_name:
             return True
-        if re.fullmatch(r"0x[0-9a-f]{8}", base) is None:
+        if ADDRESS.fullmatch(base) is None:
             return False
         return any(extent.start <= int(base, 16) < extent.end for extent in self.game.extents.values())
 
