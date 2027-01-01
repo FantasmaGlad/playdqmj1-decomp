@@ -35,8 +35,8 @@
 
 Apart from the cover art and the icon of the game, no data, text, image or sound of the game is in this repository.
 
-Done: the map of the functions of the ROM, and the whole battle module, written in C.<br>
-Not yet: most of the rest of the game is still raw decompiler output, and the evidence that the C behaves like the original is not published. The [progress page](https://reverse.dqmj1.wiki/progress/) keeps the counts.<br>
+Done: the map of the functions of the ROM, the whole battle module, written in C, and the proofs of nearly all its functions for damage and effects. A proof means that the C and the original code ran on the same inputs and did the same thing.<br>
+Not yet: the proofs of the other functions. Most of the rest of the game is still raw decompiler output. The [progress page](https://reverse.dqmj1.wiki/progress/) keeps the counts.<br>
 Planned: the whole game built from this C.
 
 This is a non-matching decompilation: GCC, which compiles the C, does not emit the same bytes as the compiler of the original game. What has to match is the behaviour, meaning what each function returns, writes and calls.
