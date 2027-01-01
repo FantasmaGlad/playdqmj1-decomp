@@ -13,9 +13,6 @@
 #include "battle/turn_steps.h"
 #include "skill/skill.h"
 
-#define SKILL_197 197
-#define SKILL_218 218
-
 static inline bool repeats_action(const struct fighter *fighter)
 {
 	return fighter->traits.double_action &&

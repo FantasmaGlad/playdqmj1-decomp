@@ -9,6 +9,7 @@
 #define HIGHEST_STATISTIC 999
 #define FIGHTER_SLOTS 8
 #define SLOTS_PER_SIDE 4
+#define MASTER_PLACE 3
 #define NO_SLOT 0xff
 #define CARRIED_ITEMS 2
 #define CANDIDATES 33

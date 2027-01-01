@@ -9,8 +9,6 @@
 
 #define COST_ALL_MP (-1)
 #define COST_HALF_MP (-2)
-#define SKILL_218 218
-#define SKILL_220 220
 #define CHOICES_SHOWN 6
 #define ITEM_NAME_LENGTH 32
 

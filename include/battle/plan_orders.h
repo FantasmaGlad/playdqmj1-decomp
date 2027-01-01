@@ -11,7 +11,6 @@
 #include "battle/target.h"
 #include "net/wireless.h"
 
-#define MASTER_PLACE 3
 #define CHOICE_FLEE 4
 #define EXCHANGE_KEY 0x202
 

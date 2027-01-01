@@ -1,14 +1,10 @@
 #include "battle/battle.h"
+#include "battle/blow_sound.h"
 #include "battle/blow_steps.h"
 #include "battle/fighter.h"
 #include "battle/hit.h"
 #include "battle/stage_scripts.h"
 #include "battle/staging.h"
-
-static void play_blow_sound(int slot, int armed, int bare)
-{
-	sound_blow(slot, armed, bare);
-}
 
 void overlay1_021dad34(void)
 {

@@ -6,8 +6,6 @@
 #include "monster/monster.h"
 #include "skill/skill.h"
 
-#define FULL_GAUGE 10000
-
 static int bend_share(int share)
 {
 	double bent;

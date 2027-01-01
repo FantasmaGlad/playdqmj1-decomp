@@ -49,19 +49,19 @@ static inline bool settles_healing_tie(const struct fighter *best,
 
 static inline bool wins_healing_tie(const struct healing_choice *best,
 				    const struct fighter *fighter, u16 hp,
-				    bool has_02204430, bool has_022043b0,
+				    bool knows_revival, bool knows_healing,
 				    enum healing_tie tie)
 {
-	if (best->has_02204430 != has_02204430)
-		return has_02204430;
-	if (best->has_022043b0 != has_022043b0)
-		return has_022043b0;
+	if (best->knows_revival != knows_revival)
+		return knows_revival;
+	if (best->knows_healing != knows_healing)
+		return knows_healing;
 	return settles_healing_tie(&fighters[best->target], fighter, hp, tie);
 }
 
 static inline void keep_most_hurt(struct healing_choice *best, int slot,
-				  s16 ratio, bool has_02204430,
-				  bool has_022043b0, enum healing_tie tie)
+				  s16 ratio, bool knows_revival,
+				  bool knows_healing, enum healing_tie tie)
 {
 	const struct fighter *fighter = &fighters[slot];
 	bool chosen = best->target == NO_SLOT;
@@ -69,14 +69,14 @@ static inline void keep_most_hurt(struct healing_choice *best, int slot,
 	if (best->ratio > ratio)
 		chosen = true;
 	if (best->ratio == ratio &&
-	    wins_healing_tie(best, fighter, fighter->hp, has_02204430,
-			     has_022043b0, tie))
+	    wins_healing_tie(best, fighter, fighter->hp, knows_revival,
+			     knows_healing, tie))
 		chosen = true;
 	if (!chosen)
 		return;
 	best->ratio = ratio;
-	best->has_02204430 = has_02204430;
-	best->has_022043b0 = has_022043b0;
+	best->knows_revival = knows_revival;
+	best->knows_healing = knows_healing;
 	best->target = slot;
 }
 
@@ -84,21 +84,21 @@ static inline void weigh_for_healing(struct healing_choice *best, int slot,
 				     enum healing_tie tie)
 {
 	const struct fighter *fighter = &fighters[slot];
-	bool has_02204430 = overlay1_02204430(slot);
-	bool has_022043b0 = overlay1_022043b0(slot);
+	bool knows_revival = overlay1_02204430(slot);
+	bool knows_healing = overlay1_022043b0(slot);
 	s16 ratio = fighter->hp * 2000 / fighter->max_hp;
 
-	keep_most_hurt(best, slot, ratio, has_02204430, has_022043b0, tie);
+	keep_most_hurt(best, slot, ratio, knows_revival, knows_healing, tie);
 }
 
 static inline void weigh_ratio_first(struct healing_choice *best, int slot)
 {
 	const struct fighter *fighter = &fighters[slot];
 	s16 ratio = fighter->hp * 2000 / fighter->max_hp;
-	bool has_02204430 = overlay1_02204430(slot);
-	bool has_022043b0 = overlay1_022043b0(slot);
+	bool knows_revival = overlay1_02204430(slot);
+	bool knows_healing = overlay1_022043b0(slot);
 
-	keep_most_hurt(best, slot, ratio, has_02204430, has_022043b0,
+	keep_most_hurt(best, slot, ratio, knows_revival, knows_healing,
 		       TIE_BY_COIN);
 }
 

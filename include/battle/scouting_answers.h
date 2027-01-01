@@ -18,11 +18,8 @@
 #include "skill/skill.h"
 #include "sound/effect.h"
 
-#define FULL_GAUGE 10000
 #define BRIGHTEST 31
 #define FRAMES_PER_SECOND 60
-#define SKILL_197 197
-#define SKILL_218 218
 
 static inline int master_against(int slot)
 {

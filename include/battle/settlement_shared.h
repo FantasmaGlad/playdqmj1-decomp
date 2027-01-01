@@ -13,14 +13,12 @@
 #include "battle/settlement_counts.h"
 #include "sound/effect.h"
 
-#define SPOILS_STEP_SCOUTED 6
-
 static inline void leave_scouted_foe(void)
 {
 	int slot = battle.first_slot[1];
 	int end = slot + battle.count[1];
 
-	battle.spoils_step = SPOILS_STEP_SCOUTED;
+	battle.spoils_step = SPOILS_STEP_PARTY;
 	battle.ending = ENDING_WON;
 	for (; slot < end; slot++) {
 		if (fighters[slot].standing != STANDING_UP)

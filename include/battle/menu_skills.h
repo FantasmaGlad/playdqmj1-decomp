@@ -9,10 +9,8 @@
 #include "battle/scene.h"
 #include "battle/target_lines.h"
 #include "graphics/screen.h"
+#include "skill/skill.h"
 #include "sound/effect.h"
-
-#define SKILL_39 39
-#define SKILL_40 40
 
 static inline void leave_skills(void)
 {

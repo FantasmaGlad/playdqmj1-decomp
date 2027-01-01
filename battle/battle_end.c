@@ -23,7 +23,7 @@ enum closing_step {
 static inline void reset_steps(void)
 {
 	battle.phase = PHASE_LOADING;
-	battle.spoils_step = 0;
+	battle.spoils_step = SPOILS_STEP_FADE;
 }
 
 static void begin_closing_exchange(void)

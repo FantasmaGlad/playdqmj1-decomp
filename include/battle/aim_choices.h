@@ -68,8 +68,8 @@ struct dullest {
 
 struct healing_choice {
 	int ratio;
-	bool has_02204430;
-	bool has_022043b0;
+	bool knows_revival;
+	bool knows_healing;
 	u8 target;
 };
 

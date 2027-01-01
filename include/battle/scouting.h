@@ -7,6 +7,8 @@
 #include "battle/fighter.h"
 #include "monster/monster.h"
 
+#define FULL_GAUGE 10000
+
 struct scouted_growth {
 	u8 level;
 	u8 unknown_1[3];
