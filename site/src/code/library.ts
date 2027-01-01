@@ -10,7 +10,6 @@ import { type Names, readNames, SYMBOL_MODULES } from "./symbols.ts";
 export type Code = { readonly state: WrittenState | "raw"; readonly text: string; readonly file: string };
 export type Library = { readonly names: Names; readonly code: ReadonlyMap<string, Code> };
 
-export const EMPTY_LIBRARY: Library = { names: new Map(), code: new Map() };
 const DRAFT = new RegExp(`^(${MODULES.join("|")})/(0x[0-9a-f]{8})\\.c$`);
 const NOT_WRITTEN = new Set(["build", "code", "debug", "node_modules", "scripts", "site"]);
 

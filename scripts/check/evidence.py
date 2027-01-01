@@ -16,7 +16,8 @@ SCHEMA = "schema/proof.schema.json"
 RULES = "proof/rules.txt"
 JUSTIFIED = f"{FOLDER}/justified.txt"
 LARGEST_EVIDENCE = 32 << 20
-LEAST_SIMULATED, LEAST_REAL, LEAST_PLANTED = 40_000, 500, 10
+LEAST_SIMULATED, LEAST_REAL = 40_000, 500
+LEAST_PLANTED, MOST_PLANTED, SITES_PER_MUTANT = 10, 60, 10
 TYPES = {"object": dict, "array": list, "string": str, "integer": int, "null": type(None)}
 KEYWORDS = {"$schema", "$defs", "$ref", "anyOf", "title", "type", "const", "enum", "pattern", "minimum", "properties", "required", "additionalProperties", "items"}
 
@@ -127,6 +128,10 @@ def causes_of(entry: dict[str, Any], module: str, symbols: Symbols, known: Finge
         yield f"{mutants['justified']} mutants justified, {listed.mutants[name]} in justified.txt"
     if mutants["justified"] > mutants["equivalent"]:
         yield "more mutants justified than equivalent"
+    if entry["reviewed"] is not None:
+        yield "a review is claimed, and nothing checks it yet"
+    if entry["scenes"]:
+        yield "a scene is claimed, and nothing checks it yet"
     if entry["verdict"] == "equal":
         yield from weaknesses_of(entry)
 
@@ -139,5 +144,6 @@ def weaknesses_of(entry: dict[str, Any]) -> Iterator[str]:
         yield "equal, with a mutant that survives"
     if simulated["cases"] < LEAST_SIMULATED or entry["real"]["cases"] < LEAST_REAL:
         yield f"equal, with less than {LEAST_SIMULATED} simulated cases or {LEAST_REAL} real ones"
-    if not mutants["planted"] or mutants["planted"] < min(LEAST_PLANTED, mutants["sites"]):
-        yield f"equal, with less than {LEAST_PLANTED} mutants and sites left aside"
+    needed = min(max(LEAST_PLANTED, -(-mutants["sites"] // SITES_PER_MUTANT)), MOST_PLANTED)
+    if not mutants["planted"] or mutants["planted"] < min(needed, mutants["sites"]):
+        yield f"equal, with less than {needed} mutants and sites left aside"

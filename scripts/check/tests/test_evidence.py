@@ -4,6 +4,11 @@ import json
 
 from tests.sample import WRITTEN, WRITTEN_FUNCTIONS, SampleCase
 
+
+def planted(count: int, sites: int) -> dict[str, int]:
+    return {"planted": count, "refused": count, "equivalent": 0, "justified": 0, "sites": sites}
+
+
 WEAKER: list[tuple[dict, str]] = [
     ({"object": "d" * 64}, r"draw_below: the evidence is that of another object"),
     ({"name": "spin"}, r"spin: no object holds it"),
@@ -31,6 +36,11 @@ WEAKER: list[tuple[dict, str]] = [
     ({"mutants": {"planted": 10, "refused": 8, "equivalent": 1, "justified": 0, "sites": 30}}, r"a mutant that survives"),
     ({"mutants": {"planted": 1, "refused": 1, "equivalent": 1, "justified": 0, "sites": 30}}, r"more mutants judged than planted"),
     ({"real": {"cases": 9, "reached": 7, "outcomes": 6}}, r"more outcomes reached than there are in real"),
+    ({"mutants": planted(10, 300)}, r"less than 30 mutants and sites left aside"),
+    ({"mutants": planted(10, 101)}, r"less than 11 mutants and sites left aside"),
+    ({"mutants": planted(59, 5000)}, r"less than 60 mutants and sites left aside"),
+    ({"reviewed": "d" * 64}, r"draw_below: a review is claimed, and nothing checks it yet"),
+    ({"scenes": [{"name": "first-battle", "passages": 3}]}, r"draw_below: a scene is claimed, and nothing checks it yet"),
 ]
 
 
@@ -45,10 +55,20 @@ class Evidence(SampleCase):
                 self.assertRegex(self.refused("evidence"), cause)
         self.sample.prove("draw_below", mutants={"planted": 3, "refused": 2, "equivalent": 1, "justified": 0, "sites": 3})
         self.assertEqual(self.refused("evidence"), "")
+        for count, sites in ((3, 3), (10, 100), (11, 101), (30, 300), (60, 600), (60, 5000)):
+            with self.subTest(count=count, sites=sites):
+                self.sample.prove("draw_below", mutants=planted(count, sites))
+                self.assertEqual(self.refused("evidence"), "")
         self.sample.prove("draw_below", undefined=8, endless=4)
         self.assertEqual(self.refused("evidence"), "")
         self.sample.prove("draw_below", verdict="PARTIAL", simulated={"cases": 1, "reached": 0, "outcomes": 6}, reviewed=None)
         self.assertEqual(self.refused("evidence"), "")
+        self.sample.prove(*WRITTEN_FUNCTIONS)
+
+    def test_a_review_of_the_very_object_is_refused_too(self) -> None:
+        proven = {each.name: each.object for each in self.sample.session().fingerprints}
+        self.sample.prove("draw_below", reviewed=proven["draw_below"])
+        self.assertRegex(self.refused("evidence"), r"draw_below: a review is claimed, and nothing checks it yet")
         self.sample.prove(*WRITTEN_FUNCTIONS)
 
     def test_a_file_of_evidence_has_its_form_and_its_order(self) -> None:

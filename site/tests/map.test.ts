@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { EMPTY_LIBRARY } from "../src/code/library.ts";
 import { buildAtlas, holders } from "../src/map/atlas.ts";
 import { readContract } from "../src/map/contract.ts";
 import { validate } from "../src/map/schema.ts";
-import { filesOf, REVISION, sampleAtlas, type Written, written } from "./fixture.ts";
+import { EMPTY_LIBRARY, filesOf, REVISION, sampleAtlas, type Written, written } from "./fixture.ts";
 
 type Change = (map: Written) => void;
 const at = <T>(items: T[], rank: number): T => items[rank] ?? assert.fail(`no item ${rank}`);

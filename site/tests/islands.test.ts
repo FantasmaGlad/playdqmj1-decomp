@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
-import { EMPTY_LIBRARY } from "../src/code/library.ts";
 import { searchIndex } from "../src/data/search.ts";
-import { sampleAtlas } from "./fixture.ts";
+import { EMPTY_LIBRARY, sampleAtlas } from "./fixture.ts";
 import { captures, page, SAMPLE } from "./served.ts";
 
 type Listener = (event: object) => void;

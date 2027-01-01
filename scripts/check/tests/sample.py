@@ -45,8 +45,8 @@ def evidence_of(known: Fingerprint, infeasible: int) -> dict:
         "mutants": {"planted": 10, "refused": 9, "equivalent": 1, "justified": 0, "sites": 30},
         "object": known.object,
         "interface": known.interface,
-        "reviewed": known.object,
-        "scenes": [{"name": "first-battle", "passages": 3}],
+        "reviewed": None,
+        "scenes": [],
     }
 
 
