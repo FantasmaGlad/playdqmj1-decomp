@@ -28,7 +28,7 @@ static inline void show_fighters(u8 slot, u8 end, int is_visible)
 {
 	for (; slot < end; slot++) {
 		if (!fighters[slot].standing)
-			overlay1_021c72e8(slot, is_visible);
+			set_actor_visible(slot, is_visible);
 	}
 }
 
@@ -94,7 +94,7 @@ static inline void start_turned_steps(const u8 *slot)
 	camera_move.step = 1;
 	clear_battle_camera_shift();
 	turn_to_side_of(*slot);
-	overlay1_021c5e84();
+	step_camera_sweep();
 }
 
 static u16 list_attack_views(u16 *views)
@@ -127,9 +127,9 @@ static inline u16 draw_attack_view(void)
 static inline void start_attack_view(void)
 {
 	start_steps();
-	camera_move.side = overlay1_021c63ec();
+	camera_move.side = is_caster_at_greater_x();
 	camera_move.unknown_154 = draw_attack_view();
-	overlay1_021c487c();
+	step_attack_view();
 }
 
 static inline void look_past_side_across(void)
@@ -150,19 +150,19 @@ static inline void start_early_steps(void)
 	switch (camera_move.move) {
 	case 6:
 		start_steps();
-		overlay1_021c5804();
+		hold_fighter_view();
 		break;
 	case 7:
 		start_steps();
-		overlay1_021c5954();
+		hold_framed_fighter_view();
 		break;
 	case 8:
 		start_steps();
-		overlay1_021c5c30();
+		step_camera_orbit();
 		break;
 	case 9:
 		start_steps();
-		overlay1_021c5d78();
+		hold_side_view();
 		break;
 	case 10:
 		start_turned_steps(&battle.first_slot[0]);
@@ -185,12 +185,12 @@ static inline void start_late_steps(void)
 		break;
 	case 14:
 		start_steps();
-		overlay1_021c5388();
+		step_camera_retreat();
 		break;
 	case 15:
 		camera_move.unknown_148 = battle.caster;
 		start_steps();
-		overlay1_021c547c();
+		step_camera_close_in();
 		break;
 	case 16:
 		if (arm9_0204874c(battle.skill) != 1) {
@@ -198,16 +198,16 @@ static inline void start_late_steps(void)
 			return;
 		}
 		start_steps();
-		overlay1_021c5674();
+		step_camera_pan();
 		break;
 	case 17:
 		start_steps();
-		overlay1_021c5f58();
+		step_camera_approach();
 		break;
 	case 18:
 		start_steps();
 		camera_move.travelled = 0;
-		overlay1_021c60ec();
+		step_camera_turn_around();
 		break;
 	default:
 		start_early_steps();

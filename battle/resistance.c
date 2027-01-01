@@ -45,7 +45,7 @@ s16 resisted_power(u32 skill, int target, s16 power)
 		return power;
 	}
 	mark_drained_or_mirrored(class, tier, target);
-	return overlay1_021a9d98(skill, target, power);
+	return scale_by_resistance(skill, target, power);
 }
 
 static s16 amount_by_tier(const struct tier_line *line, int slot)
@@ -70,22 +70,22 @@ static s16 amount_by_tier(const struct tier_line *line, int slot)
 	}
 }
 
-s16 overlay1_021a6fb0(int slot)
+s16 resist_as_class_5(int slot)
 {
 	return amount_by_tier(&rate_tiers_5, slot);
 }
 
-s16 overlay1_021a7138(int slot)
+s16 resist_as_class_6(int slot)
 {
 	return amount_by_tier(&rate_tiers_6, slot);
 }
 
-s16 overlay1_021a72c0(int slot)
+s16 resist_as_class_7(int slot)
 {
 	return amount_by_tier(&rate_tiers_7, slot);
 }
 
-s16 overlay1_021a7448(int slot)
+s16 resist_as_class_8(int slot)
 {
 	return amount_by_tier(&rate_tiers_8, slot);
 }
@@ -94,12 +94,12 @@ static s16 amount_at_shift(int slot, int class, s16 shift)
 {
 	switch (shift) {
 	case SHIFT_RAISED:
-		return overlay1_021a72c0(slot);
+		return resist_as_class_7(slot);
 	case SHIFT_LOWERED:
-		return overlay1_021a7448(slot);
+		return resist_as_class_8(slot);
 	default:
-		return class == 5 ? overlay1_021a6fb0(slot)
-				  : overlay1_021a7138(slot);
+		return class == 5 ? resist_as_class_5(slot)
+				  : resist_as_class_6(slot);
 	}
 }
 
@@ -113,9 +113,9 @@ s16 resistance_rate(int slot)
 	case 6:
 		return amount_at_shift(slot, class, shift);
 	case 7:
-		return overlay1_021a72c0(slot);
+		return resist_as_class_7(slot);
 	case 8:
-		return overlay1_021a7448(slot);
+		return resist_as_class_8(slot);
 	default:
 		return hits[slot].amount;
 	}
@@ -143,12 +143,12 @@ static s16 apply_resistance(const u16 *percents, u32 skill, int target,
 	return power * percents[class * RESISTANCE_TIERS + tier] / 100;
 }
 
-s16 overlay1_021a9d98(u32 skill, int target, s16 power)
+s16 scale_by_resistance(u32 skill, int target, s16 power)
 {
 	return apply_resistance(resistance_percents, skill, target, power);
 }
 
-s16 overlay1_021aa0b4(u32 skill, int target, s16 amount)
+s16 scale_by_returned_resistance(u32 skill, int target, s16 amount)
 {
 	return apply_resistance(returned_resistance_percents, skill, target,
 				amount);

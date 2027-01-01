@@ -99,7 +99,7 @@ void returned_formula_79(void)
 	bool lowered;
 
 	clear_hit(battle.caster);
-	holds = overlay1_02186ae8(battle.target);
+	holds = current_skill_takes_hold(battle.target);
 	hits[battle.caster].landed = holds;
 	lowered = fighters[battle.caster].resistance_lowered;
 	frame_returned_messages();

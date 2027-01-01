@@ -82,7 +82,7 @@ static int message_of_middle_skills(int skill, int caster, int target)
 	}
 }
 
-int overlay1_021dffa4(int skill, int caster, int aimed)
+int message_of_skill_use(int skill, int caster, int aimed)
 {
 	(void)arm9_02067994(skill);
 	name_side_in_message(caster);
@@ -135,7 +135,7 @@ static int message_of_ailment(int skill, int target)
 	}
 }
 
-int overlay1_021e05f4(int skill, int unused, int target)
+int message_of_skill_effect(int skill, int unused, int target)
 {
 	(void)unused;
 	name_fighter_in_message(0, target);
@@ -163,7 +163,7 @@ int overlay1_021e05f4(int skill, int unused, int target)
 	}
 }
 
-int overlay1_021e084c(int skill, int target, int count)
+int message_of_falls(int skill, int target, int count)
 {
 	name_fighter_in_message(count > 1, target);
 	switch (skill) {

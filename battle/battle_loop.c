@@ -25,23 +25,23 @@
 
 #define TILE_MEMORY 0x20000
 
-void overlay1_021df7cc(void)
+void end_battle_scene(void)
 {
 	arm9_02054a70();
 	set_window(1, 0, 0, 256, 160);
 	hide_window(1);
 	hide_window(0);
-	overlay1_021dff58();
-	overlay1_021c467c();
-	overlay1_021c6914();
-	overlay1_021c7d3c();
-	overlay1_021c9f20();
-	overlay1_021c9b38();
-	overlay1_021c79ec();
+	release_ground();
+	release_camera_paths();
+	release_actors();
+	release_common_effects();
+	end_scouting_display();
+	end_amount_display();
+	release_plain_model();
 	restore_texture_memory(&battle_texture_memory);
 	restore_palette_memory(&battle_palette_memory);
-	overlay1_021c7a74();
-	overlay1_021e0c5c();
+	release_battle_tables();
+	release_battle_texts();
 	arm9_020424f4();
 	select_heap(heap_before_battle);
 	destroy_heap(2);
@@ -84,7 +84,7 @@ static void restart_first_side_poses(void)
 
 		if (fighters[slot].standing == STANDING_UP && model->pose &&
 		    motion_is_over(model))
-			overlay1_021c7680(model, 0, 0);
+			set_model_pose(model, 0, 0);
 	}
 }
 
@@ -100,7 +100,7 @@ static void restart_console(void)
 		reset_console(1);
 }
 
-int overlay1_021df8a4(void)
+int run_battle_phase(void)
 {
 	int state = STILL_RUNNING;
 
@@ -118,21 +118,21 @@ int overlay1_021df8a4(void)
 	return state;
 }
 
-void overlay1_021dfa74(void)
+void update_and_draw_stage(void)
 {
 	update_battle_camera();
-	overlay1_021c4350();
+	step_camera_move();
 	draw_battle_lights();
 	draw_battle_camera();
-	overlay1_021dff38();
-	overlay1_021c68bc();
+	draw_ground();
+	update_actors();
 	arm9_02037a28();
-	overlay1_021c7fb0();
+	step_staging();
 	arm9_02038550();
 	arm9_020385b8();
-	overlay1_021c8284();
+	step_vanishings();
 	draw_amounts();
-	overlay1_021c9c3c();
+	draw_scouting_gauge();
 	update_status_effects();
 	arm9_0203e944();
 }

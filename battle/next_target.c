@@ -18,7 +18,7 @@ static bool may_be_struck_next(int slot)
 	}
 }
 
-void overlay1_021a6540(void)
+void pick_next_target(void)
 {
 	int end = end_of_side(battle.target);
 

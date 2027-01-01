@@ -24,7 +24,7 @@ bool earns_second_action(int slot, u32 skill)
 	       skill != 244 && skill != 245 && is_free_to_act(slot);
 }
 
-bool overlay1_021bf9b0(int slot, u32 skill)
+bool can_act_again(int slot, u32 skill)
 {
 	return doubles_action(slot, skill) && skill != 197 && skill != 218 &&
 	       is_free_to_act(slot);

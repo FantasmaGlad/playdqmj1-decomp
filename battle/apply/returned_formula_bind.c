@@ -25,7 +25,7 @@ void returned_formula_157(void)
 	bool lowered;
 
 	clear_hit(battle.caster);
-	if (overlay1_02186ae8(battle.target))
+	if (current_skill_takes_hold(battle.target))
 		hits[battle.caster].landed = true;
 	else
 		hits[battle.caster].landed = false;
@@ -75,7 +75,7 @@ void returned_formula_163(void)
 {
 	clear_hit(battle.caster);
 	settle_on_caster(free_to_act(battle.target) &&
-			 overlay1_02187030(battle.target));
+			 pin_or_stun_takes_hold(battle.target));
 	frame_returned_messages();
 	announce_pinning();
 }

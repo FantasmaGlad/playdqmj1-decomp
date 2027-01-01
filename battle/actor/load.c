@@ -53,7 +53,7 @@ static inline void clear_fades(struct actor *actor)
 	actor->fade_in = 0;
 }
 
-void overlay1_021c6600(int slot, u16 number, struct vector at, s32 angle)
+void load_actor(int slot, u16 number, struct vector at, s32 angle)
 {
 	struct actor *actor = &actors[slot];
 	int mark;
@@ -61,7 +61,7 @@ void overlay1_021c6600(int slot, u16 number, struct vector at, s32 angle)
 	set_number(actor, slot, number);
 	for (mark = 0; mark < ACTOR_MARKS; mark++)
 		actor->marks_reached[mark] = 0;
-	if (!overlay1_021c76b8(&actor->model, number))
+	if (!load_model(&actor->model, number))
 		return;
 	actor->loaded = 1;
 	actor->visible = 1;
@@ -77,7 +77,7 @@ void overlay1_021c6600(int slot, u16 number, struct vector at, s32 angle)
 	set_model_heading(&actor->model, angle, 0);
 }
 
-void overlay1_021c6914(void)
+void release_actors(void)
 {
 	int slot;
 
@@ -86,7 +86,7 @@ void overlay1_021c6914(void)
 
 		if (!actor->loaded)
 			continue;
-		overlay1_021c7970(&actor->model);
+		unload_model(&actor->model);
 		actor->loaded = 0;
 		fill_blocks(0, &actor->model, sizeof(actor->model));
 	}

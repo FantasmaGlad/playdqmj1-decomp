@@ -82,9 +82,9 @@ static inline bool ward_target(void)
 	hits[battle.target].reflected = false;
 	leave_strike();
 	clear_hits();
-	if (overlay1_021a7e54(battle.skill).unknown_4_0 &&
-	    !overlay1_021a7e54(battle.skill).unknown_4_1)
-		overlay1_021a6540();
+	if (hit_rule_for_skill(battle.skill).unknown_4_0 &&
+	    !hit_rule_for_skill(battle.skill).unknown_4_1)
+		pick_next_target();
 	return true;
 }
 
@@ -148,8 +148,8 @@ static inline bool shroud_target(void)
 	fighters[battle.caster].critical = false;
 	copy_fighter_name(battle.target, 0);
 	end_on_shroud(6);
-	if (overlay1_021a7e54(battle.skill).unknown_4_0)
-		overlay1_021a6540();
+	if (hit_rule_for_skill(battle.skill).unknown_4_0)
+		pick_next_target();
 	return true;
 }
 

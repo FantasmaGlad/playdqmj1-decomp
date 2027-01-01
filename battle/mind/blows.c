@@ -245,7 +245,7 @@ static bool every_foe_may_fell_chooser(void)
 	return fells;
 }
 
-bool overlay1_02211554(void)
+bool is_attack_favoured(void)
 {
 	if (!some_foe(is_open_to_blows))
 		return false;

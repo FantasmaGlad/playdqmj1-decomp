@@ -18,8 +18,8 @@ static inline bool came_back(int slot)
 
 static inline bool strikes_all(void)
 {
-	return overlay1_021a7e54(battle.skill).unknown_4_0 &&
-	       overlay1_021a7e54(battle.skill).unknown_4_1;
+	return hit_rule_for_skill(battle.skill).unknown_4_0 &&
+	       hit_rule_for_skill(battle.skill).unknown_4_1;
 }
 
 static inline void clear_hit(int slot)

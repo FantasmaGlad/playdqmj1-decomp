@@ -27,7 +27,7 @@ static inline struct vector approach_offset(void)
 	return offset;
 }
 
-void overlay1_021c5f58(void)
+void step_camera_approach(void)
 {
 	struct vector focus, eye, offset;
 	struct rotation rotation;

@@ -139,7 +139,7 @@ static void draw_traits_and_skills(int slot)
 		fighter->unknown_128[i] = 0;
 	}
 	for (i = 0; i < 6; i++)
-		overlay1_021c2548(slot);
+		draw_opening_skill(slot);
 }
 
 static void reset_condition(int slot)
@@ -152,7 +152,7 @@ static void reset_condition(int slot)
 	fighter->turn_state = 0xff;
 	fighter->action = 0xff;
 	fighter->action_target = 0xff;
-	overlay1_021c2624(slot);
+	keep_base_statistics(slot);
 	fighter->standing = STANDING_UP;
 	fighter->defeated = 0;
 	fighter->without_spoils = 0;
@@ -166,11 +166,11 @@ static void draw_mind(int slot, const struct step_sounds *sounds)
 	int i;
 
 	fighter->wit = wit_of_wisdom(fighter->wisdom);
-	fighter->instinct = overlay1_021c2918(fighter->wisdom);
+	fighter->instinct = instinct_of_wisdom(fighter->wisdom);
 	fighter->pattern = draw_for_battle() % 7;
 	fighter->step_sound =
 		sounds->numbers[species_of(fighter->species)->unknown_56];
-	overlay1_021c2cf4(slot);
+	read_attack_views(slot);
 	fighter->scouting_rate = refuses_scouting(fighter->species) ? 0 : 100;
 	fighter->scouting_hp = fighter->max_hp;
 	for (i = 0; i < CARRIED_ITEMS; i++) {
@@ -207,7 +207,7 @@ static __attribute__((unused)) void draw_foe(int slot, int party_level,
 	draw_origins(fighter);
 	level = party_level + draw_for_battle() % 5;
 	copy_curves(fighter, species);
-	overlay1_021c2680(slot, level);
+	count_level_gains(slot, level);
 	add_gains(fighter, &battle.gains);
 	draw_hp(fighter);
 	scale_to_level(fighter, level);

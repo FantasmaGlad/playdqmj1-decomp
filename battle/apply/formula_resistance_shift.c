@@ -22,7 +22,7 @@ void formula_78(void)
 		battle.messages[0].number = 113;
 		name_fighter_in_message(0, battle.target);
 	}
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 static void announce_to_side(bool own)
@@ -42,7 +42,7 @@ void formula_79(void)
 	int lowered;
 	bool own;
 
-	if (overlay1_02186ae8(battle.target))
+	if (current_skill_takes_hold(battle.target))
 		hits[battle.target].landed = true;
 	else
 		hits[battle.target].landed = false;
@@ -58,5 +58,5 @@ void formula_79(void)
 		battle.messages[0].number = 113;
 		name_fighter_in_message(0, battle.target);
 	}
-	overlay1_021a6540();
+	pick_next_target();
 }

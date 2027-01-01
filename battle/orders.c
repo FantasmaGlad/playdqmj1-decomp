@@ -131,7 +131,7 @@ static inline void start_orders(void)
 
 static inline void accept_fight(void)
 {
-	if (overlay1_022177bc())
+	if (has_chosen_to_give_up())
 		battle.gave_up[side_of(battle.first_slot[0])] = 1;
 	battle.orders_step = 2;
 	battle.menu_choice = 1;
@@ -150,7 +150,7 @@ static inline void open_menu(void)
 		battle.orders_step = 3;
 		return;
 	}
-	switch (overlay1_02215b50()) {
+	switch (current_menu_step()) {
 	case ANSWER_9:
 		battle.orders_step = 3;
 		break;
@@ -205,7 +205,7 @@ static inline void accept_scouting(void)
 
 static inline void wait_for_scouting(void)
 {
-	switch (overlay1_02215b50()) {
+	switch (current_menu_step()) {
 	case ANSWER_FLEE:
 		battle.orders_step = 5;
 		clear_order_steps();

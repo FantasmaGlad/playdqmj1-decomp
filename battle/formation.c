@@ -74,10 +74,10 @@ static void place_actor(int slot, int number, int count)
 	set_heading(&rotation, side_with(slot) ? heading : -heading);
 	rotate_vector(&at, &rotation, &at);
 	heading = angle_of(focus->x - at.x, focus->z - at.z);
-	overlay1_021c6600(slot, number, at, divide_fixed(heading, 71));
+	load_actor(slot, number, at, divide_fixed(heading, 71));
 }
 
-void overlay1_021c1f7c(void)
+void place_all_actors(void)
 {
 	int slot;
 
@@ -89,7 +89,7 @@ void overlay1_021c1f7c(void)
 			place_actor(slot, number, battle.count[side]);
 		if (fighters[slot].standing == STANDING_FALLEN) {
 			actors[slot].model.opacity = 0;
-			overlay1_021c72e8(slot, 0);
+			set_actor_visible(slot, 0);
 		}
 	}
 }

@@ -34,13 +34,13 @@ extern const u16
 	returned_resistance_percents[RESISTANCE_CLASSES * RESISTANCE_TIERS];
 
 s16 resisted_power(u32 skill, int target, s16 power);
-s16 overlay1_021a9d98(u32 skill, int target, s16 power);
-s16 overlay1_021aa0b4(u32 skill, int target, s16 amount);
+s16 scale_by_resistance(u32 skill, int target, s16 power);
+s16 scale_by_returned_resistance(u32 skill, int target, s16 amount);
 s16 resistance_rate(int slot);
-s16 overlay1_021a6fb0(int slot);
-s16 overlay1_021a7138(int slot);
-s16 overlay1_021a72c0(int slot);
-s16 overlay1_021a7448(int slot);
+s16 resist_as_class_5(int slot);
+s16 resist_as_class_6(int slot);
+s16 resist_as_class_7(int slot);
+s16 resist_as_class_8(int slot);
 
 static inline s16 resistance_shift(const struct fighter *fighter)
 {

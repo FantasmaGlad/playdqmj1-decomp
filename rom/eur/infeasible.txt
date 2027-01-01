@@ -212,6 +212,13 @@ formula_60 0x0218e1c8 passed : the kind has just been set to damage, with only t
 formula_60 0x0218e1cc passed : the kind has just been set to damage, with only the draw called in between, which writes no hit
 gamble_critical 0x02186dbc passed : the draw keeps three bits and the table has eight entries
 give_order 0x022173d0 passed : the number is between 39 and 41 here and the three tests before name each of them
+hold_framed_fighter_view 0x021c5a44 passed : After the two comparisons before it leave only 82 and 83, and 82 has already branched away.
+hold_framed_fighter_view 0x021c5af4 passed : After the two comparisons before it leave only 82 and 83, and 82 has already branched away.
+is_attack_favoured 0x02211624 equal : one standing fighter was found on this side, so its first place is below its end
+is_attack_favoured 0x02211628 taken : one standing fighter was found on this side, so its first place is below its end
+land_returned_attack 0x02198a90 passed : the kind has just been set to damage, and the functions called in between write no hit
+land_returned_attack 0x02198a94 passed : the kind has just been set to damage, and the functions called in between write no hit
+land_returned_attack 0x02198a98 passed : the kind has just been set to damage, and the functions called in between write no hit
 learn_group_from_book 0x021cd660 equal : the value compared is one of seven codes and none of them is four
 list_choices 0x02216d08 passed : the number is between 39 and 41 here and the three tests before name each of them
 load_enemy 0x021e1014 taken : the loop before it always leaves with six, below thirty
@@ -224,57 +231,39 @@ make_scouted_monster 0x021ae65c taken : an unsigned byte is never below zero
 make_scouted_monster 0x021ae670 passed : an unsigned byte that is neither above two at 0x021ae654, nor zero at 0x021ae660, nor one at 0x021ae668 is two
 make_scouted_monster 0x021ae674 passed : an unsigned byte that is neither above two at 0x021ae654, nor zero at 0x021ae660, nor one at 0x021ae668 is two
 make_scouted_monster 0x021ae6a8 passed : an unsigned byte that is above 64 at 0x021ae68c and not above 65 at 0x021ae6a4 is 65
-move_battle_camera 0x021c3e84 equal : the step was just set to one, and overlay1_021c5c30 never clears it
-move_battle_camera 0x021c3e88 taken : the step was just set to one, and overlay1_021c5c30 never clears it
-move_battle_camera 0x021c3e8c taken : the step was just set to one, and overlay1_021c5c30 never clears it
-move_battle_camera 0x021c3eb4 equal : the step was just set to one, and overlay1_021c5d78 never clears it
-move_battle_camera 0x021c3eb8 taken : the step was just set to one, and overlay1_021c5d78 never clears it
-move_battle_camera 0x021c3ebc taken : the step was just set to one, and overlay1_021c5d78 never clears it
-move_battle_camera 0x021c3efc equal : the step was just set to one, and overlay1_021c5e84 never clears it
-move_battle_camera 0x021c3f00 taken : the step was just set to one, and overlay1_021c5e84 never clears it
-move_battle_camera 0x021c3f04 taken : the step was just set to one, and overlay1_021c5e84 never clears it
-move_battle_camera 0x021c3f48 equal : the step was just set to one, and overlay1_021c5e84 never clears it
-move_battle_camera 0x021c3f4c taken : the step was just set to one, and overlay1_021c5e84 never clears it
-move_battle_camera 0x021c3f50 taken : the step was just set to one, and overlay1_021c5e84 never clears it
-move_battle_camera 0x021c4120 equal : the step was just set to one, and overlay1_021c5388 never clears it
-move_battle_camera 0x021c4124 taken : the step was just set to one, and overlay1_021c5388 never clears it
-move_battle_camera 0x021c4128 taken : the step was just set to one, and overlay1_021c5388 never clears it
-move_battle_camera 0x021c4158 equal : the step was just set to one, and overlay1_021c547c never clears it
-move_battle_camera 0x021c415c taken : the step was just set to one, and overlay1_021c547c never clears it
-move_battle_camera 0x021c4160 taken : the step was just set to one, and overlay1_021c547c never clears it
-move_battle_camera 0x021c41a0 equal : the step was just set to one, and overlay1_021c5674 never clears it
-move_battle_camera 0x021c41a4 taken : the step was just set to one, and overlay1_021c5674 never clears it
-move_battle_camera 0x021c41a8 taken : the step was just set to one, and overlay1_021c5674 never clears it
-move_battle_camera 0x021c42bc equal : the step was just set to one, and overlay1_021c5f58 never clears it
-move_battle_camera 0x021c42c0 taken : the step was just set to one, and overlay1_021c5f58 never clears it
-move_battle_camera 0x021c42c4 taken : the step was just set to one, and overlay1_021c5f58 never clears it
-move_battle_camera 0x021c42f8 equal : the step was just set to one and the travel to zero, and overlay1_021c60ec clears the step only past the end of the travel
-move_battle_camera 0x021c42fc taken : the step was just set to one and the travel to zero, and overlay1_021c60ec clears the step only past the end of the travel
-move_battle_camera 0x021c4300 taken : the step was just set to one and the travel to zero, and overlay1_021c60ec clears the step only past the end of the travel
+message_of_falls 0x021e0894 passed : the skill is 29 to 31 at 0x021e0888, and 29 and 30 have left just before, so only 31 comes here
+move_battle_camera 0x021c3e84 equal : the step was just set to one, and step_camera_orbit never clears it
+move_battle_camera 0x021c3e88 taken : the step was just set to one, and step_camera_orbit never clears it
+move_battle_camera 0x021c3e8c taken : the step was just set to one, and step_camera_orbit never clears it
+move_battle_camera 0x021c3eb4 equal : the step was just set to one, and hold_side_view never clears it
+move_battle_camera 0x021c3eb8 taken : the step was just set to one, and hold_side_view never clears it
+move_battle_camera 0x021c3ebc taken : the step was just set to one, and hold_side_view never clears it
+move_battle_camera 0x021c3efc equal : the step was just set to one, and step_camera_sweep never clears it
+move_battle_camera 0x021c3f00 taken : the step was just set to one, and step_camera_sweep never clears it
+move_battle_camera 0x021c3f04 taken : the step was just set to one, and step_camera_sweep never clears it
+move_battle_camera 0x021c3f48 equal : the step was just set to one, and step_camera_sweep never clears it
+move_battle_camera 0x021c3f4c taken : the step was just set to one, and step_camera_sweep never clears it
+move_battle_camera 0x021c3f50 taken : the step was just set to one, and step_camera_sweep never clears it
+move_battle_camera 0x021c4120 equal : the step was just set to one, and step_camera_retreat never clears it
+move_battle_camera 0x021c4124 taken : the step was just set to one, and step_camera_retreat never clears it
+move_battle_camera 0x021c4128 taken : the step was just set to one, and step_camera_retreat never clears it
+move_battle_camera 0x021c4158 equal : the step was just set to one, and step_camera_close_in never clears it
+move_battle_camera 0x021c415c taken : the step was just set to one, and step_camera_close_in never clears it
+move_battle_camera 0x021c4160 taken : the step was just set to one, and step_camera_close_in never clears it
+move_battle_camera 0x021c41a0 equal : the step was just set to one, and step_camera_pan never clears it
+move_battle_camera 0x021c41a4 taken : the step was just set to one, and step_camera_pan never clears it
+move_battle_camera 0x021c41a8 taken : the step was just set to one, and step_camera_pan never clears it
+move_battle_camera 0x021c42bc equal : the step was just set to one, and step_camera_approach never clears it
+move_battle_camera 0x021c42c0 taken : the step was just set to one, and step_camera_approach never clears it
+move_battle_camera 0x021c42c4 taken : the step was just set to one, and step_camera_approach never clears it
+move_battle_camera 0x021c42f8 equal : the step was just set to one and the travel to zero, and step_camera_turn_around clears the step only past the end of the travel
+move_battle_camera 0x021c42fc taken : the step was just set to one and the travel to zero, and step_camera_turn_around clears the step only past the end of the travel
+move_battle_camera 0x021c4300 taken : the step was just set to one and the travel to zero, and step_camera_turn_around clears the step only past the end of the travel
 normal_physical_damage 0x0218715c passed : a number above zero has no sign bit
 normal_physical_damage 0x0218717c passed : the halved gap is above zero, so the attack is above half the defence
 normal_physical_damage 0x021872ac taken : an unsigned half-word never equals minus one
 open_choices 0x02217008 equal : the count was already tested and nothing between the two tests writes it
 open_choices 0x0221700c passed : the count was already tested and nothing between the two tests writes it
-overlay1_02198900 0x02198a90 passed : the kind has just been set to damage, and the functions called in between write no hit
-overlay1_02198900 0x02198a94 passed : the kind has just been set to damage, and the functions called in between write no hit
-overlay1_02198900 0x02198a98 passed : the kind has just been set to damage, and the functions called in between write no hit
-overlay1_021a9d98 0x021a9ec4 passed : shift only takes 0, 1 or 2
-overlay1_021a9d98 0x021a9f70 passed : shift only takes 0, 1 or 2
-overlay1_021aa0b4 0x021aa1e0 passed : shift only takes 0, 1 or 2
-overlay1_021aa0b4 0x021aa28c passed : shift only takes 0, 1 or 2
-overlay1_021c5954 0x021c5a44 passed : After the two comparisons before it leave only 82 and 83, and 82 has already branched away.
-overlay1_021c5954 0x021c5af4 passed : After the two comparisons before it leave only 82 and 83, and 82 has already branched away.
-overlay1_021db888 0x021dbb70 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
-overlay1_021ddb18 0x021dde04 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
-overlay1_021e084c 0x021e0894 passed : the skill is 29 to 31 at 0x021e0888, and 29 and 30 have left just before, so only 31 comes here
-overlay1_02211554 0x02211624 equal : one standing fighter was found on this side, so its first place is below its end
-overlay1_02211554 0x02211628 taken : one standing fighter was found on this side, so its first place is below its end
-overlay1_02217ce4 0x02217e20 above-2 : the rank of a panel is cut to a byte and never goes past eight, so no bit is lost
-overlay1_02217ce4 0x02217f4c above-2 : the cursor is a signed byte that moves by one, so only a step past its last value loses a bit, and the place compared is never there
-overlay1_02217ce4 0x02218098 above-2 : the rank of a panel is cut to a byte and never goes past eight, so no bit is lost
-overlay1_02217ce4 0x02218164 above-2 : the cursor is a signed byte that moves by one, so only a step past its last value loses a bit, and the place compared is never there
-overlay1_02217ce4 0x022182d4 passed : the tests before leave a single number, the one compared here
 pass_status_gate 0x021bd588 taken : stunned is not zero at 0x021bd54c and 0x0203589c only writes the text buffer
 physical_damage 0x02187370 passed : a number above zero has no sign bit
 physical_damage 0x02187390 passed : the halved gap is above zero, so the attack is above half the defence
@@ -604,6 +593,10 @@ run_loading 0x021c0314 passed : the byte is above 64 and 65 at most, so it is 65
 run_menu_button 0x022185c8 taken : the instruction before it returns on the same flags
 run_skill_formula 0x02188d9c taken : an unsigned half-word never equals minus one
 run_skill_formula 0x02188fe4 taken : an unsigned half-word never equals minus one
+scale_by_resistance 0x021a9ec4 passed : shift only takes 0, 1 or 2
+scale_by_resistance 0x021a9f70 passed : shift only takes 0, 1 or 2
+scale_by_returned_resistance 0x021aa1e0 passed : shift only takes 0, 1 or 2
+scale_by_returned_resistance 0x021aa28c passed : shift only takes 0, 1 or 2
 score_skill 0x02204da0 equal : fifty over the cost, less twice the cost, plus fifty is zero for no cost, and the division gives back fifty when the cost is zero
 settle_battle 0x021ab834 taken : the block is reached only when one of the two sides has forfeited, the first one has not, and nothing is written between the two reads of the second
 settle_battle 0x021abaa8 taken : the two counts are neither below nor above each other, so they are equal
@@ -621,6 +614,8 @@ settle_battle 0x021ac484 taken : the two counts are neither below nor above each
 settle_battle 0x021ac488 taken : the two counts are neither below nor above each other, so they are equal
 settle_battle 0x021ac4f4 taken : the branch that leads here is taken only when the wear of the first side is not above that of the second
 settle_battle 0x021ac4f8 taken : the branch that leads here is taken only when the wear of the first side is not above that of the second
+show_blow_on_target_side 0x021dbb70 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
+show_caster_side_blow_on_target 0x021dde04 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
 sort_candidates 0x02204ac8 equal : the outer loop goes on only below its bound, and nothing changes the rank between its test and this one
 sort_candidates 0x02204acc taken : the outer loop goes on only below its bound, and nothing changes the rank between its test and this one
 sort_slots_down 0x022039bc taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
@@ -642,6 +637,11 @@ step_experience 0x021acf70 equal : the byte was found different from zero just a
 step_experience 0x021acf74 taken : the byte was found different from zero just above, at 0x021acf6c, and an unsigned byte is never below zero
 step_scouting 0x021bed80 equal : both ways that lead here have just loaded one in the register
 step_scouting 0x021bed84 taken : both ways that lead here have just loaded one in the register
+step_target_choice 0x02217e20 above-2 : the rank of a panel is cut to a byte and never goes past eight, so no bit is lost
+step_target_choice 0x02217f4c above-2 : the cursor is a signed byte that moves by one, so only a step past its last value loses a bit, and the place compared is never there
+step_target_choice 0x02218098 above-2 : the rank of a panel is cut to a byte and never goes past eight, so no bit is lost
+step_target_choice 0x02218164 above-2 : the cursor is a signed byte that moves by one, so only a step past its last value loses a bit, and the place compared is never there
+step_target_choice 0x022182d4 passed : the tests before leave a single number, the one compared here
 step_turn 0x021af800 passed : the number is over 151 and at most 152 here, so it is 152
 step_turn 0x021b0dd0 equal : the kind has just been set to damage in the same register, with no call in between
 step_turn 0x021b0dd4 taken : the kind has just been set to damage in the same register, with no call in between

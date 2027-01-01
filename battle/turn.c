@@ -9,7 +9,7 @@
 #include "lib/random.h"
 #include "skill/skill.h"
 
-int overlay1_021bcc64(void)
+int advance_payment(void)
 {
 	switch (battle.payment_step) {
 	case 0:
@@ -108,7 +108,7 @@ void announce_action(int skill, int caster, int aimed)
 	arm9_020677e8(fighters[caster].name, fighters[caster].species, 0);
 	(void)arm9_020677a0(first_slot_of(caster) != battle.first_slot[0]);
 	start_message();
-	battle.messages[0].number = overlay1_021dffa4(skill, caster, aimed);
+	battle.messages[0].number = message_of_skill_use(skill, caster, aimed);
 	if (battle.scouting[side_of(caster)] == SCOUTING_UNDER_WAY)
 		battle.messages[0].number = 0x1cc;
 	(void)arm9_02067994(skill);

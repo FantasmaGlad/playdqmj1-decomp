@@ -60,17 +60,17 @@ static void draw_number(int place)
 
 		if (digit >= NO_DIGIT)
 			continue;
-		overlay1_02211978(palettes[d]);
-		overlay1_02211990(digit + DIGIT_CELLS, column, row,
-				  DRAWN_PRIORITY);
+		set_battle_sprite_palette(palettes[d]);
+		draw_battle_sprite(digit + DIGIT_CELLS, column, row,
+				   DRAWN_PRIORITY);
 		column += DIGIT_WIDTH;
 	}
 	sign = digits[0];
 	if (sign < NO_DIGIT)
 		return;
-	overlay1_02211978(palettes[0]);
-	overlay1_02211990(sign + DIGIT_CELLS, column_of(place), row_of(place),
-			  DRAWN_PRIORITY);
+	set_battle_sprite_palette(palettes[0]);
+	draw_battle_sprite(sign + DIGIT_CELLS, column_of(place), row_of(place),
+			   DRAWN_PRIORITY);
 }
 
 static void step_amount(int place)
@@ -129,7 +129,7 @@ bool no_amount_is_shown(void)
 	return amount_display.count == 0;
 }
 
-void overlay1_021c9b38(void)
+void end_amount_display(void)
 {
 	amount_display.count = 0;
 	for (int i = 0; i < NUMBERS_SHOWN; i++) {

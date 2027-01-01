@@ -84,8 +84,8 @@ static inline void weigh_for_healing(struct healing_choice *best, int slot,
 				     enum healing_tie tie)
 {
 	const struct fighter *fighter = &fighters[slot];
-	bool knows_revival = overlay1_02204430(slot);
-	bool knows_healing = overlay1_022043b0(slot);
+	bool knows_revival = has_revival_skill(slot);
+	bool knows_healing = has_healing_skill(slot);
 	s16 ratio = fighter->hp * 2000 / fighter->max_hp;
 
 	keep_most_hurt(best, slot, ratio, knows_revival, knows_healing, tie);
@@ -95,8 +95,8 @@ static inline void weigh_ratio_first(struct healing_choice *best, int slot)
 {
 	const struct fighter *fighter = &fighters[slot];
 	s16 ratio = fighter->hp * 2000 / fighter->max_hp;
-	bool knows_revival = overlay1_02204430(slot);
-	bool knows_healing = overlay1_022043b0(slot);
+	bool knows_revival = has_revival_skill(slot);
+	bool knows_healing = has_healing_skill(slot);
 
 	keep_most_hurt(best, slot, ratio, knows_revival, knows_healing,
 		       TIE_BY_COIN);

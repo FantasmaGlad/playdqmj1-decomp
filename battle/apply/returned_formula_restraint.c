@@ -33,7 +33,7 @@ void returned_formula_147(void)
 	if (fighters[battle.target].paralysed)
 		clear_hit(battle.caster);
 	else
-		settle_on_caster(overlay1_02186d04(battle.target));
+		settle_on_caster(sleep_takes_hold(battle.target));
 	frame_returned_messages();
 	if (fighters[battle.target].asleep) {
 		battle.messages[0].number = side_with(battle.target) ? 69 : 71;
@@ -52,7 +52,7 @@ void returned_formula_148(void)
 	if (fighters[battle.target].paralysed)
 		clear_hit(battle.caster);
 	else
-		settle_on_caster(overlay1_02186cd0(battle.target));
+		settle_on_caster(paralysis_takes_hold(battle.target));
 	frame_returned_messages();
 	if (fighters[battle.target].paralysed) {
 		battle.messages[0].number = 130;
@@ -82,7 +82,7 @@ void returned_formula_150(void)
 	if (fighters[battle.target].envenomed)
 		clear_hit(battle.caster);
 	else
-		settle_on_caster(overlay1_02186c9c(battle.target));
+		settle_on_caster(poison_takes_hold(battle.target));
 	frame_returned_messages();
 	announce_venom(128);
 }
@@ -94,7 +94,7 @@ void returned_formula_151(void)
 	    fighters[battle.target].paralysed || fighters[battle.target].asleep)
 		clear_hit(battle.caster);
 	else
-		settle_on_caster(overlay1_02186d38(battle.target));
+		settle_on_caster(confusion_takes_hold(battle.target));
 	frame_returned_messages();
 	if (fighters[battle.target].confused) {
 		battle.messages[0].number = 88;

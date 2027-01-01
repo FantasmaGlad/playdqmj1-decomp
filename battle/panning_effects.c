@@ -19,88 +19,88 @@ static inline void strike_with_camera_11(int number, int stream)
 	start_camera_11();
 }
 
-void overlay1_021cf898(void)
+void cast_effect_150_with_side_pan(void)
 {
 	strike_with_camera_11(150, 43);
 }
 
-void overlay1_021cf9f0(void)
+void cast_effect_152(void)
 {
 	strike_at_once(152, 44, 0);
 }
 
-void overlay1_021cfb30(void)
+void cast_effect_152_for_side(void)
 {
-	overlay1_021cf9f0();
+	cast_effect_152();
 }
 
-void overlay1_021cfb3c(void)
+void cast_effect_155(void)
 {
 	strike_at_once(155, 43, 0);
 }
 
-void overlay1_021cfc7c(void)
+void cast_effect_155_with_side_pan(void)
 {
 	strike_with_camera_11(155, 43);
 }
 
-void overlay1_021cfdd4(void)
+void cast_effect_157(void)
 {
 	strike_at_once(157, 44, 0);
 }
 
-void overlay1_021cff14(void)
+void cast_effect_157_for_side(void)
 {
-	overlay1_021cfdd4();
+	cast_effect_157();
 }
 
-void overlay1_021cff20(void)
+void cast_effect_160(void)
 {
 	strike_at_once(160, 43, 0);
 }
 
-void overlay1_021d0060(void)
+void cast_effect_160_with_side_pan(void)
 {
 	strike_with_camera_11(160, 43);
 }
 
-void overlay1_021d01b8(void)
+void cast_effect_162(void)
 {
 	strike_at_once(162, 44, 0);
 }
 
-void overlay1_021d02f8(void)
+void cast_effect_162_for_side(void)
 {
-	overlay1_021d01b8();
+	cast_effect_162();
 }
 
-void overlay1_021d0304(void)
+void cast_effect_165(void)
 {
 	strike_at_once(165, 43, 0);
 }
 
-void overlay1_021d0444(void)
+void cast_effect_165_with_side_pan(void)
 {
 	strike_with_camera_11(165, 43);
 }
 
-void overlay1_021d059c(void)
+void cast_effect_167(void)
 {
 	strike_at_once(167, 44, 0);
 }
 
-void overlay1_021d06dc(void)
+void cast_effect_167_for_side(void)
 {
-	overlay1_021d059c();
+	cast_effect_167();
 }
 
-void overlay1_021d06e8(void)
+void cast_effect_170_past_mark(void)
 {
 	if (runs_past_mark(1))
-		overlay1_021d075c();
+		cast_effect_170();
 }
 
-void overlay1_021d075c(void)
+void cast_effect_170(void)
 {
 	if (!runs_effect(170))
 		return;
@@ -110,22 +110,22 @@ void overlay1_021d075c(void)
 	start_camera_11();
 }
 
-void overlay1_021d08a8(void)
+void cast_effect_135(void)
 {
 	strike_at_once(135, 94, 1);
 }
 
-void overlay1_021d09e8(void)
+void cast_effect_138_after_135(void)
 {
 	sound_and_cast_on_caster(138, 77);
 }
 
-void overlay1_021d0b28(void)
+void cast_effect_171(void)
 {
 	strike_at_once(171, 46, 1);
 }
 
-void overlay1_021d0c68(void)
+void cast_effect_171_for_side(void)
 {
-	overlay1_021d0b28();
+	cast_effect_171();
 }

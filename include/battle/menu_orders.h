@@ -167,9 +167,9 @@ static inline void show_orders_again(void)
 		ordering_member = i;
 		cursor = cursor_for_skill(fighters[i].action);
 		if (cursor == CURSOR_OWN_SIDE || cursor == CURSOR_FOE_SIDE)
-			overlay1_022125a8(i, cursor);
+			start_target_line(i, cursor);
 		else
-			overlay1_022125a8(i, (s8)fighters[i].action_target);
+			start_target_line(i, (s8)fighters[i].action_target);
 		menu_pause = SHORT_PAUSE;
 	}
 	ordering_member = member;
@@ -184,10 +184,10 @@ static inline void scout_aimed_foe(void)
 	battle.scouting_hp[side] = fighters[slot].hp;
 	may_scout = 0;
 	battle_menu_step = MENU_SCOUTING_CHOSEN;
-	overlay1_02217924();
+	hide_commands();
 	for (s8 i = 0; i < battle.count[0]; i++) {
 		if (fighters[i].standing == STANDING_UP)
-			overlay1_022125a8(i, target_cursor);
+			start_target_line(i, target_cursor);
 	}
 }
 

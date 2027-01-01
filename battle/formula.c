@@ -36,7 +36,7 @@ static bool ward_stops_skill(int slot)
 
 static void settle_hit(int slot)
 {
-	if (overlay1_021a66c4(battle.skill, battle.caster, slot))
+	if (is_skill_reflected(battle.skill, battle.caster, slot))
 		hits[slot].reflected = true;
 	if (hits[slot].landed && skill_flags(battle.skill).doubled_by_exposure)
 		double_if_exposed(slot);
@@ -57,7 +57,7 @@ static void stop_target_by_ward(int slot)
 
 static void settle_target_hit(void)
 {
-	if (overlay1_021a66c4(battle.skill, battle.caster, battle.target))
+	if (is_skill_reflected(battle.skill, battle.caster, battle.target))
 		hits[battle.target].reflected = true;
 	if (hits[battle.target].landed &&
 	    skill_flags(battle.skill).doubled_by_exposure)
@@ -141,21 +141,21 @@ void skip_formula(void)
 void run_skill_formula(void)
 {
 	clear_hits();
-	formulas[overlay1_021a7e54(battle.skill).formula]();
-	if (overlay1_021a7e54(battle.skill).unknown_4_0 &&
-	    overlay1_021a7e54(battle.skill).unknown_4_1) {
+	formulas[hit_rule_for_skill(battle.skill).formula]();
+	if (hit_rule_for_skill(battle.skill).unknown_4_0 &&
+	    hit_rule_for_skill(battle.skill).unknown_4_1) {
 		settle_hits();
 	} else {
 		settle_target_hit();
 		cap_target_hit();
 	}
 	if (battle.amount_shown)
-		overlay1_021a60b4(battle.skill);
+		announce_skill_amount(battle.skill);
 }
 
 void run_returned_formula(void)
 {
-	returned_formulas[overlay1_021a7e54(battle.skill).returned_formula]();
+	returned_formulas[hit_rule_for_skill(battle.skill).returned_formula]();
 }
 
 void run_item_formula(void)
@@ -163,5 +163,5 @@ void run_item_formula(void)
 	clear_hits();
 	formulas[hit_rules.items[battle.skill].formula]();
 	if (battle.amount_shown)
-		overlay1_021a60b4(battle.skill);
+		announce_skill_amount(battle.skill);
 }

@@ -21,7 +21,7 @@ static inline void advance_swing(void)
 	}
 }
 
-void overlay1_021c4740(void)
+void step_camera_swing(void)
 {
 	struct vector offset, focus, eye;
 	struct rotation rotation;

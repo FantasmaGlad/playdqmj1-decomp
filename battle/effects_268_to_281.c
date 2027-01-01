@@ -21,7 +21,7 @@ static inline void launch_mirrored(int number, int origin, const u8 *facing)
 	launch(number, from, facing);
 }
 
-void overlay1_021d89a8(void)
+void cast_effect_268_on_mark(void)
 {
 	if (!runs_effect(268))
 		return;
@@ -35,17 +35,17 @@ void overlay1_021d89a8(void)
 	staging.camera_script = 7;
 }
 
-void overlay1_021d8b38(void)
+void cast_effect_270(void)
 {
 	launch_on_mark(270, 45);
 }
 
-void overlay1_021d8cac(void)
+void cast_effect_271(void)
 {
 	launch_on_mark(271, 105);
 }
 
-void overlay1_021d8e20(void)
+void cast_effect_272(void)
 {
 	if (!runs_effect(272))
 		return;
@@ -55,7 +55,7 @@ void overlay1_021d8e20(void)
 	staging.camera_step = 0;
 }
 
-void overlay1_021d8f60(void)
+void cast_effect_273(void)
 {
 	if (!runs_effect(273))
 		return;
@@ -65,7 +65,7 @@ void overlay1_021d8f60(void)
 	staging.camera_step = 0;
 }
 
-void overlay1_021d90ac(void)
+void cast_effect_274(void)
 {
 	if (!runs_effect(274))
 		return;
@@ -75,7 +75,7 @@ void overlay1_021d90ac(void)
 	staging.camera_step = 0;
 }
 
-void overlay1_021d91ec(void)
+void cast_effect_275(void)
 {
 	if (!runs_effect(275))
 		return;
@@ -87,17 +87,17 @@ void overlay1_021d91ec(void)
 	staging.camera_step = 0;
 }
 
-void overlay1_021d9388(void)
+void cast_effect_276(void)
 {
 	strike_on_mark(276, 100);
 }
 
-void overlay1_021d9500(void)
+void cast_effect_277(void)
 {
 	strike_on_mark(277, 101);
 }
 
-void overlay1_021d967c(void)
+void cast_effect_278(void)
 {
 	if (!runs_effect(278))
 		return;
@@ -107,17 +107,17 @@ void overlay1_021d967c(void)
 	staging.camera_step = 0;
 }
 
-void overlay1_021d97c8(void)
+void cast_effect_279(void)
 {
 	strike_at_once(279, 103, 1);
 }
 
-void overlay1_021d990c(void)
+void cast_effect_280(void)
 {
 	strike_at_once(280, 103, 1);
 }
 
-void overlay1_021d9a4c(void)
+void cast_effect_281(void)
 {
 	bool swapped = battle.reactions.unknown_0_7;
 	u8 origin = swapped ? battle.target : battle.caster;

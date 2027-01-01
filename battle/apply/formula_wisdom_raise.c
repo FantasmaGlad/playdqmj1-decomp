@@ -30,5 +30,5 @@ void formula_54(void)
 		finish_announcement();
 		announce_wisdom_return(battle.target);
 	}
-	overlay1_021a6540();
+	pick_next_target();
 }

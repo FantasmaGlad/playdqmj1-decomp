@@ -128,7 +128,7 @@ static inline void show_scouting_caster_side(int end)
 	}
 }
 
-void overlay1_021db888(void)
+void show_blow_on_target_side(void)
 {
 	int end = end_of_side(battle.target);
 
@@ -152,7 +152,7 @@ void overlay1_021db888(void)
 	}
 }
 
-void overlay1_021ddb18(void)
+void show_caster_side_blow_on_target(void)
 {
 	int end = end_of_side(battle.caster);
 

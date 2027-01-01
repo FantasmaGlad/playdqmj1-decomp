@@ -11,7 +11,7 @@
 static inline void strike_caster_by_mark(void)
 {
 	strike_caster();
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }
 
 static inline void strike_side_by_mark(void)
@@ -23,7 +23,7 @@ static inline void strike_side_by_mark(void)
 		if (fighters[slot].standing == STANDING_UP)
 			strike_slot(slot, slot);
 	}
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }
 
 static void strike_by_level_of_target(int slot)
@@ -37,11 +37,11 @@ static void strike_by_level_of_target(int slot)
 	hits[slot].kind = HIT_DAMAGE;
 	amount = tense_power(slot, battle.target, hits[battle.target].amount);
 	hits[slot].amount = amount;
-	amount = overlay1_021aa0b4(battle.skill, battle.target,
-				   hits[slot].amount);
+	amount = scale_by_returned_resistance(battle.skill, battle.target,
+					      hits[slot].amount);
 	hits[slot].amount = amount;
 	land_amount(slot);
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }
 
 void returned_formula_99(void)

@@ -57,7 +57,7 @@ static inline int count_still_hurt(int end)
 	return count;
 }
 
-void overlay1_021ca8c0(void)
+void hurt_target_side(void)
 {
 	int end = end_of_side(battle.target);
 
@@ -73,13 +73,13 @@ void overlay1_021ca8c0(void)
 	}
 }
 
-void overlay1_021cab20(void)
+void return_target_after_miss(void)
 {
 	start_motion(battle.target, MOTION_IDLE);
 	staging.caster_step = 2;
 }
 
-void overlay1_021cab4c(void)
+void hurt_caster(void)
 {
 	switch (staging.caster_step) {
 	case 0:
@@ -96,7 +96,7 @@ void overlay1_021cab4c(void)
 	}
 }
 
-void overlay1_021cac68(void)
+void hurt_target(void)
 {
 	switch (staging.caster_step) {
 	case 0:
@@ -113,17 +113,17 @@ void overlay1_021cac68(void)
 	}
 }
 
-void overlay1_021cad94(void)
+void hide_caster(void)
 {
-	overlay1_021c72e8(battle.caster, 0);
+	set_actor_visible(battle.caster, 0);
 	staging.caster_step = 2;
 }
 
-void overlay1_021cadc0(void)
+void play_caster_poses_4_and_5(void)
 {
 	switch (staging.caster_step) {
 	case 0:
-		overlay1_021c6f04(battle.caster, 4);
+		set_actor_pose(battle.caster, 4);
 		play_sound_effect(144);
 		staging.caster_step = 1;
 		break;
@@ -140,13 +140,13 @@ void overlay1_021cadc0(void)
 	}
 }
 
-void overlay1_021caee8(void)
+void play_caster_poses_8_and_9(void)
 {
 	u8 end = end_of_side(battle.caster);
 
 	switch (staging.caster_step) {
 	case 0:
-		overlay1_021c6f04(battle.caster, 8);
+		set_actor_pose(battle.caster, 8);
 		show_caster_side(end, 0);
 		staging.caster_step = 1;
 		break;

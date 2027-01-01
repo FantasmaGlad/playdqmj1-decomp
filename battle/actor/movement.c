@@ -13,7 +13,7 @@ static inline s32 between(s32 start, s32 end, s32 share)
 	return start + round_fixed((s64)share * (end - start));
 }
 
-void overlay1_021c7008(int slot)
+void slide_actor(int slot)
 {
 	struct actor *actor = &actors[slot];
 	const struct vector *start = &actor->slide_start;
@@ -46,7 +46,7 @@ void start_turn(int slot, s32 angle, s32 length)
 	actor->turn_time = 0;
 }
 
-void overlay1_021c71f0(int slot)
+void turn_actor(int slot)
 {
 	struct actor *actor = &actors[slot];
 	s32 share;

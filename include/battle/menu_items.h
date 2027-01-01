@@ -48,7 +48,7 @@ static inline void run_items(void)
 static inline void run_item_target(void)
 {
 	draw_menu_prompt(-1);
-	if (!overlay1_02217ce4(aims_at_foes))
+	if (!step_target_choice(aims_at_foes))
 		return;
 	if (target_cursor != -1)
 		give_order(chosen_rank);

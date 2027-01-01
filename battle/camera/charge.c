@@ -12,11 +12,11 @@ static inline s32 way_to_target(struct vector *aim)
 	struct vector way;
 	s32 share, heading;
 
-	if (camera_move.travelled >= overlay1_021c7430(battle.caster)) {
+	if (camera_move.travelled >= mark_frame_of_motion_1(battle.caster)) {
 		*aim = to;
 		return 0;
 	}
-	share = overlay1_021c7430(battle.caster);
+	share = mark_frame_of_motion_1(battle.caster);
 	share = divide_fixed(camera_move.unknown_14c, share);
 	way = subtract(&to, &from);
 	heading = angle_of(way.x, way.z);
@@ -50,7 +50,7 @@ static inline struct vector charge_step(const struct vector *eye,
 {
 	struct by_size shares = size_charge_shares;
 	int size = species_of(fighters[battle.target].species)->size;
-	s32 length = overlay1_021c7430(battle.caster);
+	s32 length = mark_frame_of_motion_1(battle.caster);
 	s32 share = divide_fixed(camera_move.unknown_14c, length);
 	struct vector way = subtract(aim, eye);
 
@@ -58,7 +58,7 @@ static inline struct vector charge_step(const struct vector *eye,
 	return scale(&way, share);
 }
 
-void overlay1_021c48c8(void)
+void step_camera_charge(void)
 {
 	struct vector aim, eye, offset, step, home;
 	s32 heading;
@@ -75,7 +75,7 @@ void overlay1_021c48c8(void)
 	home = actors[battle.caster].position;
 	eye = add(&home, &offset);
 	step = charge_step(&eye, &aim);
-	if (camera_move.unknown_14c < overlay1_021c7430(battle.caster))
+	if (camera_move.unknown_14c < mark_frame_of_motion_1(battle.caster))
 		camera_move.unknown_14c += 0x1000;
 	eye = add(&eye, &step);
 	show_view(&eye, &aim);

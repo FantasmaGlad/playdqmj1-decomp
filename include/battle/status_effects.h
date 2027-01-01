@@ -26,7 +26,7 @@ FIELD_AT(struct status_effects, confusion_heard, 0x98);
 
 extern struct status_effects status_effects;
 
-void overlay1_021c87c8(void);
+void clear_status_effects(void);
 void update_status_effects(void);
 
 #endif

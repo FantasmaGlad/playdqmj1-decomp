@@ -34,7 +34,7 @@ static bool target_is_shielded(u32 skill, int target)
 	       fighters[target].shrouded;
 }
 
-bool overlay1_021a66c4(u32 skill, int caster, int target)
+bool is_skill_reflected(u32 skill, int caster, int target)
 {
 	int side = side_of(target);
 	int guard = target;

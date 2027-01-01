@@ -60,7 +60,7 @@ void formula_42(void)
 		finish_announcement();
 		announce_return_to_none();
 	}
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 void formula_43(void)
@@ -112,5 +112,5 @@ void formula_44(void)
 		finish_announcement();
 		announce_return_to_none();
 	}
-	overlay1_021a6540();
+	pick_next_target();
 }

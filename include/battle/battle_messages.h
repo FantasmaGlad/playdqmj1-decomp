@@ -30,9 +30,9 @@ void arm9_020363a8(int column);
 void arm9_020363c4(int column);
 void arm9_020363e0(int column);
 int arm9_02046ff0(u8 *to, const u8 *from);
-int overlay1_021dffa4(int skill, int caster, int aimed);
-int overlay1_021e05f4(int skill, int unused, int target);
-int overlay1_021e084c(int skill, int target, int count);
+int message_of_skill_use(int skill, int caster, int aimed);
+int message_of_skill_effect(int skill, int unused, int target);
+int message_of_falls(int skill, int target, int count);
 
 static inline void show_text(int number)
 {

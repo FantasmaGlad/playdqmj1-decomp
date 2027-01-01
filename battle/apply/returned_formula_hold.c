@@ -30,7 +30,7 @@ static void drain_target_mp(void)
 void returned_formula_152(void)
 {
 	clear_hit(battle.caster);
-	if (overlay1_02186c40(battle.target)) {
+	if (mp_loss_takes_hold(battle.target)) {
 		drain_target_mp();
 		return;
 	}
@@ -43,7 +43,7 @@ void returned_formula_153(void)
 {
 	clear_hit(battle.caster);
 	settle_on_caster(free_and_unpinned(battle.target) &&
-			 overlay1_02187030(battle.target));
+			 pin_or_stun_takes_hold(battle.target));
 	frame_returned_messages();
 	if (fighters[battle.target].stunned == 2) {
 		battle.messages[0].number = 172;
@@ -76,7 +76,7 @@ void returned_formula_159(void)
 {
 	clear_hit(battle.caster);
 	hits[battle.caster].kind = HIT_EFFECT;
-	if (overlay1_02186ae8(battle.target))
+	if (current_skill_takes_hold(battle.target))
 		hits[battle.caster].landed = true;
 	else
 		hits[battle.caster].landed = false;

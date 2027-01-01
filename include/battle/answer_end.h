@@ -67,7 +67,7 @@ static inline void restore_result_of_skill(void)
 	case 166 ... 168:
 	case 175:
 	case 176:
-		overlay1_021a6540();
+		pick_next_target();
 		break;
 	}
 }
@@ -108,7 +108,7 @@ static inline void drain_mp(void)
 static inline void drain_mp_with_skill(void)
 {
 	if (battle.skill == 63 || battle.skill == 159) {
-		if (!overlay1_021c84b4() || !amounts_are_over())
+		if (!both_motions_are_over() || !amounts_are_over())
 			return;
 		drain_mp();
 	}

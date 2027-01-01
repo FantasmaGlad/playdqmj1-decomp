@@ -8,9 +8,9 @@ extern struct sprite battle_sprite;
 extern const void *battle_sprite_file;
 extern const u8 battle_sprite_path[];
 
-const void *overlay1_022118a0(int part);
-void overlay1_0221190c(int unused);
-void overlay1_02211978(u8 palette);
-void overlay1_02211990(u8 cell, int x, int y, int priority);
+const void *battle_sprite_part(int part);
+void start_battle_sprite(int unused);
+void set_battle_sprite_palette(u8 palette);
+void draw_battle_sprite(u8 cell, int x, int y, int priority);
 
 #endif

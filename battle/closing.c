@@ -48,12 +48,12 @@ static void fade_battle_out(u32 level)
 		remove_scouting_glows();
 		battle_fade--;
 	} else {
-		overlay1_022124d4();
+		clear_target_lines();
 		draw_status_panels();
 		battle.spoils_step = SPOILS_STEP_RESULT;
-		overlay1_021ab0bc();
+		record_battle_outcome();
 	}
-	overlay1_021dff8c(level | level << 5 | level << 10);
+	set_ground_color(level | level << 5 | level << 10);
 }
 
 static void count_spoils(void)
@@ -107,7 +107,7 @@ static void hold_winning_pose(void)
 	int slot = winning_master();
 
 	if (slot != NO_SLOT && motion_is_over(&actors[slot].model))
-		overlay1_021c6f04(slot, 2);
+		set_actor_pose(slot, 2);
 }
 
 static void collect_gold(void)

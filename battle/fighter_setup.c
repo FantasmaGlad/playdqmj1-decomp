@@ -44,7 +44,7 @@ static inline bool serves_in_battle(u32 skill)
 	       skill_place(skill) == SKILL_ANYWHERE;
 }
 
-void overlay1_021c2548(u16 slot)
+void draw_opening_skill(u16 slot)
 {
 	struct fighter *fighter = &fighters[slot];
 	int count = count_first_skills(fighter);
@@ -61,7 +61,7 @@ void overlay1_021c2548(u16 slot)
 	}
 }
 
-void overlay1_021c2624(u16 slot)
+void keep_base_statistics(u16 slot)
 {
 	const struct fighter *fighter = &fighters[slot];
 	struct statistics *kept = &base_stats[slot];
@@ -85,7 +85,7 @@ u8 wit_of_wisdom(u16 wisdom)
 	return wisdom > 20;
 }
 
-u8 overlay1_021c2918(u16 wisdom)
+u8 instinct_of_wisdom(u16 wisdom)
 {
 	if (wisdom > 690)
 		return 2;
@@ -122,7 +122,7 @@ void overlay1_021c2cb8(u8 slot, u8 unused)
 	arm9_0205c444(-1, fighter->name, fighter->species, fighter->gender);
 }
 
-void overlay1_021c2cf4(u8 slot)
+void read_attack_views(u8 slot)
 {
 	struct fighter *fighter = &fighters[slot];
 	u8 flags = species_of(fighter->species)->unknown_54;

@@ -42,14 +42,14 @@ int cursor_for_item(int item)
 
 static int x_from_panel(void)
 {
-	const struct touch *touch = overlay1_02215c74();
+	const struct touch *touch = current_touch_point();
 
 	return touch->x - ((current_panel->x >> 8) + PANEL_CENTER);
 }
 
 static int y_from_panel(void)
 {
-	const struct touch *touch = overlay1_02215c74();
+	const struct touch *touch = current_touch_point();
 
 	return touch->y - ((current_panel->y >> 8) + PANEL_CENTER);
 }
@@ -85,7 +85,7 @@ static bool is_foe_standing(int cursor)
 static inline void touch_target(s8 cursor, int side)
 {
 	if (cursor == target_cursor) {
-		if (overlay1_02215c60() == TOUCH_STARTED)
+		if (current_touch_state() == TOUCH_STARTED)
 			menu_pad->pressed = KEY_A;
 	} else if (side == 0 || is_foe_standing(cursor)) {
 		target_cursor = cursor;
@@ -112,10 +112,10 @@ static inline void follow_touch(s8 first, int side)
 {
 	volatile int is_touched;
 
-	if (overlay1_02215c60() == TOUCH_STARTED ||
-	    overlay1_02215c60() == TOUCH_3)
+	if (current_touch_state() == TOUCH_STARTED ||
+	    current_touch_state() == TOUCH_3)
 		is_touched = touch_side(first, side);
-	if (overlay1_02215c60() == TOUCH_STARTED && !is_touched)
+	if (current_touch_state() == TOUCH_STARTED && !is_touched)
 		menu_pad->pressed = KEY_B;
 }
 
@@ -133,23 +133,23 @@ static inline void step_to_foe(int step, int edge, int other_end)
 
 static void move_among_foes(void)
 {
-	if (overlay1_02215c50()->repeated & KEY_UP)
+	if (current_menu_pad()->repeated & KEY_UP)
 		step_to_foe(-1, CURSOR_FOE_FIRST - 1,
 			    battle.count[1] + CURSOR_FOE_FIRST - 1);
-	if (overlay1_02215c50()->repeated & KEY_DOWN)
+	if (current_menu_pad()->repeated & KEY_DOWN)
 		step_to_foe(1, battle.count[1] + CURSOR_FOE_FIRST,
 			    CURSOR_FOE_FIRST);
 }
 
 static void move_among_own(void)
 {
-	if (overlay1_02215c50()->repeated & KEY_UP) {
+	if (current_menu_pad()->repeated & KEY_UP) {
 		target_cursor--;
 		if (target_cursor == -1)
 			target_cursor = battle.count[0] - 1;
 		play_sound_effect(EFFECT_MOVED);
 	}
-	if (overlay1_02215c50()->repeated & KEY_DOWN) {
+	if (current_menu_pad()->repeated & KEY_DOWN) {
 		target_cursor++;
 		if (target_cursor == battle.count[0])
 			target_cursor = CURSOR_OWN_FIRST;
@@ -201,7 +201,7 @@ static bool confirm_target(int kind)
 	return true;
 }
 
-bool overlay1_02217ce4(u8 aim)
+bool step_target_choice(u8 aim)
 {
 	u8 rank = aim - 1;
 
@@ -213,9 +213,9 @@ bool overlay1_02217ce4(u8 aim)
 		move_among_own();
 	}
 	draw_target_cursor();
-	if (overlay1_02215c50()->pressed & (KEY_A | KEY_L))
+	if (current_menu_pad()->pressed & (KEY_A | KEY_L))
 		return confirm_target(aim);
-	if (!(overlay1_02215c50()->pressed & KEY_B))
+	if (!(current_menu_pad()->pressed & KEY_B))
 		return false;
 	target_cursor = NO_TARGET;
 	play_sound_effect(EFFECT_REFUSED);

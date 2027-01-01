@@ -2,7 +2,7 @@
 #include "graphics/model.h"
 #include "nintendo/math.h"
 
-void overlay1_021c622c(struct vector *to, struct model *model)
+void locate_model_face(struct vector *to, struct model *model)
 {
 	struct vector offset = face_view_offset;
 	struct vector turned;
@@ -14,7 +14,7 @@ void overlay1_021c622c(struct vector *to, struct model *model)
 	*to = add(&turned, &model->head);
 }
 
-bool overlay1_021c6480(struct model *model, struct vector *to)
+bool locate_model_joint(struct model *model, struct vector *to)
 {
 	struct vector joint;
 	struct rotation rotation;

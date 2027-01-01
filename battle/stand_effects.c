@@ -22,7 +22,7 @@ static inline void attach_on_target(int number)
 static inline void launch_near_end(int number, int stream)
 {
 	s32 frame = actors[battle.caster].model.animation->frame;
-	s32 length = overlay1_021c74a8(battle.caster);
+	s32 length = mark_frame_of_motion_3(battle.caster);
 
 	switch (staging.effect_step) {
 	case 0:
@@ -51,7 +51,7 @@ static inline void launch_near_end(int number, int stream)
 static inline void place_near_end(int number, int stream)
 {
 	s32 frame = actors[battle.caster].model.animation->frame;
-	s32 length = overlay1_021c74a8(battle.caster);
+	s32 length = mark_frame_of_motion_3(battle.caster);
 
 	switch (staging.effect_step) {
 	case 0:
@@ -80,7 +80,7 @@ static inline void place_near_end(int number, int stream)
 static inline void attach_near_end(int number, int stream)
 {
 	s32 frame = actors[battle.caster].model.animation->frame;
-	s32 length = overlay1_021c74a8(battle.caster);
+	s32 length = mark_frame_of_motion_3(battle.caster);
 
 	switch (staging.effect_step) {
 	case 0:
@@ -106,107 +106,107 @@ static inline void attach_near_end(int number, int stream)
 	}
 }
 
-void overlay1_021d51d0(void)
+void cast_effect_21(void)
 {
 	launch_near_end(21, 118);
 }
 
-void overlay1_021d5350(void)
+void cast_effect_22(void)
 {
 	launch_near_end(22, 119);
 }
 
-void overlay1_021d54d0(void)
+void cast_effect_23(void)
 {
 	place_near_end(23, 126);
 }
 
-void overlay1_021d5628(void)
+void cast_effect_24(void)
 {
 	launch_near_end(24, 126);
 }
 
-void overlay1_021d57a8(void)
+void cast_effect_25(void)
 {
 	launch_near_end(25, 127);
 }
 
-void overlay1_021d5928(void)
+void cast_effect_30(void)
 {
 	place_near_end(30, 120);
 }
 
-void overlay1_021d5a80(void)
+void cast_effect_31(void)
 {
 	launch_near_end(31, 120);
 }
 
-void overlay1_021d5c00(void)
+void cast_effect_32(void)
 {
 	launch_near_end(32, 121);
 }
 
-void overlay1_021d5d80(void)
+void cast_effect_33(void)
 {
 	attach_near_end(33, 128);
 }
 
-void overlay1_021d5f04(void)
+void cast_effect_34(void)
 {
 	launch_near_end(34, 128);
 }
 
-void overlay1_021d6084(void)
+void cast_effect_35(void)
 {
 	launch_near_end(35, 128);
 }
 
-void overlay1_021d6204(void)
+void cast_effect_40(void)
 {
 	attach_near_end(40, 116);
 }
 
-void overlay1_021d6524(void)
+void cast_effect_42(void)
 {
 	launch_near_end(42, 117);
 }
 
-void overlay1_021d66a4(void)
+void cast_effect_43(void)
 {
 	attach_near_end(43, 124);
 }
 
-void overlay1_021d6828(void)
+void cast_effect_44(void)
 {
 	launch_near_end(44, 124);
 }
 
-void overlay1_021d69a8(void)
+void cast_effect_45(void)
 {
 	launch_near_end(45, 125);
 }
 
-void overlay1_021d6b28(void)
+void cast_effect_50(void)
 {
 	attach_near_end(50, 114);
 }
 
-void overlay1_021d6e34(void)
+void cast_effect_52(void)
 {
 	launch_near_end(52, 115);
 }
 
-void overlay1_021d6fb4(void)
+void cast_effect_53(void)
 {
 	place_near_end(53, 122);
 }
 
-void overlay1_021d710c(void)
+void cast_effect_54(void)
 {
 	launch_near_end(54, 122);
 }
 
-void overlay1_021d728c(void)
+void cast_effect_55(void)
 {
 	launch_near_end(55, 123);
 }

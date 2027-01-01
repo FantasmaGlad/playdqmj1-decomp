@@ -32,7 +32,7 @@ static inline void cast_by_caster(void)
 			play_sound_stream(80);
 		model = &actors[battle.target].model;
 		keep_handle(arm9_020380a8(228, model, 1));
-		overlay1_021c62b8();
+		start_camera_bob();
 	} else if (battle.skill == 105) {
 		play_sound_stream(81);
 		model = &actors[battle.target].model;
@@ -48,10 +48,10 @@ static inline void cast_by_caster(void)
 	staging.effect_step = 2;
 }
 
-void overlay1_021d40f0(void)
+void cast_effect_227_or_228(void)
 {
 	s32 frame = actors[battle.caster].model.animation->frame;
-	s32 length = overlay1_021c7430(battle.caster);
+	s32 length = mark_frame_of_motion_1(battle.caster);
 
 	if (battle.skill == 233)
 		length = actors[battle.caster]
@@ -60,9 +60,9 @@ void overlay1_021d40f0(void)
 			 1;
 	switch (staging.effect_step) {
 	case 0:
-		overlay1_021dfb34();
-		overlay1_021c7ab4(227, 0);
-		overlay1_021c7ab4(228, 0);
+		restore_effect_memory();
+		load_effect_file(227, 0);
+		load_effect_file(228, 0);
 		staging.effect_step = 1;
 		break;
 	case 1:
@@ -77,13 +77,13 @@ void overlay1_021d40f0(void)
 		await_effect();
 		break;
 	case 3:
-		overlay1_021c7ae8(228);
+		release_effect_file(228);
 		unload_effect(227);
 		break;
 	}
 }
 
-void overlay1_021d46b0(void)
+void cast_effect_240(void)
 {
 	switch (staging.effect_step) {
 	case 0:
@@ -104,10 +104,10 @@ void overlay1_021d46b0(void)
 	}
 }
 
-void overlay1_021d5078(void)
+void cast_effect_20(void)
 {
 	s32 frame = actors[battle.caster].model.animation->frame;
-	s32 length = overlay1_021c74a8(battle.caster);
+	s32 length = mark_frame_of_motion_3(battle.caster);
 
 	switch (staging.effect_step) {
 	case 0:

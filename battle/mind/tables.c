@@ -12,7 +12,7 @@ bool load_ai_tables(int heap)
 	       mind_tables.known_conditions;
 }
 
-bool overlay1_02204508(int heap)
+bool release_ai_tables(int heap)
 {
 	bool loaded = mind_tables.rules || mind_tables.groups ||
 		      mind_tables.scores || mind_tables.known_conditions;

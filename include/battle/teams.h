@@ -95,28 +95,28 @@ struct battle_request *arm9_02054368(void);
 void arm9_02054a70(void);
 void arm9_02054b0c(u8 side, u8 *name);
 void arm9_02043d8c(int bank, int table, int entry, u8 *to);
-void overlay1_021c0854(int slot, int suffix);
-void overlay1_021c2548(u16 slot);
-void overlay1_021c2680(u8 slot, u8 level);
+void set_foe_name_suffix(int slot, int suffix);
+void draw_opening_skill(u16 slot);
+void count_level_gains(u8 slot, u8 level);
 u8 wit_of_wisdom(u16 wisdom);
-u8 overlay1_021c2918(u16 wisdom);
+u8 instinct_of_wisdom(u16 wisdom);
 void read_fighter_traits(u8 slot);
 void overlay1_021c2cb8(u8 slot, u8 unused);
-void overlay1_021c2cf4(u8 slot);
-void overlay1_021c2d6c(void);
-u16 overlay1_021dfab8(void);
+void read_attack_views(u8 slot);
+void record_party_bests(void);
+u16 draw_random_species(void);
 bool overlay1_021dfb54(void);
 void *arm9_02068478(int heap, const u8 *path, const u8 **const *tables,
 		    const u16 *counts, int count);
 u8 *arm9_0206850c(u8 *path, const u8 *name);
 bool arm9_02068540(int heap, void **file);
 int item_use_message(int item);
-int overlay1_021e0bf8(void);
-bool overlay1_021e0c00(void);
-bool overlay1_021e0c5c(void);
-u32 overlay1_021e0cec(u16 encounter);
+int message_of_item_falls(void);
+bool load_battle_texts(void);
+bool release_battle_texts(void);
+u32 species_of_encounter(u16 encounter);
 void load_enemy(u8 slot, u16 foe);
-const struct trainer *overlay1_021e143c(u16 trainer);
+const struct trainer *find_trainer(u16 trainer);
 
 static inline bool are_foes_drawn(void)
 {

@@ -26,7 +26,7 @@ int item_use_message(int item)
 	}
 }
 
-int overlay1_021e0bf8(void)
+int message_of_item_falls(void)
 {
 	return 0;
 }

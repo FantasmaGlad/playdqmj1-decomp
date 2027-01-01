@@ -30,7 +30,7 @@ static inline void repeat_action(void)
 	if (staging.running)
 		return;
 	fighter->actions_taken++;
-	overlay1_02204aac(battle.caster);
+	choose_skill_again(battle.caster);
 	pick_target(battle.caster);
 	battle.action_step = 0;
 	battle.opening_step = 0;
@@ -38,7 +38,7 @@ static inline void repeat_action(void)
 
 static inline void clear_panels(int slot)
 {
-	clear_status_panels((s8)slot);
+	clear_slot_lines((s8)slot);
 	draw_status_panels();
 }
 

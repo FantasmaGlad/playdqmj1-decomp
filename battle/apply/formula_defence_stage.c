@@ -74,7 +74,7 @@ void formula_46(void)
 		finish_announcement();
 		announce_raised_defence_back_to_none(battle.target);
 	}
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 void formula_47(void)
@@ -127,5 +127,5 @@ void formula_48(void)
 		finish_announcement();
 		announce_defence_back_to_none();
 	}
-	overlay1_021a6540();
+	pick_next_target();
 }

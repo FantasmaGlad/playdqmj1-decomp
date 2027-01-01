@@ -41,16 +41,16 @@ static inline void await_orders(void)
 		draw_status_panels();
 	if (battle.phase != PHASE_ORDERS || battle.mode == BATTLE_WIFI_A)
 		return;
-	overlay1_0221778c();
+	clear_menu_panel();
 	clear_menu_message();
 	allow_commands();
 	command_cursor = 0;
 	play_sound_effect(SOUND_ACCEPTED);
 	battle_menu_step = MENU_COMMANDS;
-	overlay1_022124d4();
+	clear_target_lines();
 	overlay1_02220be8 = 0;
 	draw_commands();
-	overlay1_022138f8(-1);
+	draw_command_message(-1);
 }
 
 static inline void show_wait(void)
@@ -63,7 +63,7 @@ static inline void show_wait(void)
 
 static inline void draw_question_box(s16 part)
 {
-	const u16 *parts = overlay1_02212d60(COMMAND_FILE);
+	const u16 *parts = menu_file_part(COMMAND_FILE);
 
 	arm9_02053674(parts, 11, 12, part, menu_maps[2], KEEPS_PALETTE);
 }
@@ -73,9 +73,9 @@ static inline void choose_fight(void)
 	battle_menu_step = MENU_ORDERS_GIVEN;
 	close_commands_but_tactics();
 	draw_status_panels();
-	overlay1_02217924();
+	hide_commands();
 	if (battle.mode == BATTLE_WIFI_SYNCED)
-		overlay1_02217718();
+		draw_wait_panel();
 }
 
 static inline void choose_skills(void)
@@ -103,7 +103,7 @@ static inline void choose_scouting(void)
 		return;
 	}
 	overlay1_02220be8 = 1;
-	overlay1_022124d4();
+	clear_target_lines();
 	battle_menu_step = MENU_SCOUTING;
 	forget_master_item();
 }
@@ -133,9 +133,9 @@ static inline void choose_command_5(void)
 		return;
 	}
 	close_commands_but_tactics();
-	overlay1_022124d4();
+	clear_target_lines();
 	battle_menu_step = MENU_COMMAND_5_GIVEN;
-	overlay1_02217924();
+	hide_commands();
 	forget_master_item();
 }
 

@@ -1,7 +1,7 @@
 #include "battle/menu.h"
 #include "battle/order.h"
 
-u8 overlay1_02215b50(void)
+u8 current_menu_step(void)
 {
 	return battle_menu_step;
 }
@@ -11,7 +11,7 @@ u16 *menu_map(int rank)
 	return menu_maps[rank];
 }
 
-void overlay1_022183ec(void)
+void enable_scouting(void)
 {
 	may_scout = 1;
 }

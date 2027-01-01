@@ -28,7 +28,7 @@ void formula_58(void)
 	if (fighters[battle.target].paralysed)
 		clear_hit(battle.target);
 	else
-		settle_on_target(overlay1_02186d04(battle.target));
+		settle_on_target(sleep_takes_hold(battle.target));
 	frame_returned_messages();
 	if (fighters[battle.target].asleep)
 		announce_over_side(71, 69, 67);
@@ -39,7 +39,7 @@ void formula_58(void)
 void formula_59(void)
 {
 	formula_58();
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 void formula_61(void)
@@ -55,7 +55,7 @@ void formula_61(void)
 void formula_62(void)
 {
 	formula_61();
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 void returned_formula_58(void)
@@ -64,7 +64,7 @@ void returned_formula_58(void)
 	if (fighters[battle.target].paralysed)
 		clear_hit(battle.caster);
 	else
-		settle_on_caster(overlay1_02186d04(battle.target));
+		settle_on_caster(sleep_takes_hold(battle.target));
 	frame_returned_messages();
 	if (fighters[battle.target].asleep)
 		announce_over_side(71, 69, 67);

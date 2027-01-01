@@ -138,7 +138,7 @@ static inline void return_to_action(void)
 		clear_fallen(battle.caster);
 		fighter->defeated = true;
 		show_fallen_caster();
-		number = overlay1_021e084c(battle.skill, battle.caster, 1);
+		number = message_of_falls(battle.skill, battle.caster, 1);
 		show_text(number);
 	}
 	battle.blow_step = 6;

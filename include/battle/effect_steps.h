@@ -13,8 +13,8 @@
 
 static inline void load_effect(int number)
 {
-	overlay1_021dfb34();
-	overlay1_021c7ab4(number, 0);
+	restore_effect_memory();
+	load_effect_file(number, 0);
 	staging.effect_step = 1;
 }
 
@@ -26,7 +26,7 @@ static inline void await_effect(void)
 
 static inline void unload_effect(int number)
 {
-	overlay1_021c7ae8(number);
+	release_effect_file(number);
 	staging.effect_step = 4;
 }
 
@@ -52,7 +52,7 @@ static inline bool runs_effect(int number)
 static inline bool runs_past_mark(int mark)
 {
 	if (!actors[battle.caster].marks_reached[mark]) {
-		overlay1_021cbaf8();
+		cast_effects_10_11();
 		if (staging.effect_step > 1)
 			staging.effect_step = 2;
 		return false;
@@ -166,7 +166,7 @@ static inline void strike_at_once(int number, int stream, int unknown_2)
 static inline void strike_near_end(int number, int stream, int unknown_2)
 {
 	s32 frame = actors[battle.caster].model.animation->frame;
-	s32 length = overlay1_021c7430(battle.caster);
+	s32 length = mark_frame_of_motion_1(battle.caster);
 
 	switch (staging.effect_step) {
 	case 0:

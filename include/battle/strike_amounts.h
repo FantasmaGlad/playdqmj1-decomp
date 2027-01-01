@@ -13,7 +13,7 @@ static inline void show_amount(int slot)
 
 	if (hits[slot].kind == HIT_DEATH)
 		return;
-	heals = overlay1_021a64f0((u8)slot);
+	heals = is_healing_hit((u8)slot);
 	queue_skill_amount(slot, hits[slot].amount, heals);
 }
 
@@ -23,7 +23,7 @@ static inline void show_amount_on_guard(const u8 *aimed, int slot)
 
 	if (hits[slot].kind == HIT_DEATH)
 		return;
-	heals = overlay1_021a64f0((u8)slot);
+	heals = is_healing_hit((u8)slot);
 	queue_skill_amount(battle.interceptors[side_of(*aimed)].slot,
 			   hits[slot].amount, heals);
 }
@@ -41,7 +41,7 @@ static inline void show_amount_of_target(void)
 
 static inline bool goes_back(int slot)
 {
-	return overlay1_021a66c4(battle.skill, battle.caster, (u8)slot);
+	return is_skill_reflected(battle.skill, battle.caster, (u8)slot);
 }
 
 #endif

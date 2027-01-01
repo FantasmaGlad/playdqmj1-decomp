@@ -24,13 +24,13 @@ static inline void accept_tactic(void)
 	play_sound_effect(SOUND_ACCEPTED);
 	close_choices();
 	if (chosen_rank == TACTIC_MANUAL) {
-		overlay1_02217924();
+		hide_commands();
 		battle_menu_step = MENU_SHEET_OPENING;
 		play_sound_effect(SOUND_ACCEPTED);
 		return;
 	}
 	give_order(chosen_rank);
-	clear_status_panels(ordering_member);
+	clear_slot_lines(ordering_member);
 	draw_status_panels();
 	ask_next_tactic();
 }

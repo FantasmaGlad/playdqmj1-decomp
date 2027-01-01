@@ -26,13 +26,13 @@ static inline void load_effect_pair(int first, int second)
 {
 	switch (staging.unknown_1c) {
 	case 0:
-		overlay1_021dfb34();
-		overlay1_021c7ab4(first, 0);
+		restore_effect_memory();
+		load_effect_file(first, 0);
 		staging.unknown_1c++;
 		break;
 	case 1:
 		arm9_02037e40(first);
-		overlay1_021c7ab4(second, 0);
+		load_effect_file(second, 0);
 		staging.effect_step = 1;
 		break;
 	}
@@ -55,13 +55,13 @@ static inline void cast_pair_on_caster(int first, int second, int stream)
 		await_effect();
 		break;
 	case 3:
-		overlay1_021c7ae8(second);
+		release_effect_file(second);
 		unload_effect(first);
 		break;
 	}
 }
 
-void overlay1_021ce670(void)
+void cast_effect_132_on_target(void)
 {
 	if (!runs_effect(132))
 		return;
@@ -71,39 +71,39 @@ void overlay1_021ce670(void)
 	staging.effect_step = 2;
 }
 
-void overlay1_021ce7b8(void)
+void cast_effect_131_on_side(void)
 {
 	strike_side_at_once(131, 36);
 }
 
-void overlay1_021ce930(void)
+void cast_effect_132_on_side(void)
 {
 	strike_side_at_once(132, 37);
 }
 
-void overlay1_021ceaa8(void)
+void cast_effects_135_136_past_mark(void)
 {
 	if (runs_past_mark(1))
-		overlay1_021ceb1c();
+		cast_effects_135_136();
 }
 
-void overlay1_021ceb1c(void)
+void cast_effects_135_136(void)
 {
 	cast_pair_on_caster(135, 136, 38);
 }
 
-void overlay1_021ced20(void)
+void cast_effects_135_137_past_mark(void)
 {
 	if (runs_past_mark(1))
-		overlay1_021ced94();
+		cast_effects_135_137();
 }
 
-void overlay1_021ced94(void)
+void cast_effects_135_137(void)
 {
 	cast_pair_on_caster(135, 137, 39);
 }
 
-void overlay1_021cef98(void)
+void cast_effect_138_on_target(void)
 {
 	switch (staging.effect_step) {
 	case 0:
@@ -124,40 +124,40 @@ void overlay1_021cef98(void)
 	}
 }
 
-void overlay1_021cf0d8(void)
+void cast_effect_138_on_caster(void)
 {
 	sound_and_cast_on_caster(138, 77);
 }
 
-void overlay1_021cf218(void)
+void cast_effect_140(void)
 {
 	strike_at_once(140, 40, 0);
 }
 
-void overlay1_021cf358(void)
+void cast_effect_141(void)
 {
 	strike_at_once(141, 41, 0);
 }
 
-void overlay1_021cf498(void)
+void cast_effect_141_or_132(void)
 {
 	if (hits[battle.target].kind == HIT_REVIVAL)
-		overlay1_021cf358();
+		cast_effect_141();
 	else
-		overlay1_021ce670();
+		cast_effect_132_on_target();
 }
 
-void overlay1_021cf4d8(void)
+void cast_effect_145(void)
 {
 	strike_at_once(145, 42, 1);
 }
 
-void overlay1_021cf618(void)
+void cast_effect_146(void)
 {
 	strike_at_once(146, 42, 1);
 }
 
-void overlay1_021cf758(void)
+void cast_effect_150(void)
 {
 	strike_at_once(150, 43, 0);
 }

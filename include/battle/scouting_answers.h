@@ -66,7 +66,7 @@ static inline void decide_scouting(int side, int master)
 	battle.scouting_step = succeeds ? 2 : 6;
 	play_sound_effect(10);
 	remove_scouting_glows();
-	overlay1_021c7680(&actors[master].model, 6, 0);
+	set_model_pose(&actors[master].model, 6, 0);
 	move_battle_camera(6, battle.scouting_targets[side]);
 }
 
@@ -74,7 +74,7 @@ static inline void await_strikes(int side, int master)
 {
 	if (battle.scouting[side] != SCOUTING_UNDER_WAY)
 		battle.scouting_step = 10;
-	else if (overlay1_021c857c() && overlay1_021c86a4())
+	else if (is_caster_at_rest() && is_target_at_rest())
 		decide_scouting(side, master);
 }
 
@@ -86,8 +86,8 @@ static inline void announce_answer(int side)
 	name_side_in_message(battle.scouting_targets[side]);
 	slot = battle.scouting_targets[side];
 	if (fighters[slot].standing == STANDING_FALLEN) {
-		overlay1_021c6f04(slot, 0);
-		overlay1_021c72e8(battle.scouting_targets[side], 1);
+		set_actor_pose(slot, 0);
+		set_actor_visible(battle.scouting_targets[side], 1);
 		open_battle_message(1, 2, 0x1c6, 2);
 	} else {
 		name_fighter_in_message(0, master_against(slot));
@@ -117,7 +117,7 @@ static inline void await_answer(int side, u8 master, bool succeeds)
 			skip_actions_of_other_side(side);
 		battle.scouting_step = succeeds ? 3 : 7;
 	}
-	overlay1_021dff8c(level | level << 5 | level << 10);
+	set_ground_color(level | level << 5 | level << 10);
 }
 
 static inline void announce_success(int side)
@@ -145,7 +145,7 @@ static inline u8 dismiss_others(int side, u8 *first)
 		    fighters[slot].standing != STANDING_UP)
 			continue;
 		fighters[slot].standing = STANDING_GONE;
-		overlay1_021c72e8(slot, 0);
+		set_actor_visible(slot, 0);
 		count++;
 		if (*first == NO_SLOT)
 			*first = slot;

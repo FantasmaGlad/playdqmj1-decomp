@@ -1,10 +1,10 @@
 clang battle/aim_action.c drain_side core.DivideZero 1 : the original divides without a test too, by the number of amounts that are not zero: with fighters counted and no such amount, the quotient only chooses the message 25, and with no fighter counted it is not used
-clang battle/battle_loop.c overlay1_021df7cc core.FixedAddressDereference 1 : the control register of the main screen has a fixed address on the console
+clang battle/battle_loop.c end_battle_scene core.FixedAddressDereference 1 : the control register of the main screen has a fixed address on the console
 clang battle/battle_loop.c restart_console core.FixedAddressDereference 1 : the register that allows interrupts has a fixed address on the console
 clang battle/battle_menu.c await_sheet_end core.FixedAddressDereference 1 : the control register of the sub screen has a fixed address on the console
-clang battle/battle_sprite.c overlay1_022118bc core.FixedAddressDereference 1 : the console holds the control of the main screen at this fixed address
+clang battle/battle_sprite.c load_battle_sprite core.FixedAddressDereference 1 : the console holds the control of the main screen at this fixed address
 clang battle/experience_steps.c rounded_up_share core.DivideZero 1 : nobody standing on the side divides by zero, as at 0x021ac9bc and 0x021ac9d4 of the original
-clang battle/fighter_sheet.c overlay1_02211b50 core.FixedAddressDereference 1 : the registers of the sub screen have a fixed address on the console
+clang battle/fighter_sheet.c open_fighter_panel core.FixedAddressDereference 1 : the registers of the sub screen have a fixed address on the console
 clang battle/ground.c set_scene_edges core.FixedAddressDereference 2 : the render control register has a fixed address on the console
 clang battle/ground.c set_scene_fog core.FixedAddressDereference 1 : the fog color register has a fixed address on the console
 clang battle/menu_start.c order_sub_backgrounds core.FixedAddressDereference 1 : the registers of the sub screen have a fixed address on the console

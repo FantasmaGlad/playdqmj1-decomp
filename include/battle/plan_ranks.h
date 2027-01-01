@@ -92,7 +92,7 @@ static inline void rank_everyone(void)
 	if (is_against_trainer())
 		rank_foe_master();
 	if (battle.mode == BATTLE_WIFI_SYNCED)
-		overlay1_0221778c();
+		clear_menu_panel();
 	battle.planning_step = PLAN_SORT;
 }
 

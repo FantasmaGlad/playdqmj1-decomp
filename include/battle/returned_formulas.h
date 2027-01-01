@@ -182,6 +182,6 @@ void returned_formula_172(void);
 void returned_formula_173(void);
 void returned_formula_174(void);
 void returned_formula_175(void);
-void overlay1_02198900(void);
+void land_returned_attack(void);
 
 #endif

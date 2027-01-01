@@ -13,7 +13,7 @@
 #define MESSAGE_TILES 384
 #define TEXT_PALETTES 7
 
-void overlay1_021c21bc(void)
+void load_frame_tiles(void)
 {
 	arm9_020473f4(main_tile_at(FRAME_TILES));
 	arm9_020472b0(main_map, MAIN_BACKGROUND_MEMORY, FRAME_TILES,
@@ -42,7 +42,7 @@ static void draw_foe_name(struct text_reader *window, int rank)
 	arm9_020437e0(1, 0, 0, TILES_PER_NAME, 1, 0);
 }
 
-void overlay1_021c2214(void)
+void set_up_text_and_foe_names(void)
 {
 	struct text_reader *window;
 	int rank;

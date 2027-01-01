@@ -11,7 +11,7 @@
 #define DIGIT_CELLS 11
 #define DRAWN_PRIORITY 3
 
-void overlay1_021c9bb8(void)
+void reset_scouting_display(void)
 {
 	int i;
 
@@ -66,8 +66,9 @@ static void raise_shown_gauge(int side)
 static void draw_part(int part, int cell, u8 palette, int x, int y)
 {
 	scouting_display.sprites[part] = cell;
-	overlay1_02211978(palette);
-	overlay1_02211990(scouting_display.sprites[part], x, y, DRAWN_PRIORITY);
+	set_battle_sprite_palette(palette);
+	draw_battle_sprite(scouting_display.sprites[part], x, y,
+			   DRAWN_PRIORITY);
 }
 
 static void draw_percentage(u16 gauge, u8 palette)
@@ -95,7 +96,7 @@ static inline int scouting_side(void)
 	return side;
 }
 
-void overlay1_021c9c3c(void)
+void draw_scouting_gauge(void)
 {
 	int side;
 	u8 palette;
@@ -113,7 +114,7 @@ void overlay1_021c9c3c(void)
 	draw_part(3, bars > 10 ? 10 : bars, 16, 172, 32);
 }
 
-void overlay1_021c9f20(void)
+void end_scouting_display(void)
 {
 	scouting_display.shown = 0;
 	for (int i = 0; i < SCOUTING_SPRITES; i++)

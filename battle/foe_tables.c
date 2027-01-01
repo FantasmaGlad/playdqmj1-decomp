@@ -27,7 +27,7 @@ bool unload_foe_encounters(void)
 	return true;
 }
 
-u32 overlay1_021e0cec(u16 encounter)
+u32 species_of_encounter(u16 encounter)
 {
 	const struct encounter *from = &foe_tables.encounters[encounter];
 
@@ -58,7 +58,7 @@ bool unload_trainers(void)
 	return true;
 }
 
-const struct trainer *overlay1_021e143c(u16 trainer)
+const struct trainer *find_trainer(u16 trainer)
 {
 	return &foe_tables.trainers[trainer];
 }

@@ -6,23 +6,23 @@
 #include "battle/stage_scripts.h"
 #include "battle/staging.h"
 
-void overlay1_021dad34(void)
+void show_blow_on_receiver(void)
 {
 	int slot = battle.target;
 
 	if (hits[slot].amount < fighters[slot].max_hp / 4) {
 		staging.effect_script = 219;
-		overlay1_021dadcc();
+		show_light_blow_on_receiver();
 	} else if (hits[slot].amount < fighters[slot].max_hp / 2) {
 		staging.effect_script = 220;
-		overlay1_021db0d8();
+		show_medium_blow_on_receiver();
 	} else {
 		staging.effect_script = 221;
-		overlay1_021db46c();
+		show_heavy_blow_on_receiver();
 	}
 }
 
-void overlay1_021dadcc(void)
+void show_light_blow_on_receiver(void)
 {
 	int slot = blow_receiver(&battle.target);
 
@@ -44,7 +44,7 @@ void overlay1_021dadcc(void)
 	}
 }
 
-void overlay1_021db0d8(void)
+void show_medium_blow_on_receiver(void)
 {
 	int slot = blow_receiver(&battle.target);
 
@@ -67,7 +67,7 @@ void overlay1_021db0d8(void)
 	}
 }
 
-void overlay1_021db46c(void)
+void show_heavy_blow_on_receiver(void)
 {
 	int slot = blow_receiver(&battle.target);
 

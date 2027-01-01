@@ -12,15 +12,15 @@ buffer camera_target 1 12 : the function writes the three words of a vector
 buffer copy_main_background_palette 0 2 : the two callers that give their stack hold one color there and give a size of two bytes
 buffer fill_with 0 32 : the size given to the fill is a constant of the callers, which give an array of 32 bytes
 buffer get_battle_camera_focus 0 12 : the callee fills a vector, the three words that the caller then reads
+buffer hit_rule_for_skill 0 8 : a rule is returned whole, as two words
 buffer load_camera_path 0 32 : the only caller gives an array of 32 bytes on its stack
 buffer load_edge_colors 0 16 : the size given to the copy is a constant of the function
 buffer load_file 0 32 : the caller that gives its stack has an array of 32 bytes there
 buffer load_fog_table 0 32 : the copy moves eight words and has no other size
+buffer locate_model_face 0 12 : the function writes the three words of a vector
+buffer model_origin 1 12 : the function writes the three words of a vector
 buffer normalize_vector 0 12 : both vectors hold three words, the next word of the caller is another variable
 buffer normalize_vector 1 12 : both vectors hold three words, the next word of the caller is another variable
-buffer overlay1_021a7e54 0 8 : a rule is returned whole, as two words
-buffer overlay1_021c622c 0 12 : the function writes the three words of a vector
-buffer overlay1_021c78d4 1 12 : the function writes the three words of a vector
 buffer print_text 0 32 : the three callers give an array of 32 bytes on their stack
 buffer read_joint_position 3 12 : the callee fills a vector of three words
 buffer rotate_vector 0 12 : the function reads the three words of a vector

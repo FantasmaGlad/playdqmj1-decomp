@@ -13,7 +13,7 @@
 void formula_163(void)
 {
 	settle_on_target(free_to_act(battle.target) &&
-			 overlay1_02187030(battle.target));
+			 pin_or_stun_takes_hold(battle.target));
 	frame_returned_messages();
 	announce_pinning();
 }
@@ -25,7 +25,7 @@ void formula_164(void)
 	frame_returned_messages();
 	battle.messages[0].number = 288;
 	finish_announcement();
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 void formula_165(void)
@@ -34,7 +34,7 @@ void formula_165(void)
 			 skill_176_takes_hold(battle.target));
 	frame_returned_messages();
 	announce_dance_seal();
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 void formula_166(void)
@@ -80,7 +80,7 @@ void formula_147(void)
 	if (fighters[slot].paralysed)
 		clear_hit(battle.target);
 	else
-		settle_on_target(overlay1_02186d04(slot));
+		settle_on_target(sleep_takes_hold(slot));
 	frame_returned_messages();
 	if (fighters[slot].asleep) {
 		battle.messages[0].number = side_with(slot) ? 69 : 71;
@@ -92,7 +92,7 @@ void formula_147(void)
 		battle.messages[1].number = 19;
 		name_fighter_in_message(0, slot);
 	}
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 void formula_148(void)
@@ -102,7 +102,7 @@ void formula_148(void)
 	if (fighters[slot].paralysed)
 		clear_hit(battle.target);
 	else
-		settle_on_target(overlay1_02186cd0(slot));
+		settle_on_target(paralysis_takes_hold(slot));
 	frame_returned_messages();
 	if (fighters[slot].paralysed) {
 		battle.messages[0].number = 130;
@@ -113,7 +113,7 @@ void formula_148(void)
 		battle.messages[1].number = 19;
 		name_fighter_in_message(0, slot);
 	}
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 void formula_149(void)
@@ -126,7 +126,7 @@ void formula_149(void)
 		settle_on_target(skill_112_takes_hold(slot));
 	frame_returned_messages();
 	announce_venom(slot, 127);
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 void formula_150(void)
@@ -136,10 +136,10 @@ void formula_150(void)
 	if (fighters[slot].envenomed)
 		clear_hit(battle.target);
 	else
-		settle_on_target(overlay1_02186c9c(slot));
+		settle_on_target(poison_takes_hold(slot));
 	frame_returned_messages();
 	announce_venom(slot, 128);
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 void formula_151(void)
@@ -150,7 +150,7 @@ void formula_151(void)
 	    fighters[slot].paralysed || fighters[slot].asleep)
 		clear_hit(battle.target);
 	else
-		settle_on_target(overlay1_02186d38(slot));
+		settle_on_target(confusion_takes_hold(slot));
 	frame_returned_messages();
 	if (fighters[slot].confused) {
 		battle.messages[0].number = 88;
@@ -162,5 +162,5 @@ void formula_151(void)
 		name_fighter_in_message(0, slot);
 	}
 	arm9_0203637c(slot);
-	overlay1_021a6540();
+	pick_next_target();
 }

@@ -56,7 +56,7 @@ static s16 estimate_from_power(int caster, int target, u32 skill, s16 amount)
 {
 	amount = adept_power(caster, skill, amount);
 	amount = tense_power(caster, target, amount);
-	amount = overlay1_021a9d98(skill, target, amount);
+	amount = scale_by_resistance(skill, target, amount);
 	if (skill_flags(skill).stopped_by_barrier)
 		amount >>= fighters[target].breath_barrier;
 	return cap_estimate(skill, amount);

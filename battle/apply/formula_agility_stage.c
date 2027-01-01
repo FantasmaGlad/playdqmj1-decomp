@@ -73,7 +73,7 @@ void formula_50(void)
 		finish_announcement();
 		announce_raised_agility_back_to_none(battle.target);
 	}
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 void formula_51(void)
@@ -119,5 +119,5 @@ void formula_52(void)
 		finish_announcement();
 		announce_lowered_back_to_none();
 	}
-	overlay1_021a6540();
+	pick_next_target();
 }

@@ -34,7 +34,7 @@ static inline void fade_vanishing(int rank)
 	struct model *model = &actors[slots[rank]].model;
 
 	if (model->opacity == 0) {
-		overlay1_021c72e8(slots[rank], 0);
+		set_actor_visible(slots[rank], 0);
 		actors[slots[rank]].model.opacity = OPAQUE_MODEL;
 		is_vanishing[rank] = 0;
 	} else if (model->opacity < 2) {
@@ -56,7 +56,7 @@ static inline void close_rank(int rank)
 	}
 }
 
-void overlay1_021c8284(void)
+void step_vanishings(void)
 {
 	const u8 *is_vanishing = staging.vanishing;
 	u8 gone = 0;
@@ -80,22 +80,22 @@ void overlay1_021c8284(void)
 	staging.vanishing_count -= gone;
 }
 
-u8 overlay1_021c83c4(int slot)
+u8 start_actor_appearance(int slot)
 {
 	struct actor *actor = &actors[slot];
 	struct vector origin;
 
 	staging.appearing = 1;
 	staging.appearing_slot = slot;
-	overlay1_021c78d4(&actor->model, &origin);
+	model_origin(&actor->model, &origin);
 	place_model(&actor->model, origin.x, origin.y, origin.z);
-	overlay1_021c7680(&actor->model, 0, 0);
+	set_model_pose(&actor->model, 0, 0);
 	actor->model.opacity = 0;
-	overlay1_021c72e8(slot, 1);
+	set_actor_visible(slot, 1);
 	return staging.appearing;
 }
 
-void overlay1_021c8454(void)
+void step_actor_appearance(void)
 {
 	struct model *model;
 

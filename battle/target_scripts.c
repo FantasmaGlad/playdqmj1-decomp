@@ -13,13 +13,13 @@
 
 static inline void start_appearing(void)
 {
-	overlay1_021c83c4(battle.target);
+	start_actor_appearance(battle.target);
 	staging.target_step = 1;
 }
 
 static inline void await_appearing(void)
 {
-	overlay1_021c8454();
+	step_actor_appearance();
 	if (!staging.appearing)
 		staging.target_step = 2;
 }
@@ -70,17 +70,17 @@ static inline void step_appearing(void)
 	}
 }
 
-void overlay1_021cb054(void)
+void fade_in_target_of_skill_39(void)
 {
 	step_appearing();
 }
 
-void overlay1_021cb0b8(void)
+void fade_in_target_of_skill_40(void)
 {
 	step_appearing();
 }
 
-void overlay1_021cb11c(void)
+void fade_in_revived_target(void)
 {
 	switch (staging.target_step) {
 	case 0:
@@ -92,7 +92,7 @@ void overlay1_021cb11c(void)
 	}
 }
 
-void overlay1_021cb1a8(void)
+void fade_in_target_if_revival_landed(void)
 {
 	switch (staging.target_step) {
 	case 0:
@@ -105,7 +105,7 @@ void overlay1_021cb1a8(void)
 	}
 }
 
-void overlay1_021cb24c(void)
+void hide_caster_side_and_darken(void)
 {
 	u32 level = BRIGHTEST - battle_fade;
 	u8 end = end_of_side(battle.caster);
@@ -114,7 +114,7 @@ void overlay1_021cb24c(void)
 	case 0:
 		show_caster_side(end, 0);
 		darken_stage();
-		overlay1_021dff8c(grey(level));
+		set_ground_color(grey(level));
 		break;
 	case 1:
 		if (arm9_02038bf8())
@@ -123,7 +123,7 @@ void overlay1_021cb24c(void)
 	}
 }
 
-void overlay1_021cb360(void)
+void show_caster_side_and_glow_target(void)
 {
 	u8 end = end_of_side(battle.caster);
 
@@ -141,7 +141,7 @@ void overlay1_021cb360(void)
 	}
 }
 
-void overlay1_021cb4a4(void)
+void show_caster_side_and_settle(void)
 {
 	u8 end = end_of_side(battle.caster);
 
@@ -157,7 +157,7 @@ void overlay1_021cb4a4(void)
 	}
 }
 
-void overlay1_021cb5d4(void)
+void show_side_and_fade_in_target(void)
 {
 	u8 end = end_of_side(battle.caster);
 

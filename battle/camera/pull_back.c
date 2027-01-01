@@ -12,7 +12,7 @@ static inline s32 eye_height_of(int slot)
 	return size ? size_eye_heights[size] : 0xb33;
 }
 
-void overlay1_021c547c(void)
+void step_camera_close_in(void)
 {
 	struct vector caster, target, towards, offset, focus, eye;
 	struct rotation rotation;

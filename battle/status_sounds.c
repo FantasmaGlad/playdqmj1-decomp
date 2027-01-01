@@ -1,6 +1,6 @@
 #include "battle/status_effects.h"
 
-void overlay1_021c87c8(void)
+void clear_status_effects(void)
 {
 	int i;
 

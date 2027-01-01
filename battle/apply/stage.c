@@ -40,8 +40,9 @@ void apply_function_6(void)
 	if (!direct_effect(hit))
 		return;
 	shift_agility(hit->amount);
-	agility = overlay1_021a6ae4(fighters[battle.target].agility_stage,
-				    base_stats[battle.target].agility);
+	agility =
+		apply_stage_without_floor(fighters[battle.target].agility_stage,
+					  base_stats[battle.target].agility);
 	fighters[battle.target].agility = agility;
 }
 
@@ -53,8 +54,8 @@ void apply_function_7(void)
 	if (!direct_effect(hit))
 		return;
 	shift_wisdom(hit->amount);
-	wisdom = overlay1_021a6ae4(fighters[battle.target].wisdom_stage,
-				   base_stats[battle.target].wisdom);
+	wisdom = apply_stage_without_floor(fighters[battle.target].wisdom_stage,
+					   base_stats[battle.target].wisdom);
 	fighters[battle.target].wisdom = wisdom;
 }
 

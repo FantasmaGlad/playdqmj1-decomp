@@ -71,8 +71,8 @@ static inline bool announce_falls(void)
 		return false;
 	if (tally.first < 0)
 		tally.first = battle.target;
-	show_text(overlay1_021e084c(battle.skill, (u8)tally.first,
-				    tally.reached));
+	show_text(
+		message_of_falls(battle.skill, (u8)tally.first, tally.reached));
 	return true;
 }
 

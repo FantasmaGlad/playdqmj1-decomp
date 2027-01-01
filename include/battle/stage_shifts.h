@@ -39,8 +39,9 @@ static inline void lower_agility(void)
 	fighters[battle.target].agility_stage = -2;
 	turns = turns_on_target(3, 3);
 	fighters[battle.target].agility_stage_turns = turns;
-	agility = overlay1_021a6ae4(fighters[battle.target].agility_stage,
-				    base_stats[battle.target].agility);
+	agility =
+		apply_stage_without_floor(fighters[battle.target].agility_stage,
+					  base_stats[battle.target].agility);
 	fighters[battle.target].agility = agility;
 }
 
@@ -53,8 +54,8 @@ static inline void lower_wisdom(void)
 	fighters[battle.target].wisdom_stage = -2;
 	turns = turns_on_target(3, 3);
 	fighters[battle.target].wisdom_stage_turns = turns;
-	wisdom = overlay1_021a6ae4(fighters[battle.target].wisdom_stage,
-				   base_stats[battle.target].wisdom);
+	wisdom = apply_stage_without_floor(fighters[battle.target].wisdom_stage,
+					   base_stats[battle.target].wisdom);
 	fighters[battle.target].wisdom = wisdom;
 }
 

@@ -5,30 +5,30 @@
 #include "battle/stage_scripts.h"
 #include "battle/staging.h"
 
-void overlay1_021da0b4(void)
+void cast_effect_141_on_revival(void)
 {
 	if (hits[battle.target].kind == HIT_REVIVAL &&
 	    hits[battle.target].landed)
-		overlay1_021cf358();
+		cast_effect_141();
 	else
 		staging.effect_step = 4;
 }
 
-void overlay1_021da270(void)
+void cast_effect_by_healing_share(void)
 {
 	switch (fighters[battle.caster].healing_share) {
 	case 0:
-		overlay1_021ce670();
+		cast_effect_132_on_target();
 		break;
 	case 1:
 	case 2:
-		overlay1_021ce528();
+		cast_effect_131_on_target();
 		break;
 	}
 }
 
-void overlay1_021da6a0(void)
+void cast_effect_305_on_mark(void)
 {
 	if (actors[battle.caster].marks_reached[3] || staging.caster_step == 2)
-		overlay1_021da6e8();
+		cast_effect_305();
 }

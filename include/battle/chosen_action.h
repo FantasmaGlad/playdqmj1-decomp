@@ -107,7 +107,7 @@ static inline void choose_again(void)
 	if (skill_flags(battle.skill).acts_early ||
 	    fighters[battle.caster].confused)
 		return;
-	overlay1_02204aac(battle.caster);
+	choose_skill_again(battle.caster);
 	battle.skill = fighters[battle.caster].action;
 	aim_again();
 	check_action_allowed();

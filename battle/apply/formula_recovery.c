@@ -75,7 +75,7 @@ void formula_38(void)
 		battle.messages[1].number = 25;
 		name_fighter_in_message(0, battle.target);
 	}
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 void formula_39(void)
@@ -103,7 +103,7 @@ void formula_40(void)
 		battle.messages[1].number = 25;
 		name_side_in_message(battle.target);
 	}
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 void formula_189(void)
@@ -127,5 +127,5 @@ void formula_189(void)
 		battle.messages[1].number = 365;
 		name_fighter_in_message(0, battle.target);
 	}
-	overlay1_021a6540();
+	pick_next_target();
 }

@@ -18,7 +18,7 @@ static bool has_foe_power(int skill, int target)
 	       skill_foe_power_min(skill) > 0 && skill_foe_power_max(skill) > 0;
 }
 
-s16 overlay1_02211740(int skill, int caster, int target)
+s16 estimate_healing(int skill, int caster, int target)
 {
 	switch (skill) {
 	case 32:
@@ -52,8 +52,8 @@ int ai_condition_293(void)
 		if (fighters[slot].standing != STANDING_UP)
 			continue;
 		missing = missing_hp(slot);
-		if (overlay1_02211740(battle.candidate, battle.chooser,
-				      (u8)slot) < missing)
+		if (estimate_healing(battle.candidate, battle.chooser,
+				     (u8)slot) < missing)
 			return true;
 	}
 	return false;

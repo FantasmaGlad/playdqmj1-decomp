@@ -141,7 +141,7 @@ static inline void poison_target(int struck)
 {
 	if (!blow_reached_target(struck) || fighters[battle.target].poisoned ||
 	    fighters[battle.target].envenomed ||
-	    !overlay1_02186c9c(battle.target))
+	    !poison_takes_hold(battle.target))
 		return;
 	announce_poison(battle.skill);
 	fighters[battle.target].poisoned = true;
@@ -150,7 +150,7 @@ static inline void poison_target(int struck)
 static inline void envenom_target(int struck)
 {
 	if (!blow_reached_target(struck) || fighters[battle.target].envenomed ||
-	    !overlay1_02186c9c(battle.target))
+	    !poison_takes_hold(battle.target))
 		return;
 	announce_poison(battle.skill);
 	fighters[battle.target].envenomed = true;
@@ -183,7 +183,7 @@ static inline void announce_and_paralyse(int skill)
 static inline void paralyse_target(int struck)
 {
 	if (!blow_reached_target(struck) || fighters[battle.target].paralysed ||
-	    !overlay1_02186cd0(battle.target))
+	    !paralysis_takes_hold(battle.target))
 		return;
 	show_on_target(battle.skill);
 	name_fighter_in_message(0, battle.target);
@@ -232,7 +232,7 @@ static inline void seal_breath_of_target(int struck)
 
 	if (!blow_reached_target(struck) ||
 	    fighters[battle.target].breath_sealed ||
-	    !overlay1_02186ffc(battle.target))
+	    !breath_seal_takes_hold(battle.target))
 		return;
 	show_on_target(battle.skill);
 	open_skill_message();
@@ -247,7 +247,7 @@ static inline void seal_dance_of_target(int struck)
 
 	if (!blow_reached_target(struck) ||
 	    fighters[battle.target].dance_sealed ||
-	    !overlay1_02186fc8(battle.target))
+	    !dance_seal_takes_hold(battle.target))
 		return;
 	show_on_target(battle.skill);
 	name_side_in_message(battle.target);

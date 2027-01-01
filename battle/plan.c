@@ -45,7 +45,7 @@ static inline void announce_scouting(int side)
 	copy_master_name(master, 0);
 	open_battle_message(1, 2, 0x1d1, 2);
 	move_battle_camera(9, battle.first_slot[side]);
-	overlay1_021c7680(&actors[battle.caster].model, 7, 0);
+	set_model_pose(&actors[battle.caster].model, 7, 0);
 	play_sound_effect(174);
 	battle.unknown_114 = 1;
 	battle.planning_step = PLAN_SCOUTING;

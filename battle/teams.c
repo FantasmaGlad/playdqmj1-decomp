@@ -35,21 +35,21 @@ static int load_party(void)
 
 static void copy_trainer_record(struct trainer *to)
 {
-	const struct trainer *from = overlay1_021e143c(battle.trainer);
+	const struct trainer *from = find_trainer(battle.trainer);
 
 	to->model = from->model;
 	to->unknown_01[0] = from->unknown_01[0];
 	to->unknown_01[1] = from->unknown_01[1];
 	to->unknown_01[2] = from->unknown_01[2];
-	from = overlay1_021e143c(battle.trainer);
+	from = find_trainer(battle.trainer);
 	to->scouting_habit = from->scouting_habit;
 	to->item_habit = from->item_habit;
 	to->unknown_06[0] = from->unknown_06[0];
 	to->unknown_06[1] = from->unknown_06[1];
-	from = overlay1_021e143c(battle.trainer);
+	from = find_trainer(battle.trainer);
 	to->item_word = from->item_word;
 	to->gold = from->gold;
-	from = overlay1_021e143c(battle.trainer);
+	from = find_trainer(battle.trainer);
 	to->strengthening_kinds[0] = from->strengthening_kinds[0];
 	to->strengthening_kinds[1] = from->strengthening_kinds[1];
 	to->strengthening_kinds[2] = from->strengthening_kinds[2];
@@ -91,13 +91,13 @@ static void finish_enemy(int slot, const struct step_sounds *sounds)
 	set_rank_and_family(fighter, species);
 	read_fighter_traits(slot);
 	fighter->strengthened = 0;
-	overlay1_021c2624(slot);
+	keep_base_statistics(slot);
 	for (i = 0; i < KNOWN_SKILLS; i++) {
 		fighter->known_skills[i] = fighter->opening_skills[i];
 		fighter->candidates[i] = fighter->opening_skills[i];
 	}
 	fighter->step_sound = sounds->numbers[species->unknown_56];
-	overlay1_021c2cf4(slot);
+	read_attack_views(slot);
 	fighter->unscathed = 1;
 	if (battle.mode <= BATTLE_TRAINER)
 		take_next_gender(fighter);
@@ -107,7 +107,7 @@ static inline void suffix_name(int slot)
 {
 	int rank = slot - battle.first_slot[1];
 
-	overlay1_021c0854(slot, foe_name_suffixes[rank]);
+	set_foe_name_suffix(slot, foe_name_suffixes[rank]);
 }
 
 static void load_lone_foe(const struct step_sounds *sounds)
@@ -209,7 +209,7 @@ static void load_solo_teams(const struct step_sounds *sounds)
 	slot = battle.first_slot[1];
 	for (; slot < battle.first_slot[1] + battle.count[1]; slot++)
 		mark_species_met(fighters[slot].species);
-	overlay1_021c2d6c();
+	record_party_bests();
 	strengthen_second_side();
 	set_scouting_hp();
 }

@@ -4,22 +4,22 @@
 #include "battle/staging.h"
 #include "graphics/model.h"
 
-void overlay1_021c68bc(void)
+void update_actors(void)
 {
 	int slot;
 
 	for (slot = 0; slot < FIGHTER_SLOTS; slot++) {
 		if (!actors[slot].loaded)
 			continue;
-		overlay1_021c6b1c(slot);
-		overlay1_021c6fb0(slot);
-		overlay1_021c7008(slot);
-		overlay1_021c71f0(slot);
-		overlay1_021c7310(slot);
+		step_actor_motion(slot);
+		scale_master_actor(slot);
+		slide_actor(slot);
+		turn_actor(slot);
+		draw_and_animate_actor(slot);
 	}
 }
 
-void overlay1_021c6fb0(int slot)
+void scale_master_actor(int slot)
 {
 	struct actor *actor = &actors[slot];
 
@@ -32,24 +32,24 @@ void overlay1_021c6fb0(int slot)
 	actor->model.scale.z = 0x333;
 }
 
-void overlay1_021c72e8(int slot, int is_visible)
+void set_actor_visible(int slot, int is_visible)
 {
 	if (actors[slot].loaded)
 		actors[slot].visible = is_visible;
 }
 
-void overlay1_021c7310(int slot)
+void draw_and_animate_actor(int slot)
 {
 	struct actor *actor = &actors[slot];
 
 	if (!actor->loaded)
 		return;
 	if (actor->visible)
-		overlay1_021c7708(&actor->model);
-	overlay1_021c788c(&actor->model);
+		draw_actor_model(&actor->model);
+	animate_model(&actor->model);
 }
 
-void overlay1_021c7708(struct model *model)
+void draw_actor_model(struct model *model)
 {
 	if (!model->unknown_102 || !model->opacity ||
 	    !is_in_battle_view(&model->position))

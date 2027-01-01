@@ -2,7 +2,7 @@
 #include "battle/camera.h"
 #include "nintendo/math.h"
 
-void overlay1_021c5388(void)
+void step_camera_retreat(void)
 {
 	struct vector focus, eye, offset;
 	int slot;

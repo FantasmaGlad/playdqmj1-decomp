@@ -14,7 +14,7 @@ void pay_mp(void);
 bool gold_is_stolen(int slot);
 u8 item_to_steal(int slot);
 int end_action(void);
-int overlay1_021bcc64(void);
+int advance_payment(void);
 int settle_sides(void);
 int run_loading(void);
 int run_entrance(void);
@@ -41,7 +41,7 @@ void aim_master_item(int slot);
 u8 arm9_020677a0(u8 side);
 bool arm9_020677e8(const u8 *name, u16 species, u8 unknown_2);
 bool earns_second_action(int slot, u32 skill);
-bool overlay1_021bf9b0(int slot, u32 skill);
+bool can_act_again(int slot, u32 skill);
 void begin_reaction(void);
 void move_battle_camera(int move, int viewed);
 

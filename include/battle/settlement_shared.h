@@ -25,7 +25,7 @@ static inline void leave_scouted_foe(void)
 			continue;
 		if ((u8)slot !=
 		    battle.scouting_targets[side_of(battle.first_slot[0])])
-			overlay1_021c72e8((u8)slot, 0);
+			set_actor_visible((u8)slot, 0);
 	}
 }
 
@@ -33,7 +33,7 @@ static inline void announce(u16 number, int stream, int slot, int pose)
 {
 	open_battle_message(1, 4, number, 2);
 	play_sound_stream(stream);
-	overlay1_021c6f04(slot, pose);
+	set_actor_pose(slot, pose);
 }
 
 static inline void show_winner(int number, int slot)
@@ -41,7 +41,7 @@ static inline void show_winner(int number, int slot)
 	open_battle_message(1, 4, number, 2);
 	play_sound_stream(2);
 	move_battle_camera(11, (u8)slot);
-	overlay1_021c6f04(slot, 1);
+	set_actor_pose(slot, 1);
 }
 
 static inline void settle_wifi_forfeit(void)
@@ -151,7 +151,7 @@ static inline void announce_own_loss(int number)
 	open_battle_message(1, 4, number, 2);
 	master = master_of(0);
 	play_sound_stream(3);
-	overlay1_021c6f04(master, 3);
+	set_actor_pose(master, 3);
 }
 
 static inline void settle_ranked_forfeit(void)

@@ -65,7 +65,7 @@ static void announce_seal_lifted(void)
 void formula_203(void)
 {
 	if (!fighters[battle.target].standing) {
-		if (overlay1_021870ec(battle.target))
+		if (spell_seal_takes_hold(battle.target))
 			hits[battle.target].landed = true;
 		else
 			clear_hit(battle.target);

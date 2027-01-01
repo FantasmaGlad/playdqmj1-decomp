@@ -14,12 +14,12 @@
 
 static inline bool strikes_are_over(void)
 {
-	return overlay1_021c857c() && overlay1_021c86a4();
+	return is_caster_at_rest() && is_target_at_rest();
 }
 
 static inline bool scene_is_still(void)
 {
-	return overlay1_021c84b4() && !staging.running &&
+	return both_motions_are_over() && !staging.running &&
 	       !staging.vanishing_count && no_amount_is_shown();
 }
 
@@ -72,7 +72,7 @@ static inline void queue_hit(int slot)
 
 	if (hits[slot].kind == HIT_DEATH)
 		return;
-	unknown_2 = overlay1_021a64f0(slot);
+	unknown_2 = is_healing_hit(slot);
 	queue_skill_amount(slot, hits[slot].amount, unknown_2);
 }
 

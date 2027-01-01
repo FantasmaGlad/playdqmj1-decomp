@@ -14,7 +14,7 @@ s32 heading_to_target(void)
 	const struct vector *caster;
 	struct vector target;
 
-	overlay1_021c78d4(&actors[battle.target].model, &target);
+	model_origin(&actors[battle.target].model, &target);
 	caster = &actors[battle.caster].position;
 	return divide_fixed(
 		angle_of(target.x - caster->x, target.z - caster->z), 71);
@@ -29,9 +29,9 @@ static inline void settle_model(struct model *model)
 {
 	struct vector position;
 
-	overlay1_021c78d4(model, &position);
+	model_origin(model, &position);
 	place_model(model, position.x, position.y, position.z);
-	overlay1_021c7680(model, 0, 0);
+	set_model_pose(model, 0, 0);
 }
 
 static void await_motion(int slot, int mark)
@@ -65,18 +65,18 @@ static inline void play_motion(int motion, int mark)
 	}
 }
 
-void overlay1_021ca0d8(void)
+void skip_caster_script(void)
 {
 	staging.caster_step = 2;
 }
 
-void overlay1_021ca0ec(void)
+void return_target_to_idle(void)
 {
 	start_motion(battle.target, MOTION_IDLE);
 	staging.caster_step = 2;
 }
 
-void overlay1_021ca118(void)
+void step_to_target(void)
 {
 	int slot = acting_slot();
 
@@ -92,23 +92,23 @@ void overlay1_021ca118(void)
 	}
 }
 
-void overlay1_021ca2a8(void)
+void return_caster_to_idle(void)
 {
 	start_motion(battle.caster, MOTION_IDLE);
 	staging.caster_step = 2;
 }
 
-void overlay1_021ca2d4(void)
+void play_caster_motion_2(void)
 {
 	play_motion(MOTION_2, 1);
 }
 
-void overlay1_021ca450(void)
+void play_caster_motion_3(void)
 {
 	play_motion(MOTION_3, 2);
 }
 
-void overlay1_021ca5cc(void)
+void play_caster_motion_4(void)
 {
 	play_motion(MOTION_4, 3);
 }
@@ -133,7 +133,7 @@ static void await_hurt_motion(int slot)
 	staging.caster_step = 2;
 }
 
-void overlay1_021ca748(void)
+void hurt_struck_fighter(void)
 {
 	switch (staging.caster_step) {
 	case 0:

@@ -66,7 +66,7 @@ void formula_127(void)
 	hits[reread].amount = amount;
 	if (hits[reread].kind != HIT_DEATH && hits[battle.target].amount)
 		hits[battle.target].landed = true;
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }
 
 void formula_128(void)
@@ -85,7 +85,7 @@ void formula_145(void)
 	s16 amount;
 
 	hits[slot].kind = HIT_DAMAGE;
-	if (overlay1_02186ae8(slot)) {
+	if (current_skill_takes_hold(slot)) {
 		slot = battle.target;
 		if (fighters[slot].hp > 1)
 			hits[slot].amount = fighters[slot].hp - 1;
@@ -100,7 +100,7 @@ void formula_145(void)
 	slot = battle.target;
 	hits[slot].amount = amount;
 	land_amount(slot);
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }
 
 void formula_146(void)
@@ -120,5 +120,5 @@ void formula_146(void)
 	hits[reread].amount = amount;
 	if (hits[reread].kind != HIT_DEATH && hits[battle.target].amount)
 		hits[battle.target].landed = true;
-	overlay1_021a60b4(battle.skill);
+	announce_skill_amount(battle.skill);
 }

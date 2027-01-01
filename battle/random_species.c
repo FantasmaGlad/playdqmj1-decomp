@@ -4,7 +4,7 @@
 #include "graphics/model.h"
 #include "monster/species.h"
 
-u16 overlay1_021dfab8(void)
+u16 draw_random_species(void)
 {
 	u16 species[SPECIES_COUNT];
 	int count = 0;

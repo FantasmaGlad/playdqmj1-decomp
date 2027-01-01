@@ -28,5 +28,5 @@ void formula_56(void)
 		finish_announcement();
 		announce_wisdom_recovery(battle.target);
 	}
-	overlay1_021a6540();
+	pick_next_target();
 }

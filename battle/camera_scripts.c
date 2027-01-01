@@ -68,7 +68,7 @@ void view_target_side(void)
 		start_view(9, battle.target);
 }
 
-void overlay1_021dea9c(void)
+void view_attack(void)
 {
 	if (starts_view())
 		start_view(13, battle.target);
@@ -104,7 +104,7 @@ void approach_caster(void)
 		start_view(17, battle.caster);
 }
 
-void overlay1_021decac(void)
+void approach_caster_for_item(void)
 {
 	if (starts_view())
 		start_view(17, battle.caster);

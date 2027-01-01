@@ -29,7 +29,7 @@ void formula_64(void)
 	if (cannot_be_held())
 		clear_hit(battle.target);
 	else
-		settle_on_target(overlay1_02186d38(battle.target));
+		settle_on_target(confusion_takes_hold(battle.target));
 	frame_returned_messages();
 	if (fighters[battle.target].confused) {
 		battle.messages[0].number = 88;
@@ -47,7 +47,7 @@ void formula_64(void)
 void formula_65(void)
 {
 	formula_64();
-	overlay1_021a6540();
+	pick_next_target();
 }
 
 void formula_66(void)
@@ -74,7 +74,7 @@ void returned_formula_64(void)
 	if (cannot_be_held())
 		clear_hit(battle.caster);
 	else
-		settle_on_caster(overlay1_02186d38(battle.target));
+		settle_on_caster(confusion_takes_hold(battle.target));
 	frame_returned_messages();
 	if (fighters[battle.target].confused) {
 		battle.messages[0].number = 88;

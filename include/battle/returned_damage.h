@@ -84,7 +84,7 @@ static inline void add_hit_of_slot(int slot, struct returned_total *total)
 		return;
 	total->amount += hits[slot].amount;
 	if (hits[slot].kind != HIT_DEATH) {
-		bool flag = overlay1_021a64f0((u8)slot);
+		bool flag = is_healing_hit((u8)slot);
 
 		queue_skill_amount(battle.target, hits[slot].amount, flag);
 	}
@@ -103,7 +103,7 @@ static inline void add_hit_of_caster(struct returned_total *total)
 		return;
 	total->amount = hits[slot].amount;
 	if (hits[slot].kind != HIT_DEATH) {
-		bool flag = overlay1_021a64f0(slot);
+		bool flag = is_healing_hit(slot);
 
 		queue_skill_amount(battle.target, hits[battle.caster].amount,
 				   flag);
@@ -195,7 +195,7 @@ static inline void defeat_target(void)
 	arm9_0203825c(glow, 0);
 	fighter = &fighters[battle.target];
 	fighter->turn_state = fighter->turn_state == TURN_TO_PLAY ? 0xfd : 0xfe;
-	number = overlay1_021e084c(battle.skill, battle.target, 1);
+	number = message_of_falls(battle.skill, battle.target, 1);
 	copy_fighter_name(battle.target, 0);
 	show_text(number);
 }

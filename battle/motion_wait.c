@@ -4,7 +4,7 @@
 #include "battle/staging.h"
 #include "lib/vector.h"
 
-bool overlay1_021c84b4(void)
+bool both_motions_are_over(void)
 {
 	const struct model *caster = &actors[battle.caster].model;
 	bool is_caster_done = !caster->pose || motion_is_over(caster);
@@ -14,7 +14,7 @@ bool overlay1_021c84b4(void)
 	return is_caster_done && is_target_done;
 }
 
-bool overlay1_021c857c(void)
+bool is_caster_at_rest(void)
 {
 	int slot = battle.caster;
 	const struct actor *actor = &actors[slot];
@@ -31,7 +31,7 @@ bool overlay1_021c857c(void)
 	return actor->model.pose == 0 || motion_is_over(&actor->model);
 }
 
-bool overlay1_021c86a4(void)
+bool is_target_at_rest(void)
 {
 	int slot = battle.target;
 	const struct actor *actor = &actors[slot];

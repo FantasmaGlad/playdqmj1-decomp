@@ -12,7 +12,7 @@
 
 static inline void draw_frame_column(int column, int part)
 {
-	const u16 *parts = overlay1_02212d60(FRAME_FILE);
+	const u16 *parts = menu_file_part(FRAME_FILE);
 
 	arm9_02053674(parts, column, FRAME_ROW, part, menu_maps[2],
 		      KEEPS_PALETTE);
@@ -20,7 +20,7 @@ static inline void draw_frame_column(int column, int part)
 
 static inline void draw_sliding_column(int column, int part)
 {
-	const u16 *parts = overlay1_02212d60(FRAME_FILE);
+	const u16 *parts = menu_file_part(FRAME_FILE);
 
 	arm9_02053674(parts, column - overlay1_022208fb, FRAME_ROW, part,
 		      menu_maps[2], KEEPS_PALETTE);
@@ -49,7 +49,7 @@ static inline void slide_closed(void)
 		draw_frame_column(29, 3);
 		draw_frame_column(30, 3);
 		draw_frame_column(31, 3);
-		overlay1_022170b8();
+		remove_choice_windows();
 		choice_window_step = CHOICES_CLOSED;
 		return;
 	}

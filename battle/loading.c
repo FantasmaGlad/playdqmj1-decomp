@@ -61,7 +61,7 @@ static void load_fighters(void)
 	load_teams();
 	unload_trainers();
 	unload_foe_encounters();
-	overlay1_021c7bc4();
+	prepare_staging();
 }
 
 static void start_music(void)
@@ -99,7 +99,7 @@ static void open_battle(void)
 	arm9_02035d74(0);
 	battle.phase = PHASE_OPENING;
 	battle.loading_step = 0;
-	overlay1_021dfb14();
+	save_effect_memory();
 	draw_status_panels();
 }
 
@@ -125,17 +125,17 @@ static bool run_loading_step(int step)
 		break;
 	case 5:
 		load_battle_ground();
-		overlay1_021c390c();
+		load_camera_paths();
 		break;
 	case 6:
-		overlay1_021c65e0();
-		overlay1_021c1f7c();
+		clear_actors();
+		place_all_actors();
 		break;
 	case 7:
-		overlay1_021c21bc();
+		load_frame_tiles();
 		break;
 	case 8:
-		overlay1_021c2214();
+		set_up_text_and_foe_names();
 		break;
 	case 9:
 		open_battle();

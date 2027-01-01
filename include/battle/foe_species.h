@@ -25,7 +25,7 @@ static void draw_species(void)
 
 	battle.count[1] = draw_for_battle() % 3 + 1;
 	for (rank = 0; rank < battle.count[1]; rank++)
-		foe_species[rank & 3] = overlay1_021dfab8();
+		foe_species[rank & 3] = draw_random_species();
 }
 
 static void swap_first_foes(void)
@@ -46,7 +46,7 @@ static void take_requested_species(void)
 		swap_first_foes();
 	for (rank = 0; rank < battle.count[1]; rank++) {
 		foe_species[rank] =
-			overlay1_021e0cec(arm9_02054368()->foes[rank]);
+			species_of_encounter(arm9_02054368()->foes[rank]);
 		if (battle.mode == 0x20 && (arm9_02054368()->foes[rank] == 1 ||
 					    arm9_02054368()->foes[rank] == 779))
 			battle.unknown_001 = 1;

@@ -30,7 +30,7 @@ static inline void fall_from_recoil(void)
 		defeat_caster();
 		former = battle.target;
 		battle.target = battle.caster;
-		number = overlay1_021e084c(battle.skill, battle.caster, 1);
+		number = message_of_falls(battle.skill, battle.caster, 1);
 		show_text(number);
 		battle.target = former;
 	}
@@ -63,10 +63,11 @@ static inline void show_half_recoil(void)
 	copy_fighter_name(slot, 0);
 	arm9_02035ab8((u16)hit->amount, 32);
 	arm9_0203636c(hit->amount);
-	number = overlay1_021e05f4(battle.skill, battle.caster, battle.caster);
+	number = message_of_skill_effect(battle.skill, battle.caster,
+					 battle.caster);
 	show_text(number);
 	if (hit->kind != HIT_DEATH) {
-		unknown_2 = overlay1_021a64f0(battle.caster);
+		unknown_2 = is_healing_hit(battle.caster);
 		queue_skill_amount(battle.caster, hit->amount, unknown_2);
 	}
 	lose_hp(battle.caster, hit->amount);
@@ -132,7 +133,8 @@ static inline void show_recoil(void)
 	copy_fighter_name(battle.caster, 0);
 	arm9_02035ab8((u16)hits[battle.caster].amount, 32);
 	arm9_0203636c(hits[battle.caster].amount);
-	number = overlay1_021e05f4(battle.skill, battle.caster, battle.caster);
+	number = message_of_skill_effect(battle.skill, battle.caster,
+					 battle.caster);
 	show_text(number);
 	queue_hit(battle.caster);
 	lose_hp(battle.caster, hits[battle.caster].amount);
@@ -224,7 +226,8 @@ static inline void fall_from_sacrifice(void)
 	copy_fighter_name(battle.caster, 0);
 	former = battle.target;
 	battle.target = battle.caster;
-	number = overlay1_021e05f4(battle.skill, battle.caster, battle.caster);
+	number = message_of_skill_effect(battle.skill, battle.caster,
+					 battle.caster);
 	show_text(number);
 	battle.target = former;
 	battle.blow_step = 4;

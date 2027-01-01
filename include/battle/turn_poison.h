@@ -64,7 +64,7 @@ static inline void ready_revival(void)
 	struct fighter *fighter;
 
 	turn_end_step++;
-	if (overlay1_021bf9b0(battle.caster, battle.skill) && !settle_sides())
+	if (can_act_again(battle.caster, battle.skill) && !settle_sides())
 		turn_end_step = 16;
 	fighter = &fighters[battle.caster];
 	if (!fighter->revival_ready)
