@@ -67,6 +67,7 @@ export type Locale = {
     heading: string;
     lead: string;
     page: { heading: string; text: string };
+    rom: { heading: string; text: string };
     state: { heading: string; text: string };
     origin: { heading: string; text: string };
     downloads: { heading: string; text: string; facts: string; notes: string; progress: string; symbols: string; schemas: string };

@@ -5,6 +5,7 @@ export const MUSIC = "https://music.dqmj1.wiki";
 export const PACKAGES = "https://packages.dqmj1.wiki";
 export const SECURITY = "https://security.dqmj1.wiki";
 export const SOURCE = "https://github.com/FantasmaGlad/playdqmj1-decomp";
+export const AUTHOR = "https://github.com/FantasmaGlad";
 export const COPY = "https://codeberg.org/FantasmaGlad/playdqmj1-decomp";
 export const CONTRIBUTING = `${SOURCE}/blob/main/docs/CONTRIBUTING.md`;
 export const STYLE_GUIDE = `${CONTRIBUTING}#c`;

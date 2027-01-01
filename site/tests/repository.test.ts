@@ -91,6 +91,16 @@ test("each README shows the image of its language, in both themes, and leads to 
   }
 });
 
+test("each README says that the battle is written in C as long as none of its functions is a draft, and no longer", () => {
+  const drafts = join(PATHS.root, "code", "overlay1");
+  const written = !existsSync(drafts) || readdirSync(drafts).length === 0;
+  for (const [name, sentence] of [
+    ["README.md", "the whole battle module, written in C"],
+    ["docs/README.fr.md", "le module de combat, entièrement écrit en C"],
+    ["docs/README.ja.md", "C で書き終えたバトルのモジュール"],
+  ] as const) assert.equal(readFileSync(join(PATHS.root, name), "utf8").includes(sentence), written, name);
+});
+
 test("each README says that the evidence is not published as long as none is, and no longer", () => {
   const texts = [
     ["README.md", /\bevidence\b[^.]*\bnot (?:yet )?published\b/g],

@@ -1,8 +1,9 @@
-import { SITE } from "../links.ts";
+import { AUTHOR, SITE } from "../links.ts";
 import { DEFAULT_LOCALE } from "../locales/index.ts";
 import type { Page } from "./page.ts";
 
 const CONTEXT = "https://schema.org";
+const PERSON = { "@type": "Person", name: "FantasmaGlad", url: AUTHOR };
 
 function siteName(): object {
   return {
@@ -11,6 +12,7 @@ function siteName(): object {
     name: DEFAULT_LOCALE.home.title.replace(/ \|.*/, ""),
     alternateName: new URL(SITE).host,
     url: `${SITE}/`,
+    author: PERSON,
   };
 }
 
@@ -30,6 +32,7 @@ function article({ title, description, path, locale }: Page): object {
     description,
     url: `${SITE}${path}`,
     inLanguage: locale.lang,
+    author: PERSON,
     isPartOf: { "@type": "WebSite", url: `${SITE}/` },
   };
 }

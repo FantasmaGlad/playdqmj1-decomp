@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Dragon Quest Monsters Joker (Nintendo DS), decompiled in C, with the map of its ROM.
+  Dragon Quest Monsters Joker (DQMJ1, Nintendo DS), decompiled into C, with the map of its ROM.
 </p>
 
 <p align="center">
@@ -35,9 +35,18 @@
 
 Apart from the cover art and the icon of the game, no data, text, image or sound of the game is in this repository.
 
-Works: the map of every function, the structures and the prototypes that the C needs, and a part of the game in C that a test bench compares with the original.<br>
-Not yet: the other functions of the game are drafts of a decompiler, and the evidence of those in C is not published. The [progress page](https://reverse.dqmj1.wiki/progress/) counts both.<br>
+Done: the map of the functions of the ROM, and the whole battle module, written in C.<br>
+Not yet: most of the rest of the game is still raw decompiler output, and the evidence that the C behaves like the original is not published. The [progress page](https://reverse.dqmj1.wiki/progress/) keeps the counts.<br>
 Planned: the whole game built from this C.
+
+This is a non-matching decompilation: GCC, which compiles the C, does not emit the same bytes as the compiler of the original game. What has to match is the behaviour, meaning what each function returns, writes and calls.
+
+The map and the C follow the European ROM, and come from reading it. To check that yours is the same:
+
+| Fingerprint | European ROM |
+| :--- | :--- |
+| SHA-1 | `ac92cb26f38c8117c3a8`<br>`98a7b8bc5bce73007d2c` |
+| SHA-256 | `9c6295eb95cdb72618dae45019b3aa02`<br>`aa926f74368b2f79eaaa0d6e728368a7` |
 
 ## Contributing
 

@@ -6,7 +6,8 @@ import { pathOf } from "../locales/index.ts";
 import type { Locale, Meaning } from "../locales/text.ts";
 import type { Atlas } from "../map/atlas.ts";
 import { titleOf } from "../map/modules.ts";
-import { link, terms } from "./html.ts";
+import { EUROPEAN_ROM } from "../map/rom.ts";
+import { code, link, terms } from "./html.ts";
 import type { Page } from "./page.ts";
 
 type Section = { readonly heading: string; readonly text: string };
@@ -46,6 +47,7 @@ export function guidePage(locale: Locale, atlas: Atlas): Page {
       `<h1>${escape(guide.heading)}</h1>`,
       `<p class="lead">${escape(guide.lead)}</p>`,
       section("address", guide.page),
+      section("rom", guide.rom, terms(Object.entries(EUROPEAN_ROM).map(([name, digest]) => [name, code(digest)]))),
       section("state", guide.state, meanings(locale.state)),
       section("origin", guide.origin, meanings(locale.origin)),
       section("files", guide.downloads, files(locale, atlas)),

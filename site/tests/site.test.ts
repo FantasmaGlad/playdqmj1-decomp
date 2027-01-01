@@ -121,6 +121,15 @@ test("each page shows the one scale of the C, without an empty column, and none 
   for (const site of [SAMPLE, LARGE_SITE, EMPTY]) for (const { path, html } of pagesIn(site)) assert.doesNotMatch(html, /\bRust\b|Traced|Tracée|記録済み/, path);
 });
 
+test("the guide gives in each language the two fingerprints of the European ROM", () => {
+  for (const locale of LOCALES) {
+    const section = page(pathOf(locale, "/guide/")).split('<section id="rom">')[1]?.split("</section>")[0] ?? "";
+    assert.ok(section.includes(`<p>${escape(locale.guide.rom.text)}</p>`), locale.lang);
+    assert.deepEqual(captures(section, /<dt>([^<]+)<\/dt>/g), ["SHA-1", "SHA-256"]);
+    assert.deepEqual(captures(section, /<dd><code>([^<]+)<\/code><\/dd>/g).map((digest) => /^[0-9a-f]+$/.test(digest) && digest.length), [40, 64]);
+  }
+});
+
 test("the page of an absent address speaks each language", () => {
   const missing = SAMPLE.get("/404.html") ?? "";
   for (const { lang, missing: text } of LOCALES) assert.ok(missing.includes(`<p lang="${lang}">${text} <a href="${lang === "en" ? "/" : `/${lang}/`}">`), lang);
