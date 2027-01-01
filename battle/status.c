@@ -7,7 +7,7 @@
 #include "lib/random.h"
 #include "skill/skill.h"
 
-int lasting_turns(int unused, int kind, u8 shortest)
+int lasting_turns(int unused, int duration, u8 shortest)
 {
 	bool foe = !plays_both_sides() && first_slot_of(battle.target);
 	int roll = draw_for_battle() & 7;
@@ -15,7 +15,7 @@ int lasting_turns(int unused, int kind, u8 shortest)
 
 	(void)unused;
 	for (int step = 0; step < DURATION_STEPS; step++) {
-		if (roll < duration_thresholds[foe][kind][step])
+		if (roll < duration_thresholds[foe][duration][step])
 			break;
 		turns++;
 	}

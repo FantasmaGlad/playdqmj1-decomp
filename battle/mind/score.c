@@ -65,17 +65,17 @@ static bool apply_rule(int rank, const struct mind_rule *rule)
 	return true;
 }
 
-void score_skill(int rank)
+void score_skill(int candidate_rank)
 {
 	const struct mind_rule *rule;
 
-	battle.scores[rank] = 0;
-	battle.scores[rank] += first_score();
+	battle.scores[candidate_rank] = 0;
+	battle.scores[candidate_rank] += first_score();
 	rule = mind_tables.rules[mind_tables.groups[battle.candidate]];
 	if (repeats_former_action()) {
-		battle.scores[rank] = SCORE_FORBIDDEN;
+		battle.scores[candidate_rank] = SCORE_FORBIDDEN;
 		return;
 	}
-	while (rule->condition != NO_RULE && apply_rule(rank, rule))
+	while (rule->condition != NO_RULE && apply_rule(candidate_rank, rule))
 		rule++;
 }

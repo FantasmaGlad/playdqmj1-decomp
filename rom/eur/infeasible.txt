@@ -1,16 +1,69 @@
+adept_power 0x021a9728 above-0 : only the healing bonus of the skills 32 to 36 cuts a sum before this, and the skill table gives these five no element, so none of them comes to the bonus of an element
+adept_power 0x021a9794 above-0 : only the healing bonus of the skills 32 to 36 cuts a sum before this, and the skill table gives these five no element, so none of them comes to the bonus of an element
+adept_power 0x021a9800 above-0 : only the healing bonus of the skills 32 to 36 cuts a sum before this, and the skill table gives these five no element, so none of them comes to the bonus of an element
+adept_power 0x021a986c above-0 : only the healing bonus of the skills 32 to 36 cuts a sum before this, and the skill table gives these five no element, so none of them comes to the bonus of an element
+adept_power 0x021a98d8 above-0 : only the healing bonus of the skills 32 to 36 cuts a sum before this, and the skill table gives these five no element, so none of them comes to the bonus of an element
+adept_power 0x021a9944 above-0 : only the healing bonus of the skills 32 to 36 cuts a sum before this, and the skill table gives these five no element, so none of them comes to the bonus of an element
+ai_condition_111 0x022093c0 above-0 : the count goes up by one at most for each place of a range that ends at 510 at most, so it is far under 65536 and the cut to a half-word drops only zeros
 ai_condition_161 0x0220b1d8 equal : one standing fighter was counted on this side, so its first place is below its end
 ai_condition_161 0x0220b1dc taken : one standing fighter was counted on this side, so its first place is below its end
+ai_condition_167 0x0220b6a8 above-2 : by the bounds on the magic points and on the count of this function, the sum is at most four times 999, far under 65536, so the cut to a half-word drops only zeros
+ai_condition_174 0x0220bd3c above-0 : this is the quotient of two half-words, or zero over zero, which gives zero, so it always fits a half-word and the cut drops only zeros
+ai_condition_189 0x0220ca6c above-0 : the only bit that this shift drops, the high one of the byte, was tested at 0x0220ca14, and a fighter that has it never comes here
+ai_condition_216 0x0220e1b8 above-0 : the count goes up by one at most for each place of a side, and the number of places is a byte, so it stays under 256 and the cut to a byte drops only zeros
+ai_condition_217 0x0220e240 above-0 : the value is zero, or a place cut to a half-word, and a place is a byte plus 254 steps at most, 509, so the cut drops only zeros
+ai_condition_23 0x02205684 above-0 : both values are bytes loaded whole, the chooser and the first place of its side, and the second only goes up by one each turn, so no bit is cut before this comparison: the outcome stands for the cuts that the bench no longer follows past eight
+ai_condition_235 0x0220e580 above-2 : the count goes up by one at most for each place of a side, and the number of places is a byte, so it stays under 256 and the cut to a byte drops only zeros
+ai_condition_237 0x0220e86c above-0 : the target is minus one, or a place that starts at a byte and goes up by one fewer than 256 times, so it stays under 512, and only a number such as 65535 would turn into minus one by the cut to a half-word
+ai_condition_238 0x0220ea40 above-0 : the target is minus one, or a place that starts at a byte and goes up by one fewer than 256 times, so it stays under 512, and only a number such as 65535 would turn into minus one by the cut to a half-word
+ai_condition_239 0x0220ec14 above-0 : the target is minus one, or a place that starts at a byte and goes up by one fewer than 256 times, so it stays under 512, and only a number such as 65535 would turn into minus one by the cut to a half-word
+ai_condition_24 0x0220572c above-0 : both values are bytes loaded whole, the chooser and the first place of its side, and the second only goes up by one each turn, so no bit is cut before this comparison: the outcome stands for the cuts that the bench no longer follows past eight
+ai_condition_240 0x0220ee18 above-0 : the target is minus one, or a place that starts at a byte and goes up by one fewer than 256 times, so it stays under 512, and only a number such as 65535 would turn into minus one by the cut to a half-word
+ai_condition_35 0x02205dcc above-0 : both values are bytes loaded whole, the chooser and the first place of its side, and the second only goes up by one each turn, so no bit is cut before this comparison: the outcome stands for the cuts that the bench no longer follows past eight
+ai_condition_41 0x02205fb4 above-0 : both values are bytes loaded whole, the chooser and the first place of its side, and the second only goes up by one each turn, so no bit is cut before this comparison: the outcome stands for the cuts that the bench no longer follows past eight
+ai_condition_42 0x02206054 above-0 : both values are bytes loaded whole, the chooser and the first place of its side, and the second only goes up by one each turn, so no bit is cut before this comparison: the outcome stands for the cuts that the bench no longer follows past eight
+ai_condition_43 0x022060e8 above-0 : both values are bytes loaded whole, the chooser and the first place of its side, and the second only goes up by one each turn, so no bit is cut before this comparison: the outcome stands for the cuts that the bench no longer follows past eight
+ai_condition_44 0x02206180 above-0 : both values are bytes loaded whole, the chooser and the first place of its side, and the second only goes up by one each turn, so no bit is cut before this comparison: the outcome stands for the cuts that the bench no longer follows past eight
+ai_condition_46 0x02206260 above-0 : both values are bytes loaded whole, the chooser and the first place of its side, and the second only goes up by one each turn, so no bit is cut before this comparison: the outcome stands for the cuts that the bench no longer follows past eight
+ai_condition_52 0x02206450 above-0 : both values are bytes loaded whole, the chooser and the first place of its side, and the second only goes up by one each turn, so no bit is cut before this comparison: the outcome stands for the cuts that the bench no longer follows past eight
+ai_condition_53 0x022064f0 above-0 : both values are bytes loaded whole, the chooser and the first place of its side, and the second only goes up by one each turn, so no bit is cut before this comparison: the outcome stands for the cuts that the bench no longer follows past eight
+ai_condition_54 0x02206584 above-0 : both values are bytes loaded whole, the chooser and the first place of its side, and the second only goes up by one each turn, so no bit is cut before this comparison: the outcome stands for the cuts that the bench no longer follows past eight
+ai_condition_55 0x0220661c above-0 : both values are bytes loaded whole, the chooser and the first place of its side, and the second only goes up by one each turn, so no bit is cut before this comparison: the outcome stands for the cuts that the bench no longer follows past eight
+ai_condition_56 0x022066c0 above-0 : both values are bytes loaded whole, the chooser and the first place of its side, and the second only goes up by one each turn, so no bit is cut before this comparison: the outcome stands for the cuts that the bench no longer follows past eight
+ai_condition_58 0x02206834 above-0 : both values are bytes loaded whole, the chooser and the first place of its side, and the second only goes up by one each turn, so no bit is cut before this comparison: the outcome stands for the cuts that the bench no longer follows past eight
+ai_condition_97 0x0220877c above-0 : the only bit that this shift drops, the high one of the byte, was tested at 0x02208744, and a fighter that has it has already left the function
 aim_action 0x021b50c0 passed : only the numbers 35 and 36 reach this comparison, and both take the branch
 aim_action 0x021b5aec taken : a fighter has fallen here, and the first of them has set its place, which is never negative
 aim_action 0x021b5f54 taken : a fighter was counted here, and the first of them has set its place, which is never negative
 aim_action 0x021b5f80 taken : a fighter was counted here, and the first of them has set its place, which is never negative
 aim_at_afflicted 0x02202c78 passed : the fighter held was taken among those that carry one of the five ailments, so the last one tested is there when the others are not
 aim_at_afflicted 0x02202ccc passed : only a fighter with one of the five ailments is weighed, so the last one tested is there when the others are not
+aim_at_attacker 0x02203210 above-4 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+aim_at_attacker 0x02203268 above-4 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+aim_at_attacker 0x022032b8 above-0 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+aim_at_attacker 0x022032b8 above-6 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+aim_at_hurt_unraised 0x02203400 above-4 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+aim_at_hurt_unraised 0x02203440 above-4 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+aim_at_hurt_unraised 0x0220349c above-0 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+aim_at_hurt_unraised 0x0220349c above-6 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+aim_at_paralysed 0x022029dc above-0 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+aim_at_paralysed 0x022029dc above-6 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+aim_at_paralysed 0x02202a38 above-0 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+aim_at_paralysed 0x02202a38 above-6 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+aim_at_paralysed 0x02202a8c above-0 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+aim_at_paralysed 0x02202a8c above-12 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
 aim_by_skill 0x02203bd8 passed : the aim of a skill is at most three
+aim_by_skill 0x02203c74 above-2 : the place is zero or four plus three at most, by the bounds on the first places and the counts of this function, so it has no bit above the byte that is kept
+aim_by_skill 0x02203cc8 above-2 : the place is zero or four plus three at most, by the bounds on the first places and the counts of this function, so it has no bit above the byte that is kept
+aim_by_skill 0x02203ed8 above-2 : the place is zero or four plus three at most, by the bounds on the first places and the counts of this function, so it has no bit above the byte that is kept
+aim_by_skill 0x02203f38 above-2 : the place is zero or four plus three at most, by the bounds on the first places and the counts of this function, so it has no bit above the byte that is kept
 amend_damage 0x021be358 taken : an unsigned half-word never equals minus one
 amend_returned_damage 0x021be910 taken : an unsigned half-word never equals minus one
 apply_action 0x021b6d3c taken : the only way here is the branch at 0x021b6d28, which is taken when the two places differ
 begin_action 0x021b3b8c passed : the two comparisons before keep the numbers from 39 to 41, and each of the three is tested
+choose_skill 0x02204860 taken : the same place was compared with the same three past the first place at 0x02204640, and choose_by_pattern and its callees never write a first place, which load_teams alone writes
+choose_skill 0x02204864 taken : the same place was compared with the same three past the first place at 0x02204640, and choose_by_pattern and its callees never write a first place, which load_teams alone writes
+choose_skill 0x02204a88 silent : 218 was read at 0x02204a60. Of all that is_attack_favoured calls, only the draws (their generator), skill_29_takes_hold (battle.skill, put back), weapon_family_bonus (a hit, the messages) and arm9 0x02046ff0, 0x020675bc, 0x02067600, 0x02067714 (texts) write outside their stack: none writes an action
 draw_amounts 0x021c9a40 taken : the count is not zero at 0x021c9a30, and no writer takes it below zero, so one less is not negative
 draw_amounts 0x021c9a44 taken : the count is not zero at 0x021c9a30, and no writer takes it below zero, so one less is not negative
 draw_battle_menu 0x022153dc taken : the rank of a panel starts at zero and the loop leaves at eight, so it is never negative
@@ -24,32 +77,43 @@ estimate_low_physical 0x02187f64 passed : a number above zero has no sign bit
 estimate_low_physical 0x02187f7c passed : the halved gap is above zero, so the attack is above half the defence
 estimate_low_physical 0x02188424 taken : an unsigned half-word never equals minus one
 estimate_low_power 0x02188b20 taken : an unsigned half-word never equals minus one
+formula_101 0x021902f8 silent : the test just before reads this same byte, with no call and no write in between, and comes here only when the bit that this write sets is already set
 formula_101 0x0219032c passed : the remainder of a division by six is below six, which the table covers
 formula_102 0x021903b4 passed : the draw keeps three bits and the table has eight entries
 formula_130 0x021910e4 equal : an unsigned half-word never equals minus one
 formula_130 0x021910e8 taken : an unsigned half-word never equals minus one
 formula_131 0x02191384 equal : an unsigned half-word never equals minus one
+formula_131 0x02191388 last-0 : the half-word is unsigned and minus one is a whole word, so the two are equal in no turn, the last one included
 formula_131 0x02191388 taken : an unsigned half-word never equals minus one
 formula_132 0x02191604 equal : an unsigned half-word never equals minus one
+formula_132 0x02191608 last-0 : the half-word is unsigned and minus one is a whole word, so the two are equal in no turn, the last one included
 formula_132 0x02191608 taken : an unsigned half-word never equals minus one
 formula_133 0x02191848 equal : an unsigned half-word never equals minus one
 formula_133 0x0219184c taken : an unsigned half-word never equals minus one
 formula_134 0x02191ae8 equal : an unsigned half-word never equals minus one
+formula_134 0x02191aec last-0 : the half-word is unsigned and minus one is a whole word, so the two are equal in no turn, the last one included
 formula_134 0x02191aec taken : an unsigned half-word never equals minus one
 formula_135 0x02191d68 equal : an unsigned half-word never equals minus one
+formula_135 0x02191d6c last-0 : the half-word is unsigned and minus one is a whole word, so the two are equal in no turn, the last one included
 formula_135 0x02191d6c taken : an unsigned half-word never equals minus one
 formula_136 0x02191fac equal : an unsigned half-word never equals minus one
 formula_136 0x02191fb0 taken : an unsigned half-word never equals minus one
 formula_137 0x0219224c equal : an unsigned half-word never equals minus one
+formula_137 0x02192250 last-0 : the half-word is unsigned and minus one is a whole word, so the two are equal in no turn, the last one included
 formula_137 0x02192250 taken : an unsigned half-word never equals minus one
 formula_138 0x021924cc equal : an unsigned half-word never equals minus one
+formula_138 0x021924d0 last-0 : the half-word is unsigned and minus one is a whole word, so the two are equal in no turn, the last one included
 formula_138 0x021924d0 taken : an unsigned half-word never equals minus one
 formula_139 0x02192710 equal : an unsigned half-word never equals minus one
 formula_139 0x02192714 taken : an unsigned half-word never equals minus one
 formula_140 0x021929b0 equal : an unsigned half-word never equals minus one
+formula_140 0x021929b4 last-0 : the half-word is unsigned and minus one is a whole word, so the two are equal in no turn, the last one included
 formula_140 0x021929b4 taken : an unsigned half-word never equals minus one
 formula_141 0x02192c30 equal : an unsigned half-word never equals minus one
+formula_141 0x02192c34 last-0 : the half-word is unsigned and minus one is a whole word, so the two are equal in no turn, the last one included
 formula_141 0x02192c34 taken : an unsigned half-word never equals minus one
+formula_147 0x02193124 above-2 : this slot is one of the eight places of the battle, seven at most, so it has no bit above the one that the mask keeps for the side
+formula_147 0x02193178 above-2 : this slot is one of the eight places of the battle, seven at most, so it has no bit above the one that the mask keeps for the side
 formula_152 0x021937dc equal : the kind has just been set to damage, and only the random draw is called in between, which writes no hit
 formula_152 0x021937e0 passed : the kind has just been set to damage, and only the random draw is called in between, which writes no hit
 formula_152 0x021937e4 passed : the kind has just been set to damage, and only the random draw is called in between, which writes no hit
@@ -58,6 +122,7 @@ formula_177 0x02194b48 passed : the tension is four at most
 formula_178 0x02194ca8 passed : the tension is four at most
 formula_179 0x02194df8 passed : the tension is four at most
 formula_190 0x021951e8 equal : the kind has just been set to healing, and the calls in between write no hit
+formula_190 0x021951ec last-1 : the kind is set to healing earlier in the same turn, and tense_power and skill_limits, the only calls since, write nothing, so the hit is a death in no turn, the last one included
 formula_190 0x021951ec passed : the kind has just been set to healing, and the calls in between write no hit
 formula_190 0x021951f0 passed : the kind has just been set to healing, and the calls in between write no hit
 formula_190 0x021951f4 passed : the kind has just been set to healing, and the calls in between write no hit
@@ -74,10 +139,12 @@ formula_194 0x02195598 passed : the kind has just been set to healing, and the c
 formula_194 0x0219559c passed : the kind has just been set to healing, and the calls in between write no hit
 formula_194 0x021955a0 passed : the kind has just been set to healing, and the calls in between write no hit
 formula_195 0x021956a8 equal : the kind has just been set to healing, and the calls in between write no hit
+formula_195 0x021956ac last-1 : the kind is set to healing earlier in the same turn, and power_of_item, the only call since, writes only the state of the draw, so the hit is a death in no turn, the last one included
 formula_195 0x021956ac passed : the kind has just been set to healing, and the calls in between write no hit
 formula_195 0x021956b0 passed : the kind has just been set to healing, and the calls in between write no hit
 formula_195 0x021956b4 passed : the kind has just been set to healing, and the calls in between write no hit
 formula_196 0x021957ec equal : the kind has just been set to healing, and the calls in between write no hit
+formula_196 0x021957f0 last-1 : the kind is set to healing earlier in the same turn, and power_of_item, the only call since, writes only the state of the draw, so the hit is a death in no turn, the last one included
 formula_196 0x021957f0 passed : the kind has just been set to healing, and the calls in between write no hit
 formula_196 0x021957f4 passed : the kind has just been set to healing, and the calls in between write no hit
 formula_196 0x021957f8 passed : the kind has just been set to healing, and the calls in between write no hit
@@ -110,10 +177,13 @@ formula_31 0x0218acc4 passed : the kind has just been set to healing, and the fu
 formula_31 0x0218acc8 passed : the kind has just been set to healing, and the functions called in between write no hit
 formula_31 0x0218accc passed : the kind has just been set to healing, and the functions called in between write no hit
 formula_32 0x0218add4 equal : the kind has just been set to healing, and the only function called in between writes no hit
+formula_32 0x0218add8 last-1 : the kind is set to healing earlier in the same turn, and power_of_skill, the only call since, writes only the state of the draw and the tension mark of a fighter, so the hit is a death in no turn, the last one included
 formula_32 0x0218add8 passed : the kind has just been set to healing, and the only function called in between writes no hit
 formula_32 0x0218addc passed : the kind has just been set to healing, and the only function called in between writes no hit
 formula_32 0x0218ade0 passed : the kind has just been set to healing, and the only function called in between writes no hit
+formula_33 0x0218af04 above-4 : this slot is one of the eight places of the battle, seven at most, so it has no bit above the one that the mask keeps for the side
 formula_33 0x0218af7c equal : the kind has just been set to healing, and the functions called in between write no hit
+formula_33 0x0218af80 last-1 : the kind is set to healing earlier in the same turn, and the calls since, for the limits of the power and power_of_skill, write only the state of the draw and the tension mark of a fighter, so the hit is a death in no turn, the last one included
 formula_33 0x0218af80 passed : the kind has just been set to healing, and the functions called in between write no hit
 formula_33 0x0218af84 passed : the kind has just been set to healing, and the functions called in between write no hit
 formula_33 0x0218af88 passed : the kind has just been set to healing, and the functions called in between write no hit
@@ -164,8 +234,6 @@ formula_48 0x0218c8e8 equal : the kind has just been set to an effect and the am
 formula_48 0x0218c8ec passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
 formula_48 0x0218c8f0 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
 formula_48 0x0218c8f4 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
-formula_48 0x0218ca50 equal : the defence was found above its floor just before, and only messages are written in between
-formula_48 0x0218ca54 taken : the defence was found above its floor just before, and only messages are written in between
 formula_49 0x0218cb74 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
 formula_49 0x0218cb78 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
 formula_49 0x0218cb7c passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
@@ -268,6 +336,7 @@ pass_status_gate 0x021bd588 taken : stunned is not zero at 0x021bd54c and 0x0203
 physical_damage 0x02187370 passed : a number above zero has no sign bit
 physical_damage 0x02187390 passed : the halved gap is above zero, so the attack is above half the defence
 physical_damage 0x02187444 taken : an unsigned half-word never equals minus one
+pick_scouting_target 0x021e2270 last-0 : an unsigned half-word that is not above zero at 0x021e2268 is zero, in the last turn as in the others
 pick_scouting_target 0x021e2270 taken : an unsigned half-word that is not above zero at 0x021e2268 is zero
 plan_turn 0x021855e4 equal : the outer loop has just compared the same rank with the same count and found it below
 plan_turn 0x021855e8 taken : the outer loop has just compared the same rank with the same count and found it below
@@ -294,133 +363,188 @@ resistance_rate 0x021a7db4 passed : shift only takes 0, 1 or 2
 resisted_power 0x021a9a88 passed : shift only takes 0, 1 or 2
 resisted_power 0x021a9ba8 passed : shift only takes 0, 1 or 2
 returned_formula_0 0x02198874 taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_0 0x02198898 silent : the kind was set to damage at 0x0219883c. physical_damage, with tense_power, adept_power, skill_element, skill_limits, __aeabi_uidiv, draw_for_battle and draw_random, writes only stacks and the draw state; the two stores since touch other bytes of this hit, so the same byte comes back
 returned_formula_0 0x021988cc passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_0 0x021988d0 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_10 0x021992b4 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_10 0x021992b4 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_10 0x021992b8 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_101 0x0219f7f0 silent : the test just before reads this same byte, with no call and no write in between, and comes here only when the bit that this write sets is already set
 returned_formula_101 0x0219f824 passed : the remainder of the draw never exceeds the last case of the table
 returned_formula_102 0x0219f8c0 passed : the remainder of the draw never exceeds the last case of the table
+returned_formula_11 0x021993a8 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_11 0x021993a8 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_11 0x021993ac passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_118 0x0219fb48 equal : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_118 0x0219fb4c taken : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_119 0x0219fc34 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_119 0x0219fc38 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_119 0x0219fc38 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_119 0x0219fc3c passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_12 0x0219949c last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_12 0x0219949c passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_12 0x021994a0 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_120 0x0219fd28 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_120 0x0219fd2c last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_120 0x0219fd2c passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_120 0x0219fd30 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_121 0x0219fdf8 equal : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_121 0x0219fdfc taken : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_122 0x0219fee4 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_122 0x0219fee8 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_122 0x0219fee8 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_122 0x0219feec passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_123 0x0219ffd8 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_123 0x0219ffdc last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_123 0x0219ffdc passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_123 0x0219ffe0 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_124 0x021a00a8 equal : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_124 0x021a00ac taken : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_125 0x021a0194 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_125 0x021a0198 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_125 0x021a0198 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_125 0x021a019c passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_126 0x021a0288 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_126 0x021a028c last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_126 0x021a028c passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_126 0x021a0290 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_127 0x021a0358 equal : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_127 0x021a035c taken : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_128 0x021a0444 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_128 0x021a0448 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_128 0x021a0448 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_128 0x021a044c passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_129 0x021a0538 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_129 0x021a053c last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_129 0x021a053c passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_129 0x021a0540 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_13 0x02199590 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_13 0x02199590 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_13 0x02199594 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_130 0x021a06b0 equal : an unsigned half-word never equals minus one
 returned_formula_130 0x021a06b4 taken : an unsigned half-word never equals minus one
-returned_formula_130 0x021a0760 equal : the kind has just been set to damage, and the functions called in between write no death
-returned_formula_130 0x021a0764 passed : the kind has just been set to damage, and the functions called in between write no death
-returned_formula_130 0x021a0768 passed : the kind has just been set to damage, and the functions called in between write no death
-returned_formula_130 0x021a076c passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_131 0x021a08f4 equal : an unsigned half-word never equals minus one
+returned_formula_131 0x021a08f8 last-0 : the half-word is unsigned and minus one is a whole word, so the two are equal in no turn, the last one included
 returned_formula_131 0x021a08f8 taken : an unsigned half-word never equals minus one
 returned_formula_131 0x021a097c equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_131 0x021a0980 last-1 : the kind is set to damage earlier in the same turn and the calls since, for the power, the resistance and the limits of the skill, write no hit, so the hit is no death here in any turn, the last one included
 returned_formula_131 0x021a0980 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_131 0x021a0984 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_131 0x021a0988 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_132 0x021a0b18 equal : an unsigned half-word never equals minus one
+returned_formula_132 0x021a0b1c last-0 : the half-word is unsigned and minus one is a whole word, so the two are equal in no turn, the last one included
 returned_formula_132 0x021a0b1c taken : an unsigned half-word never equals minus one
 returned_formula_132 0x021a0ba0 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_132 0x021a0ba4 last-1 : the kind is set to damage earlier in the same turn and the calls since, for the power, the resistance and the limits of the skill, write no hit, so the hit is no death here in any turn, the last one included
 returned_formula_132 0x021a0ba4 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_132 0x021a0ba8 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_132 0x021a0bac passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_133 0x021a0d28 equal : an unsigned half-word never equals minus one
 returned_formula_133 0x021a0d2c taken : an unsigned half-word never equals minus one
-returned_formula_133 0x021a0dd8 equal : the kind has just been set to damage, and the functions called in between write no death
-returned_formula_133 0x021a0ddc passed : the kind has just been set to damage, and the functions called in between write no death
-returned_formula_133 0x021a0de0 passed : the kind has just been set to damage, and the functions called in between write no death
-returned_formula_133 0x021a0de4 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_134 0x021a0f6c equal : an unsigned half-word never equals minus one
+returned_formula_134 0x021a0f70 last-0 : the half-word is unsigned and minus one is a whole word, so the two are equal in no turn, the last one included
 returned_formula_134 0x021a0f70 taken : an unsigned half-word never equals minus one
 returned_formula_134 0x021a0ff4 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_134 0x021a0ff8 last-1 : the kind is set to damage earlier in the same turn and the calls since, for the power, the resistance and the limits of the skill, write no hit, so the hit is no death here in any turn, the last one included
 returned_formula_134 0x021a0ff8 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_134 0x021a0ffc passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_134 0x021a1000 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_135 0x021a1190 equal : an unsigned half-word never equals minus one
+returned_formula_135 0x021a1194 last-0 : the half-word is unsigned and minus one is a whole word, so the two are equal in no turn, the last one included
 returned_formula_135 0x021a1194 taken : an unsigned half-word never equals minus one
 returned_formula_135 0x021a1218 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_135 0x021a121c last-1 : the kind is set to damage earlier in the same turn and the calls since, for the power, the resistance and the limits of the skill, write no hit, so the hit is no death here in any turn, the last one included
 returned_formula_135 0x021a121c passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_135 0x021a1220 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_135 0x021a1224 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_136 0x021a13a0 equal : an unsigned half-word never equals minus one
 returned_formula_136 0x021a13a4 taken : an unsigned half-word never equals minus one
-returned_formula_136 0x021a1450 equal : the kind has just been set to damage, and the functions called in between write no death
-returned_formula_136 0x021a1454 passed : the kind has just been set to damage, and the functions called in between write no death
-returned_formula_136 0x021a1458 passed : the kind has just been set to damage, and the functions called in between write no death
-returned_formula_136 0x021a145c passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_137 0x021a15e4 equal : an unsigned half-word never equals minus one
+returned_formula_137 0x021a15e8 last-0 : the half-word is unsigned and minus one is a whole word, so the two are equal in no turn, the last one included
 returned_formula_137 0x021a15e8 taken : an unsigned half-word never equals minus one
 returned_formula_137 0x021a166c equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_137 0x021a1670 last-1 : the kind is set to damage earlier in the same turn and the calls since, for the power, the resistance and the limits of the skill, write no hit, so the hit is no death here in any turn, the last one included
 returned_formula_137 0x021a1670 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_137 0x021a1674 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_137 0x021a1678 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_138 0x021a1808 equal : an unsigned half-word never equals minus one
+returned_formula_138 0x021a180c last-0 : the half-word is unsigned and minus one is a whole word, so the two are equal in no turn, the last one included
 returned_formula_138 0x021a180c taken : an unsigned half-word never equals minus one
 returned_formula_138 0x021a1890 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_138 0x021a1894 last-1 : the kind is set to damage earlier in the same turn and the calls since, for the power, the resistance and the limits of the skill, write no hit, so the hit is no death here in any turn, the last one included
 returned_formula_138 0x021a1894 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_138 0x021a1898 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_138 0x021a189c passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_139 0x021a1a18 equal : an unsigned half-word never equals minus one
 returned_formula_139 0x021a1a1c taken : an unsigned half-word never equals minus one
-returned_formula_139 0x021a1ac8 equal : the kind has just been set to damage, and the functions called in between write no death
-returned_formula_139 0x021a1acc passed : the kind has just been set to damage, and the functions called in between write no death
-returned_formula_139 0x021a1ad0 passed : the kind has just been set to damage, and the functions called in between write no death
-returned_formula_139 0x021a1ad4 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_14 0x02199660 taken : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_140 0x021a1c5c equal : an unsigned half-word never equals minus one
+returned_formula_140 0x021a1c60 last-0 : the half-word is unsigned and minus one is a whole word, so the two are equal in no turn, the last one included
 returned_formula_140 0x021a1c60 taken : an unsigned half-word never equals minus one
 returned_formula_140 0x021a1ce4 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_140 0x021a1ce8 last-1 : the kind is set to damage earlier in the same turn and the calls since, for the power, the resistance and the limits of the skill, write no hit, so the hit is no death here in any turn, the last one included
 returned_formula_140 0x021a1ce8 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_140 0x021a1cec passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_140 0x021a1cf0 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_141 0x021a1e80 equal : an unsigned half-word never equals minus one
+returned_formula_141 0x021a1e84 last-0 : the half-word is unsigned and minus one is a whole word, so the two are equal in no turn, the last one included
 returned_formula_141 0x021a1e84 taken : an unsigned half-word never equals minus one
 returned_formula_141 0x021a1f08 equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_141 0x021a1f0c last-1 : the kind is set to damage earlier in the same turn and the calls since, for the power, the resistance and the limits of the skill, write no hit, so the hit is no death here in any turn, the last one included
 returned_formula_141 0x021a1f0c passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_141 0x021a1f10 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_141 0x021a1f14 passed : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_147 0x021a22b0 silent : the kind of this same hit of the caster was cleared at 0x021a2284, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_147 0x021a22bc silent : the landed mark of this same hit of the caster was cleared at 0x021a2294, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_147 0x021a2314 silent : the kind of this hit was cleared at 0x021a2284, and since then only sleep_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_147 0x021a2320 silent : the landed mark of this hit was cleared at 0x021a2294, and since then only sleep_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_147 0x021a2360 silent : the kind of this hit was cleared at 0x021a2284, and since then only sleep_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_147 0x021a236c silent : the landed mark of this hit was cleared at 0x021a2294, and since then only sleep_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_148 0x021a24a4 silent : the kind of this same hit of the caster was cleared at 0x021a2478, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_148 0x021a24b0 silent : the landed mark of this same hit of the caster was cleared at 0x021a2488, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_148 0x021a24f4 silent : the kind of this hit was cleared at 0x021a2478, and since then only paralysis_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_148 0x021a2500 silent : the landed mark of this hit was cleared at 0x021a2488, and since then only paralysis_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_149 0x021a25fc silent : the kind of this same hit of the caster was cleared at 0x021a25b4, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_149 0x021a2608 silent : the landed mark of this same hit of the caster was cleared at 0x021a25c4, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_15 0x0219974c last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_15 0x0219974c passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_15 0x02199750 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_150 0x021a275c silent : the kind of this same hit of the caster was cleared at 0x021a2730, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_150 0x021a2768 silent : the landed mark of this same hit of the caster was cleared at 0x021a2740, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_150 0x021a27ac silent : the kind of this hit was cleared at 0x021a2730, and since then only poison_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_150 0x021a27b8 silent : the landed mark of this hit was cleared at 0x021a2740, and since then only poison_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_151 0x021a2910 silent : the kind of this hit was cleared at 0x021a2890, and since then only confusion_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_151 0x021a291c silent : the landed mark of this hit was cleared at 0x021a28a0, and since then only confusion_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_151 0x021a2938 silent : the kind of this same hit of the caster was cleared at 0x021a2890, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_151 0x021a2944 silent : the landed mark of this same hit of the caster was cleared at 0x021a28a0, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
 returned_formula_152 0x021a2a8c equal : the kind has just been set to damage, and only the random draw is called in between, which writes no hit
 returned_formula_152 0x021a2a90 passed : the kind has just been set to damage, and only the random draw is called in between, which writes no hit
 returned_formula_152 0x021a2a94 passed : the kind has just been set to damage, and only the random draw is called in between, which writes no hit
 returned_formula_152 0x021a2a98 passed : the kind has just been set to damage, and only the random draw is called in between, which writes no hit
+returned_formula_153 0x021a2c04 silent : the kind of this hit was cleared at 0x021a2b64, and since then only pin_or_stun_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_153 0x021a2c10 silent : the landed mark of this hit was cleared at 0x021a2b74, and since then only pin_or_stun_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_153 0x021a2c2c silent : the kind of this same hit of the caster was cleared at 0x021a2b64, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_153 0x021a2c38 silent : the landed mark of this same hit of the caster was cleared at 0x021a2b74, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_155 0x021a2d9c silent : the kind of this hit was cleared at 0x021a2d58, and since then only takes_hold_awake runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_156 0x021a2e9c silent : the kind of this hit was cleared at 0x021a2e58, and since then only takes_hold_awake runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_157 0x021a2f9c silent : the landed mark of this hit was cleared at 0x021a2f60, and since then only current_skill_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_16 0x02199840 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_16 0x02199840 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_16 0x02199844 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_163 0x021a35c4 silent : the kind of this hit was cleared at 0x021a3534, and since then only pin_or_stun_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_163 0x021a35d0 silent : the landed mark of this hit was cleared at 0x021a3544, and since then only pin_or_stun_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_163 0x021a35ec silent : the kind of this same hit of the caster was cleared at 0x021a3534, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_163 0x021a35f8 silent : the landed mark of this same hit of the caster was cleared at 0x021a3544, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_164 0x021a3770 silent : the kind of this same hit of the caster was cleared at 0x021a36a8, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_164 0x021a377c silent : the landed mark of this same hit of the caster was cleared at 0x021a36b8, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_165 0x021a3870 silent : the kind of this same hit of the caster was cleared at 0x021a37f4, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_165 0x021a387c silent : the landed mark of this same hit of the caster was cleared at 0x021a3804, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_166 0x021a39ac silent : the kind of this same hit of the caster was cleared at 0x021a3930, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_166 0x021a39b8 silent : the landed mark of this same hit of the caster was cleared at 0x021a3940, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_17 0x02199934 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_17 0x02199934 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_17 0x02199938 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_174 0x021a3ed8 last-1 : the kind is set to healing earlier in the same turn, and tense_power, the only call since, writes nothing, so the hit is a death in no turn, the last one included
 returned_formula_174 0x021a3ed8 passed : the kind has just been set to healing, and the only function called in between writes nothing
 returned_formula_174 0x021a3edc passed : the kind has just been set to healing, and the only function called in between writes nothing
 returned_formula_174 0x021a3ee0 passed : the kind has just been set to healing, and the only function called in between writes nothing
@@ -433,6 +557,7 @@ returned_formula_22 0x02199d24 taken : the kind has just been set to damage, and
 returned_formula_23 0x02199dec taken : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_24 0x02199eb4 taken : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_25 0x02199f7c taken : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_26 0x0219a034 silent : the kind of this hit was cleared at 0x02199fdc, and since then only current_skill_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
 returned_formula_28 0x0219a140 equal : the kind has just been set to damage and the amount is at least one, with no call in between
 returned_formula_28 0x0219a144 passed : the kind has just been set to damage and the amount is at least one, with no call in between
 returned_formula_28 0x0219a14c passed : the kind has just been set to damage and the amount is at least one, with no call in between
@@ -448,10 +573,14 @@ returned_formula_30 0x0219a50c passed : the kind has just been set to healing, a
 returned_formula_31 0x0219a68c passed : the kind has just been set to healing, and the only function called in between writes no hit
 returned_formula_31 0x0219a690 passed : the kind has just been set to healing, and the only function called in between writes no hit
 returned_formula_31 0x0219a694 passed : the kind has just been set to healing, and the only function called in between writes no hit
+returned_formula_32 0x0219a77c silent : the landed mark of this same hit was cleared at 0x0219a754 in this same turn, and since then no call is made and only the kind, in another byte, is written
+returned_formula_32 0x0219a7c0 last-1 : the kind is set to healing earlier in the same turn, and power_between, the only call since, writes only the state of the draw, so the hit is a death in no turn, the last one included
 returned_formula_32 0x0219a7c0 passed : the kind has just been set to healing, and the only function called in between writes no hit
 returned_formula_32 0x0219a7c4 passed : the kind has just been set to healing, and the only function called in between writes no hit
 returned_formula_32 0x0219a7c8 passed : the kind has just been set to healing, and the only function called in between writes no hit
+returned_formula_33 0x0219a8c4 silent : the landed mark of this same hit was cleared at 0x0219a890 in this same turn, and since then no call is made and only the kind, in another byte, is written
 returned_formula_33 0x0219a968 equal : the kind has just been set to healing, and no function called in between writes a hit
+returned_formula_33 0x0219a96c last-1 : the kind is set to healing earlier in the same turn, and the calls since, for the limits of the power and power_between, write only the state of the draw, so the hit is a death in no turn, the last one included
 returned_formula_33 0x0219a96c passed : the kind has just been set to healing, and no function called in between writes a hit
 returned_formula_33 0x0219a970 passed : the kind has just been set to healing, and no function called in between writes a hit
 returned_formula_33 0x0219a974 passed : the kind has just been set to healing, and no function called in between writes a hit
@@ -463,6 +592,10 @@ returned_formula_35 0x0219aba0 equal : the kind has just been set to healing, wi
 returned_formula_35 0x0219aba4 passed : the kind has just been set to healing, with no call in between
 returned_formula_35 0x0219aba8 passed : the kind has just been set to healing, with no call in between
 returned_formula_35 0x0219abac passed : the kind has just been set to healing, with no call in between
+returned_formula_36 0x0219acf4 silent : the kind of this hit was cleared at 0x0219ac3c, and since then only roll_60_in_100 runs, with draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_36 0x0219ad00 silent : the landed mark of this hit was cleared at 0x0219ac4c, and since then only roll_60_in_100 runs, with draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_36 0x0219ad1c silent : the kind of this same hit of the caster was cleared at 0x0219ac3c, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_36 0x0219ad28 silent : the landed mark of this same hit of the caster was cleared at 0x0219ac4c, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
 returned_formula_4 0x02198d30 taken : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_41 0x0219b194 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
 returned_formula_41 0x0219b198 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
@@ -496,7 +629,6 @@ returned_formula_47 0x0219bfc4 equal : the kind has just been set to an effect a
 returned_formula_47 0x0219bfc8 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
 returned_formula_47 0x0219bfcc passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
 returned_formula_47 0x0219bfd0 taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
-returned_formula_47 0x0219c178 equal : the defence was found above its floor just before, and only messages are written in between
 returned_formula_48 0x0219c2e0 equal : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
 returned_formula_48 0x0219c2e4 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
 returned_formula_48 0x0219c2e8 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
@@ -544,44 +676,69 @@ returned_formula_56 0x0219d7f0 equal : the kind has just been set to an effect a
 returned_formula_56 0x0219d7f4 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
 returned_formula_56 0x0219d7f8 passed : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
 returned_formula_56 0x0219d7fc taken : the kind has just been set to an effect and the amount to a number that is not zero, with no call in between
+returned_formula_58 0x0219dad8 silent : the kind of this same hit of the caster was cleared at 0x0219daac, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_58 0x0219dae4 silent : the landed mark of this same hit of the caster was cleared at 0x0219dabc, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_58 0x0219db3c silent : the kind of this hit was cleared at 0x0219daac, and since then only sleep_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_58 0x0219db48 silent : the landed mark of this hit was cleared at 0x0219dabc, and since then only sleep_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_58 0x0219db88 silent : the kind of this hit was cleared at 0x0219daac, and since then only sleep_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_58 0x0219db94 silent : the landed mark of this hit was cleared at 0x0219dabc, and since then only sleep_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_6 0x02198ee4 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_6 0x02198ee4 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_6 0x02198ee8 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_64 0x0219df94 silent : the kind of this hit was cleared at 0x0219df14, and since then only confusion_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_64 0x0219dfa0 silent : the landed mark of this hit was cleared at 0x0219df24, and since then only confusion_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_64 0x0219dfbc silent : the kind of this same hit of the caster was cleared at 0x0219df14, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
+returned_formula_64 0x0219dfc8 silent : the landed mark of this same hit of the caster was cleared at 0x0219df24, and the way from there makes no call and writes neither the caster nor this field, so the same value comes back
 returned_formula_69 0x0219e424 equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_69 0x0219e428 last-1 : the kind is set to damage earlier in the same turn and the deep breath and the resistance, the only calls since, write no hit, so the hit is no death here in any turn, the last one included
 returned_formula_69 0x0219e428 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_69 0x0219e42c passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_7 0x02198fd8 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_7 0x02198fd8 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_7 0x02198fdc passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_70 0x0219e534 equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_70 0x0219e538 last-1 : the kind is set to damage earlier in the same turn and the deep breath and the resistance, the only calls since, write no hit, so the hit is no death here in any turn, the last one included
 returned_formula_70 0x0219e538 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_70 0x0219e53c passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_71 0x0219e644 equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_71 0x0219e648 last-1 : the kind is set to damage earlier in the same turn and the deep breath and the resistance, the only calls since, write no hit, so the hit is no death here in any turn, the last one included
 returned_formula_71 0x0219e648 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_71 0x0219e64c passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_72 0x0219e754 equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_72 0x0219e758 last-1 : the kind is set to damage earlier in the same turn and the deep breath and the resistance, the only calls since, write no hit, so the hit is no death here in any turn, the last one included
 returned_formula_72 0x0219e758 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_72 0x0219e75c passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_73 0x0219e864 equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_73 0x0219e868 last-1 : the kind is set to damage earlier in the same turn and the deep breath and the resistance, the only calls since, write no hit, so the hit is no death here in any turn, the last one included
 returned_formula_73 0x0219e868 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_73 0x0219e86c passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_74 0x0219e974 equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_74 0x0219e978 last-1 : the kind is set to damage earlier in the same turn and the deep breath and the resistance, the only calls since, write no hit, so the hit is no death here in any turn, the last one included
 returned_formula_74 0x0219e978 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_74 0x0219e97c passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_75 0x0219ea84 equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_75 0x0219ea88 last-1 : the kind is set to damage earlier in the same turn and the deep breath and the resistance, the only calls since, write no hit, so the hit is no death here in any turn, the last one included
 returned_formula_75 0x0219ea88 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_75 0x0219ea8c passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_76 0x0219eb94 equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_76 0x0219eb98 last-1 : the kind is set to damage earlier in the same turn and the deep breath and the resistance, the only calls since, write no hit, so the hit is no death here in any turn, the last one included
 returned_formula_76 0x0219eb98 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_76 0x0219eb9c passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_77 0x0219ec9c equal : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_77 0x0219eca0 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_77 0x0219eca0 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_77 0x0219eca4 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_79 0x0219ee3c silent : the landed mark of this hit was cleared at 0x0219ee00, and since then only current_skill_takes_hold runs, with takes_hold, roll_line_a to roll_line_h, the three readers of the class of a skill, skill_element, draw_for_battle and draw_random, which write nothing but the state of the draw
+returned_formula_8 0x021990cc last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_8 0x021990cc passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_8 0x021990d0 passed : the kind has just been set to damage, and the functions called in between write no hit
+returned_formula_9 0x021991c0 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 returned_formula_9 0x021991c0 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_9 0x021991c4 passed : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_98 0x0219f608 equal : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_98 0x0219f60c taken : the kind has just been set to damage, and the functions called in between write no hit
 returned_formula_99 0x0219f73c equal : the kind has just been set to damage, and the functions called in between write no death
+returned_formula_99 0x0219f740 last-1 : the kind is set to damage earlier in the same turn and the tension and the resistance, the only calls since, write no hit, so the hit is no death here in any turn, the last one included
 returned_formula_99 0x0219f740 passed : the kind has just been set to damage, and the functions called in between write no death
 returned_formula_99 0x0219f744 passed : the kind has just been set to damage, and the functions called in between write no death
 run_loading 0x021c0178 taken : an unsigned byte is never below zero
@@ -597,6 +754,7 @@ scale_by_resistance 0x021a9ec4 passed : shift only takes 0, 1 or 2
 scale_by_resistance 0x021a9f70 passed : shift only takes 0, 1 or 2
 scale_by_returned_resistance 0x021aa1e0 passed : shift only takes 0, 1 or 2
 scale_by_returned_resistance 0x021aa28c passed : shift only takes 0, 1 or 2
+score_skill 0x02204d2c row-959 : the table holds the addresses of 320 conditions, and every rule of the 131 groups of the game was read: none names a condition past 304, so this entry past the end is never loaded
 score_skill 0x02204da0 equal : fifty over the cost, less twice the cost, plus fifty is zero for no cost, and the division gives back fifty when the cost is zero
 settle_battle 0x021ab834 taken : the block is reached only when one of the two sides has forfeited, the first one has not, and nothing is written between the two reads of the second
 settle_battle 0x021abaa8 taken : the two counts are neither below nor above each other, so they are equal
@@ -619,11 +777,21 @@ show_caster_side_blow_on_target 0x021dde04 passed : the maximum is an unsigned h
 sort_candidates 0x02204ac8 equal : the outer loop goes on only below its bound, and nothing changes the rank between its test and this one
 sort_candidates 0x02204acc taken : the outer loop goes on only below its bound, and nothing changes the rank between its test and this one
 sort_slots_down 0x022039bc taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
+sort_slots_down 0x022039d4 last-2 : in the last turn of the outer loop the inner one starts at the last rank and runs once, so the entry is compared with itself and the two are equal
+sort_slots_down 0x022039d8 last-2 : in the last turn of the outer loop the inner one starts at the last rank and runs once, so the entry is compared with itself and the two are equal
 sort_slots_down_then_up 0x022038a8 taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
+sort_slots_down_then_up 0x022038c0 last-2 : in the last turn of the outer loop the inner one starts at the last rank and runs once, so the entry is compared with itself and the two are equal
+sort_slots_down_then_up 0x022038c4 last-2 : in the last turn of the outer loop the inner one starts at the last rank and runs once, so the entry is compared with itself and the two are equal
 sort_slots_down_then_up 0x02203934 taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
+sort_slots_down_then_up 0x02203948 last-3 : in the last turn of the outer loop the inner one starts at the last rank and runs once, so the entry is compared with itself and the two are equal
 sort_slots_up 0x02203814 taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
+sort_slots_up 0x0220382c last-2 : in the last turn of the outer loop the inner one starts at the last rank and runs once, so the entry is compared with itself and the two are equal
+sort_slots_up 0x02203830 last-2 : in the last turn of the outer loop the inner one starts at the last rank and runs once, so the entry is compared with itself and the two are equal
 sort_slots_up_then_down 0x02203a50 taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
+sort_slots_up_then_down 0x02203a68 last-2 : in the last turn of the outer loop the inner one starts at the last rank and runs once, so the entry is compared with itself and the two are equal
+sort_slots_up_then_down 0x02203a6c last-2 : in the last turn of the outer loop the inner one starts at the last rank and runs once, so the entry is compared with itself and the two are equal
 sort_slots_up_then_down 0x02203adc taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
+sort_slots_up_then_down 0x02203af4 last-3 : in the last turn of the outer loop the inner one starts at the last rank and runs once, so the entry is compared with itself and the two are equal
 start_target_side_effect 0x021dee04 passed : the script of the effect is the constant written at 0x021ded88, so the staging always runs, and the two other scripts were just cleared
 start_target_side_effect 0x021dee08 passed : the script of the effect is the constant written at 0x021ded88, so the staging always runs, and the two other scripts were just cleared
 start_target_side_effect 0x021dee0c passed : the script of the effect is the constant written at 0x021ded88, so the staging always runs, and the two other scripts were just cleared
@@ -673,13 +841,35 @@ target_function_13 0x021e338c equal : a standing fighter that does not counter h
 target_function_13 0x021e3390 taken : a standing fighter that does not counter has already been taken by the second walk, or by the third when it is shrouded, so all those that this walk meets counter
 target_function_142 0x02200ff4 passed : a fighter without any item has left before, so without a first item it has a second one
 target_function_142 0x022011d8 passed : a fighter without any item has left before, so without a first item it has a second one
+target_function_143 0x02201380 above-0 : by the bounds on the first places and the counts of this function no place is above seven, so the cut to a byte drops only zeros
 target_function_148 0x02202384 passed : a fighter without any item has left before, so without a first item it has a second one
+target_function_18 0x021e4f58 above-4 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_18 0x021e4fe0 above-4 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_18 0x021e5034 above-0 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_18 0x021e5034 above-12 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_18 0x021e5034 above-6 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_19 0x021e51e8 above-4 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_19 0x021e528c above-4 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_19 0x021e52e0 above-0 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_19 0x021e52e0 above-12 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_19 0x021e52e0 above-6 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
 target_function_23 0x021e6310 equal : the list holds at least the caster after the fallback, so the count is never zero here
 target_function_23 0x021e6318 taken : the list holds at least the caster after the fallback, so the count is never zero here
 target_function_24 0x021e64a4 equal : the list holds at least the caster after the fallback, so the count is never zero here
 target_function_24 0x021e64ac taken : the list holds at least the caster after the fallback, so the count is never zero here
 target_function_25 0x021e6720 equal : the list holds at least the caster after the fallback, so the count is never zero here
 target_function_25 0x021e6728 taken : the list holds at least the caster after the fallback, so the count is never zero here
+target_function_27 0x021e6944 above-4 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_27 0x021e69b8 above-4 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_46 0x021e9968 above-0 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_46 0x021e9968 above-6 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_46 0x021e99c0 above-0 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_46 0x021e99c0 above-6 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_49 0x021ea688 above-0 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_49 0x021ea688 above-6 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_49 0x021ea6e0 above-0 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_49 0x021ea6e0 above-6 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+target_function_49 0x021ea730 above-0 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
 target_function_75 0x021f1310 taken : the hit points left to a fighter that a blow kills are brought to zero, and only such fighters are compared once one was kept, so the two sides of the comparison are zero
 target_function_75 0x021f1314 taken : the hit points left to a fighter that a blow kills are brought to zero, and only such fighters are compared once one was kept, so the two sides of the comparison are zero
 target_function_75 0x021f1358 taken : the hit points left to a fighter that a blow kills are brought to zero, and only such fighters are compared once one was kept, so the two sides of the comparison are zero

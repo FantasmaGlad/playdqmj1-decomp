@@ -2,54 +2,450 @@ access fighter_from_monster 0x021c0780 : the two parents are copied whole, by ha
 access fighter_from_monster 0x021c0784 : the two parents are copied whole, by half-words since the structure is aligned on them
 access fighter_from_monster 0x021c07b0 : the two parents are copied whole, by half-words since the structure is aligned on them
 access fighter_from_monster 0x021c07b4 : the two parents are copied whole, by half-words since the structure is aligned on them
+mutant adept_power 4b1bb6e1c3e22756 : the bonus is zero or the tenth of a sixteen bit power rounded up, between -3276 and 3277, so it fits in sixteen bits
+mutant adept_power c2905c44195a0977 : the number is a power of sixteen signed bits or its tenth rounded up, between -3276 and 3277, so it fits in sixteen bits
 mutant ai_condition_108 97828a8c1ab5afbf : a battle holds eight fighters, so the count never reaches the sign bit of a byte
 mutant ai_condition_116 54955df85addc430 : adding or taking away four flips the same bit, the only one that the mask keeps
 mutant ai_condition_156 4d8f4949bd22f0a9 : adding or taking away four flips the same bit, the only one that the mask keeps
+mutant apply_function_29 193797366645a7b1 : at four the branch writes the four that is already there
+mutant apply_result_to_fighter 14e22da9011c578c : when the points are exactly the amount, the difference is zero, the number that the other side of the choice gives
+mutant apply_result_to_mp 4dd6feab86bec36a : when the points are exactly the amount, the difference is zero, the number that the other side of the choice gives
+mutant change_target_hp 245f43c0824d5111 : when the points are exactly the amount, the difference is zero, the number that the other side of the choice gives
+mutant change_target_mp 0329de9672f22641 : when the points are exactly the amount, the difference is zero, the number that the other side of the choice gives
 mutant count_owned_of_species cc57d240bff2a639 : With the counter cleared in place of the index, the compiler takes the index as zero, and the only changed instruction clears a register on a path where it already holds zero.
 mutant draw_scouting_gauge 8579a6a278389384 : the gauge is a multiple of a hundred, or less than a hundred, so it is on the same side of both numbers
 mutant draw_scouting_gauge 8cec5e555828d7e9 : the gauge is a multiple of a hundred, or less than a hundred, and both quotients are the same up to the bound that caps them
 mutant draw_scouting_gauge ac5b553d70b978ef : at equality the assignment writes the value that is already there
 mutant draw_scouting_gauge e8877be5342a9ffe : the palette is a constant or the byte that a callee returns, so nothing is cut
+mutant estimate_high_physical 165ecb974832c42e : the amount is divided before anything is counted, only a count past 32767 leaves sixteen bits, nothing but another count reads it after, and the return cuts it back to the same sixteen bits
+mutant estimate_high_physical 1b25d72f348c6a17 : the amount is a number of sixteen signed bits and the ceiling is returned only when it is below it, so both fit
+mutant estimate_high_physical 84a2f143b2b2c588 : only a count past 32767 leaves sixteen bits, nothing compares or divides the amount after it, and the return cuts it back to the same sixteen bits
+mutant estimate_high_physical c44a150b239a6742 : the amount is a number of sixteen signed bits, and seventy hundredths of it are nearer to zero, so both returns fit in sixteen bits
+mutant estimate_high_power 741f308424e297ee : the level is a byte, so the power kept here is 630 at most and fits in sixteen bits
+mutant estimate_high_power 8bf5ecb14263333e : the level is a byte, so the power is 630 at most, and the spread, a tenth or a fifth of it, fits in sixteen bits
+mutant estimate_high_power a1fe8721aba15057 : the level is a byte, so the power given here is 630 at most and fits in sixteen bits
+mutant estimate_high_power d134a99f35ca2d26 : the ceiling is returned only when it is below a sixteen bit amount, so both numbers fit, and so do those of the widths widened with it, a power of 630 at most, its spread, a percent, and amounts that callees return in sixteen bits
+mutant estimate_high_power da62834c82797269 : the wisdom is not below the low end nor above the high one here, so the quotient is between minus and plus a hundred and fits in sixteen bits
+mutant estimate_high_power ede82c393ce6ccda : the amount given is a variable of sixteen signed bits and the one returned comes from cap_estimate, which gives sixteen signed bits, so the wider type holds the same number
+mutant estimate_low_power 277dced20972209b : the wisdom is not below the low end nor above the high one here, so the quotient is between minus and plus a hundred and fits in sixteen bits
+mutant estimate_low_power 48296d4b39826d86 : the amount given is a variable of sixteen signed bits and the one returned comes from cap_estimate, which gives sixteen signed bits, so the wider type holds the same number
+mutant estimate_low_power 633bfb9969a82894 : the level is a byte, so the power kept here is 630 at most and fits in sixteen bits
+mutant estimate_low_power 947e13c4047ac944 : the level is a byte, so the power given here is 630 at most and fits in sixteen bits
+mutant estimate_low_power c3d85cc8d73b5003 : the level is a byte, so the power is 630 at most, and the spread, a tenth or a fifth of it, fits in sixteen bits
+mutant estimate_low_power d1a3613c7104d368 : the ceiling is returned only when it is below a sixteen bit amount, so both numbers fit, and so do those of the widths widened with it, a power of 630 at most, its spread, a percent, and amounts that callees return in sixteen bits
+mutant formula_10 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_10 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_11 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_11 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_119 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_119 418b28560c7bd61a : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_119 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_12 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_12 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_12 f57dfebfaaabfa18 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_120 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_120 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_122 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_122 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_123 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_123 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_123 f57dfebfaaabfa18 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_125 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_125 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_126 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_126 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_128 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_128 418b28560c7bd61a : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_128 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_129 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_129 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_13 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_13 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_130 ed5f70f833669100 : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant formula_131 0a46b4d8828adc85 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_131 5ca5cb8cb076b251 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_131 ae772e7c2587dc62 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_131 d21040f4b9a85b52 : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant formula_132 103ed161d7fc9d99 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_132 b25b02156ab2a2d5 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_132 e1a23245866534cc : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant formula_132 eb3f0880245cc60b : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_133 ed5f70f833669100 : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant formula_134 0a46b4d8828adc85 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_134 5ca5cb8cb076b251 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_134 d21040f4b9a85b52 : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant formula_135 103ed161d7fc9d99 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_135 b25b02156ab2a2d5 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_135 e1a23245866534cc : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant formula_135 eb3f0880245cc60b : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_136 ed5f70f833669100 : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant formula_137 0a46b4d8828adc85 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_137 5ca5cb8cb076b251 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_137 d21040f4b9a85b52 : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant formula_138 b25b02156ab2a2d5 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_138 b3ea0af62b77742d : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_138 e1a23245866534cc : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant formula_138 eb3f0880245cc60b : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_139 ed5f70f833669100 : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant formula_140 0a46b4d8828adc85 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_140 5ca5cb8cb076b251 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_140 d21040f4b9a85b52 : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant formula_141 b25b02156ab2a2d5 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_141 e1a23245866534cc : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant formula_141 eb3f0880245cc60b : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_15 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_15 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_15 f57dfebfaaabfa18 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_152 899af106264c617e : when the amount is exactly what the fighter has, the branch writes that same number
 mutant formula_158 08a721952ae2a56f : the original cuts the place to a byte too, and no place is above seven
 mutant formula_158 c87bab9b3c3698db : the original cuts the place to a byte too, and no place is above seven
 mutant formula_158 e0484327b70ae992 : the original cuts the place to a byte too, and no place is above seven
 mutant formula_158 fc1f64453b70d6fc : the original cuts the place to a byte too, and no place is above seven
+mutant formula_16 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_16 418b28560c7bd61a : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_16 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_17 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_17 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_171 fe24669786d53834 : the extra turn copies two bytes past the ten of the table into the two bytes of the frame past the ten of the array, which nothing else uses, and the draw picks one of the first ten
+mutant formula_178 4c429c28d385f9a6 : when the tension and the step make exactly four, the branch writes four less the tension, which is the step already there
+mutant formula_178 8e3d5f2567916f18 : the step is two in this function, and twice the tension is above four exactly when the tension and two are
+mutant formula_179 014d5394ba9c0ea6 : when the tension and the step make exactly four, the branch writes four less the tension, which is the step already there
+mutant formula_179 188ddcf193d4c7b4 : the step is four in this function, so four less the tension is the number written in every case, even for no tension, where the branch now taken writes the four that is already there
+mutant formula_179 44431d9c8c3f05ca : with a step of four or five the amount ends as four less the tension in every case, and nothing reads the step written before it
+mutant formula_179 5415874250218475 : the step is four in this function, so four less the tension is the number written in every case, even for no tension, where the branch now taken writes the four that is already there
+mutant formula_190 6ecc2abe1bb583b5 : the kind was set to two and tense_power writes no hit, so it is never three, and a kind of six bits never equals the address that count holds
+mutant formula_190 ae803d7b90aaa506 : when the amount and the points make exactly the most, the branch writes the difference, which is the amount already there
+mutant formula_190 c3ff5e906774a23b : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_192 e6ab9009e450b0bf : when the amount and the points make exactly the most, the branch writes the difference, which is the amount already there
+mutant formula_193 31aed3901f2b4e18 : the kind was written just before and no callee since can make it a death, so it is never three, and a kind has six bits, so it never equals an address either
+mutant formula_193 e6ab9009e450b0bf : when the amount and the points make exactly the most, the branch writes the difference, which is the amount already there
+mutant formula_194 e6ab9009e450b0bf : when the amount and the points make exactly the most, the branch writes the difference, which is the amount already there
+mutant formula_195 49199929198f0a1c : when the amount and the points make exactly the most, the branch writes the difference, which is the amount already there
+mutant formula_196 49199929198f0a1c : when the amount and the points make exactly the most, the branch writes the difference, which is the amount already there
+mutant formula_197 249c8f4d3bc9d13f : when the amount and the points make exactly the most, the branch writes the difference, which is the amount already there
+mutant formula_198 249c8f4d3bc9d13f : when the amount and the points make exactly the most, the branch writes the difference, which is the amount already there
+mutant formula_23 cb16b7bcb086baba : the target was read again after power_of_skill, which never writes it, so both names hold the same slot
+mutant formula_31 89a8e8f3533810c3 : when the amount and the points make exactly the most, the branch writes the difference, which is the amount already there
+mutant formula_32 9bbd7f008f12972e : when the amount and the points make exactly the most, the branch writes the difference, which is the amount already there
+mutant formula_32 fabadb185b264703 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_33 059202b93d7c20a9 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_33 50532f0ca7da87d2 : when the amount and the points make exactly the most, the branch writes the difference, which is the amount already there
+mutant formula_34 17021bd05a588cb2 : when the points given back are exactly the points missing, the branch writes that same number in the same hit
+mutant formula_35 17021bd05a588cb2 : when the points given back are exactly the points missing, the branch writes that same number in the same hit
+mutant formula_47 0ebe76412e98566a : the kind was just set to six and the amount to minus one or minus two, and neither is zero nor three, so each test holds whichever of the two it reads
+mutant formula_47 8ed1a959d40ff936 : the function has returned already when the defence was one or less, and only messages are written since, so it is two at least and both tests hold
+mutant formula_51 251292a76cc73d4a : the kind was just set to six and the amount to minus one or minus two, and neither is zero nor three, so each test holds whichever of the two it reads
+mutant formula_53 71a048d03d48e465 : the function has returned already when the wisdom was 999 or more, and only messages are written since, so neither test holds
+mutant formula_55 4743c140750a1381 : this function asks for the sharp change, so the number given for the other one is never taken
+mutant formula_6 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_6 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_60 4d818cf598026387 : the kind was written just before and no callee since can make it a death, so it is never three, and a kind has six bits, so it never equals an address either
+mutant formula_60 687ae0e9519473d5 : when the amount is exactly what the fighter has, the branch writes that same number
+mutant formula_69 262ade09d894a805 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_69 73ffe77a2c24f98c : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_69 98d9b3e5bfb1d855 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_69 ab2a61b2fc8143eb : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holds it, as it holds the place of an interceptor, a byte too
+mutant formula_69 b6de60e58fdfe454 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_7 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_7 418b28560c7bd61a : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_7 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_70 262ade09d894a805 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_70 73ffe77a2c24f98c : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_70 98d9b3e5bfb1d855 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_70 ab2a61b2fc8143eb : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holds it, as it holds the place of an interceptor, a byte too
+mutant formula_70 b6de60e58fdfe454 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_71 262ade09d894a805 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_71 73ffe77a2c24f98c : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_71 98d9b3e5bfb1d855 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_71 ab2a61b2fc8143eb : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holds it, as it holds the place of an interceptor, a byte too
+mutant formula_71 b6de60e58fdfe454 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_72 73ffe77a2c24f98c : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_72 98d9b3e5bfb1d855 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_72 ab2a61b2fc8143eb : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holds it, as it holds the place of an interceptor, a byte too
+mutant formula_72 b6de60e58fdfe454 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_72 cbefb06045fe7ae7 : the source is a slot of the side or the place of an interceptor, both seven at most by the bounds set on battle.count and on the interceptors, so its byte never has the sign bit set
+mutant formula_73 262ade09d894a805 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_73 73ffe77a2c24f98c : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_73 98c30fb868d6d518 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_73 98d9b3e5bfb1d855 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_73 ab2a61b2fc8143eb : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holds it, as it holds the place of an interceptor, a byte too
+mutant formula_73 b6de60e58fdfe454 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_74 3db665c6534f7fe4 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_74 73ffe77a2c24f98c : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_74 98d9b3e5bfb1d855 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_74 ab2a61b2fc8143eb : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holds it, as it holds the place of an interceptor, a byte too
+mutant formula_74 b6de60e58fdfe454 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_75 73ffe77a2c24f98c : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_75 98d9b3e5bfb1d855 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_75 ab2a61b2fc8143eb : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holds it, as it holds the place of an interceptor, a byte too
+mutant formula_75 b6de60e58fdfe454 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_76 3db665c6534f7fe4 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_76 73ffe77a2c24f98c : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_76 98c30fb868d6d518 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_76 98d9b3e5bfb1d855 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_76 ab2a61b2fc8143eb : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holds it, as it holds the place of an interceptor, a byte too
+mutant formula_76 b6de60e58fdfe454 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_76 cbefb06045fe7ae7 : the source is a slot of the side or the place of an interceptor, both seven at most by the bounds set on battle.count and on the interceptors, so its byte never has the sign bit set
+mutant formula_76 e762776d676faae5 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and the source, which was set from it and not written since, is the same number
+mutant formula_77 44cc3ef47961a87c : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_77 6a84529b583336e3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_77 9c83de51397122fa : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_8 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_8 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_9 37f0049b0e4d7ba3 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_9 dcc47b913314bcbd : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_99 0802e835d9f5d24b : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant formula_99 2f6f5de14336bd53 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant formula_99 91b3d40d50a6295e : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant gamble_critical 27f1a47d2bb154a8 : the smaller mask only drops the lowest bit, and a number from zero to seven is six or seven exactly when its two higher bits are set
+mutant is_breath_intercepted 3a08c3c222f5f731 : the target is a place below eight, so its side is zero or one and every type here holds it
+mutant is_covered 35a035fc2741b108 : the target is a place below eight, so its side is zero or one and every type here holds it
+mutant is_skill_reflected 5217c67fccbe8867 : the test left out is the one of skill 178, which is not a breath in the skill table, so the flag tested before it has already said no
+mutant meets_headwind b489ba7cefd8a2eb : the target is a place below eight, so its side is zero or one and every type here holds it
+mutant meets_headwind e2a48776d627fa0a : the target is a place below eight, so its side is zero or one and every type here holds it
+mutant normal_physical_damage 27d666d317ad8e9c : the number comes from a callee that returns sixteen signed bits, so the wider type holds the same one
+mutant normal_physical_damage 6d9802c4c0bff598 : the number comes from a callee that returns sixteen signed bits, so the wider type holds the same one
+mutant physical_damage 13ce38f38b631462 : the number comes from a callee that returns sixteen signed bits, so the wider type holds the same one
+mutant physical_damage 3794e2548013f8ea : the number comes from a callee that returns sixteen signed bits, so the wider type holds the same one
+mutant power_between 8e9ea87a6a950ce3 : the wisdom is not below the low end nor above the high one here, so the quotient is between minus and plus a hundred and fits in sixteen bits
+mutant power_of_item 560dcd76b14885cc : both numbers are bytes, so their difference is between -255 and 255 and fits in sixteen bits
+mutant power_of_skill 919e21c2fd8b27af : the wisdom is not below the low end nor above the high one here, so the quotient is between minus and plus a hundred and fits in sixteen bits
+mutant resist_as_class_5 1fe9d4db28c682b1 : a tier is seven at most, the bound set on the resistances of a fighter, so its byte never has the sign bit set
+mutant resist_as_class_7 a687f4455acb09bc : a tier is seven at most, the bound set on the resistances of a fighter, so its byte never has the sign bit set
+mutant resistance_rate 2558e58a1ba3c608 : the shift starts at one and moves by one at most each way, so it is zero, one or two and fits in sixteen bits
+mutant resisted_power d9638f181a53b84f : the shift starts at one and moves by one at most each way, so it is zero, one or two and fits in sixteen bits
+mutant returned_formula_10 1ecd486337e60cc1 : the kind was written just before and no callee since can make it a death, so it is never three, and a kind has six bits, so it never equals an address either
+mutant returned_formula_10 ffc4f338995ede8e : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_11 1ecd486337e60cc1 : the kind was written just before and no callee since can make it a death, so it is never three, and a kind has six bits, so it never equals an address either
+mutant returned_formula_11 47de0aa4e2ebe1aa : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and the source, which this function takes from it, is the same number
+mutant returned_formula_11 a384629368580ced : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and the source, which this function takes from it, is the same number
+mutant returned_formula_11 ffc4f338995ede8e : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_118 356fc5a2ec4696ee : the caster was read again after power_between, which never writes it, so both names hold the same slot
+mutant returned_formula_119 63a223c457f05d7c : the kind was written just before and no callee since can make it a death, so it is never three, and a kind has six bits, so it never equals an address either
+mutant returned_formula_119 da1e48092fbe5111 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_12 3ebe2d61d976d8f2 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and the source, which this function takes from it, is the same number
+mutant returned_formula_12 ffc4f338995ede8e : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_120 da1e48092fbe5111 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_122 da1e48092fbe5111 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_123 da1e48092fbe5111 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_125 4c3e97a841fba387 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and the source, which this function takes from it, is the same number
+mutant returned_formula_125 ce74eaf98041e7ee : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and the source, which this function takes from it, is the same number
+mutant returned_formula_125 da1e48092fbe5111 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_126 da1e48092fbe5111 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_126 e7954a991f6c88b8 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and the source, which this function takes from it, is the same number
+mutant returned_formula_128 da1e48092fbe5111 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_129 da1e48092fbe5111 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_13 3ebe2d61d976d8f2 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and the source, which this function takes from it, is the same number
+mutant returned_formula_13 ffc4f338995ede8e : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_130 8229b8c84ae5b48c : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant returned_formula_131 25324cb08aa82ca3 : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant returned_formula_132 78d2246345b846cb : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant returned_formula_133 8229b8c84ae5b48c : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant returned_formula_134 25324cb08aa82ca3 : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant returned_formula_135 78d2246345b846cb : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant returned_formula_136 8229b8c84ae5b48c : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant returned_formula_137 25324cb08aa82ca3 : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant returned_formula_138 78d2246345b846cb : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant returned_formula_139 8229b8c84ae5b48c : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant returned_formula_140 25324cb08aa82ca3 : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant returned_formula_141 78d2246345b846cb : zero is the only number that changes sides, and the branch then writes the zero that is already there
+mutant returned_formula_15 3ebe2d61d976d8f2 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and the source, which this function takes from it, is the same number
+mutant returned_formula_15 ffc4f338995ede8e : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_152 08fefe6d049a469b : the kind was written just before and no callee since can make it a death, so it is never three, and a kind has six bits, so it never equals an address either
+mutant returned_formula_152 bbcde5af2019cfbf : when the amount is exactly what the fighter has, the branch writes that same number
+mutant returned_formula_16 3ebe2d61d976d8f2 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and the source, which this function takes from it, is the same number
+mutant returned_formula_16 47de0aa4e2ebe1aa : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and the source, which this function takes from it, is the same number
+mutant returned_formula_16 51a0604c0509e95f : the flag is true in this function, and the address read in its place is never null, so the slot is taken in both
+mutant returned_formula_16 ffc4f338995ede8e : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_17 1ecd486337e60cc1 : the kind was written just before and no callee since can make it a death, so it is never three, and a kind has six bits, so it never equals an address either
+mutant returned_formula_17 44db04e936f73cff : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and the source, which this function takes from it, is the same number
+mutant returned_formula_17 ffc4f338995ede8e : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_174 7e9caec3b40879b3 : when the amount and the points make exactly the most, the branch writes the difference, which is the amount already there
+mutant returned_formula_19 2d87c657e66a0578 : the kind was written just before and no callee since can make it a death, so it is never three, and a kind has six bits, so it never equals an address either
+mutant returned_formula_23 2d87c657e66a0578 : the kind was written just before and no callee since can make it a death, so it is never three, and a kind has six bits, so it never equals an address either
+mutant returned_formula_29 396792aed619f6c8 : when the amount and the points make exactly the most, the branch writes the difference, which is the amount already there, in the same hit, since power_between never writes the caster
+mutant returned_formula_30 396792aed619f6c8 : when the amount and the points make exactly the most, the branch writes the difference, which is the amount already there, in the same hit, since power_between never writes the caster
+mutant returned_formula_31 ee62b210319f9a96 : when the amount and the points make exactly the most, the branch writes the difference, which is the amount already there
+mutant returned_formula_32 31aa0b9531c08d85 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_32 72c6523dc46c2ee9 : when the amount and the points make exactly the most, the branch writes the difference, which is the amount already there
+mutant returned_formula_33 94b7f64099f0f0f9 : when the amount and the points make exactly the most, the branch writes the difference, which is the amount already there
+mutant returned_formula_33 ccc43f293629e8d2 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_34 78e7359ee2f2e41e : when the points given back are exactly the points missing, the branch writes that same number in the same hit
+mutant returned_formula_35 78e7359ee2f2e41e : when the points given back are exactly the points missing, the branch writes that same number in the same hit
+mutant returned_formula_4 2d87c657e66a0578 : the kind was written just before and no callee since can make it a death, so it is never three, and a kind has six bits, so it never equals an address either
+mutant returned_formula_41 36375d9a55e64847 : both branches that follow write the kind, the amount and the landed mark again, and nothing reads them before, so what is cleared first never shows
+mutant returned_formula_41 5d520324a5ebb73a : both branches that follow write the kind, the amount and the landed mark again, and nothing reads them before, so what is cleared first never shows
+mutant returned_formula_41 e364d79009006ac3 : both branches that follow write the kind, the amount and the landed mark again, and nothing reads them before, so what is cleared first never shows
+mutant returned_formula_42 36406203eea58d3e : both branches that follow write the kind, the amount and the landed mark again, and nothing reads them before, so what is cleared first never shows
+mutant returned_formula_42 6d567de9d9f6aa30 : both branches that follow write the kind, the amount and the landed mark again, and nothing reads them before, so what is cleared first never shows
+mutant returned_formula_45 a8c733ef0ace22f0 : the kind was just set to six and the amount to one or two, so neither of them is three and the test holds in both
+mutant returned_formula_45 f9711ff46265d1f1 : this function asks for the sharp change, so the number given for the other one is never taken
+mutant returned_formula_47 46cdacacdf0487a9 : the kind was just set to six, and the stages are minus one or minus two, so it differs from them as it does from three
+mutant returned_formula_47 ace5dae0acb4929f : this function asks for the sharp change, so the number given for the other one is never taken
+mutant returned_formula_50 623afe0a8afbc1e1 : the function has returned already when the agility was 999 or more, and only messages are written since, so both tests hold
+mutant returned_formula_50 c295915b2df5ddfc : both branches that follow write the kind, the amount and the landed mark again, and nothing reads them before, so what is cleared first never shows
+mutant returned_formula_55 c9fcee11f85e89da : this function passes true for both flags, so either one names the caster, and the number given for a change that is not sharp is never taken
+mutant returned_formula_69 403e1bce46871c70 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_69 727bd76359f5e64c : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_7 ffc4f338995ede8e : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_70 403e1bce46871c70 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_70 727bd76359f5e64c : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_70 e17a6b0ff1e7b407 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and a byte holding it never has its sign bit set
+mutant returned_formula_71 403e1bce46871c70 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_71 727bd76359f5e64c : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_72 403e1bce46871c70 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_72 727bd76359f5e64c : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_73 403e1bce46871c70 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_73 727bd76359f5e64c : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_74 403e1bce46871c70 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_74 727bd76359f5e64c : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_75 403e1bce46871c70 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_75 727bd76359f5e64c : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_76 403e1bce46871c70 : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_76 727bd76359f5e64c : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_8 1ecd486337e60cc1 : the kind was written just before and no callee since can make it a death, so it is never three, and a kind has six bits, so it never equals an address either
+mutant returned_formula_8 51a0604c0509e95f : the flag is true in this function, and the address read in its place is never null, so the slot is taken in both
+mutant returned_formula_8 ffc4f338995ede8e : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant returned_formula_9 51a0604c0509e95f : the flag is true in this function, and the end read in its place is above a slot of the loop, so it is never zero and the slot is taken in both
+mutant returned_formula_9 ffc4f338995ede8e : a side starts at zero or four and holds four fighters at most, the bound set on battle.count, so the slot is below eight and cutting it to a byte takes nothing away
+mutant roll_line_a d1e59fe1fde3e6a3 : a tier is seven at most, the bound set on the resistances of a fighter, so its byte never has the sign bit set
+mutant roll_line_c f856b4840065178e : a tier is seven at most, the bound set on the resistances of a fighter, so its byte never has the sign bit set
+mutant roll_line_d 0ccead12ee666514 : a tier is seven at most, the bound set on the resistances of a fighter, so its byte never has the sign bit set
+mutant roll_line_e ba5eb9ab500ae070 : a tier is seven at most, the bound set on the resistances of a fighter, so its byte never has the sign bit set
+mutant roll_line_g 9a19015d1cc2db39 : a tier is seven at most, the bound set on the resistances of a fighter, so its byte never has the sign bit set
+mutant roll_line_h 71edc54c6de83446 : a tier is seven at most, the bound set on the resistances of a fighter, so its byte never has the sign bit set
+mutant scale_by_resistance 1947995b5e7b9ec3 : the shift starts at one and moves by one at most each way, so it is zero, one or two and fits in sixteen bits
+mutant scale_by_returned_resistance f266320d80b3fe86 : the shift starts at one and moves by one at most each way, so it is zero, one or two and fits in sixteen bits
+mutant takes_hold 790c39528165ecb6 : the shift starts at one and moves by one at most each way, so it is zero, one or two and fits in sixteen bits
+mutant weapon_family_bonus 5be2146be8ccc0ad : the prey is a constant that prey_of_weapon returns, seven at most, so a byte holds it already
+mutant weapon_family_bonus 65c80ff97069224d : the weapon is a byte of the fighter and the prey returned is a constant, seven at most, so a byte holds both already
+mutant weapon_family_bonus b5571e60a0d6f52a : the weapon is a byte of the fighter and the prey returned is a constant, seven at most, so a byte holds both already
+mutant weapon_family_bonus c6c126e17628a440 : the weapon is a byte of the fighter and the prey returned is a constant, seven at most, so a byte holds both already
+mutant weapon_family_bonus ca8b999fac10ab5d : the weapon is a byte of the fighter and the prey returned is a constant, seven at most, so a byte holds both already
+mutant weapon_family_bonus f0f7bdc86c6a3291 : the weapon given is a byte of the fighter already, so the wider type holds the same number
+mutant weapon_family_bonus f53d368972bffe87 : the family is only compared with preys from one to seven, and a byte with its sign bit set equals none of them, read as negative or as 128 and more
+ours adept_power dfdbf7f50c828ee8 tenth_rounded_up+0x20 above-0 : this is the remainder of a division by ten, from minus nine to nine, so the cut to a half-word drops only copies of its sign
+ours ai_condition_100 550d4e802b24321a ai_condition_100+0x6c above-0 : the count goes up by one at most for each place of a side, and the number of places is a byte, so it stays under 256 and the cut to a byte drops only zeros
+ours ai_condition_102 7cbc566753ebbb6e ai_condition_102+0x6c above-0 : the count goes up by one at most for each place of a side, and the number of places is a byte, so it stays under 256 and the cut to a byte drops only zeros
+ours ai_condition_103 e5ee1422767c31cb ai_condition_103+0x6c above-0 : the count goes up by one at most for each place of a side, and the number of places is a byte, so it stays under 256 and the cut to a byte drops only zeros
+ours ai_condition_148 d94695f05e627e39 has_raised_attack+0x8 equal : the value compared is a byte moved up by 24 bits, whose 24 low bits are zero, and the bound here is 0x0fffffff, whose low bits are all set, so the two are never equal
+ours ai_condition_150 49271f69b743412a cannot_raise_defence+0x8 equal : the value compared is a byte moved up by 24 bits, whose 24 low bits are zero, and the bound here is 0x0fffffff, whose low bits are all set, so the two are never equal
+ours ai_condition_152 01ad991407139745 cannot_raise_agility+0x8 equal : the value compared is a byte moved up by 24 bits, whose 24 low bits are zero, and the bound here is 0x0fffffff, whose low bits are all set, so the two are never equal
+ours ai_condition_154 31ffcaa3c3d38e94 cannot_raise_wisdom+0x8 equal : the value compared is a byte moved up by 24 bits, whose 24 low bits are zero, and the bound here is 0x0fffffff, whose low bits are all set, so the two are never equal
+ours ai_condition_167 88c54b8f9e45ea39 ai_condition_167+0x6c above-0 : by the bounds on the magic points and on the count of this function, the sum is at most four times 999, far under 65536, so the cut to a half-word drops only zeros
+ours ai_condition_174 a390f5a808bcc350 ai_condition_174+0x94 above-0 : this is the quotient of two half-words, or zero over zero, which gives zero, so it always fits a half-word and the cut drops only zeros
+ours ai_condition_189 46dcc490c26a4896 is_altered+0x3c above-0-1 : the only bit that this mask drops above, the high one of the byte, is the revival that waits, and is_touched tests it before is_altered, so it is always clear here
 ours ai_condition_20 74fa0e2bec4b717d ai_condition_20+0x1c equal : the byte is shifted left by 24, so its low bits are zero and it never equals the constant
+ours ai_condition_217 d97956dde68b6a3b ai_condition_217+0x60 above-2 : the value is zero, or a place cut to a half-word, and a place is a byte plus 254 steps at most, 509, so the cut drops only zeros
+ours ai_condition_235 f3352f2da3088275 ai_condition_235+0x6c above-0 : the count goes up by one at most for each place of a side, and the number of places is a byte, so it stays under 256 and the cut to a byte drops only zeros
+ours ai_condition_269 2d6734332ae5f00d ai_condition_269+0x6c stack-index : the rank starts at zero and goes up by one for each fighter standing, four at most by the bound on the count, so it stays within the four words of the array, as in the original
+ours ai_condition_269 2d6734332ae5f00d ai_condition_269+0xd0 equal : only an empty side comes here, so zero is divided by zero, which the division of the game answers by zero, and zero is under the bound of this comparison
+ours ai_condition_269 2d6734332ae5f00d ai_condition_269+0xd4 taken : only an empty side comes here, so zero is divided by zero, which the division of the game answers by zero, and zero is under the bound of this comparison
+ours ai_condition_269 2d6734332ae5f00d mean_resistance+0x20 negative : the sum is that of thirty bytes, 7650 at most, so it is never below zero
+ours ai_condition_270 360a5dd6fb5bc486 ai_condition_270+0x6c stack-index : the rank starts at zero and goes up by one for each fighter standing, four at most by the bound on the count, so it stays within the four words of the array, as in the original
+ours ai_condition_270 360a5dd6fb5bc486 ai_condition_270+0xd0 equal : only an empty side comes here, so zero is divided by zero, which the division of the game answers by zero, and zero is under the bound of this comparison
+ours ai_condition_270 360a5dd6fb5bc486 ai_condition_270+0xd4 passed : only an empty side comes here, so zero is divided by zero, which the division of the game answers by zero, and zero is under the bound of this comparison
+ours ai_condition_270 360a5dd6fb5bc486 mean_resistance+0x20 negative : the sum is that of thirty bytes, 7650 at most, so it is never below zero
+ours ai_condition_272 ad5b8308b735a63c ai_condition_272+0x6c stack-index : the rank starts at zero and goes up by one for each fighter standing, four at most by the bound on the count, so it stays within the four words of the array, as in the original
+ours ai_condition_272 ad5b8308b735a63c ai_condition_272+0xd0 equal : only an empty side comes here, so zero is divided by zero, which the division of the game answers by zero, and zero is under the bound of this comparison
+ours ai_condition_272 ad5b8308b735a63c ai_condition_272+0xd4 passed : only an empty side comes here, so zero is divided by zero, which the division of the game answers by zero, and zero is under the bound of this comparison
+ours ai_condition_85 5a278c2bddf4c478 has_raised_attack+0x8 equal : the value compared is a byte moved up by 24 bits, whose 24 low bits are zero, and the bound here is 0x0fffffff, whose low bits are all set, so the two are never equal
+ours ai_condition_86 733b9716facf1af3 has_full_defence+0x8 equal : the value compared is a byte moved up by 24 bits, whose 24 low bits are zero, and the bound here is 0x1fffffff, whose low bits are all set, so the two are never equal
+ours ai_condition_87 bf95c97cb3035887 has_full_agility+0x8 equal : the value compared is a byte moved up by 24 bits, whose 24 low bits are zero, and the bound here is 0x1fffffff, whose low bits are all set, so the two are never equal
+ours ai_condition_88 23332c74f91d9cd3 has_full_wisdom+0x8 equal : the value compared is a byte moved up by 24 bits, whose 24 low bits are zero, and the bound here is 0x1fffffff, whose low bits are all set, so the two are never equal
+ours aim_at_attacker 2785606cf55668d1 aim_at_attacker+0x160 taken : this walk is reached only when one before it took no fighter, and an empty range leaves at the first walk, so its range holds a slot
+ours aim_at_attacker 2785606cf55668d1 aim_at_attacker+0x19c above-2,6 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+ours aim_at_attacker 2785606cf55668d1 aim_at_attacker+0x78 above-2 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+ours aim_at_attacker 2785606cf55668d1 aim_at_attacker+0xac equal : the value compared is a byte moved up by 24 bits, whose 24 low bits are zero, and the bound here is 0x1fffffff, whose low bits are all set, so the two are never equal
+ours aim_at_attacker 2785606cf55668d1 aim_at_attacker+0xec above-2 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+ours aim_at_hurt_unraised ac5badd3820e248b aim_at_hurt+0x134 above-0,2 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+ours aim_at_hurt_unraised ac5badd3820e248b aim_at_hurt+0x18c passed : this walk is reached only when one before it took no fighter, and an empty range leaves at the first walk, so its range holds a slot
+ours aim_at_hurt_unraised ac5badd3820e248b aim_at_hurt+0x19c above-0,2,4 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+ours aim_at_hurt_unraised ac5badd3820e248b aim_at_hurt+0x90 above-0,2 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+ours aim_at_hurt_unraised ac5badd3820e248b aim_at_hurt+0xa4 above-0 : the end and the place are sums of bytes that nothing cuts, so no bit is lost before this comparison: the outcome stands for the cuts that the bench no longer follows past eight
+ours aim_at_hurt_unraised ac5badd3820e248b aim_at_hurt+0xc0 taken : aim_at_hurt_unraised always gives one as the guard, and this walk never changes it, so the comparison with one is always equal
+ours aim_at_hurt_unraised ac5badd3820e248b aim_at_hurt+0xdc above-0 : the end and the place are sums of bytes that nothing cuts, so no bit is lost before this comparison: the outcome stands for the cuts that the bench no longer follows past eight
+ours aim_at_most_damaged 22e70c6db831e283 aim_at_most_damaged+0x11c stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours aim_at_most_damaged 22e70c6db831e283 aim_at_most_damaged+0x74 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours aim_at_most_drained cfe8615ba1e28247 aim_at_most_drained+0x114 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours aim_at_most_drained cfe8615ba1e28247 aim_at_most_drained+0x80 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours aim_at_paralysed b18522148629eb86 aim_at_paralysed+0x148 taken : this walk is reached only when one before it took no fighter, and an empty range leaves at the first walk, so its range holds a slot
+ours aim_at_paralysed b18522148629eb86 aim_at_paralysed+0x164 above-2,6 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+ours aim_at_paralysed b18522148629eb86 aim_at_paralysed+0xa8 above-2 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+ours aim_at_paralysed b18522148629eb86 aim_at_paralysed+0xec above-2 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+ours aim_by_skill ac49bda83442e6c6 aim_at_first_ally+0x50 above-2 : the place is zero or four plus three at most, by the bounds on the first places and the counts of this function, so it has no bit above the byte that is kept
+ours aim_by_skill ac49bda83442e6c6 aim_at_one_of+0x24 stack-index : the rank is the rest of a division by the number of places found, four at most, so it falls on a byte that was filled; with none found the rest is zero, and the original reads the same byte that nobody wrote
+ours aim_by_skill ac49bda83442e6c6 aim_at_random_ally+0xc8 stack-index : this store runs only when no ally was found, so the rank is zero, the first of the eight bytes, where the original stores the same place
+ours aim_by_skill ac49bda83442e6c6 aim_by_skill+0x38 taken : skill_aim reads the aim of the record, three at most in the whole skill table, or gives zero past its end
+ours aim_by_skill ac49bda83442e6c6 gather+0x40 stack-index : the rank starts at zero and goes up by one for each fighter found, four at most by the bound on the count, so it stays within the eight bytes, and each place goes to the next free one, as in the original
+ours aim_by_skill ac49bda83442e6c6 gather_allies+0x48 above-2 : the place is zero or four plus three at most, by the bounds on the first places and the counts of this function, so it has no bit above the byte that is kept
+ours aim_by_skill ac49bda83442e6c6 gather_allies+0x58 stack-index : the rank starts at zero and goes up by one for each fighter found, four at most by the bound on the count, so it stays within the eight bytes, and each place goes to the next free one, as in the original
+ours amend_damage 3242f1a9e09ffd2c apply_metal_body+0x8c above-0 : this is the remainder of a division by three, from minus two to two, so the cut to a half-word drops only copies of its sign
+ours amend_returned_damage 7b5e231c6598476f apply_metal_body+0x8c above-0 : this is the remainder of a division by three, from minus two to two, so the cut to a half-word drops only copies of its sign
 ours begin_action 8759a0ed0cdda1f1 begin_action+0x128 equal : the compared word has just been shifted by twenty-four, so its low bits are clear and the constant has them set
+ours choose_skill 9b23abee42facb85 choose_218_or_0+0x20 above-0 : both values united here are zero or one, the answer of is_attack_favoured and the phase, so the cut to a byte drops only zeros
+ours choose_skill 9b23abee42facb85 choose_218_or_0+0x20 mask-1-7 : both values united here are zero or one, the answer of is_attack_favoured and the phase, so the bits one to seven are always clear
+ours choose_skill 9b23abee42facb85 choose_skill+0x104 taken : the same place was compared with the same three past the first place at 0x02204640, and choose_by_pattern and its callees never write a first place, which load_teams alone writes
 ours draw_scouting_gauge a8d63c7587c07f42 draw_percentage+0xc equal : the gauge has just been rounded to a multiple of a hundred, or cut to sixteen bits below a hundred, so it never equals the bound of the comparison
 ours estimate_healing 3c4976e38bcfed22 estimate_healing+0x24 taken : the two comparisons before it leave only the skills from 32 to 41, which the table covers
+ours estimate_high_physical 59264bff16957e2b estimate_high_physical+0x200 above-0 : this is the remainder of a division by three, from minus two to two, so the cut to a half-word drops only copies of its sign
+ours estimate_high_power 3d42d752cb433e3b power_at_level+0x1c above-0-1 : the whole word of the rank was just found to be ten at most, so the rank of this shift has no bit above those that the shift reads
+ours estimate_high_power 3d42d752cb433e3b power_at_level+0x28 above-0-1 : the whole word of the rank was just found to be ten at most, so the rank of this shift has no bit above those that the shift reads
 ours estimate_high_power 3d42d752cb433e3b with_spread+0x14 negative : the level is a byte, so the power is 20 to 630 and its product with the percentage is never below zero
+ours estimate_low_physical f731f1442b34d387 estimate_low_physical+0x200 above-0 : this is the remainder of a division by three, from minus two to two, so the cut to a half-word drops only copies of its sign
+ours estimate_low_power 9b23b085651dc966 power_at_level+0x1c above-0-1 : the whole word of the rank was just found to be ten at most, so the rank of this shift has no bit above those that the shift reads
+ours estimate_low_power 9b23b085651dc966 power_at_level+0x28 above-0-1 : the whole word of the rank was just found to be ten at most, so the rank of this shift has no bit above those that the shift reads
 ours estimate_low_power 9b23b085651dc966 with_spread+0x14 negative : the level is a byte, so the power is 20 to 630 and its product with the percentage is never below zero
+ours formula_106 adfa0fd89b6305ce formula_106+0x50 above-0 : a tenth of a signed half-word always fits a half-word, so the cut before this comparison drops only copies of its sign
+ours formula_147 e4d4ef978583f68d formula_147+0x9c above-2 : this slot is one of the eight places of the battle, seven at most, so it has no bit above the one that the mask keeps for the side
+ours formula_147 e4d4ef978583f68d formula_147+0xd8 above-2 : this slot is one of the eight places of the battle, seven at most, so it has no bit above the one that the mask keeps for the side
 ours formula_148 760f406c56b94a6f formula_148+0x114 taken : the compiled code comes here only when the condition was clear before the roll, and the roll writes no fighter
 ours formula_150 00326cc9ae7e10ec formula_150+0x114 taken : the compiled code comes here only when the condition was clear before the roll, and the roll writes no fighter
 ours formula_152 10e461642b0c6e2c drain_target_magic+0x74 taken : the kind has just been set to damage, and only the random draw is called in between, which writes no hit
+ours formula_171 ef21f5ee29fcd533 formula_171+0x8c stack-index : the rank is the rest of a division by ten, and the loop has filled the ten bytes of the array, two at a time, from healing_share_draws at 0x02218dbc, the table and the order of the original
 ours formula_189 708b1fdfc9626328 formula_189+0xb8 taken : the conditions of the revival were just found to hold, and nothing that they read is written in between
 ours formula_189 708b1fdfc9626328 formula_189+0xc4 taken : the conditions of the revival were just found to hold, and nothing that they read is written in between
 ours formula_190 2a053edc5ba3ec79 formula_190+0xd0 taken : the kind has just been set to healing, and the calls in between write no hit
 ours formula_192 45a7d81fbd8c3024 heal_target_by_item+0xb0 taken : the kind has just been set to healing, and the calls in between write no hit
 ours formula_193 45a7d81fbd8c3024 heal_target_by_item+0xb0 taken : the kind has just been set to healing, and the calls in between write no hit
 ours formula_194 45a7d81fbd8c3024 heal_target_by_item+0xb0 taken : the kind has just been set to healing, and the calls in between write no hit
+ours formula_195 003b5c853dbd311b heal_side_by_item+0xa8 last-0 : the kind is set to healing earlier in the same turn, and power_of_item, the only call since, writes only the state of the draw, so the hit is a death in no turn, the last one included
 ours formula_195 003b5c853dbd311b heal_side_by_item+0xa8 taken : the kind has just been set to healing, and the calls in between write no hit
+ours formula_196 003b5c853dbd311b heal_side_by_item+0xa8 last-0 : the kind is set to healing earlier in the same turn, and power_of_item, the only call since, writes only the state of the draw, so the hit is a death in no turn, the last one included
 ours formula_196 003b5c853dbd311b heal_side_by_item+0xa8 taken : the kind has just been set to healing, and the calls in between write no hit
 ours formula_197 54ab84a09ae89e72 restore_target_mp_by_item+0xb0 taken : the kind has just been set to healing, and the calls in between write no hit
 ours formula_198 54ab84a09ae89e72 restore_target_mp_by_item+0xb0 taken : the kind has just been set to healing, and the calls in between write no hit
 ours formula_29 5fd3306cc7d59f78 formula_29+0x80 taken : the kind has just been set to healing, and the only function called in between writes no hit
 ours formula_30 5fd3306cc7d59f78 formula_30+0x80 taken : the kind has just been set to healing, and the only function called in between writes no hit
 ours formula_31 a959bfa54b9a760f formula_31+0x80 taken : the kind has just been set to healing, and the functions called in between write no hit
+ours formula_32 a0e493a939b64efd formula_32+0xac last-0 : the kind is set to healing earlier in the same turn, and power_of_skill, the only call since, writes only the state of the draw and the tension mark of a fighter, so the hit is a death in no turn, the last one included
 ours formula_32 a0e493a939b64efd formula_32+0xac taken : the kind has just been set to healing, and the only function called in between writes no hit
+ours formula_33 12879244da160ab1 formula_33+0x140 above-4 : this slot is one of the eight places of the battle, seven at most, so it has no bit above the one that the mask keeps for the side
 ours formula_33 12879244da160ab1 formula_33+0xbc taken : the kind has just been set to healing, and the functions called in between write no hit
+ours formula_42 2736b4f0fd93c028 formula_42+0x20 equal : the value compared is a byte moved up by 24 bits, whose 24 low bits are zero, and the bound here is 0x1fffffff, whose low bits are all set, so the two are never equal
 ours formula_45 4448919c70f971db formula_45+0x1bc passed : the defence was found under its limit just before, and only messages are written in between
 ours formula_46 1cbd9fdf509ff332 formula_46+0x184 taken : the defence was found under its limit just before, and only messages are written in between
-ours formula_48 936c06d77357e635 formula_48+0x128 taken : the defence was found above its floor just before, and only messages are written in between
 ours formula_49 1c0666e12ed363d4 formula_49+0x128 taken : the agility was found under its limit just before, and only messages are written in between
+ours formula_49 1c0666e12ed363d4 formula_49+0x20 equal : the value compared is a byte moved up by 24 bits, whose 24 low bits are zero, and the bound here is 0x1fffffff, whose low bits are all set, so the two are never equal
 ours formula_50 a28765eb25e1e471 formula_50+0x10c taken : the agility was found under its limit just before, and only messages are written in between
+ours formula_50 a28765eb25e1e471 formula_50+0x20 equal : the value compared is a byte moved up by 24 bits, whose 24 low bits are zero, and the bound here is 0x1fffffff, whose low bits are all set, so the two are never equal
 ours formula_53 e2bedbf7ec874fbd formula_53+0x138 taken : the wisdom was below the ceiling at the earlier test, and only the naming of a fighter is called in between, which writes no statistic
+ours formula_53 e2bedbf7ec874fbd formula_53+0x20 equal : the value compared is a byte moved up by 24 bits, whose 24 low bits are zero, and the bound here is 0x1fffffff, whose low bits are all set, so the two are never equal
 ours formula_54 c7475ae062bbea04 formula_54+0x10c taken : the wisdom was below the ceiling at the earlier test, and only the naming of a fighter is called in between, which writes no statistic
+ours formula_54 c7475ae062bbea04 formula_54+0x20 equal : the value compared is a byte moved up by 24 bits, whose 24 low bits are zero, and the bound here is 0x1fffffff, whose low bits are all set, so the two are never equal
 ours formula_60 d98d21c591ee70bb offer_mp_loss+0x98 taken : the kind has just been set to damage, with only the draw called in between, which writes no hit
 ours formula_60 d98d21c591ee70bb offer_mp_loss+0xbc passed : the kind has just been set to damage, with only the draw called in between, which writes no hit
+ours formula_68 c3f6d8f05e0848e1 offer_sharp_breath_barrier+0x2c mask-1 : a level above one has just been sent away, so only zero and one come here, and one has no second bit
+ours has_dispellable_effect e86c76dec268c970 has_dispellable_effect+0x5c above-0 : the turns in the low four bits and the stage in the high four of this byte are joined: a byte above fifteen sets the value, so it is zero only when the high bits, lost by the mask, are zero too
+ours has_dispellable_effect e86c76dec268c970 has_dispellable_effect+0x78 above-0 : the turns in the low four bits and the stage in the high four of this byte are joined: a byte above fifteen sets the value, so it is zero only when the high bits, lost by the mask, are zero too
+ours has_dispellable_effect e86c76dec268c970 has_dispellable_effect+0xa0 above-0 : the turns in the low four bits and the stage in the high four of this byte are joined: a byte above fifteen sets the value, so it is zero only when the high bits, lost by the mask, are zero too
+ours has_dispellable_effect e86c76dec268c970 has_dispellable_effect+0xc4 above-0 : the turns in the low four bits and the stage in the high four of this byte are joined: a byte above fifteen sets the value, so it is zero only when the high bits, lost by the mask, are zero too
+ours has_hindrance 47e2a64110b18e7a has_hindrance+0x44 above-0 : the bit that this mask loses above is bit seven of the same byte, the sleep, which the test at the start of the function has just found clear
 ours is_attack_favoured 92252b8c7bb6b7a5 count_foes_felled_by_low_blow+0x30 taken : one standing fighter was found on this side, so its first place is below its end
 ours is_healing_hit 005e3920cded5531 is_healing_hit+0x14 mask-6-7 : the kind has six bits, so less two it only sets these two together with all the higher ones
 ours land_returned_attack e3169edd6294761d land_returned_attack+0xc4 taken : the kind has just been set to damage, and the functions called in between write no hit
+ours lasting_turns c12184b109388dfc lasting_turns+0x7c above-2 : the turns lose a bit and meet the end together only after a fourth step from 252, and no fourth step is made: the last threshold of each of the eight rows is eight, and the roll is seven at most
+ours master_item_helps 3236f84be8fed3d3 has_dropped+0x0 above-0 : each caller loads both values as half-words without a sign, whole, so no bit is cut before this comparison: the outcome stands for the cuts that the bench no longer follows past eight
 ours master_item_helps 3236f84be8fed3d3 has_dropped+0x14 negative : the ceiling is a halfword without a sign and the percentage is 70 at most, so their product is never below zero
 ours master_item_helps 3236f84be8fed3d3 needs_item+0x24 entry-8 : the item 9 has returned before the table is read
 ours message_of_skill_effect 7f0dbde0ae302d19 message_of_skill_effect+0x3c taken : only the skills 107 to 174 come here, so the rank counted from 107 is 67 at most
@@ -57,40 +453,52 @@ ours overlay1_021dfb54 2d59574513e4843e overlay1_021dfb54+0x24 bit-30 : a number
 ours queue_skill_amount d755838667a8daef shows_no_amount+0x24 taken : the skill has just been found between 29 and 106, so its distance from 29 never exceeds 77
 ours returned_formula_0 5b0afad8f9181c37 returned_formula_0+0x48 taken : the kind has just been set to damage, and the functions called in between write no hit
 ours returned_formula_0 5b0afad8f9181c37 returned_formula_0+0x8c passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_10 015f0a90535ce98a returned_formula_10+0xa0 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_10 015f0a90535ce98a returned_formula_10+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_106 15666d2a324260d3 returned_formula_106+0x50 above-0 : a tenth of a signed half-word always fits a half-word, so the cut before this comparison drops only copies of its sign
+ours returned_formula_11 015f0a90535ce98a returned_formula_11+0xa0 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_11 015f0a90535ce98a returned_formula_11+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
 ours returned_formula_118 914d44da21125bda returned_formula_118+0x68 taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_119 e25f6892147ababb returned_formula_119+0xb8 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_119 e25f6892147ababb returned_formula_119+0xb8 passed : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_12 015f0a90535ce98a returned_formula_12+0xa0 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_12 015f0a90535ce98a returned_formula_12+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_120 e25f6892147ababb returned_formula_120+0xb8 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_120 e25f6892147ababb returned_formula_120+0xb8 passed : the kind has just been set to damage, and the functions called in between write no death
 ours returned_formula_121 914d44da21125bda returned_formula_121+0x68 taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_122 e25f6892147ababb returned_formula_122+0xb8 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_122 e25f6892147ababb returned_formula_122+0xb8 passed : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_123 e25f6892147ababb returned_formula_123+0xb8 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_123 e25f6892147ababb returned_formula_123+0xb8 passed : the kind has just been set to damage, and the functions called in between write no death
 ours returned_formula_124 914d44da21125bda returned_formula_124+0x68 taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_125 e25f6892147ababb returned_formula_125+0xb8 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_125 e25f6892147ababb returned_formula_125+0xb8 passed : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_126 e25f6892147ababb returned_formula_126+0xb8 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_126 e25f6892147ababb returned_formula_126+0xb8 passed : the kind has just been set to damage, and the functions called in between write no death
 ours returned_formula_127 914d44da21125bda returned_formula_127+0x68 taken : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_128 e25f6892147ababb returned_formula_128+0xb8 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_128 e25f6892147ababb returned_formula_128+0xb8 passed : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_129 e25f6892147ababb returned_formula_129+0xb8 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_129 e25f6892147ababb returned_formula_129+0xb8 passed : the kind has just been set to damage, and the functions called in between write no death
+ours returned_formula_13 015f0a90535ce98a returned_formula_13+0xa0 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_13 015f0a90535ce98a returned_formula_13+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
-ours returned_formula_130 9a8ac3e7d7c52b85 strike_caster_by_level+0x150 taken : the kind has just been set to damage, and the functions called in between write no death
 ours returned_formula_131 1963ad60b61ba5cb strike_slot_by_level+0xec taken : the kind has just been set to damage, and the functions called in between write no death
 ours returned_formula_132 c9c0ec7631ff6eee strike_slot_by_level+0xec taken : the kind has just been set to damage, and the functions called in between write no death
-ours returned_formula_133 9a8ac3e7d7c52b85 strike_caster_by_level+0x150 taken : the kind has just been set to damage, and the functions called in between write no death
 ours returned_formula_134 1963ad60b61ba5cb strike_slot_by_level+0xec taken : the kind has just been set to damage, and the functions called in between write no death
 ours returned_formula_135 c9c0ec7631ff6eee strike_slot_by_level+0xec taken : the kind has just been set to damage, and the functions called in between write no death
-ours returned_formula_136 9a8ac3e7d7c52b85 strike_caster_by_level+0x150 taken : the kind has just been set to damage, and the functions called in between write no death
 ours returned_formula_137 1963ad60b61ba5cb strike_slot_by_level+0xec taken : the kind has just been set to damage, and the functions called in between write no death
 ours returned_formula_138 c9c0ec7631ff6eee strike_slot_by_level+0xec taken : the kind has just been set to damage, and the functions called in between write no death
-ours returned_formula_139 9a8ac3e7d7c52b85 strike_caster_by_level+0x150 taken : the kind has just been set to damage, and the functions called in between write no death
 ours returned_formula_14 c183017481faae37 returned_formula_14+0x68 taken : the kind has just been set to damage, and the functions called in between write no hit
 ours returned_formula_140 1963ad60b61ba5cb strike_slot_by_level+0xec taken : the kind has just been set to damage, and the functions called in between write no death
 ours returned_formula_141 c9c0ec7631ff6eee strike_slot_by_level+0xec taken : the kind has just been set to damage, and the functions called in between write no death
 ours returned_formula_148 9b592085a2e4aac8 returned_formula_148+0x10c taken : the compiled code comes here only when the condition was clear before the roll, and the roll writes no fighter
+ours returned_formula_15 015f0a90535ce98a returned_formula_15+0xa0 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_15 015f0a90535ce98a returned_formula_15+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
 ours returned_formula_150 8c4c3ccdbef39da8 returned_formula_150+0x104 taken : the compiled code comes here only when the condition was clear before the roll, and the roll writes no fighter
 ours returned_formula_152 a1bba1390ba71674 drain_target_mp+0x6c taken : the kind has just been set to damage, and only the random draw is called in between, which writes no hit
+ours returned_formula_16 015f0a90535ce98a returned_formula_16+0xa0 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_16 015f0a90535ce98a returned_formula_16+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_17 015f0a90535ce98a returned_formula_17+0xa0 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_17 015f0a90535ce98a returned_formula_17+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
 ours returned_formula_174 467d919a838e1b1a heal_slot+0x98 taken : the kind has just been set to healing, and the only function called in between writes nothing
 ours returned_formula_18 c183017481faae37 returned_formula_18+0x68 taken : the kind has just been set to damage, and the functions called in between write no hit
@@ -114,7 +522,6 @@ ours returned_formula_36 aa1317eaf1b0bb21 returned_formula_36+0x178 passed : the
 ours returned_formula_4 c183017481faae37 returned_formula_4+0x68 taken : the kind has just been set to damage, and the functions called in between write no hit
 ours returned_formula_45 781bdd649f685213 returned_formula_45+0x17c taken : the defence was found under its limit just before, and only messages are written in between
 ours returned_formula_46 c50dc8a5615d57c4 returned_formula_46+0x16c taken : the defence was found under its limit just before, and only messages are written in between
-ours returned_formula_47 8d034b7a7339f3a9 returned_formula_47+0x170 equal : the defence was found above its floor just before, and only messages are written in between
 ours returned_formula_48 aa9bf889cb7dac69 returned_formula_48+0x148 taken : the defence was found above its floor just before, and only messages are written in between
 ours returned_formula_49 b219561daeb12bd9 returned_formula_49+0x124 taken : the agility was found under its limit just before, and only messages are written in between
 ours returned_formula_49 b219561daeb12bd9 returned_formula_49+0x24 equal : the byte is shifted left by 24, so its low bits are zero and it never equals the constant
@@ -122,9 +529,13 @@ ours returned_formula_5 c183017481faae37 returned_formula_5+0x68 taken : the kin
 ours returned_formula_50 8bf0fdf6c0a63fdd returned_formula_50+0x10c taken : the agility was found under its limit just before, and only messages are written in between
 ours returned_formula_50 8bf0fdf6c0a63fdd returned_formula_50+0x24 equal : the byte is shifted left by 24, so its low bits are zero and it never equals the constant
 ours returned_formula_53 edc99d7692f751c9 returned_formula_53+0x140 taken : the wisdom was below the ceiling at the earlier test, and only the naming of a fighter is called in between, which writes no statistic
+ours returned_formula_53 edc99d7692f751c9 returned_formula_53+0x24 equal : the value compared is a byte moved up by 24 bits, whose 24 low bits are zero, and the bound here is 0x1fffffff, whose low bits are all set, so the two are never equal
 ours returned_formula_54 b0562949698ac4dd returned_formula_54+0x10c taken : the wisdom was below the ceiling at the earlier test, and only the naming of a fighter is called in between, which writes no statistic
+ours returned_formula_54 b0562949698ac4dd returned_formula_54+0x24 equal : the value compared is a byte moved up by 24 bits, whose 24 low bits are zero, and the bound here is 0x1fffffff, whose low bits are all set, so the two are never equal
+ours returned_formula_6 41458571b28f7c26 returned_formula_6+0xa0 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_6 41458571b28f7c26 returned_formula_6+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
 ours returned_formula_69 5463a266b1bfa2d7 breathe_on_slot+0x74 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_7 015f0a90535ce98a returned_formula_7+0xa0 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_7 015f0a90535ce98a returned_formula_7+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
 ours returned_formula_70 5463a266b1bfa2d7 breathe_on_slot+0x74 passed : the kind has just been set to damage, and the functions called in between write no hit
 ours returned_formula_71 5463a266b1bfa2d7 breathe_on_slot+0x74 passed : the kind has just been set to damage, and the functions called in between write no hit
@@ -134,10 +545,14 @@ ours returned_formula_74 5463a266b1bfa2d7 breathe_on_slot+0x74 passed : the kind
 ours returned_formula_75 5463a266b1bfa2d7 breathe_on_slot+0x74 passed : the kind has just been set to damage, and the functions called in between write no hit
 ours returned_formula_76 5463a266b1bfa2d7 breathe_on_slot+0x74 passed : the kind has just been set to damage, and the functions called in between write no hit
 ours returned_formula_77 971c99eeaf9265cd spend_on_slot+0x70 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_8 015f0a90535ce98a returned_formula_8+0xa0 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_8 015f0a90535ce98a returned_formula_8+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
+ours returned_formula_9 015f0a90535ce98a returned_formula_9+0xa0 last-1 : the kind is set to damage earlier in the same turn and the resistance, the only call since, writes no hit, so the hit is no death here in any turn, the last one included
 ours returned_formula_9 015f0a90535ce98a returned_formula_9+0xa0 passed : the kind has just been set to damage, and the functions called in between write no hit
 ours returned_formula_98 047cf4215c5e50b0 returned_formula_98+0xb4 passed : the kind has just been set to damage, and the functions called in between write no hit
 ours returned_formula_99 72e1c1532f140354 strike_by_level_of_target+0xa0 passed : the kind has just been set to damage, and the functions called in between write no death
+ours run_skill_formula 88173ef03089b25b settle_hit+0x68 taken : the hit was found landed just before, and since then only the flags of the skill are read and the amount is doubled, which does not write the mark of a landed hit
+ours run_skill_formula 88173ef03089b25b settle_target_hit+0x6c taken : the hit was found landed just before, and since then only the flags of the skill are read and the amount is doubled, which writes neither the target nor the mark of a landed hit
 ours run_text_tag 528965338853f42e insert+0x20 taken : the tag is between 8 and 198 after the two comparisons above
 ours run_text_tag 528965338853f42e insert+0x24 entry-1,3,17,20,33,36,43,47,50,53,59,62,66,75,79,82,85,93,97,112,115,184,187 : choose_by_fighter and choose_by_thing answer these tags and never pass them on
 ours score_skill c5047155139c1876 apply_rule+0x148 equal : fifty over the cost, less twice the cost, plus fifty is zero for no cost, and the division gives back fifty when the cost is zero
@@ -145,11 +560,21 @@ ours settle_battle 3d76223f15be226a settle_arena+0x1d8 taken : the block is reac
 ours show_blow_on_target_side cd57f06bfa5d6cee cast_blows+0x38 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
 ours show_caster_side_blow_on_target 916c0b9f0f9197cd cast_blows+0x38 passed : the maximum is an unsigned half-word, so an amount that is at least four times it is never below twice it
 ours skill_limits f234fd9ac0946a38 memcpy+0x4 taken : the size of the structure copied is a constant
+ours sort_slots_down 0fe8d05c919e5609 sort_slots_down+0x20 passed : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
+ours sort_slots_down_then_up b224d0bdce9556b1 sort_slots_down_then_up+0x11c passed : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
+ours sort_slots_down_then_up b224d0bdce9556b1 sort_slots_down_then_up+0x38 taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
+ours sort_slots_up 85aadebca87e9000 sort_slots_up+0x20 passed : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
+ours sort_slots_up_then_down f2ae6fa8457c27dc sort_slots_up_then_down+0x11c passed : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
+ours sort_slots_up_then_down f2ae6fa8457c27dc sort_slots_up_then_down+0x38 taken : the inner loop starts at the rank of the outer one, which the outer test keeps below the count
 ours start_battle_menu 63c81e72e61e36a4 start_battle_menu+0x594 above-0-1 : the mode is a byte and only sixteen is taken from it, so the high bits are never more than a copy of the sign, and the mask is then never zero
 ours step_experience 26d5f77ba63df93e note_points_to_spend+0x6c stack-index : the place of a fighter is zero to three, and the array on the stack has four marks
 ours step_target_choice 1a725fe21ae07640 move_among_foes+0x50 above-2 : the cursor is a signed byte that moves by one, so only a step past its last value loses a bit, and the place compared is never there
 ours step_target_choice 1a725fe21ae07640 step_target_choice+0x1c4 above-0 : the rank of a panel is cut to a byte and never goes past eight, so no bit is lost
 ours step_target_choice 1a725fe21ae07640 step_target_choice+0xfc above-0 : the rank of a panel is cut to a byte and never goes past eight, so no bit is lost
+ours target_function_10 db27a69f43636c2a target_function_10+0x58 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_10 db27a69f43636c2a target_function_10+0x80 stack-index : with a fighter kept, the rank drawn is under the count, four at most, and the array on the stack has eight entries; with none, the original divides by zero too, and reads the same first entry
+ours target_function_11 afa905b651285609 target_function_11+0x58 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_11 afa905b651285609 target_function_11+0x80 stack-index : with a fighter kept, the rank drawn is under the count, four at most, and the array on the stack has eight entries; with none, the original divides by zero too, and reads the same first entry
 ours target_function_12 7039a13e05ca0b5d target_function_12+0x178 stack-index : the read is of the first place of one of the two sides, in the battle and not on the stack
 ours target_function_12 7039a13e05ca0b5d target_function_12+0x1f0 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
 ours target_function_12 7039a13e05ca0b5d target_function_12+0x1f8 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
@@ -176,12 +601,41 @@ ours target_function_137 81fd308081d18994 target_function_137+0xb8 stack-index :
 ours target_function_144 d9d5d42f08f6f7a9 target_function_144+0x100 stack-index : with an opponent standing, the rank drawn is under the count of the fighters kept, four at most, and the array on the stack has eight entries; with none, the original divides by zero too, at 0x02201520
 ours target_function_144 d9d5d42f08f6f7a9 target_function_144+0x148 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
 ours target_function_144 d9d5d42f08f6f7a9 target_function_144+0x90 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
-ours target_function_145 d6396fe71544ea6d target_function_145+0x194 equal : an empty side leaves at the first walk, so the range of the second holds a place
 ours target_function_145 d6396fe71544ea6d target_function_145+0x1d4 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
 ours target_function_145 d6396fe71544ea6d target_function_145+0x1dc stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
 ours target_function_145 d6396fe71544ea6d target_function_145+0xe8 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
 ours target_function_145 d6396fe71544ea6d target_function_145+0xf0 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_17 de882fe67a032af7 target_function_17+0x168 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_17 de882fe67a032af7 target_function_17+0xc8 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_18 83911631b949a9e7 target_function_18+0x10c above-2 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+ours target_function_18 83911631b949a9e7 target_function_18+0x130 above-4 : the value that this cut gives comes only from the block behind the branch at +0xf4, which is never taken: a fighter that comes while none is kept has already been taken before it
+ours target_function_18 83911631b949a9e7 target_function_18+0x1ec taken : this walk is reached only when one before it took no fighter, and an empty range leaves at the first walk, so its range holds a slot
+ours target_function_18 83911631b949a9e7 target_function_18+0x208 above-2,6 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+ours target_function_18 83911631b949a9e7 target_function_18+0xf4 taken : while no fighter is kept the best resistance is still eight, and a fighter that comes here has four at most, so it was lower and has already been taken; by the bounds no place is 255
+ours target_function_19 b7ecfb22fde03667 target_function_19+0x11c passed : while no fighter is kept the best resistance is still eight, and a fighter that comes here has four at most, so it was lower and has already been taken; by the bounds no place is 255
+ours target_function_19 b7ecfb22fde03667 target_function_19+0x16c above-2 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+ours target_function_19 b7ecfb22fde03667 target_function_19+0x280 taken : this walk is reached only when one before it took no fighter, and an empty range leaves at the first walk, so its range holds a slot
+ours target_function_19 b7ecfb22fde03667 target_function_19+0x29c above-2,6 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+ours target_function_23 d0d91183ba571a5a target_function_23+0x10c stack-index : this store runs only when no fighter was kept, so the rank is zero, the first of the eight entries, where the original stores the same place
+ours target_function_23 d0d91183ba571a5a target_function_23+0x110 passed : this place is reached only when the count is not above zero, and a count that starts at zero and only goes up is then zero, so the condition always holds
+ours target_function_23 d0d91183ba571a5a target_function_23+0x78 stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_26 511880b582c65848 target_function_26+0x94 stack-index : the count is at least one here, for the place of the caster is listed when no other is, and the rank drawn is under that count, four at most, in an array of eight entries
+ours target_function_26 511880b582c65848 target_function_26+0xb8 stack-index : this store runs only when no fighter was kept, so the rank is zero, the first of the eight entries, where the original stores the same place
+ours target_function_27 729e8ceefa6818a4 target_function_27+0xb0 above-2 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+ours target_function_27 729e8ceefa6818a4 target_function_27+0xdc above-2 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+ours target_function_28 4da25f4fc012d017 target_function_28+0x6c stack-index : the count of the fighters kept is under four when it is used, and the arrays on the stack have eight entries
+ours target_function_28 4da25f4fc012d017 target_function_28+0xa8 stack-index : the count is at least one here, for the place of the caster is listed when no other is, and the rank drawn is under that count, four at most, in an array of eight entries
+ours target_function_28 4da25f4fc012d017 target_function_28+0xcc stack-index : this store runs only when no fighter was kept, so the rank is zero, the first of the eight entries, where the original stores the same place
+ours target_function_3 cf694c70c53d76c1 target_function_3+0x3c stack-index : the loop walks the eight places and keeps each once at most, so the rank is seven at most when it is used, and the array has eight entries
+ours target_function_3 cf694c70c53d76c1 target_function_3+0x68 stack-index : with a fighter kept, the rank drawn is under the count, eight at most, and the array has eight entries; with none, the original divides by zero too, and reads the same first entry
 ours target_function_44 cfd7ba66b1a634ac target_function_44+0x140 passed : the second walk is reached only when the first took no fighter and drew nothing, so its range is the one already found to hold a slot
+ours target_function_46 57490681f1b23fcb target_function_46+0x120 above-4 : the value kept is the agility of a fighter, a half-word loaded whole, and it is cut to sixteen bits, so the cut drops only zeros
+ours target_function_46 57490681f1b23fcb target_function_46+0x9c taken : while no fighter is kept the best resistance is still 99, and every resistance is seven at most, so it was lower and has already been taken; by the bounds no place is 255
+ours target_function_49 77a7f2468f519b7a target_function_49+0x100 passed : while no fighter is kept the best wisdom is still 9999, and a fighter that comes here has 998 at most, so it was lower and has already been taken; by the bounds no place is 255
+ours target_function_49 77a7f2468f519b7a target_function_49+0x128 above-2 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+ours target_function_49 77a7f2468f519b7a target_function_49+0x1a8 taken : this walk is reached only when one before it took no fighter, and an empty range leaves at the first walk, so its range holds a slot
+ours target_function_49 77a7f2468f519b7a target_function_49+0x1c8 above-2,6 : the value is 255, the mark of no fighter, or a place cut to a byte, and a place is a byte plus 254 steps at most, 509, so the cut never turns one into 255: that would take 511
+ours target_function_49 77a7f2468f519b7a target_function_49+0xac equal : the value compared is a byte moved up by 24 bits, whose 24 low bits are zero, and the bound here is 0x1fffffff, whose low bits are all set, so the two are never equal
 ours target_function_87 9af0b9435350a4c7 target_function_87+0x1e4 equal : this walk is reached only when no fighter was counted, and the division by zero leaves a remainder of zero, so the first one standing is taken
 ours target_function_87 9af0b9435350a4c7 target_function_87+0x1e8 passed : this walk is reached only when no fighter was counted, and the division by zero leaves a remainder of zero, so the first one standing is taken
 ours target_function_91 1f1378e69b662811 target_function_91+0x128 above-2 : the place kept is cut to a byte and no place is above seven, so no bit is lost
@@ -196,6 +650,15 @@ ours target_function_91 1f1378e69b662811 target_function_91+0x294 taken : the sa
 ours target_function_91 1f1378e69b662811 target_function_91+0x2dc above-2,4,6,8 : the place kept is cut to a byte and no place is above seven, so no bit is lost
 ours target_function_91 1f1378e69b662811 target_function_91+0xa8 taken : only a case that has read the word of 0x021f6368, which nothing writes, goes that far
 ours use_item 16957239bbeb2d82 some_receiver_falls+0x108 passed : a hit of that side landed, so the side has a first place before its end, and the call in between writes nothing
+ours weapon_family_bonus 36f0bb5fca09a300 other_prey_of_weapon+0x14 above-0 : the weapon is a byte, so its number less 106 is from -106 to 149, and the cut to a byte leaves 15 or less, as this place needs, only for 0 to 15, which lose no bit
+ours weapon_family_bonus 36f0bb5fca09a300 other_prey_of_weapon+0x14 bit-1,3-4,6,8-9,11,14 : these ranks are the weapons 107, 109, 110, 112, 114, 115, 117 and 120, which have no first prey, and hurt_family returns without a first prey before it asks for the other one
+ours weapon_family_bonus 36f0bb5fca09a300 other_prey_of_weapon+0x18 above-1 : the weapon is a byte, so its number less 106 is from -106 to 149, and the cut to a byte leaves 15 or less, as this place needs, only for 0 to 15, which lose no bit
+ours weapon_family_bonus 36f0bb5fca09a300 other_prey_of_weapon+0x20 above-1 : the weapon is a byte, so its number less 106 is from -106 to 149, and the cut to a byte leaves 15 or less, as this place needs, only for 0 to 15, which lose no bit
+ours weapon_family_bonus 36f0bb5fca09a300 other_prey_of_weapon+0x24 taken : only a weapon with a first prey comes here, and from 106 to 121 these are 106, 108, 111 and 113, which the test before sends away, and 116 and 121, which this one finds; 118 is taken aside by weapon_family_bonus
+ours weapon_family_bonus 36f0bb5fca09a300 prey_of_weapon+0x10 above-0 : the weapon is a byte, so its number less 81 is from -81 to 174, and the cut to a byte leaves 62 or less, as this place needs, only for 0 to 62, which lose no bit
+ours weapon_family_bonus 36f0bb5fca09a300 prey_of_weapon+0x10 entry-37,42 : these entries are the weapons 118 and 123, and weapon_family_bonus takes both aside before any search for a prey
+ours weapon_family_bonus 36f0bb5fca09a300 rate_of_weapon+0x10 above-0 : the weapon is a byte, so its number less 84 is from -84 to 171, and the cut to a byte leaves 59 or less, as this place needs, only for 0 to 59, which lose no bit
+ours weapon_family_bonus 36f0bb5fca09a300 rate_of_weapon+0x10 entry-2-3,6,9-10,18-21,23,25-26,28,30-31,33-36,38-53,55-58 : these entries are weapons that have no first prey, and hurt_family returns without a first prey before it asks for a rate; 118 and 123, among them, are taken aside earlier still
 result aim_at_afflicted : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result aim_at_attacker : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
 result aim_at_caster : two functions call through the table, pick_target and aim_master_item, and neither reads the register that it returns
@@ -1158,6 +1621,12 @@ result view_memorizer : it is reached through the table of the camera scripts, w
 result view_side_of_moment : it is reached through the table of the camera scripts, whose only reader, step_staging, loads another value into the register after the call
 result view_target : the reader of the table of the camera scripts and every direct call load another value into the register after the call
 result view_target_side : the reader of the table of the camera scripts and every direct call load another value into the register after the call
+strict ai_condition_284 fighters[]+0x1ae 0x02210bd8 : the cost of a skill is computed from two tables and the traits of the fighter, and nothing is written, by mp_cost_for nor by the two functions that it calls
+strict ai_condition_284 fighters[]+0x1af 0x02210bd8 : the cost of a skill is computed from two tables and the traits of the fighter, and nothing is written, by mp_cost_for nor by the two functions that it calls
+strict ai_condition_284 fighters[]+0x1b0 0x02210bd8 : the cost of a skill is computed from two tables and the traits of the fighter, and nothing is written, by mp_cost_for nor by the two functions that it calls
+strict ai_condition_284 fighters[]+0x1b1 0x02210bd8 : the cost of a skill is computed from two tables and the traits of the fighter, and nothing is written, by mp_cost_for nor by the two functions that it calls
+strict ai_condition_284 fighters[]+0x1b8 0x02210bd8 : the cost of a skill is computed from two tables and the traits of the fighter, and nothing is written, by mp_cost_for nor by the two functions that it calls
+strict ai_condition_284 fighters[]+0x1be 0x02210bd8 : the cost of a skill is computed from two tables and the traits of the fighter, and nothing is written, by mp_cost_for nor by the two functions that it calls
 strict announce_refusal battle+0xa 0x021bd968 : the side goes to the text buffer, never to the battle
 strict announce_refusal battle+0xa 0x021bd974 : the name goes to the text buffer, never to the battle
 strict announce_refusal battle+0xa 0x021bd97c : the number of the skill goes to the text buffer, never to the battle
@@ -1167,6 +1636,8 @@ strict announce_refusal battle+0xa 0x021bd9f8 : the number of the skill goes to 
 strict announce_refusal battle+0xa 0x021bda60 : the name goes to the text buffer, never to the battle
 strict announce_refusal battle+0xa 0x021bda6c : the name goes to the text buffer, never to the battle
 strict announce_refusal battle+0xa 0x021bda74 : the name goes to the text buffer, never to the battle
+strict apply_function_0 battle+0x9 0x02196338 : the cover of the side is read, with the flags of the skill, and nothing outside the stack is written
+strict apply_function_30 battle+0x9 0x0219854c : the cover of the side is read, with the flags of the skill, and nothing outside the stack is written
 strict check_action_allowed battle+0x8 0x021bd6b4 : the flags are read from a table and nothing is written
 strict check_action_allowed battle+0x8 0x021bd730 : the flags are read from a table and nothing is written
 strict check_action_allowed battle+0x8 0x021bd7ac : the flags are read from a table and nothing is written
@@ -1182,25 +1653,69 @@ strict pass_status_gate battle+0x9 0x021bd4f8 : the stage is a pure computation,
 strict pass_status_gate fighters[]+0x1ec 0x021bd554 : the name goes to the text buffer, never to the battle
 strict pay_mp battle+0x8 0x021bdad8 : the cost of a skill is computed from two tables and nothing is written
 strict resist_as_class_5 rate_tiers_5+0x0 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict resist_as_class_5 rate_tiers_5+0x10 0x021a702c : the element is read from a table and nothing is written
 strict resist_as_class_5 rate_tiers_5+0x14 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict resist_as_class_5 rate_tiers_5+0x18 0x021a702c : the element is read from a table and nothing is written
 strict resist_as_class_5 rate_tiers_5+0x1c 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
 strict resist_as_class_5 rate_tiers_5+0x20 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
 strict resist_as_class_5 rate_tiers_5+0x24 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
 strict resist_as_class_5 rate_tiers_5+0x2c 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict resist_as_class_5 rate_tiers_5+0x30 0x021a702c : the element is read from a table and nothing is written
 strict resist_as_class_5 rate_tiers_5+0x34 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict resist_as_class_5 rate_tiers_5+0x38 0x021a702c : the element is read from a table and nothing is written
 strict resist_as_class_5 rate_tiers_5+0x4 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
 strict resist_as_class_5 rate_tiers_5+0x40 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
 strict resist_as_class_5 rate_tiers_5+0x42 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
 strict resist_as_class_5 rate_tiers_5+0x46 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict resist_as_class_5 rate_tiers_5+0x48 0x021a702c : the element is read from a table and nothing is written
 strict resist_as_class_5 rate_tiers_5+0x4e 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
 strict resist_as_class_5 rate_tiers_5+0xc 0x021a702c : the element is read from a table and nothing is written, and no code writes this constant table
+strict resist_as_class_6 rate_tiers_6+0x0 0x021a71b4 : the element is read from a table and nothing is written
+strict resist_as_class_6 rate_tiers_6+0x10 0x021a71b4 : the element is read from a table and nothing is written
+strict resist_as_class_6 rate_tiers_6+0x14 0x021a71b4 : the element is read from a table and nothing is written
+strict resist_as_class_6 rate_tiers_6+0x18 0x021a71b4 : the element is read from a table and nothing is written
+strict resist_as_class_6 rate_tiers_6+0x1c 0x021a71b4 : the element is read from a table and nothing is written
+strict resist_as_class_6 rate_tiers_6+0x20 0x021a71b4 : the element is read from a table and nothing is written
+strict resist_as_class_6 rate_tiers_6+0x24 0x021a71b4 : the element is read from a table and nothing is written
+strict resist_as_class_6 rate_tiers_6+0x2c 0x021a71b4 : the element is read from a table and nothing is written
+strict resist_as_class_6 rate_tiers_6+0x30 0x021a71b4 : the element is read from a table and nothing is written
+strict resist_as_class_6 rate_tiers_6+0x34 0x021a71b4 : the element is read from a table and nothing is written
+strict resist_as_class_6 rate_tiers_6+0x38 0x021a71b4 : the element is read from a table and nothing is written
+strict resist_as_class_6 rate_tiers_6+0x4 0x021a71b4 : the element is read from a table and nothing is written
+strict resist_as_class_6 rate_tiers_6+0x40 0x021a71b4 : the element is read from a table and nothing is written
+strict resist_as_class_6 rate_tiers_6+0x42 0x021a71b4 : the element is read from a table and nothing is written
+strict resist_as_class_6 rate_tiers_6+0x46 0x021a71b4 : the element is read from a table and nothing is written
+strict resist_as_class_6 rate_tiers_6+0x4e 0x021a71b4 : the element is read from a table and nothing is written
+strict resist_as_class_6 rate_tiers_6+0xc 0x021a71b4 : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x0 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x10 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x14 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x18 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x1c 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x20 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x24 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x2c 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x30 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x34 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x38 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x4 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x40 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x42 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x46 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x48 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x4c 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0x4e 0x021a733c : the element is read from a table and nothing is written
+strict resist_as_class_7 rate_tiers_7+0xc 0x021a733c : the element is read from a table and nothing is written
 strict resist_as_class_8 rate_tiers_8+0x0 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
+strict resist_as_class_8 rate_tiers_8+0x10 0x021a74c4 : the element is read from a table and nothing is written
 strict resist_as_class_8 rate_tiers_8+0x14 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
 strict resist_as_class_8 rate_tiers_8+0x18 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
 strict resist_as_class_8 rate_tiers_8+0x1c 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
 strict resist_as_class_8 rate_tiers_8+0x20 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
 strict resist_as_class_8 rate_tiers_8+0x24 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
+strict resist_as_class_8 rate_tiers_8+0x30 0x021a74c4 : the element is read from a table and nothing is written
 strict resist_as_class_8 rate_tiers_8+0x34 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
+strict resist_as_class_8 rate_tiers_8+0x38 0x021a74c4 : the element is read from a table and nothing is written
 strict resist_as_class_8 rate_tiers_8+0x4 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
 strict resist_as_class_8 rate_tiers_8+0x40 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
 strict resist_as_class_8 rate_tiers_8+0x42 0x021a74c4 : the element is read from a table and nothing is written, and no code writes this constant table
@@ -1209,19 +1724,212 @@ strict resisted_power drained_tiers[]+0x0 0x021a99e4 : the element is read from 
 strict resisted_power drained_tiers[]+0x0 0x021a9a30 : the class is read from a table and nothing is written
 strict resisted_power mirrored_tiers[]+0x0 0x021a99e4 : the element is read from a table and nothing is written
 strict resisted_power mirrored_tiers[]+0x0 0x021a9a30 : the class is read from a table and nothing is written
+strict returned_formula_98 battle+0x8 0x0219f5e4 : the scaled amount is a result, and only the words of the stack are written
+strict roll_line_a roll_tiers_a+0x0 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0x10 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0x14 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0x1c 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0x20 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0x24 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0x28 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0x2c 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0x30 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0x34 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0x38 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0x4 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0x40 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0x40 0x021a6c68 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_a roll_tiers_a+0x42 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0x42 0x021a6c68 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_a roll_tiers_a+0x46 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0x46 0x021a6c68 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_a roll_tiers_a+0x48 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0x48 0x021a6c68 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_a roll_tiers_a+0x4a 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0x4a 0x021a6c68 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_a roll_tiers_a+0x8 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_a roll_tiers_a+0xc 0x021a6c30 : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x0 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x10 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x14 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x1c 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x20 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x24 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x28 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x2c 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x30 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x34 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x38 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x4 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x40 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x40 0x021a6d64 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_b roll_tiers_b+0x42 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x42 0x021a6d64 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_b roll_tiers_b+0x46 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x46 0x021a6d64 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_b roll_tiers_b+0x48 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x48 0x021a6d64 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_b roll_tiers_b+0x4a 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0x4a 0x021a6d64 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_b roll_tiers_b+0x8 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_b roll_tiers_b+0xc 0x021a6d2c : the element is read from a table and nothing is written
+strict roll_line_c roll_tiers_c+0x0 0x021a6e28 : the element is read from a table and nothing is written
+strict roll_line_c roll_tiers_c+0x10 0x021a6e28 : the element is read from a table and nothing is written
+strict roll_line_c roll_tiers_c+0x14 0x021a6e28 : the element is read from a table and nothing is written
+strict roll_line_c roll_tiers_c+0x1c 0x021a6e28 : the element is read from a table and nothing is written
+strict roll_line_c roll_tiers_c+0x20 0x021a6e28 : the element is read from a table and nothing is written
+strict roll_line_c roll_tiers_c+0x24 0x021a6e28 : the element is read from a table and nothing is written
+strict roll_line_c roll_tiers_c+0x28 0x021a6e28 : the element is read from a table and nothing is written
+strict roll_line_c roll_tiers_c+0x30 0x021a6e28 : the element is read from a table and nothing is written
+strict roll_line_c roll_tiers_c+0x34 0x021a6e28 : the element is read from a table and nothing is written
+strict roll_line_c roll_tiers_c+0x38 0x021a6e28 : the element is read from a table and nothing is written
+strict roll_line_c roll_tiers_c+0x4 0x021a6e28 : the element is read from a table and nothing is written
+strict roll_line_c roll_tiers_c+0x40 0x021a6e28 : the element is read from a table and nothing is written
+strict roll_line_c roll_tiers_c+0x40 0x021a6e60 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_c roll_tiers_c+0x42 0x021a6e28 : the element is read from a table and nothing is written
+strict roll_line_c roll_tiers_c+0x42 0x021a6e60 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_c roll_tiers_c+0x44 0x021a6e28 : the element is read from a table and nothing is written
+strict roll_line_c roll_tiers_c+0x44 0x021a6e60 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_c roll_tiers_c+0x48 0x021a6e28 : the element is read from a table and nothing is written
+strict roll_line_c roll_tiers_c+0x48 0x021a6e60 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_c roll_tiers_c+0x4a 0x021a6e28 : the element is read from a table and nothing is written
+strict roll_line_c roll_tiers_c+0x4a 0x021a6e60 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_c roll_tiers_c+0x8 0x021a6e28 : the element is read from a table and nothing is written
+strict roll_line_d roll_tiers_d+0x0 0x021a6f24 : the element is read from a table and nothing is written
+strict roll_line_d roll_tiers_d+0x10 0x021a6f24 : the element is read from a table and nothing is written
+strict roll_line_d roll_tiers_d+0x14 0x021a6f24 : the element is read from a table and nothing is written
+strict roll_line_d roll_tiers_d+0x1c 0x021a6f24 : the element is read from a table and nothing is written
+strict roll_line_d roll_tiers_d+0x20 0x021a6f24 : the element is read from a table and nothing is written
+strict roll_line_d roll_tiers_d+0x24 0x021a6f24 : the element is read from a table and nothing is written
+strict roll_line_d roll_tiers_d+0x28 0x021a6f24 : the element is read from a table and nothing is written
+strict roll_line_d roll_tiers_d+0x30 0x021a6f24 : the element is read from a table and nothing is written
+strict roll_line_d roll_tiers_d+0x34 0x021a6f24 : the element is read from a table and nothing is written
+strict roll_line_d roll_tiers_d+0x38 0x021a6f24 : the element is read from a table and nothing is written
+strict roll_line_d roll_tiers_d+0x4 0x021a6f24 : the element is read from a table and nothing is written
+strict roll_line_d roll_tiers_d+0x40 0x021a6f24 : the element is read from a table and nothing is written
+strict roll_line_d roll_tiers_d+0x40 0x021a6f5c : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_d roll_tiers_d+0x42 0x021a6f24 : the element is read from a table and nothing is written
+strict roll_line_d roll_tiers_d+0x42 0x021a6f5c : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_d roll_tiers_d+0x44 0x021a6f24 : the element is read from a table and nothing is written
+strict roll_line_d roll_tiers_d+0x44 0x021a6f5c : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_d roll_tiers_d+0x48 0x021a6f24 : the element is read from a table and nothing is written
+strict roll_line_d roll_tiers_d+0x48 0x021a6f5c : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_d roll_tiers_d+0x4a 0x021a6f24 : the element is read from a table and nothing is written
+strict roll_line_d roll_tiers_d+0x4a 0x021a6f5c : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_d roll_tiers_d+0x8 0x021a6f24 : the element is read from a table and nothing is written
 strict roll_line_e roll_tiers_e+0x0 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
+strict roll_line_e roll_tiers_e+0x10 0x021a7640 : the element is read from a table and nothing is written
+strict roll_line_e roll_tiers_e+0x14 0x021a7640 : the element is read from a table and nothing is written
 strict roll_line_e roll_tiers_e+0x1c 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
 strict roll_line_e roll_tiers_e+0x20 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
 strict roll_line_e roll_tiers_e+0x24 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
+strict roll_line_e roll_tiers_e+0x28 0x021a7640 : the element is read from a table and nothing is written
+strict roll_line_e roll_tiers_e+0x2c 0x021a7640 : the element is read from a table and nothing is written
+strict roll_line_e roll_tiers_e+0x30 0x021a7640 : the element is read from a table and nothing is written
+strict roll_line_e roll_tiers_e+0x34 0x021a7640 : the element is read from a table and nothing is written
 strict roll_line_e roll_tiers_e+0x38 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
 strict roll_line_e roll_tiers_e+0x4 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
 strict roll_line_e roll_tiers_e+0x40 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
-strict roll_line_e roll_tiers_e+0x40 0x021a7678 : the element is read from a table and nothing is written, and no code writes this constant table
+strict roll_line_e roll_tiers_e+0x40 0x021a7678 : the table is constant data that no function of the map writes, and the draw only moves the generator
 strict roll_line_e roll_tiers_e+0x42 0x021a7640 : the element is read from a table and nothing is written, and no code writes this constant table
-strict roll_line_e roll_tiers_e+0x42 0x021a7678 : the element is read from a table and nothing is written, and no code writes this constant table
+strict roll_line_e roll_tiers_e+0x42 0x021a7678 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_e roll_tiers_e+0x44 0x021a7640 : the element is read from a table and nothing is written
+strict roll_line_e roll_tiers_e+0x44 0x021a7678 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_e roll_tiers_e+0x46 0x021a7640 : the element is read from a table and nothing is written
+strict roll_line_e roll_tiers_e+0x46 0x021a7678 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_e roll_tiers_e+0x48 0x021a7640 : the element is read from a table and nothing is written
+strict roll_line_e roll_tiers_e+0x48 0x021a7678 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_e roll_tiers_e+0x4a 0x021a7640 : the element is read from a table and nothing is written
+strict roll_line_e roll_tiers_e+0x4a 0x021a7678 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_e roll_tiers_e+0x8 0x021a7640 : the element is read from a table and nothing is written
+strict roll_line_e roll_tiers_e+0xc 0x021a7640 : the element is read from a table and nothing is written
+strict roll_line_f roll_tiers_f+0x0 0x021a773c : the element is read from a table and nothing is written
+strict roll_line_f roll_tiers_f+0x10 0x021a773c : the element is read from a table and nothing is written
+strict roll_line_f roll_tiers_f+0x14 0x021a773c : the element is read from a table and nothing is written
+strict roll_line_f roll_tiers_f+0x1c 0x021a773c : the element is read from a table and nothing is written
+strict roll_line_f roll_tiers_f+0x20 0x021a773c : the element is read from a table and nothing is written
+strict roll_line_f roll_tiers_f+0x24 0x021a773c : the element is read from a table and nothing is written
+strict roll_line_f roll_tiers_f+0x28 0x021a773c : the element is read from a table and nothing is written
+strict roll_line_f roll_tiers_f+0x30 0x021a773c : the element is read from a table and nothing is written
+strict roll_line_f roll_tiers_f+0x34 0x021a773c : the element is read from a table and nothing is written
+strict roll_line_f roll_tiers_f+0x38 0x021a773c : the element is read from a table and nothing is written
+strict roll_line_f roll_tiers_f+0x4 0x021a773c : the element is read from a table and nothing is written
+strict roll_line_f roll_tiers_f+0x40 0x021a773c : the element is read from a table and nothing is written
+strict roll_line_f roll_tiers_f+0x40 0x021a7774 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_f roll_tiers_f+0x42 0x021a773c : the element is read from a table and nothing is written
+strict roll_line_f roll_tiers_f+0x42 0x021a7774 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_f roll_tiers_f+0x44 0x021a773c : the element is read from a table and nothing is written
+strict roll_line_f roll_tiers_f+0x44 0x021a7774 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_f roll_tiers_f+0x48 0x021a773c : the element is read from a table and nothing is written
+strict roll_line_f roll_tiers_f+0x48 0x021a7774 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_f roll_tiers_f+0x4a 0x021a773c : the element is read from a table and nothing is written
+strict roll_line_f roll_tiers_f+0x4a 0x021a7774 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_f roll_tiers_f+0x8 0x021a773c : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x0 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x10 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x14 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x1c 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x20 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x24 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x28 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x2c 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x30 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x34 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x38 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x4 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x40 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x40 0x021a7870 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_g roll_tiers_g+0x42 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x42 0x021a7870 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_g roll_tiers_g+0x44 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x44 0x021a7870 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_g roll_tiers_g+0x46 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x46 0x021a7870 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_g roll_tiers_g+0x48 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x48 0x021a7870 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_g roll_tiers_g+0x4a 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0x4a 0x021a7870 : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_g roll_tiers_g+0x8 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_g roll_tiers_g+0xc 0x021a7838 : the element is read from a table and nothing is written
+strict roll_line_h roll_tiers_h+0x0 0x021a7934 : the element is read from a table and nothing is written
+strict roll_line_h roll_tiers_h+0x10 0x021a7934 : the element is read from a table and nothing is written
+strict roll_line_h roll_tiers_h+0x14 0x021a7934 : the element is read from a table and nothing is written
+strict roll_line_h roll_tiers_h+0x1c 0x021a7934 : the element is read from a table and nothing is written
+strict roll_line_h roll_tiers_h+0x20 0x021a7934 : the element is read from a table and nothing is written
+strict roll_line_h roll_tiers_h+0x24 0x021a7934 : the element is read from a table and nothing is written
+strict roll_line_h roll_tiers_h+0x30 0x021a7934 : the element is read from a table and nothing is written
+strict roll_line_h roll_tiers_h+0x34 0x021a7934 : the element is read from a table and nothing is written
+strict roll_line_h roll_tiers_h+0x38 0x021a7934 : the element is read from a table and nothing is written
+strict roll_line_h roll_tiers_h+0x4 0x021a7934 : the element is read from a table and nothing is written
+strict roll_line_h roll_tiers_h+0x40 0x021a7934 : the element is read from a table and nothing is written
+strict roll_line_h roll_tiers_h+0x40 0x021a796c : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_h roll_tiers_h+0x42 0x021a7934 : the element is read from a table and nothing is written
+strict roll_line_h roll_tiers_h+0x42 0x021a796c : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_h roll_tiers_h+0x48 0x021a7934 : the element is read from a table and nothing is written
+strict roll_line_h roll_tiers_h+0x48 0x021a796c : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_h roll_tiers_h+0x4a 0x021a7934 : the element is read from a table and nothing is written
+strict roll_line_h roll_tiers_h+0x4a 0x021a796c : the table is constant data that no function of the map writes, and the draw only moves the generator
+strict roll_line_h roll_tiers_h+0x8 0x021a7934 : the element is read from a table and nothing is written
+strict scale_by_resistance resistance_percents[]+0x0 0x021a9de4 : the element is read from a table and nothing is written
+strict scale_by_resistance resistance_percents[]+0x0 0x021a9e30 : the class is read from a table and nothing is written
+strict scale_by_returned_resistance returned_resistance_percents[]+0x0 0x021aa100 : the element is read from a table and nothing is written
+strict scale_by_returned_resistance returned_resistance_percents[]+0x0 0x021aa14c : the class is read from a table and nothing is written
+strict target_function_17 battle+0x2 0x021e4d00 : the element of a skill is read from a table and nothing is written
+strict target_function_17 battle+0x3 0x021e4d00 : the element of a skill is read from a table and nothing is written
 strict target_function_72 fighters[]+0xbf 0x021f02e8 : the draw writes the words of its generator only, never a fighter
 strict target_function_72 fighters[]+0xbf 0x021f049c : the draw writes the words of its generator only, never a fighter
 strict tense_power tension_percents[]+0x0 0x021a94a4 : the limits are read from a table and nothing is written
+strict weapon_family_bonus weapon_family_rates[]+0x0 0x021aa418 : the flags of the skill are read from a table and only words of the stack are written
+strict weapon_family_bonus weapon_family_rates[]+0x0 0x021aa434 : the weapon flags of the skill are read from a table and only words of the stack are written
+strict weapon_family_bonus weapon_family_rates[]+0x0 0x021aa56c : the weapon flags of the skill are read from a table and only words of the stack are written
+strict weapon_family_bonus weapon_family_rates[]+0x0 0x021aa5ec : the weapon flags of the skill are read from a table and only words of the stack are written
+strict weapon_family_bonus weapon_family_rates[]+0x0 0x021aa650 : the weapon flags of the skill are read from a table and only words of the stack are written
+strict weapon_family_bonus weapon_family_rates[]+0x0 0x021aa6ac : the weapon flags of the skill are read from a table and only words of the stack are written
+strict weapon_family_bonus weapon_family_rates[]+0x0 0x021aa708 : the weapon flags of the skill are read from a table and only words of the stack are written
+strict weapon_family_bonus weapon_family_rates[]+0x0 0x021aa77c : the weapon flags of the skill are read from a table and only words of the stack are written
+strict weapon_family_bonus weapon_family_rates[]+0x0 0x021aa804 : the weapon flags of the skill are read from a table and only words of the stack are written
+strict weapon_family_bonus weapon_family_rates[]+0x0 0x021aa88c : the weapon flags of the skill are read from a table and only words of the stack are written
+strict weapon_family_bonus weapon_family_rates[]+0x0 0x021aa904 : the weapon flags of the skill are read from a table and only words of the stack are written
 unset animate_model stack-16 : 0x021c78b4 loads the third word of the vector, which only 0x02039368 writes, and arm9_02039230 returns at 0x0203924c before it when the two lowest bits of the byte 8 of the model are clear
 unset animate_model stack-20 : 0x021c78b4 loads the second word of the vector, which only 0x02039358 writes, and arm9_02039230 returns at 0x0203924c before it when the two lowest bits of the byte 8 of the model are clear
 unset animate_model stack-24 : 0x021c78b4 loads the first word of the vector, which only 0x02039348 writes, and arm9_02039230 returns at 0x0203924c before it when the two lowest bits of the byte 8 of the model are clear
