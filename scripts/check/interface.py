@@ -34,6 +34,7 @@ class Interfaces:
         self.prototypes = {each.name: each for each in prototypes}
         self.facts = [row for name in LISTS for row in facts_in(tree, name)]
         self.domains = list(facts_in(tree, "domains.txt"))
+        self.unset = {row["function"] for row in self.facts if "unset" in row and symbols.is_function(row["function"])}
 
     def fingerprints(self, objects: Iterable[Object]) -> list[Fingerprint]:
         kept = list(objects)
@@ -63,7 +64,14 @@ class Interfaces:
         kinds = (prototype.result, *(kind for _, kind in prototype.parameters))
         return [[] if kind == "void" else list(astuple(self.types[kind])) for kind in kinds]
 
+    def _unset_below(self, used: set[str]) -> set[str]:
+        if not self.unset:
+            return set()
+        reached = self.game.reached(self.symbols.by_name[name].place for name in used)
+        return {name for name in self.unset if self.symbols.by_name[name].place in reached}
+
     def _facts(self, symbol: Symbol, used: set[str]) -> Iterator[str]:
+        unset = self._unset_below(used)
         for row in self.facts:
             words = row["fact"].split()
             function = row.get("function", "")
@@ -73,7 +81,7 @@ class Interfaces:
                 yield f"rows {self._placed(function)} {self._rows(row)}"
             elif OWN & row.keys() and words[0] != "access" and function == symbol.name:
                 yield " ".join(self._placed(word) for word in words)
-            elif not OWN & row.keys() and function in used:
+            elif not OWN & row.keys() and function in (unset if "unset" in row else used):
                 bounds = bounds_of(row) if "low" in row else ""
                 yield " ".join([*(self._placed(word) for word in (words[:2] if bounds else words)), bounds])
 
@@ -88,7 +96,7 @@ class Interfaces:
                     yield f"{self._placed(name)} {rank}"
 
     def _domains(self, symbol: Symbol) -> Iterator[str]:
-        reached = {address for _, address in self.game.reached(symbol.place)} if self.domains else set()
+        reached = {address for _, address in self.game.cells_reached(symbol.place)} if self.domains else set()
         for row in self.domains:
             pointer = row["pointer"]
             known = self.symbols.by_name.get(row["base"])

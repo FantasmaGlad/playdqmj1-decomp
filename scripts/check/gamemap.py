@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import functools
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 
@@ -67,16 +67,17 @@ class GameMap:
                     found[module, address] = Mapped(each["size"], origin, calls, len(each["indirect_calls"]), cells)
         return found
 
-    def reached(self, start: Place) -> frozenset[tuple[str | None, int]]:
-        cells: set[tuple[str | None, int]] = set()
-        seen, waiting = {start}, [start]
+    def reached(self, starts: Iterable[Place]) -> frozenset[Place]:
+        seen = set(starts)
+        waiting = list(seen)
         while waiting:
-            function = self.functions[waiting.pop()]
-            cells |= function.cells
-            called = {place for place in function.calls if place in self.functions} - seen
+            called = {place for place in self.functions[waiting.pop()].calls if place in self.functions} - seen
             seen |= called
             waiting.extend(called)
-        return frozenset(cells)
+        return frozenset(seen)
+
+    def cells_reached(self, start: Place) -> frozenset[tuple[str | None, int]]:
+        return frozenset(cell for place in self.reached((start,)) for cell in self.functions[place].cells)
 
     @functools.cached_property
     def extents(self) -> dict[str, Extent]:

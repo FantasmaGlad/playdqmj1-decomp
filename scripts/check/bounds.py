@@ -13,7 +13,7 @@ from symbols import FOLDER, Symbols, path_of, rows_of
 from tree import MODULES, Tree
 from walk import Prototype, is_aggregate, is_pointer
 
-NUMBER = r"-?(?:0x[0-9a-f]{1,8}|\d{1,10})"
+NUMBER = r"-?(?:0x[0-9a-f]{1,8}|0|[1-9]\d{0,9})"
 LOWEST, HIGHEST = -(1 << 31), (1 << 32) - 1
 LARGEST_BUFFER = 0x3000
 LARGEST_TABLE = 4 << 20
@@ -36,13 +36,13 @@ FIELD = rf"(?P<every>\w+|\*) (?P<pointer>@?)(?P<base>\w+)(?P<field>(?: {NUMBER})
 FORMS = {
     "analyses.txt": (r"(?P<key>(?:gcc|clang) \S+ \w+ [\w.-]+) [1-9]\d{0,3}",),
     "calls.txt": (
-        r"(?P<key>indirect (?P<function>\w+)) (?P<calls>\d{1,3})(?P<targets>(?: \w+)*)",
+        r"(?P<key>indirect (?P<function>\w+)) (?P<calls>0|[1-9]\d{0,2})(?P<targets>(?: \w+)*)",
         r"(?P<key>replaced (?P<function>\w+) (?P<module>[\w-]+) (?P<callee>0x[0-9a-f]{8}))",
     ),
     "ranges.txt": (
         rf"(?P<key>result (?P<function>\w+)) (?P<low>{NUMBER}) (?P<high>{NUMBER})",
         rf"(?P<key>parameter (?P<parameter>\w+)) (?P<low>{NUMBER}) (?P<high>{NUMBER})",
-        r"(?P<key>buffer (?P<function>\w+) (?P<rank>\d{1,2})) (?P<bytes>[1-9]\d{0,4})",
+        r"(?P<key>buffer (?P<function>\w+) (?P<rank>0|[1-9]\d?)) (?P<bytes>[1-9]\d{0,4})",
         rf"(?P<key>rows (?P<function>\w+)) (?P<pointer>@?)(?P<base>\w+)(?P<table>(?: {NUMBER}){{2}})(?: within (?P<least>{NUMBER}) (?P<most>{NUMBER}))?(?P<null> or-null)?",
     ),
     "domains.txt": (
@@ -181,9 +181,20 @@ class Bounds:
             yield "the rows are not a table"
         if found["least"] and int(found["least"], 0) > int(found["most"], 0):
             yield "the bounds of the argument are not a range"
+        elif found["least"]:
+            yield from self._within(function, int(found["least"], 0), int(found["most"], 0))
         prototype = self.prototypes.get(function)
         if prototype is not None and not is_pointer(prototype.result):
             yield f"{function} gives no pointer"
+
+    def _within(self, function: str, least: int, most: int) -> Iterator[str]:
+        prototype = self.prototypes.get(function)
+        if prototype is None:
+            yield f"{function} has no prototype"
+            return
+        kind = self.types[prototype.parameters[0][1]] if prototype.parameters else None
+        if kind is None or not kind.holds(least, most):
+            yield f"the first argument of {function} is no integer that holds {least} to {most}"
 
     def _buffer(self, function: str, rank: int, size: int) -> Iterator[str]:
         if size > LARGEST_BUFFER:

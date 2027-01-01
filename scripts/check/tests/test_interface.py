@@ -34,6 +34,8 @@ CHANGES: list[tuple[str, Files, set[str]]] = [
     ("the rows of a function that nothing calls", edit(RANGES, LAST, f"{LAST}rows restart_wheel wheel_labels 4 8 : a\n"), {"restart_wheel"}),
     ("a whole field that both reach", edit(DOMAINS, "0 1 3", "0 1 whole 3"), BOTH),
     ("a value that nothing wrote", {JUSTIFIED: WRITTEN[JUSTIFIED] + "unset pick_slot stack-8 : a\n"}, BOTH),
+    ("a value that nothing wrote, two calls below", {JUSTIFIED: WRITTEN[JUSTIFIED] + "unset draw_below stack-8 : a\n"}, DRAWN | BOTH),
+    ("a value that nothing wrote, above", {JUSTIFIED: WRITTEN[JUSTIFIED] + "unset restart_wheel stack-8 : a\n"}, {"restart_wheel"}),
     ("an entry of the c that is not swept", {JUSTIFIED: "ours pick_slot aaaaaaaaaaaaaaaa weigh+0x4 unswept:doubled+0x1 : a\n" + WRITTEN[JUSTIFIED]}, PICKED),
     ("a pointer that has the name of a bound", edit(HEADER, "restart_wheel(struct wheel *wheel)", "restart_wheel(struct wheel *count)"), set()),
     ("a constant parameter", edit(HEADER, "restart_wheel(struct wheel *wheel)", "restart_wheel(struct wheel *const wheel)"), set()),
@@ -105,6 +107,21 @@ class Interface(SampleCase):
         now = self.interfaces()
         self.assertEqual({address for address in before if now[address] != before[address]}, {"0x021f0000", "0x021f0040"})
         self.sample.pin(map_files())
+
+    def test_an_unset_value_counts_below_a_call_that_only_the_c_shows(self) -> None:
+        files = map_files()
+        functions = files["map/overlay1/facts.json"]["functions"]
+        next(each for each in functions if each["address"] == "0x021f0000")["calls"] = []
+        self.sample.pin(files)
+        before = self.interfaces()
+        for function in ("pick_slot", "draw_below"):
+            with self.subTest(function), self.written({JUSTIFIED: WRITTEN[JUSTIFIED] + f"unset {function} stack-8 : a\n"}, built=False):
+                self.assertNotEqual(self.interfaces()["0x021f0000"], before["0x021f0000"])
+        self.sample.pin(map_files())
+
+    def test_evidence_falls_with_an_unset_value_two_calls_below(self) -> None:
+        with self.written({JUSTIFIED: WRITTEN[JUSTIFIED] + "unset draw_below stack-8 : a\n"}, built=False):
+            self.assertRegex("\n".join(self.sample.refusals("evidence")), r"restart_wheel: the evidence is that of other prototypes or other bounds")
 
     def assert_only_the_interface_changes(self, body: str, *parameters: str) -> None:
         found = []
