@@ -147,6 +147,8 @@ LISTS: list[tuple[Files, str]] = [
     ({"rom/eur/justified.txt": "access draw_state 0x02000400 : data\n"}, r"draw_state is not a function"),
     ({"rom/eur/justified.txt": "access draw_below 0x02000048 : b\naccess draw_below 0x02000044 : a\n"}, r"the lines are not sorted"),
     ({"rom/eur/justified.txt": "strict draw_below draw_state pick : a\n"}, r"justified\.txt:1: write result"),
+    ({"rom/eur/justified.txt": "unset draw_below r12 : a\n"}, r"justified\.txt:1: write result"),
+    ({"rom/eur/justified.txt": "unset draw_below stack-0 : a\n"}, r"justified\.txt:1: write result"),
     ({CALLS: "indirect draw_state 1 : data\n"}, r"draw_state is not a function"),
     ({"rom/eur/other.txt": "x\n"}, r"rom/eur/other\.txt: not a known file of rom/"),
 ]

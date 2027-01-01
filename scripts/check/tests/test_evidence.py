@@ -121,6 +121,8 @@ class Evidence(SampleCase):
         self.assertEqual(self.refused("evidence"), "")
         self.sample.write(path, line.replace("ours draw_below", "ours spin_wheel"))
         self.assertRegex(self.refused("evidence"), r"justified\.txt: no object holds spin_wheel, whose outcomes are justified")
+        self.sample.write(path, "ours spin_wheel aaaaaaaaaaaaaaaa spin_wheel+0x4 unswept:doubled+0x1 : a\n")
+        self.assertRegex(self.refused("evidence"), r"justified\.txt: no object holds spin_wheel, whose outcomes are justified")
         self.sample.write(path, WRITTEN[path])
         self.sample.prove(*WRITTEN_FUNCTIONS)
 

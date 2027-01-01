@@ -61,13 +61,21 @@ The order of reads, writes, calls and random draws is that of the original, and 
 | File | Line |
 | :--- | :--- |
 | `<module>.sym` | `<name> 0x<address>`, sorted by address |
-| `ranges.txt` | `result <function> <min> <max> : <reason>`, `parameter <name> <min> <max> : <reason>` or `buffer <function> <rank> <bytes> : <reason>` |
-| `domains.txt` | `<function or *> <base or @pointer> <step> <count> <offset> <length> <maximum> [mask] : <reason>` |
+| `ranges.txt` | `result <function> <min> <max> : <reason>`, `parameter <name> <min> <max> : <reason>`, `buffer <function> <rank> <bytes> : <reason>` or `rows <function> <base or @pointer> <step> <count> [within <min> <max>] [or-null] : <reason>` |
+| `domains.txt` | `<function or *> <base or @pointer> <step> <count> <offset> <length> <maximum> [mask] : <reason>`, or `whole <maximum> [or <value>]` in the place of `<maximum> [mask]` |
 | `infeasible.txt` | `<function> 0x<address> <outcome> : <reason>`, for an outcome of the original that no case can reach |
-| `justified.txt` | `result <function> : <reason>`, `strict <function> <cell> 0x<call> : <reason>`, `access <function> 0x<address> : <reason>`, `mutant <function> <16 hexadecimal digits> : <reason>` or `ours <function> <16 hexadecimal digits> <helper>+0x<offset> <outcome> : <reason>`, for an outcome of the compiled C that no case can reach |
+| `justified.txt` | `result <function> : <reason>`, `strict <function> <cell> 0x<call> : <reason>`, `access <function> 0x<address> : <reason>`, `mutant <function> <16 hexadecimal digits> : <reason>`, `unset <function> <r2 to r11, or stack-bytes> : <reason>` or `ours <function> <16 hexadecimal digits> <helper>+0x<offset> <outcome> : <reason>`, for an outcome of the compiled C that no case can reach |
 | `calls.txt` | `indirect <function> <calls of the object> [target ...] : <reason>`, with the functions that a pointer reaches when the original calls them by name, or `replaced <function> <module> 0x<address> : <reason>`, for a routine of the compiler that the map calls and that the object does not call |
 | `analyses.txt` | `<gcc or clang> <source> <function> <warning> <count> : <reason>` |
 | `data.txt` | `<module> 0x<address> <bytes> <symbol> [pointers : 0x<offset> ...]`, written by a program |
+
+Three of these lines say more than a bound:
+
+| Line | What it says |
+| :--- | :--- |
+| `rows` | The function gives the address of a row of a table of `<count>` rows of `<step>` bytes, which starts at a multiple of 4 and holds 4 MiB at most. `within` bounds its first argument, and `or-null` says that it may give zero. A function has one such line, and its prototype gives a pointer |
+| `whole` | The field is one number of 1, 2 or 4 bytes, the lowest byte first, at a multiple of its length, and not bytes that are bounded one by one. `or` admits one value above the maximum, as `whole 319 or 0xffff` for a skill or none |
+| `unset` | The original reads a value that nobody wrote: a register that the map says is read before being written, `r2` or `r3` when a call gives no word to a format of the memory, or a word of the stack, as `stack-28`, counted in bytes under the stack pointer at the entry of the function, by multiples of 4 |
 
 In a line `ours`, `<helper>` is `<function>` itself, another function of its compiled program or, for `byte`, a table of that program, at `+0x0`. The test bench gives each outcome its name, and each list admits these:
 
@@ -86,6 +94,7 @@ In a line `ours`, `<helper>` is `<function>` itself, another function of its com
 | `last-<rank>` | both | a side of a condition in the last turn of a loop: two digits at most in `infeasible.txt`, six in `justified.txt` |
 | `row-<rank>` | both | an address where an instruction loads a constant to compare: five digits at most in `infeasible.txt`, six in `justified.txt` |
 | `stack-index` | `justified.txt` | an access to the stack that is not followed |
+| `unswept[:<table>+0x<offset>]` | `justified.txt` | an entry of a table of the program that the instruction shifts and that was not played at every rank, or all its entries without the suffix |
 
 In `justified.txt`, the first two rows are followed by `:<helper>+0x<offset>` when several instructions may have set the flags, and a `<rank>` is a sorted list, as in `entry-1,3,7-9`. In `infeasible.txt`, each rank has its line.
 

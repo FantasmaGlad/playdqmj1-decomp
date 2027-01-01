@@ -69,11 +69,17 @@ class Interfaces:
             function = row.get("function", "")
             if "parameter" in row:
                 yield from (f"parameter {place} {bounds_of(row)}" for place in self._holders(row["parameter"], used))
+            elif "table" in row and function in used:
+                yield f"rows {self._placed(function)} {self._rows(row)}"
             elif OWN & row.keys() and words[0] != "access" and function == symbol.name:
                 yield " ".join(self._placed(word) for word in words)
             elif not OWN & row.keys() and function in used:
                 bounds = bounds_of(row) if "low" in row else ""
                 yield " ".join([*(self._placed(word) for word in (words[:2] if bounds else words)), bounds])
+
+    def _rows(self, row: dict[str, str]) -> str:
+        within = f" within {int(row['least'], 0)} {int(row['most'], 0)}" if "least" in row else ""
+        return f"{row['pointer']}{self._placed(row['base'])} {numbers_of(row['table'])}{within}{row.get('null', '')}"
 
     def _holders(self, parameter: str, used: set[str]) -> Iterator[str]:
         for name in used & self.prototypes.keys():
@@ -84,13 +90,14 @@ class Interfaces:
     def _domains(self, symbol: Symbol) -> Iterator[str]:
         reached = {address for _, address in self.game.reached(symbol.place)} if self.domains else set()
         for row in self.domains:
-            pointer = "@" if "@" in row["fact"].partition(":")[0] else ""
+            pointer = row["pointer"]
             known = self.symbols.by_name.get(row["base"])
             base = int(row["base"], 16) if known is None else known.address
-            numbers = [int(word, 0) for word in (row["field"] + row["top"]).split()]
+            numbers = numbers_of(row["field"] + row.get("top", ""))
+            whole = f" whole {numbers_of(row['whole'] + ' ' + row.get('apart', ''))}" if "whole" in row else ""
             end = base + (1 if pointer else numbers[0] * numbers[1])
             if row["every"] == symbol.name or (row["every"] == "*" and any(base <= address < end for address in reached)):
-                yield f"domain {row['every'] == '*'} {pointer}{self._placed(row['base'])} {numbers}"
+                yield f"domain {row['every'] == '*'} {pointer}{self._placed(row['base'])} {numbers}{whole}"
 
     def _placed(self, word: str) -> str:
         before, colon, place = word.rpartition(":")
@@ -104,6 +111,10 @@ def fingerprint_of(body: Body, programs: Programs) -> str:
     if not reached:
         return body.fingerprint
     return hashlib.sha256(json.dumps([body.fingerprint, reached]).encode()).hexdigest()
+
+
+def numbers_of(words: str) -> list[int]:
+    return [int(word, 0) for word in words.split()]
 
 
 def bounds_of(row: dict[str, str]) -> str:

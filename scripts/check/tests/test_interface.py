@@ -6,6 +6,7 @@ from tests.sample import PICK, REPOSITORY, WRITTEN, SampleCase, map_files
 RANGES, DOMAINS, IMPOSSIBLE, JUSTIFIED = (f"rom/eur/{name}.txt" for name in ("ranges", "domains", "infeasible", "justified"))
 SYMBOLS = "rom/eur/overlay1.sym"
 LIST = edit(RANGES, "buffer pick_slot", "buffer choose_slot", "result pick_slot", "result choose_slot")
+LAST = "result pick_slot -1 7 : a slot or none\n"
 BOTH, PICKED, DRAWN = {"pick_slot", "restart_wheel"}, {"pick_slot"}, {"draw_below", "pick_slot"}
 
 CHANGES: list[tuple[str, Files, set[str]]] = [
@@ -29,6 +30,11 @@ CHANGES: list[tuple[str, Files, set[str]]] = [
     ("the name of a parameter without a bound", edit(HEADER, "restart_wheel(struct wheel *wheel)", "restart_wheel(struct wheel *round)"), set()),
     ("a mutant said equivalent", {JUSTIFIED: "mutant draw_below aaaaaaaaaaaaaaaa : a\nresult draw_below : b\n"}, {"draw_below"}),
     ("an outcome of the c said impossible", {JUSTIFIED: "ours draw_below aaaaaaaaaaaaaaaa draw_below+0x4 taken : a\nresult draw_below : the remainder fits in the declared width\n"}, {"draw_below"}),
+    ("the rows that a function gives", edit(RANGES, LAST, f"{LAST}rows pick_slot wheel_labels 4 8 : a\n"), BOTH),
+    ("the rows of a function that nothing calls", edit(RANGES, LAST, f"{LAST}rows restart_wheel wheel_labels 4 8 : a\n"), {"restart_wheel"}),
+    ("a whole field that both reach", edit(DOMAINS, "0 1 3", "0 1 whole 3"), BOTH),
+    ("a value that nothing wrote", {JUSTIFIED: WRITTEN[JUSTIFIED] + "unset pick_slot stack-8 : a\n"}, BOTH),
+    ("an entry of the c that is not swept", {JUSTIFIED: "ours pick_slot aaaaaaaaaaaaaaaa weigh+0x4 unswept:doubled+0x1 : a\n" + WRITTEN[JUSTIFIED]}, PICKED),
     ("a pointer that has the name of a bound", edit(HEADER, "restart_wheel(struct wheel *wheel)", "restart_wheel(struct wheel *count)"), set()),
     ("a constant parameter", edit(HEADER, "restart_wheel(struct wheel *wheel)", "restart_wheel(struct wheel *const wheel)"), set()),
     ("a pointer to what does not change", edit(HEADER, "s32 pick_slot(struct", "s32 pick_slot(const struct") | edit(WHEEL, "s32 pick_slot(struct", "s32 pick_slot(const struct"), BOTH),
@@ -57,6 +63,32 @@ class Interface(SampleCase):
         renamed[JUSTIFIED] = excuse[JUSTIFIED].replace("pick_slot", "choose_slot")
         with self.written(renamed):
             self.assertEqual(self.interfaces(), before)
+
+    def found_with(self, file: str, *lines: str) -> int:
+        found = set()
+        for line in lines:
+            with self.written({file: f"{line} : a\n"}, built=False):
+                found.add(tuple(sorted(self.interfaces().items())))
+        return len(found)
+
+    def test_a_new_line_counts_by_what_it_says(self) -> None:
+        rows, whole = "rows pick_slot wheel_labels 4 8", "* wheel_labels 4 8 0 2 whole 9"
+        same = (rows, "rows pick_slot wheel_labels 0x4 0x8")
+        self.assertEqual(self.found_with(RANGES, *same), 1)
+        others = ("rows pick_slot @wheel_labels 4 8", "rows pick_slot wheel_labels 8 4", f"{rows} within 0 7", f"{rows} within 0 6", f"{rows} or-null")
+        self.assertEqual(self.found_with(RANGES, rows, *others), 1 + len(others))
+        self.assertEqual(self.found_with(DOMAINS, whole, "* wheel_labels 4 8 0 2 whole 0x9"), 1)
+        others = ("* wheel_labels 4 8 0 2 9", "* wheel_labels 4 8 0 2 whole 8", f"{whole} or 10", f"{whole} or 11")
+        self.assertEqual(self.found_with(DOMAINS, whole, *others), 1 + len(others))
+
+    def test_a_new_line_holds_through_a_new_name_of_its_table(self) -> None:
+        lines = {RANGES: "rows pick_slot @wheel_labels 4 8 : a\n", DOMAINS: "* wheel_labels 4 8 0 2 whole 9 : a\n"}
+        found = []
+        for name in ("wheel_labels", "round_labels"):
+            renamed = {path: WRITTEN[path].replace("wheel_labels", name) for path in (SYMBOLS, "rom/eur/data.txt")}
+            with self.written(renamed | {path: text.replace("wheel_labels", name) for path, text in lines.items()}, built=False):
+                found.append(self.interfaces())
+        self.assertEqual(found[0], found[1])
 
     def test_evidence_falls_with_its_interface(self) -> None:
         with self.written(edit(RANGES, "count 0 8", "count 0 2")):

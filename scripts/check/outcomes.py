@@ -7,6 +7,7 @@ from dataclasses import dataclass
 ORIGINAL, COMPILED = "infeasible.txt", "justified.txt"
 BOTH, OURS = frozenset((ORIGINAL, COMPILED)), frozenset((COMPILED,))
 BYTE, PICKED, MIXED = "byte", "mask", "same"
+UNSWEPT = "unswept"
 MOST_PICKED, ALL_MIXES, MOST_HOLES = 8, 8, 16
 SIX_DIGITS = 10**6
 PLACE = r"[\w.]+\+0x(?:0|[1-9a-f][0-9a-f]{0,7})"
@@ -57,7 +58,7 @@ def _any_of(file: str, is_ranked: bool, *fed: bool) -> str:
 ORIGINAL_SIDE = rf"(?:{_any_of(ORIGINAL, False, False, True)})"
 ORIGINAL_RANK = rf"(?P<kind>{_any_of(ORIGINAL, True, False)})-(?P<ranks>{RANK})"
 OUTCOME = (
-    rf"(?:(?:{_any_of(COMPILED, False, True)})(?::(?P<setter>{PLACE}))?|{_any_of(COMPILED, False, False)}"
+    rf"(?:(?:{_any_of(COMPILED, False, True)})(?::(?P<setter>{PLACE}))?|{_any_of(COMPILED, False, False)}|{UNSWEPT}(?::(?P<entry>{PLACE}))?"
     rf"|(?P<kind>{_any_of(COMPILED, True, False)})-(?P<ranks>{RUN}(?:,{RUN})*))"
 )
 
