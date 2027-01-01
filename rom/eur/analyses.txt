@@ -1,6 +1,4 @@
 clang battle/aim_action.c drain_side core.DivideZero 1 : the original divides without a test too, by the number of amounts that are not zero: with fighters counted and no such amount, the quotient only chooses the message 25, and with no fighter counted it is not used
-clang battle/apply/formula_binding.c formula_158 core.CallAndMessage 1 : a count of zero passes a place that nothing wrote, as at 0x02193e48 of the original
-clang battle/apply/returned_formula_bind.c returned_formula_158 core.CallAndMessage 2 : the first turn and a count of zero pass a place that nothing wrote, as at 0x021a3138 and 0x021a31b4 of the original
 clang battle/battle_loop.c overlay1_021df7cc core.FixedAddressDereference 1 : the control register of the main screen has a fixed address on the console
 clang battle/battle_loop.c restart_console core.FixedAddressDereference 1 : the register that allows interrupts has a fixed address on the console
 clang battle/battle_menu.c await_sheet_end core.FixedAddressDereference 1 : the control register of the sub screen has a fixed address on the console
@@ -20,7 +18,6 @@ clang battle/mind/resistances.c mean_over_standing core.DivideZero 1 : a side wi
 clang battle/mind/strength.c overpowers core.DivideZero 2 : the original divides by both counts without a test, at 0x02208e1c, 0x02208e2c, 0x02208e3c, 0x0220b5d4, 0x0220b5e4 and 0x0220b5f4
 clang battle/scene_start.c clear_main_screen core.FixedAddressDereference 1 : the registers of the main screen have a fixed address on the console
 clang battle/scene_start.c place_backgrounds core.FixedAddressDereference 1 : the registers of the main screen have a fixed address on the console
-clang battle/scouting_gauge.c scouting_side core.uninitialized.UndefReturn 1 : no side in a scouting state of one or two leaves the rank as it was, as at 0x021c9c9c of the original
 clang battle/target/ailing.c target_function_30 core.DivideZero 1 : nobody standing on the side divides by zero, as at 0x021e6e7c of the original
 clang battle/target/brisk.c target_function_52 core.DivideZero 1 : nobody standing on the other side divides by zero, as at 0x021eae7c of the original
 clang battle/target/hardiest.c target_function_144 core.DivideZero 1 : nobody standing on the other side divides by zero, as at 0x02201520 of the original

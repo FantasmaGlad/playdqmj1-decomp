@@ -44,7 +44,7 @@ void returned_formula_157(void)
 
 void returned_formula_158(void)
 {
-	volatile int last;
+	int last = 0;
 	int slot = battle.target & 4;
 	int end = slot + battle.count[slot != battle.first_slot[0]];
 	int freed = 0;
